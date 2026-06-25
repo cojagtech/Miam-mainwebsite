@@ -1,0 +1,328 @@
+/* ═══════════════════════════════════════════════════════
+   OURIMPACTGLANCE.CSS — Impact Section
+   ═══════════════════════════════════════════════════════ */
+
+:root {
+  --bg-white: #ffffff;
+  
+  --ink-primary: #000;
+  --ink-secondary: #4a4a4a;
+  --ink-tertiary: #7a7a7a;
+  
+  --font-display: "Lora", Georgia, serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --t-fast: 0.25s;
+  --t-normal: 0.5s;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ══════════════════════════════════════════════════
+   SECTION COMMON HELPERS
+══════════════════════════════════════════════════ */
+.s-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 5%;
+}
+
+.s-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.eyebrow {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #fcd34d;
+  margin-bottom: 0.75rem;
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 1.75rem;
+  line-height: 1.2;
+}
+
+.section-heading em {
+  font-style: italic;
+  color: #fcd34d;
+}
+
+.section-sub {
+  font-size: 1.02rem;
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.6;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ══════════════════════════════════════════════════
+   SECTION 3  —  IMPACT AT A GLANCE
+══════════════════════════════════════════════════ */
+.impact-section {
+  padding: 6rem 0 7rem;
+  background: linear-gradient(135deg, #0b1f4d 0%, #1e3a8a 60%, #0b1f4d 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.impact-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 50% at 20% 0%,  rgba(37,99,235,.30), transparent 60%),
+    radial-gradient(50% 50% at 90% 100%, rgba(217,74,71,.18), transparent 70%);
+  pointer-events: none;
+}
+
+.impact-section .s-inner {
+  position: relative;
+}
+
+.impact-counters {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.ic-card {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 2.25rem 1.25rem;
+  text-align: center;
+  transition: transform .25s var(--ease-smooth), border-color .25s, background .25s;
+}
+
+.ic-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255,255,255,.28);
+  background: rgba(255,255,255,.10);
+}
+
+.ic-card__icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(252,211,77,.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.1rem;
+}
+
+.ic-card__icon .material-icons-outlined {
+  font-size: 28px !important;
+  color: #fcd34d;
+}
+
+.ic-card__num {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 700;
+  color: #fff;
+  line-height: 1;
+  letter-spacing: -.02em;
+}
+
+.ic-card__suffix {
+  color: #fcd34d;
+  font-size: .6em;
+}
+
+.ic-card__label {
+  font-size: .75rem;
+  color: rgba(255,255,255,.7);
+  text-transform: uppercase;
+  letter-spacing: .18em;
+  margin-top: .6rem;
+  font-weight: 500;
+}
+
+/* Live pulse dot */
+.tx-dash__live-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 0 rgba(34,197,94,.6);
+  animation: tx-pulse 2s infinite;
+}
+
+@keyframes tx-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(34,197,94,.6);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(34,197,94,0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(34,197,94,0);
+  }
+}
+
+/* Wave divider */
+.wave--dark-to-white {
+  color: var(--bg-white);
+  background: #0b1f4d;
+  line-height: 0;
+  overflow: hidden;
+  margin-top: -1px;
+}
+
+.wave--dark-to-white svg {
+  display: block;
+  width: 100%;
+}
+
+/* Animations */
+.reveal {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+}
+
+.reveal-delay-1 { animation-delay: 0.1s; }
+.reveal-delay-2 { animation-delay: 0.2s; }
+.reveal-delay-3 { animation-delay: 0.3s; }
+.reveal-delay-4 { animation-delay: 0.4s; }
+.reveal-delay-5 { animation-delay: 0.5s; }
+
+/* ══════════════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .impact-section {
+    padding: 4rem 0 5rem;
+  }
+
+  .s-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .s-header .section-heading {
+    font-size: 2rem;
+  }
+
+  .impact-counters {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .impact-section {
+    padding: 3rem 0 3.5rem;
+  }
+
+  .s-header {
+    margin-bottom: 2rem;
+  }
+
+  .s-header .section-heading {
+    font-size: 1.7rem;
+    margin-bottom: 1rem;
+  }
+
+  .s-header .section-sub {
+    font-size: .9rem;
+  }
+
+  .impact-counters {
+    grid-template-columns: repeat(2, 1fr);
+    gap: .85rem;
+  }
+
+  .ic-card:last-child {
+    grid-column: 1 / -1;
+    max-width: 220px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .ic-card {
+    padding: 1.5rem .85rem;
+    border-radius: 16px;
+  }
+
+  .ic-card__icon {
+    width: 44px;
+    height: 44px;
+    margin-bottom: .75rem;
+  }
+
+  .ic-card__icon .material-icons-outlined {
+    font-size: 22px !important;
+  }
+
+  .ic-card__num {
+    font-size: clamp(1.6rem, 6vw, 2rem);
+  }
+
+  .ic-card__label {
+    font-size: .65rem;
+    letter-spacing: .12em;
+  }
+}
+
+@media (max-width: 380px) {
+  .impact-counters {
+    gap: .65rem;
+  }
+
+  .ic-card {
+    padding: 1.25rem .65rem;
+  }
+
+  .ic-card__num {
+    font-size: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ic-card,
+  .tx-dash__live-dot {
+    transition: none !important;
+    animation: none !important;
+  }
+}

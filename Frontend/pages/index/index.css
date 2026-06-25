@@ -1,0 +1,45 @@
+* {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "DM Sans", system-ui, sans-serif;
+      background: #dd9015;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Main Content Area */
+    main {
+      min-height: calc(100vh - 80px - 600px);
+      padding: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Placeholder for page content */
+    .content-placeholder {
+      padding: 3rem 2rem;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      margin: 2rem 0;
+    }
+
+    .content-placeholder h1 {
+      font-family: "Lora", Georgia, serif;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: #1e3a8a;
+    }
+
+    .content-placeholder p {
+      color: #666;
+      margin-bottom: 1rem;
+    }

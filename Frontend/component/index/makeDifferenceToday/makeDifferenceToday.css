@@ -1,0 +1,247 @@
+/* ═══════════════════════════════════════════════════════
+   MAKEDIFFERENCETODAY.CSS — CTA Band Section
+   ═══════════════════════════════════════════════════════ */
+
+:root {
+  --clr-coral: #d94a47;
+  --clr-coral-deep: #b83230;
+  
+  --font-display: "Lora", Georgia, serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --t-fast: 0.25s;
+  --t-normal: 0.5s;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.85rem 2rem;
+  border-radius: 100px;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all var(--t-fast) var(--ease-smooth);
+  text-decoration: none;
+}
+
+.btn .material-icons-outlined {
+  font-size: 18px;
+}
+
+.btn--lg {
+  padding: 0.85rem 2.2rem;
+  font-size: 0.9rem;
+  min-height: 48px;
+}
+
+/* ══════════════════════════════════════════════════
+   SECTION 6  —  DONATION / PARTNERSHIP CTA BAND
+══════════════════════════════════════════════════ */
+.donate-band {
+  padding: 7rem 5%;
+  background: linear-gradient(135deg, #0A1A3A 0%, #0b1f4d 50%, #0f2e5a 100%);
+  color: #fff;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.donate-band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 25% 50%, rgba(37,99,235,.22), transparent 60%),
+    radial-gradient(ellipse at 80% 30%, rgba(217,74,71,.15), transparent 60%);
+  pointer-events: none;
+}
+
+.donate-band__inner {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.eyebrow {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #fcd34d;
+  margin-bottom: 0.75rem;
+}
+
+.donate-band__h {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #fff;
+  margin: .75rem 0 1.25rem;
+}
+
+.donate-band__h em {
+  color: #fcd34d;
+  font-style: italic;
+}
+
+.donate-band__sub {
+  font-size: 1.08rem;
+  color: rgba(255,255,255,.8);
+  line-height: 1.7;
+  max-width: 640px;
+  margin: 0 auto 2.75rem;
+}
+
+.donate-band__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+
+/* Button variants specific to this band */
+.btn--band-primary {
+  background: var(--clr-coral) !important;
+  border-color: var(--clr-coral) !important;
+  color: #fff !important;
+  box-shadow: 0 6px 24px rgba(217,74,71,.4) !important;
+}
+
+.btn--band-primary:hover {
+  background: var(--clr-coral-deep) !important;
+  border-color: var(--clr-coral-deep) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(217,74,71,.45) !important;
+}
+
+.btn--band-ghost {
+  background: transparent !important;
+  color: #fff !important;
+  border: 2px solid rgba(255,255,255,.4) !important;
+}
+
+.btn--band-ghost:hover {
+  background: rgba(255,255,255,.12) !important;
+  border-color: rgba(255,255,255,.7) !important;
+}
+
+.donate-band__trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  justify-content: center;
+  margin-top: 2.75rem;
+}
+
+.trust-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 100px;
+  padding: .3rem .9rem;
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.78);
+}
+
+.trust-chip .material-icons-outlined {
+  font-size: 13px !important;
+  color: #fcd34d;
+}
+
+/* Animations */
+.reveal {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+}
+
+.reveal-delay-1 { animation-delay: 0.1s; }
+.reveal-delay-2 { animation-delay: 0.2s; }
+.reveal-delay-3 { animation-delay: 0.3s; }
+.reveal-delay-4 { animation-delay: 0.4s; }
+
+/* ══════════════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════════════ */
+@media (max-width: 640px) {
+  .donate-band {
+    padding: 4rem 5%;
+  }
+
+  .donate-band__h {
+    font-size: clamp(1.6rem, 6vw, 2.2rem);
+  }
+
+  .donate-band__sub {
+    font-size: .92rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .donate-band__ctas {
+    flex-direction: column;
+    align-items: stretch;
+    gap: .75rem;
+  }
+
+  .donate-band__ctas .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .donate-band__trust {
+    gap: .5rem;
+    margin-top: 1.75rem;
+  }
+
+  .trust-chip {
+    font-size: .62rem;
+    padding: .28rem .75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .donate-band__ctas .btn {
+    transition: none !important;
+  }
+}

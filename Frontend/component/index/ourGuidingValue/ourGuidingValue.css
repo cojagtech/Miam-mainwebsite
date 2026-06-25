@@ -1,0 +1,315 @@
+/* ═══════════════════════════════════════════════════════
+   OURGUIDING VALUE.CSS — Guiding Values Section
+   ═══════════════════════════════════════════════════════ */
+
+:root {
+  --clr-teal: #2563eb;
+  --clr-teal-bg: rgba(37, 99, 235, 0.1);
+  --clr-coral: #d94a47;
+  --clr-coral-bg: rgba(217, 74, 71, 0.1);
+  --clr-amber: #f59e0b;
+  --clr-amber-bg: rgba(245, 158, 11, 0.1);
+  
+  --bg-ivory: #fdf8f0;
+  --bg-surface: #f5f5f5;
+  
+  --ink-primary: #000;
+  --ink-secondary: #4a4a4a;
+  --ink-tertiary: #7a7a7a;
+  
+  --font-display: "Lora", Georgia, serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  
+  --border-soft: #e5e5e5;
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.06);
+  --shadow-hover: 0 12px 32px rgba(0, 0, 0, 0.12);
+  
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --t-fast: 0.25s;
+  --t-normal: 0.5s;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-ivory);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ══════════════════════════════════════════════════
+   SECTION COMMON HELPERS
+══════════════════════════════════════════════════ */
+.s-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 5%;
+}
+
+.s-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.eyebrow {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-tertiary);
+  margin-bottom: 0.75rem;
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin-bottom: 1.75rem;
+  line-height: 1.2;
+}
+
+.section-heading em {
+  font-style: italic;
+  color: var(--clr-teal);
+}
+
+.section-sub {
+  font-size: 1.02rem;
+  color: var(--ink-secondary);
+  line-height: 1.6;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ══════════════════════════════════════════════════
+   SECTION 1  —  GUIDING VALUES
+══════════════════════════════════════════════════ */
+.values-section {
+  padding: 6rem 0 7rem;
+  background: var(--bg-ivory);
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.value-card {
+  background: #fff;
+  border-radius: 24px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-card);
+  transition: transform .3s var(--ease-smooth), box-shadow .3s var(--ease-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+.value-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 5px;
+  border-radius: 24px 24px 0 0;
+}
+
+.value-card--humanity::before { background: var(--clr-teal); }
+.value-card--culture::before  { background: var(--clr-coral); }
+.value-card--values::before   { background: green; }
+
+.value-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-hover);
+}
+
+.value-card__icon {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+}
+
+.value-card__icon .material-icons-outlined {
+  font-size: 34px !important;
+}
+
+.value-card--humanity .value-card__icon {
+  background: var(--clr-teal-bg);
+  color: var(--clr-teal);
+}
+
+.value-card--culture .value-card__icon {
+  background: var(--clr-coral-bg);
+  color: var(--clr-coral);
+}
+
+.value-card--values .value-card__icon {
+  background: var(--clr-amber-bg);
+  color: var(--clr-amber);
+}
+
+.value-card__hindi {
+  font-size: 2.2rem;
+  color: var(--ink-tertiary);
+  opacity: .55;
+  display: block;
+  margin-bottom: .2rem;
+}
+
+.value-card__title {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  margin-bottom: .3rem;
+}
+
+.value-card__label {
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.value-card--humanity .value-card__label { color: var(--clr-teal); }
+.value-card--culture  .value-card__label { color: var(--clr-coral); }
+.value-card--values   .value-card__label { color: green; }
+
+.value-card__desc {
+  font-size: .96rem;
+  color: var(--ink-secondary);
+  line-height: 1.7;
+}
+
+/* Wave divider */
+.wave--ivory-to-surface {
+  color: var(--bg-surface);
+  background: var(--bg-ivory);
+  line-height: 0;
+  overflow: hidden;
+  margin-top: -1px;
+}
+
+.wave--ivory-to-surface svg {
+  display: block;
+  width: 100%;
+}
+
+/* Animations */
+.reveal {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+}
+
+.reveal-delay-1 { animation-delay: 0.1s; }
+.reveal-delay-2 { animation-delay: 0.2s; }
+.reveal-delay-3 { animation-delay: 0.3s; }
+
+/* ══════════════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .values-section {
+    padding: 4rem 0 5rem;
+  }
+
+  .s-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .s-header .section-heading {
+    font-size: 2rem;
+  }
+
+  .values-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .values-section {
+    padding: 3rem 0 3.5rem;
+  }
+
+  .s-header {
+    margin-bottom: 2rem;
+  }
+
+  .s-header .section-heading {
+    font-size: 1.7rem;
+    margin-bottom: 1rem;
+  }
+
+  .s-header .section-sub {
+    font-size: .9rem;
+  }
+
+  .values-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .value-card {
+    padding: 1.75rem 1.5rem;
+    border-radius: 18px;
+  }
+
+  .value-card__icon {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 1rem;
+  }
+
+  .value-card__icon .material-icons-outlined {
+    font-size: 26px !important;
+  }
+
+  .value-card__hindi {
+    font-size: 1.6rem;
+  }
+
+  .value-card__title {
+    font-size: 1.25rem;
+  }
+
+  .value-card__desc {
+    font-size: .9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .value-card {
+    transition: none !important;
+  }
+}

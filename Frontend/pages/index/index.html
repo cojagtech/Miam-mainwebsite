@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mïam Charitable Trust — Home</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Material Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "DM Sans", system-ui, sans-serif;
+      background: #fdf8f0;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════ HEADER ═══════════════ -->
+  <div id="header-placeholder"></div>
+
+  <!-- ═══════════════ MAIN CONTENT ═══════════════ -->
+  <main>
+    <div id="hero-placeholder"></div>
+    <div id="guiding-value-placeholder"></div>
+    <div id="five-key-program-placeholder"></div>
+    <div id="impact-glance-placeholder"></div>
+    <div id="stories-of-change-placeholder"></div>
+    <div id="our-partner-placeholder"></div>
+    <div id="make-difference-placeholder"></div>
+  </main>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <div id="footer-placeholder"></div>
+
+  <script>
+    function loadComponent(url, placeholderId, position = 'replace') {
+      fetch(url)
+        .then(response => {
+          if (!response.ok) throw new Error(`Component not found: ${url}`);
+          return response.text();
+        })
+        .then(data => {
+          const placeholder = document.getElementById(placeholderId);
+          if (!placeholder) return;
+
+          if (position === 'replace') {
+            placeholder.outerHTML = data;
+          } else {
+            placeholder.innerHTML = data;
+          }
+        })
+        .catch(error => console.error(`Error loading ${url}:`, error));
+    }
+
+    // Layout
+    loadComponent('../../layout/header/header.html', 'header-placeholder');
+    loadComponent('../../layout/footer/footer.html', 'footer-placeholder');
+
+    // Page Components
+    loadComponent('../../component/index/hero/hero.html', 'hero-placeholder')
+    loadComponent('../../component/index/makeDifferenceToday/makeDifferenceToday.html', 'make-difference-placeholder');
+    loadComponent('../../component/index/ourFiveKeyProgram/ourFiveKeyProgram.html', 'five-key-program-placeholder');
+    loadComponent('../../component/index/ourGuidingValue/ourGuidingValue.html',     'guiding-value-placeholder');
+    loadComponent('../../component/index/ourImpactGlance/ourImpactGlance.html',    'impact-glance-placeholder');
+    loadComponent('../../component/index/ourPartner/ourPartner.html',               'our-partner-placeholder');
+    loadComponent('../../component/index/storiesOfChange/storiesOfChange.html',     'stories-of-change-placeholder');
+  </script>
+
+  <!-- Header JS -->
+  <script src="../js/header.js" defer></script>
+
+  <!-- Footer JS -->
+  <script src="../js/footer.js" defer></script>
+
+</body>
+</html>

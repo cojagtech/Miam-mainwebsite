@@ -1,0 +1,202 @@
+/* ═══════════════════════════════════════════════════════
+   OURPARTNER.CSS — Partners Section
+   ═══════════════════════════════════════════════════════ */
+
+:root {
+  --bg-surface: #f5f5f5;
+  --ink-secondary: #4a4a4a;
+  --ink-tertiary: #7a7a7a;
+  
+  --font-body: "DM Sans", system-ui, sans-serif;
+  
+  --border-soft: #e5e5e5;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-surface);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ══════════════════════════════════════════════════
+   SECTION COMMON HELPERS
+══════════════════════════════════════════════════ */
+.s-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 5%;
+}
+
+/* ══════════════════════════════════════════════════
+   SECTION 5  —  PARTNERS IN IMPACT
+══════════════════════════════════════════════════ */
+.partners-section {
+  padding: 5rem 0;
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-soft);
+}
+
+.partners-label {
+  text-align: center;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--ink-tertiary);
+  margin-bottom: 2.25rem;
+}
+
+/* Fade-out edges */
+.partners-slider-wrap {
+  overflow: hidden;
+  position: relative;
+}
+
+.partners-slider-wrap::before,
+.partners-slider-wrap::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 80px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.partners-slider-wrap::before {
+  left: 0;
+  background: linear-gradient(to right, var(--bg-surface), transparent);
+}
+
+.partners-slider-wrap::after {
+  right: 0;
+  background: linear-gradient(to left, var(--bg-surface), transparent);
+}
+
+/* Infinite scroll track */
+.partners-track {
+  display: flex;
+  gap: 2.5rem;
+  align-items: center;
+  animation: scroll-partners 28s linear infinite;
+  width: max-content;
+}
+
+.partners-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes scroll-partners {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Image logos */
+.partner-logo {
+  height: 90px;
+  width: auto;
+  max-width: 170px;
+  object-fit: contain;
+  flex-shrink: 0;
+  transform: translateZ(0);
+  image-rendering: auto;
+}
+
+.partner-logo:hover {
+  filter: grayscale(0%);
+  opacity: 1;
+}
+
+.partners-cta {
+  text-align: center;
+  margin-top: 2.5rem;
+  font-size: .9rem;
+  color: var(--ink-secondary);
+}
+
+.partners-cta a {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+/* Wave divider */
+.wave--surface-to-dark {
+  color: #0b1f4d;
+  background: var(--bg-surface);
+  line-height: 0;
+  overflow: hidden;
+  margin-top: -1px;
+}
+
+.wave--surface-to-dark svg {
+  display: block;
+  width: 100%;
+}
+
+/* ══════════════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .partners-section {
+    padding: 3rem 0;
+  }
+
+  .partner-logo {
+    height: 70px !important;
+    max-width: 150px;
+  }
+
+  .partners-cta {
+    margin-top: 1.5rem;
+    font-size: .82rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .partners-section {
+    padding: 3rem 0;
+  }
+
+  .partner-logo {
+    height: 48px !important;
+    max-width: 110px;
+  }
+
+  .partners-cta {
+    margin-top: 1.5rem;
+    font-size: .82rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .partners-track {
+    animation: none;
+  }
+}

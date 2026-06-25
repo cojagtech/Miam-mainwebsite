@@ -1,0 +1,120 @@
+<nav class="nav" id="nav">
+  <link rel="stylesheet" href="/Frontend/layout/header/header.css">
+  <div class="nav__container">
+
+    <a href="#home" class="nav__logo">
+        <div class="nav__logo--stacked">
+          <img src="/Frontend/assets/logo/miam-logo.png" id="header-logo-img" alt="MIAM Logo" class="nav__logo-img--full">
+          <!-- <div class="nav__logo-name">MIAM</div>
+          <div class="nav__logo-sub">Trust</div> -->
+        </div>
+      </a>
+
+
+    <ul class="nav__links" id="nav-links">
+      <li>
+        <a href="#home" class="nav__link">Home</a>
+      </li>
+
+      <li class="nav__dropdown">
+        <button class="nav__link" aria-haspopup="true" aria-expanded="false">
+          About
+          <span class="material-icons-outlined nav__chevron">expand_more</span>
+        </button>
+        <div class="nav__dropdown-menu">
+          <a href="#about" class="nav__dropdown-link">
+            <span class="material-icons-outlined nav__dd-icon">info</span>
+            <div>
+              <strong>About Us</strong>
+              <small>Our mission & vision</small>
+            </div>
+          </a>
+          <a href="#team" class="nav__dropdown-link">
+            <span class="material-icons-outlined nav__dd-icon">group</span>
+            <div>
+              <strong>Our Team</strong>
+              <small>Meet the leaders</small>
+            </div>
+          </a>
+          <a href="#governance" class="nav__dropdown-link">
+            <span class="material-icons-outlined nav__dd-icon">gavel</span>
+            <div>
+              <strong>Governance</strong>
+              <small>Transparency & compliance</small>
+            </div>
+          </a>
+        </div>
+      </li>
+
+      <li>
+        <a href="#programs" class="nav__link">Programs</a>
+      </li>
+
+      <li>
+        <a href="#impact" class="nav__link">Impact</a>
+      </li>
+
+      <li class="nav__dropdown">
+        <button class="nav__link" aria-haspopup="true" aria-expanded="false">
+          Partnerships
+          <span class="material-icons-outlined nav__chevron">expand_more</span>
+        </button>
+        <div class="nav__dropdown-menu">
+          <a href="#csr" class="nav__dropdown-link">
+            <span class="material-icons-outlined nav__dd-icon">business</span>
+            <div>
+              <strong>CSR Partners</strong>
+              <small>Corporate partnerships</small>
+            </div>
+          </a>
+          <a href="#media" class="nav__dropdown-link">
+            <span class="material-icons-outlined nav__dd-icon">newspaper</span>
+            <div>
+              <strong>Media</strong>
+              <small>Press & coverage</small>
+            </div>
+          </a>
+        </div>
+      </li>
+
+      <li class="nav__dropdown">
+        <button class="nav__link" aria-haspopup="true" aria-expanded="false">
+          Contact
+          <span class="material-icons-outlined nav__chevron">expand_more</span>
+        </button>
+        <div class="nav__dropdown-menu">
+          <a href="#contact" class="nav__dropdown-link">
+            <span class="material-icons-outlined nav__dd-icon">mail</span>
+            <div>
+              <strong>Get in Touch</strong>
+              <small>Email & form</small>
+            </div>
+          </a>
+          <a href="#careers" class="nav__dropdown-link">
+            <span class="material-icons-outlined nav__dd-icon">work</span>
+            <div>
+              <strong>Careers</strong>
+              <small>Join our team</small>
+            </div>
+          </a>
+        </div>
+      </li>
+
+      <li>
+        <a href="#donate" class="btn btn--nav">
+          <span class="material-icons-outlined">favorite</span>
+          Donate
+        </a>
+      </li>
+    </ul>
+
+    <button class="nav__hamburger" id="hamburger-btn" aria-label="Toggle menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+  </div>
+</nav>
+
+<div class="nav-backdrop" id="nav-backdrop"></div>
