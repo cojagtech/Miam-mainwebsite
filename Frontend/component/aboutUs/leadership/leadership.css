@@ -1,0 +1,255 @@
+/* ═══════════════════════════════════════════════
+   FOUNDER'S MESSAGE
+═══════════════════════════════════════════════ */
+
+#founder {
+  background: #fbf7ef;
+  padding: 6rem 0;
+}
+
+.au-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 5%;
+}
+
+/* =======================
+      Heading
+======================= */
+
+.au-sec-header {
+  text-align: center;
+  margin-bottom: 4.5rem;
+}
+
+.au-sec-header .eyebrow {
+  display: inline-block;
+  margin-bottom: .8rem;
+  text-transform: uppercase;
+  letter-spacing: .28em;
+  font-size: .82rem;
+  font-weight: 700;
+  color: #d94a47;
+}
+
+.au-sec-header .section-heading {
+  font-family: "Lora", serif;
+  font-size: clamp(3.2rem, 5vw, 4.8rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #171717;
+  margin: 0;
+}
+
+.au-sec-header .section-heading em {
+  font-style: italic;
+  color: #2f63f6;
+}
+
+/* =======================
+      Layout
+======================= */
+
+.founder-wrap {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 4.5rem;
+  align-items: start;
+}
+
+/* =======================
+      Left Side
+======================= */
+
+.founder-photo-col {
+  text-align: center;
+}
+
+.founder-photo-frame {
+  width: 100%;
+  height: 445px;
+  overflow: hidden;
+  border-radius: 24px;
+
+  box-shadow:
+      0 15px 45px rgba(0,0,0,.12);
+}
+
+.founder-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.founder-meta {
+  margin-top: 1.5rem;
+}
+
+.founder-meta__name {
+  font-family: "Lora", serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #111;
+}
+
+.founder-meta__role {
+  margin-top: .4rem;
+  font-size: 1rem;
+  color: #666;
+}
+
+.founder-award-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+
+  margin-top: 1rem;
+
+  padding: .55rem 1rem;
+
+  border-radius: 100px;
+
+  background: #fff0ec;
+
+  border: 1px solid #f3c9c1;
+
+  color: #d94a47;
+
+  font-size: .82rem;
+
+  font-weight: 700;
+}
+
+.founder-award-chip .material-icons-outlined {
+  font-size: 18px !important;
+}
+
+/* =======================
+      Right Side
+======================= */
+
+.founder-msg-col {
+  padding-top: .2rem;
+}
+
+.founder-pull-quote {
+
+  font-family: "Lora", serif;
+
+  font-size: clamp(2rem,2.5vw,3rem);
+
+  font-style: italic;
+
+  font-weight: 500;
+
+  line-height: 1.55;
+
+  color: #0d2d73;
+
+  border-left: 5px solid #d94a47;
+
+  padding-left: 1.6rem;
+
+  margin-bottom: 2.8rem;
+}
+
+.founder-body {
+  font-size: 1.13rem;
+  color: #505050;
+  line-height: 2;
+}
+
+.founder-body p {
+  margin-bottom: 2rem;
+}
+
+.founder-callout {
+
+  margin: 3rem 0;
+
+  padding: 1.8rem;
+
+  border-left: 5px solid #2f63f6;
+
+  background: #fff;
+
+  border-radius: 14px;
+
+  box-shadow:
+      0 12px 30px rgba(0,0,0,.06);
+
+  font-family: "Lora", serif;
+
+  font-style: italic;
+
+  font-size: 1.15rem;
+
+  color: #1d3557;
+
+  line-height: 1.8;
+}
+
+/* =======================
+      Wave
+======================= */
+
+.wave-au {
+  line-height: 0;
+  overflow: hidden;
+}
+
+.wave-au svg {
+  display: block;
+  width: 100%;
+}
+
+/* =======================
+      Responsive
+======================= */
+
+@media (max-width: 992px) {
+
+  .founder-wrap {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .founder-photo-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .founder-photo-frame {
+    max-width: 340px;
+    width: 100%;
+    height: 440px;
+  }
+
+  .founder-msg-col {
+    padding-top: 0;
+  }
+
+}
+
+@media (max-width:768px){
+
+  #founder{
+    padding:4rem 0;
+  }
+
+  .au-sec-header .section-heading{
+    font-size:2.7rem;
+  }
+
+  .founder-pull-quote{
+    font-size:1.6rem;
+  }
+
+  .founder-body{
+    font-size:1rem;
+    line-height:1.8;
+  }
+
+}

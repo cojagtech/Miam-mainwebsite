@@ -1,0 +1,203 @@
+/* ════════════════════════════════════════════════════
+   ACHIEVEMENT (Awards & Recognition) — Component Styles
+   Depends on: assets/css/styles.css (tokens)
+════════════════════════════════════════════════════ */
+
+.au-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 5%;
+}
+
+.au-sec {
+  padding: 5.5rem 0;
+}
+
+.au-sec--ivory {
+  background: var(--bg-ivory);
+  margin-top: -1px;
+}
+
+.awards-gallery-section {
+  background: #f8f6ef;
+}
+
+.au-sec-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+.au-sec-header .section-heading {
+  margin-bottom: 0.6rem;
+}
+.au-sec-header .section-sub {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* ── Awards Grid ── */
+.awards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin-top: 3rem;
+  align-items: stretch;
+}
+
+/* ── Card ── */
+.award-card {
+  background: #fff;
+  border: 1px solid var(--border-soft);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(11, 31, 77, 0.07);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+.award-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px rgba(11, 31, 77, 0.14);
+}
+
+.award-card__image {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3/2;
+  flex-shrink: 0;
+}
+.award-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.5s ease;
+  display: block;
+}
+.award-card:hover .award-card__image img {
+  transform: scale(1.07);
+}
+.award-card__image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 55%, rgba(0, 0, 0, 0.28) 100%);
+  pointer-events: none;
+}
+
+.award-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--clr-coral, #d94a47);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  z-index: 2;
+}
+
+.award-card__content {
+  padding: 1.1rem 1.25rem 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  flex: 1;
+}
+.award-card__content h3 {
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--ink-primary, #0b1f4d);
+  margin: 0;
+}
+.award-date {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--clr-coral, #d94a47);
+  letter-spacing: 0.02em;
+  margin-top: auto;
+}
+
+/* ── Hidden / Toggle ── */
+.award-card--hidden {
+  display: none;
+}
+.award-card--hidden.is-visible {
+  display: flex;
+  animation: awardFadeUp 0.35s ease forwards;
+}
+
+@keyframes awardFadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.awards-view-more-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+.awards-view-more-btn {
+  background: var(--clr-coral, #d94a47);
+  color: #fff;
+  border: 2px solid var(--clr-coral, #d94a47);
+  border-radius: 999px;
+  padding: 0.85rem 2rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.awards-view-more-btn:hover {
+  background: #b83230;
+  border-color: #b83230;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(217, 74, 71, 0.25);
+}
+
+/* ── Responsive ── */
+@media (max-width: 1100px) {
+  .awards-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+  }
+}
+@media (max-width: 900px) {
+  .awards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+}
+@media (max-width: 480px) {
+  .awards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.85rem;
+    margin-top: 2rem;
+  }
+  .award-card__content {
+    padding: 0.85rem 1rem 1rem;
+  }
+  .award-card__content h3 {
+    font-size: 0.82rem;
+  }
+  .award-date {
+    font-size: 0.72rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .reveal,
+  .reveal.reveal-delay-1,
+  .reveal.reveal-delay-2,
+  .reveal.reveal-delay-3 {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    visibility: visible !important;
+  }
+}

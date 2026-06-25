@@ -1,0 +1,141 @@
+/* ════════════════════════════════════════════════════
+   HOW WE WORK (Our Approach) — Component Styles
+   Depends on: assets/css/styles.css (tokens)
+════════════════════════════════════════════════════ */
+
+.au-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 5%;
+}
+
+.au-sec {
+  padding: 5.5rem 0;
+}
+
+.au-sec--dark {
+  background: linear-gradient(135deg, #0A1A3A 0%, #0b1f4d 50%, #0f2e5a 100%);
+  color: #fff;
+  margin-top: -1px;
+}
+
+.au-sec-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+.au-sec-header .section-heading {
+  margin-bottom: 0.6rem;
+}
+.au-sec-header .section-sub {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.wave-au {
+  line-height: 0;
+  overflow: hidden;
+  margin-top: -1px;
+}
+.wave-au svg {
+  display: block;
+  width: 100%;
+}
+
+/* ── Approach Grid ── */
+.approach-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.approach-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 2rem 1.75rem;
+  transition: transform 0.25s, border-color 0.25s, background 0.25s;
+  position: relative;
+  overflow: hidden;
+}
+.approach-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.approach-card__num {
+  font-family: "Lora", serif;
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.07);
+  position: absolute;
+  top: -0.5rem;
+  right: 1.25rem;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.approach-card__icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(252, 211, 77, 0.15);
+  margin-bottom: 1.1rem;
+}
+.approach-card__icon .material-icons-outlined {
+  font-size: 26px !important;
+  color: #fcd34d;
+}
+
+.approach-card__step {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 0.4rem;
+}
+
+.approach-card h3 {
+  font-family: "Lora", serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 0.65rem;
+}
+
+.approach-card p {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.7;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .approach-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .approach-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .reveal,
+  .reveal.reveal-delay-1,
+  .reveal.reveal-delay-2,
+  .reveal.reveal-delay-3 {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    visibility: visible !important;
+  }
+}
