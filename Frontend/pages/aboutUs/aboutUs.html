@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mïam Charitable Trust — Home</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Material Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+  <!-- <link rel="stylesheet" href="style.css"> -->
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "DM Sans", system-ui, sans-serif;
+      background: #fdf8f0;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════ HEADER ═══════════════ -->
+  <div id="header-placeholder"></div>
+
+  <main>
+    <div id="aboutUsHero-placeholder"></div>
+    <div id="accountabilityFirst-placeholder"></div>
+    <div id="achievement-placeholder"></div>
+    <div id="collaborationImpact-placeholder"></div>
+    <div id="howWeWork-placeholder"></div>
+    <div id="joinMoment-placeholder"></div>
+    <div id="leadership-placeholder"></div>
+    <div id="ourPurpose-placeholder"></div>
+    <div id="ourStory-placeholder"></div>
+    <div id="ourTeam-placeholder"></div>
+  </main>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <div id="footer-placeholder"></div>
+
+  <script>
+    function loadComponent(url, placeholderId, position = 'replace') {
+      fetch(url)
+        .then(response => {
+          if (!response.ok) throw new Error(`Component not found: ${url}`);
+          return response.text();
+        })
+        .then(data => {
+          const placeholder = document.getElementById(placeholderId);
+          if (!placeholder) return;
+
+          if (position === 'replace') {
+            placeholder.outerHTML = data;
+          } else {
+            placeholder.innerHTML = data;
+          }
+        })
+        .catch(error => console.error(`Error loading ${url}:`, error));
+    }
+
+    // Layout
+    loadComponent('../../layout/header/header.html', 'header-placeholder');
+    loadComponent('../../layout/footer/footer.html', 'footer-placeholder');
+
+    // Page Components
+    loadComponent('/Frontend/component/aboutUs/aboutUsHero/aboutUsHero.html', 'aboutUsHero-placeholder')
+    loadComponent('/Frontend/component/aboutUs/accountabilityFirst/accountabilityFirst.html', 'accountabilityFirst-placeholder');
+    loadComponent('/Frontend/component/aboutUs/achievement/achievement.html', 'achievement-placeholder');
+    loadComponent('/Frontend/component/aboutUs/collaborationImpact/collaborationImpact.html',     'collaborationImpact-placeholder');
+    loadComponent('/Frontend/component/aboutUs/howWeWork/howWeWork.html',    'howWeWork-placeholder');
+    loadComponent('/Frontend/component/aboutUs/joinMoment/joinMoment.html',               'joinMoment-placeholder');
+    loadComponent('/Frontend/component/aboutUs/leadership/leadership.html',     'leadership-placeholder');
+    loadComponent('/Frontend/component/aboutUs/ourPurpose/ourPurpose.html',     'ourPurpose-placeholder');
+    loadComponent('/Frontend/component/aboutUs/ourStory/ourStory.html',     'ourStory-placeholder');
+    loadComponent('/Frontend/component/aboutUs/ourTeam/ourTeam.html',     'ourTeam-placeholder');
+  </script>
+
+  <!-- Header JS -->
+  <script src="../js/header.js" defer></script>
+
+  <!-- Footer JS -->
+  <script src="../js/footer.js" defer></script>
+
+</body>
+</html>
