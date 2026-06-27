@@ -1,0 +1,221 @@
+/* ═══════════════════════════════════════════════════════
+   COMPONENT: Environment / Impact
+   environmentImpact.css
+   (Self-contained — no external CSS variables required)
+   ═══════════════════════════════════════════════════════ */
+
+.env-impact {
+  padding: 5rem 1.5rem;
+  background: #0B2818;             /* deep forest dark */
+  position: relative;
+  overflow: hidden;
+  margin-top: -1px;
+  box-sizing: border-box;
+}
+
+.env-impact *,
+.env-impact *::before,
+.env-impact *::after {
+  box-sizing: inherit;
+}
+
+.env-impact::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(55% 45% at 15% 0%,  rgba(21, 128, 61, 0.28), transparent 65%),
+    radial-gradient(45% 40% at 88% 100%, rgba(180, 83, 9, 0.15), transparent 70%);
+  pointer-events: none;
+}
+
+.env-impact__inner {
+  position: relative;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.env-impact__header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.env-eyebrow--gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #EA580C;
+  margin-bottom: 1rem;
+}
+.env-eyebrow--gold .material-icons-outlined {
+  font-size: 18px;
+  color: #EA580C;
+}
+
+.env-impact__heading {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.15;
+  margin: 0.5rem 0 0;
+}
+.env-impact__heading em {
+  color: #6EE7A8;
+  font-style: italic;
+}
+
+.env-impact__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.env-impact-stat {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 2.25rem 1.5rem 2rem;
+  text-align: center;
+  transition: transform 0.28s ease, background 0.28s ease, border-color 0.28s ease;
+}
+.env-impact-stat:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(34, 197, 94, 0.3);
+}
+
+.env-impact-stat__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: rgba(34, 197, 94, 0.16);
+  margin-bottom: 1.25rem;
+}
+.env-impact-stat__icon .material-icons-outlined {
+  font-size: 30px;
+  color: #6EE7A8;
+}
+
+.env-impact-stat__value {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 3px;
+  margin-bottom: 0.6rem;
+  line-height: 1;
+}
+
+.env-impact-stat__num {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: -0.02em;
+}
+
+.env-impact-stat__plus,
+.env-impact-stat__unit {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #6EE7A8;
+}
+
+.env-impact-stat__label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0 0 0.4rem;
+  line-height: 1.35;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.env-impact-stat__sub {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.45);
+  margin: 0;
+  line-height: 1.45;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.env-impact__footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 2.5rem;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 0.8rem;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Live pulsing dot — previously an external dependency, now self-contained */
+.tx-dash__live-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22C55E;
+  box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6);
+  animation: env-live-pulse 2s infinite;
+  flex-shrink: 0;
+}
+@keyframes env-live-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); }
+  70%  { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+}
+
+/* Wave divider color (dark -> next section) */
+.env-wave--dark-to-cta {
+  position: relative;
+  width: 100%;
+  height: 80px;
+  color: #0B2818;       /* matches .env-impact background so the wave reads as a seamless edge */
+  line-height: 0;
+}
+.env-wave--dark-to-cta svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .env-impact__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .env-impact__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .env-impact {
+    padding: 3.5rem 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .env-impact__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.env-wave--dark-to-cta {
+  color: #14532D;   /* matches .env-cta background — the section below the wave */
+  background: #0B2818;   /* matches .env-impact background — the section above the wave */
+}
