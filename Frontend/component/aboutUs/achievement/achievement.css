@@ -3,7 +3,7 @@
    Depends on: assets/css/styles.css (tokens)
 ════════════════════════════════════════════════════ */
 
-.au-inner {
+/* .au-inner {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 5%;
@@ -14,12 +14,12 @@
 }
 
 .au-sec--ivory {
-  background: var(--bg-ivory);
+  background: #fdf8f0;
   margin-top: -1px;
-}
+} */
 
 .awards-gallery-section {
-  background: #f8f6ef;
+  background: #ffffff;
 }
 
 .au-sec-header {
@@ -112,7 +112,7 @@
   font-size: 0.92rem;
   font-weight: 700;
   line-height: 1.45;
-  color: var(--ink-primary, #0b1f4d);
+  color: #1a1a1a;
   margin: 0;
 }
 .award-date {

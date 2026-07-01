@@ -178,7 +178,7 @@
 
 .nav__dropdown-menu {
   position: absolute;
-  top: calc(100% + 8px);
+  top: calc(100%);
   left: 50%;
   min-width: 300px;
   padding: 0.5rem;

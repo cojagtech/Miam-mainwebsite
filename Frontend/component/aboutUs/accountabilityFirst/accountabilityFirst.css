@@ -16,7 +16,7 @@
 
 *{box-sizing:border-box}
 
-.au-sec{padding:90px 0;background:var(--bg)}
+/* .au-sec{padding:90px 0;background:var(--bg)}
 .au-inner{max-width:1240px;margin:auto;padding:0 40px}
 
 .au-sec-header{text-align:center;margin-bottom:60px}
@@ -43,7 +43,7 @@ margin:auto;
 font-size:1.05rem;
 line-height:1.8;
 color:var(--muted);
-}
+} */
 
 .compliance-grid{
 display:grid;
@@ -199,7 +199,7 @@ text-decoration:none;
 }
 
 .wave-au{
-color:#f7f7f7;
+color:#fdf8f0;
 line-height:0;
 }
 .wave-au svg{display:block;width:100%}

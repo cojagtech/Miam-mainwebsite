@@ -1,0 +1,131 @@
+/* ════════════════════════════════════════════════════
+   WOMEN EMPOWERMENT — JOIN US / CTA BAND SECTION
+   Part of: program/womenEmpowermentLivelihood/joinUs/
+   ════════════════════════════════════════════════════ */
+
+/* ══════════════════════════════════════════
+   CTA BAND
+══════════════════════════════════════════ */
+.we-cta-band {
+  background: #0b1f4d;
+  padding: 6rem 0;
+}
+
+.we-cta-band__inner {
+  text-align: center;
+}
+
+.we-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(11,31,77,.07);
+  color: #0b1f4d;
+  padding: .35rem 1.1rem;
+  border-radius: 100px;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.we-cta-band__h {
+  font-family: 'Lora', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.25;
+  margin-bottom: 1.1rem;
+}
+.we-cta-band__h em {
+  font-style: italic;
+  color: #fcd34d;
+}
+
+.we-cta-band__sub {
+  font-size: clamp(.95rem, 1.4vw, 1.08rem);
+  color: rgba(255,255,255,.72);
+  line-height: 1.75;
+  max-width: 560px;
+  margin: 0 auto 2.25rem;
+}
+
+.we-cta-band__ctas {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* ── Button styles ── */
+.we-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: .72rem 1.65rem;
+  border-radius: 22px;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: .9rem;
+  font-weight: 700;
+  letter-spacing: .03em;
+  text-decoration: none;
+  transition: background .2s, border-color .2s, transform .2s, box-shadow .2s;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+.we-btn .material-icons-outlined { font-size: 17px; }
+
+.we-btn--gold {
+  background: #d94a47;
+  color: #0b1f4d;
+  border-color: #d94a47;
+  box-shadow: 0 4px 18px rgba(245,158,11,.35);
+}
+.we-btn--gold:hover {
+  background: #d97706;
+  border-color: #d97706;
+  transform: translateY(-2px);
+}
+
+.we-btn--outline-light {
+  background: transparent;
+  color: rgba(255,255,255,.88);
+  border-color: rgba(255,255,255,.45);
+}
+.we-btn--outline-light:hover {
+  background: rgba(255,255,255,.1);
+  border-color: #fff;
+  color: #fff;
+}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE — MOBILE (≤ 640px)
+══════════════════════════════════════════ */
+@media (max-width: 640px) {
+  .we-cta-band { padding: 4rem 0; }
+  .we-cta-band__h { font-size: clamp(1.65rem, 6vw, 2.2rem); }
+  .we-cta-band__sub { font-size: .9rem; }
+  .we-cta-band__ctas {
+    flex-direction: column;
+    align-items: stretch;
+    gap: .75rem;
+    padding: 0 5%;
+  }
+  .we-cta-band__ctas .we-btn { width: 100%; justify-content: center; }
+}
+
+/* ══════════════════════════════════════════
+   REVEAL OVERRIDE — mobile
+══════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .reveal,
+  .reveal.reveal-delay-1,
+  .reveal.reveal-delay-2,
+  .reveal.reveal-delay-3 {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    visibility: visible !important;
+  }
+}

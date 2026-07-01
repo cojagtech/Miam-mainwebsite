@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waghera Academy</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+
+    <link rel="stylesheet" href="wagheraAcademy.css">
+</head>
+
+<body>
+
+    <!-- ═══════════════ HEADER ═══════════════ -->
+    <div id="header-placeholder"></div>
+
+    <!-- ═══════════════ MAIN CONTENT ═══════════════ -->
+    <main>
+        <div id="hero-placeholder"></div>
+        <div id="about-placeholder"></div>
+        <div id="challenge-placeholder"></div>
+        <div id="solution-placeholder"></div>
+        <div id="whatWeOffer-placeholder"></div>
+        <div id="learningResource-placeholder"></div>
+        <div id="communityEducation-placeholder"></div>
+        <div id="voiceOfChange-placeholder"></div>
+        <div id="cta-placeholder"></div>
+    </main>
+
+    <!-- ═══════════════ FOOTER ═══════════════ -->
+    <div id="footer-placeholder"></div>
+
+    <script src="/Frontend/js/componentLoader.js"></script>
+    <script>
+        // Layout
+        loadComponent('/Frontend/layout/header/header.html', 'header-placeholder');
+        loadComponent('/Frontend/layout/footer/footer.html', 'footer-placeholder');
+
+        // Page Components
+        loadComponent('/Frontend/component/program/wagheraAcademy/wagheraAcademyHero/wagheraAcademyHero.html', 'hero-placeholder')
+        loadComponent('/Frontend/component/program/wagheraAcademy/wagheraAcademyAboutUs/wagheraAcademyAboutUs.html', 'about-placeholder');
+        loadComponent('/Frontend/component/program/wagheraAcademy/wagheraAcademychallenge/wagheraAcademychallenge.html', 'challenge-placeholder');
+        loadComponent('/Frontend/component/program/wagheraAcademy/solution/solution.html', 'solution-placeholder');
+        loadComponent('/Frontend/component/program/wagheraAcademy/whatWeOffer/whatWeOffer.html', 'whatWeOffer-placeholder');
+        loadComponent('/Frontend/component/program/wagheraAcademy/learningResource/learningResource.html', 'learningResource-placeholder');
+        loadComponent('/Frontend/component/program/wagheraAcademy/communityEducation/communityEducation.html', 'communityEducation-placeholder');
+        loadComponent('/Frontend/component/program/wagheraAcademy/voiceOfChange/voiceOfChange.html', 'voiceOfChange-placeholder');
+        loadComponent('/Frontend/component/program/wagheraAcademy/wagheraAcademyCTA/wagheraAcademyCTA.html', 'cta-placeholder');
+    </script>
+
+</body>
+
+</html>

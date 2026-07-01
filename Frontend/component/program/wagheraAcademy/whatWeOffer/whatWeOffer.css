@@ -1,0 +1,171 @@
+/* ════════════════════════════════════════════════════
+   WHAT WE OFFER — Component CSS
+   wagheraAcademy/whatWeOffer/whatWeOffer.css
+════════════════════════════════════════════════════ */
+
+.wa-offer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.75rem;
+    margin-top: 1rem;
+}
+
+.wa-offer-card {
+    background: #fff;
+    border: 1px solid var(--border-soft);
+    border-radius: 22px;
+    padding: 2rem 1.6rem;
+    box-shadow: var(--shadow-card);
+    transition: transform .3s var(--ease-smooth), box-shadow .3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.wa-offer-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    border-radius: 22px 22px 0 0;
+}
+
+.wa-offer-card:nth-child(1)::before {
+    background: var(--clr-coral);
+}
+
+.wa-offer-card:nth-child(2)::before {
+    background: var(--clr-teal);
+}
+
+.wa-offer-card:nth-child(3)::before {
+    background: var(--clr-amber);
+}
+
+.wa-offer-card:nth-child(4)::before {
+    background: var(--clr-blue);
+}
+
+.wa-offer-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+}
+
+.wa-offer-card__icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+}
+
+.wa-offer-card:nth-child(1) .wa-offer-card__icon {
+    background: var(--clr-coral-bg);
+    color: var(--clr-coral);
+}
+
+.wa-offer-card:nth-child(2) .wa-offer-card__icon {
+    background: var(--clr-teal-bg);
+    color: var(--clr-teal);
+}
+
+.wa-offer-card:nth-child(3) .wa-offer-card__icon {
+    background: var(--clr-amber-bg);
+    color: var(--clr-amber);
+}
+
+.wa-offer-card:nth-child(4) .wa-offer-card__icon {
+    background: rgba(30, 58, 138, .1);
+    color: var(--clr-blue);
+}
+
+.wa-offer-card__icon .material-icons-outlined {
+    font-size: 26px !important;
+}
+
+.wa-offer-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+    margin-bottom: .6rem;
+}
+
+.wa-offer-card p {
+    font-size: .88rem;
+    color: var(--ink-tertiary);
+    line-height: 1.7;
+}
+
+.wa-offer-card__staff {
+    margin-top: 1rem;
+    padding-top: .85rem;
+    border-top: 1px solid var(--border-soft);
+    font-size: .78rem;
+    color: var(--ink-tertiary);
+    line-height: 1.6;
+}
+
+.wa-offer-card__staff strong {
+    display: block;
+    color: var(--ink-secondary);
+    font-weight: 600;
+    margin-bottom: .15rem;
+}
+
+.wa-offer-card__staff strong+strong {
+    margin-top: .4rem;
+}
+
+/* Training Gallery */
+.wa-training-gallery {
+    margin-top: 2.5rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.wa-training-gallery__item {
+    overflow: hidden;
+    border-radius: 20px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .08);
+}
+
+.wa-training-gallery__item img {
+    width: 100%;
+    height: 280px;
+    display: block;
+    object-fit: cover;
+    transition: transform .4s ease;
+}
+
+.wa-training-gallery__item:hover img {
+    transform: scale(1.05);
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+    .wa-offer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .wa-training-gallery {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .wa-training-gallery__item img {
+        height: 220px;
+    }
+}
+
+@media (max-width: 640px) {
+    .wa-offer-grid {
+        grid-template-columns: 1fr;
+    }
+}

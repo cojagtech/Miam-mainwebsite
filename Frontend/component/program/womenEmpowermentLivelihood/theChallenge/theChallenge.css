@@ -1,0 +1,161 @@
+/* ════════════════════════════════════════════════════
+   WOMEN EMPOWERMENT — THE CHALLENGE SECTION
+   Part of: program/womenEmpowermentLivelihood/theChallenge/
+   ════════════════════════════════════════════════════ */
+
+/* ══════════════════════════════════════════
+   SECTION HEADER COMMON
+══════════════════════════════════════════ */
+.we-sec--warm { background: #fff8f0; }
+
+.we-sec-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.we-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(11,31,77,.07);
+  color: #0b1f4d;
+  padding: .35rem 1.1rem;
+  border-radius: 100px;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.we-eyebrow--coral {
+  background: rgba(217,74,71,.1);
+  color: #d94a47;
+}
+.we-eyebrow .material-icons-outlined { font-size: 13px; }
+
+.we-section-heading {
+  font-family: 'Lora', serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #0b1f4d;
+  margin-bottom: 1rem;
+}
+.we-section-heading em {
+  font-style: italic;
+  color: #d94a47;
+}
+
+.we-section-sub {
+  font-size: clamp(.92rem, 1.4vw, 1.05rem);
+  color: #555;
+  line-height: 1.75;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* ══════════════════════════════════════════
+   PROBLEM CARDS GRID
+══════════════════════════════════════════ */
+.we-problems-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+  margin-top: 1rem;
+}
+
+.we-problem-card {
+  background: #fff;
+  border: 1px solid rgba(0,0,0,.08);
+  border-radius: 20px;
+  padding: 2.25rem 1.75rem;
+  position: relative;
+  box-shadow: 0 2px 16px rgba(11,31,77,.06);
+  transition: transform .3s, box-shadow .3s;
+}
+.we-problem-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 36px rgba(11,31,77,.12);
+}
+
+.we-problem-card__num {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  font-family: 'Lora', serif;
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: rgba(217,74,71,.1);
+  line-height: 1;
+}
+
+.we-problem-card__icon {
+  width: 52px;
+  height: 52px;
+  background: rgba(217,74,71,.1);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+}
+.we-problem-card__icon .material-icons-outlined {
+  font-size: 26px !important;
+  color: #d94a47;
+}
+
+.we-problem-card h3 {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0b1f4d;
+  margin-bottom: .75rem;
+  line-height: 1.4;
+}
+
+.we-problem-card p {
+  font-size: .9rem;
+  color: #555;
+  line-height: 1.75;
+  margin: 0;
+}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE — TABLET (≤ 900px)
+══════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .we-problems-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE — MOBILE (≤ 640px)
+══════════════════════════════════════════ */
+@media (max-width: 640px) {
+  .we-sec-header { margin-bottom: 2rem; }
+  .we-section-heading { font-size: clamp(1.55rem, 6vw, 2rem); }
+  .we-section-sub { font-size: .88rem; }
+  .we-problems-grid { grid-template-columns: 1fr; gap: 1rem; }
+  .we-problem-card { padding: 1.75rem 1.25rem; border-radius: 16px; }
+}
+
+/* ══════════════════════════════════════════
+   REVEAL OVERRIDE — mobile
+══════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .reveal,
+  .reveal.reveal-delay-1,
+  .reveal.reveal-delay-2,
+  .reveal.reveal-delay-3 {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    visibility: visible !important;
+  }
+}
+
+/* ══════════════════════════════════════════
+   REDUCED MOTION
+══════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  .we-problem-card { transition: none !important; }
+}
