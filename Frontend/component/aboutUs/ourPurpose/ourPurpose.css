@@ -2,171 +2,89 @@
    VISION & MISSION
 =========================== */
 
-#vision-mission{
-    padding:7rem 0;
-    background:#fff;
+#au-sec {
+  background: #fbf7ef;
+  padding: 5.5rem 0;
 }
 
-.au-sec-header{
-    text-align:center;
-    margin-bottom:4rem;
+.vm-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
 }
-
-.au-sec-header .eyebrow{
-    display:block;
-    font-size:.85rem;
-    font-weight:700;
-    letter-spacing:.35em;
-    text-transform:uppercase;
-    color:#2f63f6;
-    margin-bottom:.8rem;
+.vm-card {
+  border-radius: 24px;
+  padding: 2.5rem 2rem;
+  border: 1px solid #1e3a8a1f;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.059);
+  background: #fff;
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.3s;
 }
-
-.au-sec-header .section-heading{
-    font-family:"Lora",serif;
-    font-size:clamp(3rem,5vw,4.3rem);
-    font-weight:700;
-    color:#161616;
-    line-height:1.15;
+.vm-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 40px rgba(37, 99, 235, 0.16);
 }
-
-.au-sec-header .section-heading em{
-    font-style:normal;
-    color:#2f63f6;
+.vm-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  border-radius: 24px 24px 0 0;
 }
-
-/* ================= Grid ================= */
-
-.vm-grid{
-    max-width:980px;
-    margin:auto;
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:2rem;
+.vm-card--vision::before {
+  background: #2563eb;
 }
-
-/* ================= Card ================= */
-
-.vm-card{
-    position:relative;
-    background:#fff;
-    border-radius:22px;
-    padding:2.5rem 2rem;
-    border:1px solid #e8edf6;
-    box-shadow:
-        0 12px 40px rgba(10,30,70,.08);
-    transition:.35s ease;
+.vm-card--mission::before {
+  background: #d94a47;
 }
-
-.vm-card:hover{
-    transform:translateY(-8px);
-    box-shadow:
-        0 18px 50px rgba(10,30,70,.14);
+.vm-card__icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
 }
-
-/* Top border */
-
-.vm-card::before{
-    content:"";
-    position:absolute;
-    left:0;
-    top:0;
-    width:100%;
-    height:4px;
-    border-radius:22px 22px 0 0;
+.vm-card__icon .material-icons-outlined {
+  font-size: 28px !important;
 }
-
-.vm-card--vision::before{
-    background:#2962ff;
+.vm-card--vision .vm-card__icon {
+  background: #2563eb1a;
+  color: #2563eb;
 }
-
-.vm-card--mission::before{
-    background:#ea4335;
+.vm-card--mission .vm-card__icon {
+  background: #d94a471a;
+  color: #d94a47;
 }
-
-/* ================= Icon ================= */
-
-.vm-card__icon{
-    width:56px;
-    height:56px;
-    border-radius:50%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    margin-bottom:1.6rem;
+.vm-card__label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 0.65rem;
 }
-
-.vm-card__icon .material-icons-outlined{
-    font-size:28px !important;
+.vm-card--vision .vm-card__label {
+  color: #2563eb;
 }
-
-.vm-card--vision .vm-card__icon{
-    background:#edf3ff;
-    color:#2962ff;
+.vm-card--mission .vm-card__label {
+  color: #d94a47;
 }
-
-.vm-card--mission .vm-card__icon{
-    background:#fdeeee;
-    color:#ea4335;
+.vm-card h3 {
+  font-family: "Lora", serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 0.85rem;
 }
-
-/* ================= Label ================= */
-
-.vm-card__label{
-    font-size:.82rem;
-    font-weight:700;
-    letter-spacing:.24em;
-    text-transform:uppercase;
-    margin-bottom:1rem;
-}
-
-.vm-card--vision .vm-card__label{
-    color:#2962ff;
-}
-
-.vm-card--mission .vm-card__label{
-    color:#ea4335;
-}
-
-/* ================= Title ================= */
-
-.vm-card h3{
-    font-family:"Lora",serif;
-    font-size:2rem;
-    font-weight:700;
-    line-height:1.35;
-    color:#1d1d1d;
-    margin-bottom:1.2rem;
-}
-
-/* ================= Description ================= */
-
-.vm-card p:last-child{
-    font-size:1.02rem;
-    line-height:1.9;
-    color:#5e6472;
-    margin:0;
-}
-
-/* ================= Responsive ================= */
-
-@media (max-width:900px){
-
-    .vm-grid{
-        grid-template-columns:1fr;
-        max-width:650px;
-    }
-
-    .au-sec-header .section-heading{
-        font-size:2.5rem;
-    }
-
-    .vm-card{
-        padding:2rem;
-    }
-
-    .vm-card h3{
-        font-size:1.65rem;
-    }
-
+.vm-card p {
+  font-size: 0.97rem;
+  color: #4a4a4a;
+  line-height: 1.75;
 }

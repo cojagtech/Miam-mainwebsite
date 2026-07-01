@@ -14,7 +14,7 @@
 }
 
 .au-sec--dark {
-  background: linear-gradient(135deg, #0A1A3A 0%, #0b1f4d 50%, #0f2e5a 100%);
+  background: linear-gradient(90deg, #0A1A3A 0%, #0b1f4d 50%, #0f2e5a 100%);
   color: #fff;
   margin-top: -1px;
 }
@@ -35,6 +35,7 @@
   line-height: 0;
   overflow: hidden;
   margin-top: -1px;
+  
 }
 .wave-au svg {
   display: block;

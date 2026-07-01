@@ -1,0 +1,49 @@
+/* ════════════════════════════════════════════════════
+   SOLUTION — Component CSS
+   wagheraAcademy/solution/solution.css
+════════════════════════════════════════════════════ */
+
+.wa-solution-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 4.5rem;
+    align-items: center;
+}
+
+.wa-solution-text p {
+    font-size: 1.04rem;
+    color: var(--ink-secondary);
+    line-height: 1.85;
+    margin-bottom: 1.25rem;
+}
+
+.wa-solution-highlight {
+    background: linear-gradient(135deg, var(--clr-navy), var(--clr-blue));
+    border-radius: 18px;
+    padding: 1.5rem 1.75rem;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    color: #fff;
+    margin-top: 1.75rem;
+}
+
+.wa-solution-highlight .material-icons-outlined {
+    font-size: 36px !important;
+    color: var(--clr-gold);
+    flex-shrink: 0;
+}
+
+.wa-solution-highlight p {
+    font-size: .92rem;
+    color: rgba(255, 255, 255, .85);
+    line-height: 1.65;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+    .wa-solution-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+}

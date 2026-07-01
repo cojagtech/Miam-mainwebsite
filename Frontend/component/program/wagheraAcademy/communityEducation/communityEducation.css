@@ -1,0 +1,74 @@
+/* ════════════════════════════════════════════════════
+   COMMUNITY EDUCATION (TEAM) — Component CSS
+   wagheraAcademy/communityEducation/communityEducation.css
+════════════════════════════════════════════════════ */
+
+.wa-staff-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.75rem;
+}
+
+.wa-staff-card {
+    text-align: center;
+}
+
+.wa-staff-avatar {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--clr-blue), var(--clr-navy));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    box-shadow: 0 8px 24px rgba(11, 31, 77, .2);
+    border: 3px solid rgba(11, 31, 77, .12);
+}
+
+.wa-staff-avatar--teal {
+    background: linear-gradient(135deg, var(--clr-teal), #0d6e68);
+}
+
+.wa-staff-avatar--amber {
+    background: linear-gradient(135deg, var(--clr-amber), #d97706);
+}
+
+.wa-staff-avatar--coral {
+    background: linear-gradient(135deg, var(--clr-coral), #b83533);
+}
+
+.wa-staff-avatar .material-icons-outlined {
+    font-size: 36px !important;
+    color: rgba(255, 255, 255, .5);
+}
+
+.wa-staff-card h4 {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+    margin-bottom: .25rem;
+}
+
+.wa-staff-card .role {
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--clr-coral);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    margin-bottom: .3rem;
+}
+
+.wa-staff-card .qual {
+    font-size: .78rem;
+    color: var(--ink-tertiary);
+    line-height: 1.5;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+    .wa-staff-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

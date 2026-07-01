@@ -115,8 +115,8 @@ a {
 .prog-card:nth-child(1) { grid-column: span 2; }
 .prog-card:nth-child(2) { grid-column: span 2; }
 .prog-card:nth-child(3) { grid-column: span 2; }
-.prog-card:nth-child(4) { grid-column: span 3; }
-.prog-card:nth-child(5) { grid-column: span 3; }
+.prog-card:nth-child(4) { grid-column: 2 / span 2; }
+.prog-card:nth-child(5) { grid-column: 4 / span 2; }
 
 .prog-card {
   background: #fff;

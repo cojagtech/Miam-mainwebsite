@@ -1,0 +1,105 @@
+/* ════════════════════════════════════════════════════
+   CTA BAND — Component CSS
+   wagheraAcademy/cta/cta.css
+════════════════════════════════════════════════════ */
+
+.wa-cta-band {
+    padding: 6rem 5%;
+    background: linear-gradient(135deg, #0a1a3a 0%, #0b1f4d 50%, #0f2e5a 100%);
+    color: #fff;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.wa-cta-band::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 20% 50%, rgba(37, 99, 235, .22), transparent 60%),
+        radial-gradient(ellipse at 85% 30%, rgba(217, 74, 71, .15), transparent 60%);
+    pointer-events: none;
+}
+
+.wa-cta-band__inner {
+    position: relative;
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.wa-cta-band__eyebrow {
+    display: inline-block;
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--clr-gold);
+    margin-bottom: .75rem;
+}
+
+.wa-cta-band__h {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 4.5vw, 3rem);
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+
+.wa-cta-band__h em {
+    color: var(--clr-gold);
+    font-style: italic;
+}
+
+.wa-cta-band__sub {
+    font-size: 1.04rem;
+    color: rgba(255, 255, 255, .8);
+    line-height: 1.7;
+    max-width: 620px;
+    margin: 0 auto 2.5rem;
+}
+
+.wa-cta-band__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+}
+
+/* Trust badges */
+.wa-trust-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    justify-content: center;
+    margin-top: 2.5rem;
+}
+
+.wa-trust-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .16);
+    border-radius: 100px;
+    padding: .3rem .9rem;
+    font-size: .7rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, .78);
+}
+
+.wa-trust-pill .material-icons-outlined {
+    font-size: 13px !important;
+    color: var(--clr-gold);
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+    .wa-cta-band__ctas {
+        flex-direction: column;
+        align-items: center;
+    }
+}

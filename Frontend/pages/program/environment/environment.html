@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mïam Charitable Trust — Home</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet">
+
+  <!-- Material Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+  <!-- <link rel="stylesheet" href="style.css"> -->
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "DM Sans", system-ui, sans-serif;
+      background: #fdf8f0;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ═══════════════ HEADER ═══════════════ -->
+  <div id="header-placeholder"></div>
+
+  <main>
+    <div id="environmentHero-placeholder"></div>
+    <div id="environmentChallenges-placeholder"></div>
+    <div id="environmentInitiatives-placeholder"></div>
+    <div id="environmentImpact-placeholder"></div>
+    <div id="environmentCta-placeholder"></div>
+  </main>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <div id="footer-placeholder"></div>
+<script src="/Frontend/js/componentLoader.js"></script>
+  <script>
+   
+
+    // Layout
+    loadComponent('/Frontend/layout/header/header.html', 'header-placeholder');
+    loadComponent('/Frontend/layout/footer/footer.html', 'footer-placeholder');
+
+    // Page Components
+    loadComponent('/Frontend/component/program/environment/environmentHero/environmentHero.html', 'environmentHero-placeholder')
+    loadComponent('/Frontend/component/program/environment/environmentChallenges/environmentChallenges.html', 'environmentChallenges-placeholder');
+    loadComponent('/Frontend/component/program/environment/environmentCta/environmentCta.html', 'environmentCta-placeholder');
+    loadComponent('/Frontend/component/program/environment/environmentImpact/environmentImpact.html', 'environmentImpact-placeholder');
+    loadComponent('/Frontend/component/program/environment/environmentInitiatives/environmentInitiatives.html', 'environmentInitiatives-placeholder');
+  </script>
+
+  <!-- Header JS -->
+  <script src="../js/header.js" defer></script>
+
+  <!-- Footer JS -->
+  <script src="/Frontend\layout\footer\footer.html" defer></script>
+
+</body>
+
+</html>

@@ -1,0 +1,58 @@
+/* ════════════════════════════════════════════════════
+   LEARNING RESOURCE — Component CSS
+   wagheraAcademy/learningResource/learningResource.css
+════════════════════════════════════════════════════ */
+
+.wa-resources-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+}
+
+.wa-resource-group h3 {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+}
+
+.wa-resource-group h3 .material-icons-outlined {
+    font-size: 20px !important;
+    color: var(--clr-gold);
+}
+
+.wa-resource-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .55rem;
+}
+
+.wa-resource-tag {
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .14);
+    color: rgba(255, 255, 255, .85);
+    padding: .38rem 1rem;
+    border-radius: 100px;
+    font-size: .78rem;
+    font-weight: 500;
+    letter-spacing: .02em;
+    transition: background .2s, border-color .2s;
+}
+
+.wa-resource-tag:hover {
+    background: rgba(255, 255, 255, .14);
+    border-color: rgba(255, 255, 255, .3);
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+    .wa-resources-inner {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+}

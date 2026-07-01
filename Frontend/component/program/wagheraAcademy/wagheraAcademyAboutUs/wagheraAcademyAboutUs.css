@@ -1,0 +1,91 @@
+/* ════════════════════════════════════════════════════
+   ABOUT — Component CSS
+   wagheraAcademy/about/about.css
+════════════════════════════════════════════════════ */
+
+.wa-about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 4.5rem;
+    align-items: center;
+}
+
+.wa-about-img {
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(11, 31, 77, .15);
+    position: relative;
+}
+
+.wa-about-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.wa-about-img .img-block {
+    background: linear-gradient(135deg, #e8f4f8 0%, #d1e8f0 100%);
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .6rem;
+    color: var(--ink-tertiary);
+    font-size: .78rem;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+}
+
+.wa-about-img .img-block .material-icons-outlined {
+    font-size: 52px !important;
+    color: var(--clr-teal);
+    opacity: .5;
+}
+
+.wa-about-img__badge {
+    position: absolute;
+    bottom: 1.25rem;
+    left: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    background: rgba(11, 31, 77, .85);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, .15);
+    color: #fff;
+    padding: .55rem 1.1rem;
+    border-radius: 100px;
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+}
+
+.wa-about-img__badge .material-icons-outlined {
+    font-size: 14px !important;
+    color: var(--clr-gold);
+}
+
+.wa-about-text p {
+    font-size: 1.04rem;
+    color: var(--ink-secondary);
+    line-height: 1.85;
+    margin-bottom: 1.25rem;
+}
+
+.wa-about-text p:last-child {
+    margin-bottom: 0;
+}
+
+.wa-about-text p strong {
+    color: var(--ink-primary);
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+    .wa-about-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+}

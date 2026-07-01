@@ -156,7 +156,7 @@ a {
 }
 
 .ic-card__num {
-  font-family: var(--font-display);
+  font-family: "Lora", Georgia, serif;;
   font-size: clamp(2rem, 3.5vw, 2.8rem);
   font-weight: 700;
   color: #fff;
