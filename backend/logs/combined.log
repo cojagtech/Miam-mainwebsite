@@ -1,0 +1,74 @@
+{"level":"info","message":"MongoDB connected: 127.0.0.1/miam_cms","timestamp":"2026-06-27T09:35:54.268Z"}
+{"level":"info","message":"API server running on port 5000 in development mode","timestamp":"2026-06-27T09:35:54.274Z"}
+{"level":"info","message":"MongoDB connected: cluster0-shard-00-00.t9ihi.mongodb.net/Mian","timestamp":"2026-06-27T09:43:08.070Z"}
+{"level":"info","message":"API server running on port 5000 in development mode","timestamp":"2026-06-27T09:43:08.074Z"}
+{"level":"info","message":"MongoDB connected: cluster0-shard-00-00.t9ihi.mongodb.net/Miam","timestamp":"2026-06-27T09:46:04.579Z"}
+{"level":"info","message":"API server running on port 5000 in development mode","timestamp":"2026-06-27T09:46:04.584Z"}
+{"level":"info","message":"MongoDB connected: cluster0-shard-00-00.t9ihi.mongodb.net/Miam","timestamp":"2026-06-27T09:49:55.530Z"}
+{"level":"info","message":"API server running on port 5000 in development mode","timestamp":"2026-06-27T09:49:55.534Z"}
+{"level":"info","message":"MongoDB connected: cluster0-shard-00-00.t9ihi.mongodb.net/Miam","timestamp":"2026-06-27T09:53:44.502Z"}
+{"level":"info","message":"API server running on port 5000 in development mode","timestamp":"2026-06-27T09:53:44.507Z"}
+{"level":"info","message":"MongoDB connected: cluster0-shard-00-00.t9ihi.mongodb.net/Miam","timestamp":"2026-06-27T09:58:29.159Z"}
+{"level":"info","message":"API server running on port 5000 in development mode","timestamp":"2026-06-27T09:58:29.167Z"}
+{"level":"info","message":"MongoDB connected: cluster0-shard-00-00.t9ihi.mongodb.net/Miam","timestamp":"2026-06-27T10:06:51.399Z"}
+{"level":"info","message":"API server running on port 5000 in development mode","timestamp":"2026-06-27T10:06:51.405Z"}
+{"level":"info","message":"MongoDB connected: cluster0-shard-00-00.t9ihi.mongodb.net/Miam","timestamp":"2026-06-27T10:18:02.562Z"}
+{"level":"info","message":"API server running on port 5000 in development mode","timestamp":"2026-06-27T10:18:02.567Z"}
+{"level":"info","message":"MongoDB connected: cluster0-shard-00-00.t9ihi.mongodb.net/Miam","timestamp":"2026-06-27T10:21:44.465Z"}
+{"level":"info","message":"API server running on port 5000 in development mode","timestamp":"2026-06-27T10:21:44.472Z"}
+{"level":"info","message":"MongoDB connected: cluster0-shard-00-00.t9ihi.mongodb.net/Miam","timestamp":"2026-06-27T10:22:46.520Z"}
+{"level":"info","message":"API server running on port 5000 in development mode","timestamp":"2026-06-27T10:22:46.529Z"}
+{"level":"info","message":"MongoDB connected: cluster0-shard-00-00.t9ihi.mongodb.net/Miam","timestamp":"2026-06-27T10:49:49.873Z"}
+{"level":"info","message":"MongoDB connected: cluster0-shard-00-00.t9ihi.mongodb.net/Miam","timestamp":"2026-06-27T10:51:22.146Z"}
+{"level":"info","message":"MongoDB connected: cluster0-shard-00-00.t9ihi.mongodb.net/Miam","timestamp":"2026-06-27T10:52:34.846Z"}
+{"level":"info","message":"MongoDB connected: cluster0-shard-00-00.t9ihi.mongodb.net/Miam","timestamp":"2026-06-27T10:53:26.805Z"}
+{"level":"info","message":"API server running on port 5000 in development mode","timestamp":"2026-06-27T10:53:26.811Z"}
+{"details":null,"level":"error","message":"Invalid email or password","method":"POST","path":"/api/auth/login","stack":"Error: Invalid email or password\n    at D:\\miam\\Miam_Fixed 20 june\\Miam_Fixed\\backend\\src\\controllers\\authController.js:48:11","statusCode":401,"timestamp":"2026-06-27T12:13:45.670Z"}
+{"details":null,"level":"error","message":"Invalid email or password","method":"POST","path":"/api/auth/login","stack":"Error: Invalid email or password\n    at D:\\miam\\Miam_Fixed 20 june\\Miam_Fixed\\backend\\src\\controllers\\authController.js:48:11","statusCode":401,"timestamp":"2026-06-27T12:14:02.321Z"}
+{"details":null,"level":"error","message":"Invalid email or password","method":"POST","path":"/api/auth/login","stack":"Error: Invalid email or password\n    at D:\\miam\\Miam_Fixed 20 june\\Miam_Fixed\\backend\\src\\controllers\\authController.js:48:11","statusCode":401,"timestamp":"2026-06-27T12:14:08.811Z"}
+{"details":null,"level":"error","message":"Invalid email or password","method":"POST","path":"/api/auth/login","stack":"Error: Invalid email or password\n    at D:\\miam\\Miam_Fixed 20 june\\Miam_Fixed\\backend\\src\\controllers\\authController.js:48:11","statusCode":401,"timestamp":"2026-06-27T12:15:13.156Z"}
+{"details":null,"level":"error","message":"Only admins can create additional users","method":"POST","path":"/api/auth/register","stack":"Error: Only admins can create additional users\n    at D:\\miam\\Miam_Fixed 20 june\\Miam_Fixed\\backend\\src\\controllers\\authController.js:30:11\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)","statusCode":403,"timestamp":"2026-06-27T12:15:51.032Z"}
+{"details":null,"level":"error","message":"Only admins can create additional users","method":"POST","path":"/api/auth/register","stack":"Error: Only admins can create additional users\n    at D:\\miam\\Miam_Fixed 20 june\\Miam_Fixed\\backend\\src\\controllers\\authController.js:30:11\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)","statusCode":403,"timestamp":"2026-06-27T12:20:38.653Z"}
+{"details":null,"level":"error","message":"Only admins can create additional users","method":"POST","path":"/api/auth/register","stack":"Error: Only admins can create additional users\n    at D:\\miam\\Miam_Fixed 20 june\\Miam_Fixed\\backend\\src\\controllers\\authController.js:30:11\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)","statusCode":403,"timestamp":"2026-06-27T12:28:14.660Z"}
+{"level":"info","message":"MongoDB connected: cluster0-shard-00-00.t9ihi.mongodb.net/Miam","timestamp":"2026-06-27T12:32:01.879Z"}
+{"level":"info","message":"API server running on port 5000 in development mode","timestamp":"2026-06-27T12:32:01.883Z"}
+{"level":"info","message":"MongoDB connected: cluster0-shard-00-00.t9ihi.mongodb.net/Miam","timestamp":"2026-06-27T12:51:37.580Z"}
+{"level":"info","message":"API server running on port 5000 in development mode","timestamp":"2026-06-27T12:51:37.585Z"}
+{"level":"info","message":"MongoDB connected: cluster0-shard-00-00.t9ihi.mongodb.net/Miam","timestamp":"2026-06-29T06:27:02.535Z"}
+{"level":"info","message":"API server running on port 5000 in development mode","timestamp":"2026-06-29T06:27:02.544Z"}
+{"level":"info","message":"MongoDB connected: cluster0-shard-00-00.t9ihi.mongodb.net/Miam","timestamp":"2026-06-29T06:47:21.271Z"}
+{"level":"info","message":"API server running on port 5000 in development mode","timestamp":"2026-06-29T06:47:21.279Z"}
+{"details":null,"level":"error","message":"Invalid email or password","method":"POST","path":"/api/auth/login","stack":"Error: Invalid email or password\n    at D:\\miam\\Miam_Fixed 20 june\\Miam_Fixed\\backend\\src\\controllers\\authController.js:48:11","statusCode":401,"timestamp":"2026-06-29T09:36:16.226Z"}
+{"details":[{"field":"slug","message":"slug must contain lowercase letters, numbers, and hyphens","value":"abcd "}],"level":"error","message":"Request validation failed","method":"POST","path":"/api/programs","stack":"Error: Request validation failed\n    at validate (D:\\miam\\Miam_Fixed 20 june\\Miam_Fixed\\backend\\src\\middleware\\validate.js:14:15)\n    at Layer.handle [as handle_request] (D:\\miam\\Miam_Fixed 20 june\\Miam_Fixed\\backend\\node_modules\\express\\lib\\router\\layer.js:95:5)\n    at next (D:\\miam\\Miam_Fixed 20 june\\Miam_Fixed\\backend\\node_modules\\express\\lib\\router\\route.js:149:13)\n    at middleware (D:\\miam\\Miam_Fixed 20 june\\Miam_Fixed\\backend\\node_modules\\express-validator\\lib\\middlewares\\check.js:16:13)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)","statusCode":422,"timestamp":"2026-06-29T09:45:23.171Z"}
+{"level":"error","message":"Failed to start server querySrv ECONNREFUSED _mongodb._tcp.cluster0.t9ihi.mongodb.net","stack":"Error: querySrv ECONNREFUSED _mongodb._tcp.cluster0.t9ihi.mongodb.net\n    at QueryReqWrap.onresolve [as oncomplete] (node:internal/dns/promises:294:17)","timestamp":"2026-06-29T09:48:29.157Z"}
+{"level":"error","message":"Failed to start server querySrv ECONNREFUSED _mongodb._tcp.cluster0.t9ihi.mongodb.net","stack":"Error: querySrv ECONNREFUSED _mongodb._tcp.cluster0.t9ihi.mongodb.net\n    at QueryReqWrap.onresolve [as oncomplete] (node:internal/dns/promises:294:17)","timestamp":"2026-06-29T09:48:56.141Z"}
+{"level":"info","message":"MongoDB connected: cluster0-shard-00-00.t9ihi.mongodb.net/Miam","timestamp":"2026-06-29T09:50:43.700Z"}
+{"level":"info","message":"API server running on port 5000 in development mode","timestamp":"2026-06-29T09:50:43.706Z"}
+{"level":"info","message":"MongoDB connected: cluster0-shard-00-00.t9ihi.mongodb.net/Miam","timestamp":"2026-06-29T10:37:42.004Z"}
+{"level":"info","message":"API server running on port 5000 in development mode","timestamp":"2026-06-29T10:37:42.009Z"}
+{"level":"info","message":"MongoDB connected: cluster0-shard-00-00.t9ihi.mongodb.net/Miam","timestamp":"2026-06-30T05:14:34.122Z"}
+{"level":"info","message":"API server running on port 5000 in development mode","timestamp":"2026-06-30T05:14:34.130Z"}
+{"level":"info","message":"MongoDB connected: cluster0-shard-00-00.t9ihi.mongodb.net/Miam","timestamp":"2026-06-30T06:34:12.178Z"}
+{"level":"info","message":"API server running on port 5000 in development mode","timestamp":"2026-06-30T06:34:12.193Z"}
+{"details":null,"level":"error","message":"Invalid email or password","method":"POST","path":"/api/auth/login","stack":"Error: Invalid email or password\n    at D:\\miam\\Miam_Fixed 20 june\\Miam_Fixed\\backend\\src\\controllers\\authController.js:48:11","statusCode":401,"timestamp":"2026-06-30T09:09:21.048Z"}
+{"details":null,"level":"error","message":"Invalid email or password","method":"POST","path":"/api/auth/login","stack":"Error: Invalid email or password\n    at D:\\miam\\Miam_Fixed 20 june\\Miam_Fixed\\backend\\src\\controllers\\authController.js:48:11","statusCode":401,"timestamp":"2026-06-30T09:09:31.339Z"}
+{"level":"error","message":"Failed to start server querySrv ECONNREFUSED _mongodb._tcp.cluster0.t9ihi.mongodb.net","stack":"Error: querySrv ECONNREFUSED _mongodb._tcp.cluster0.t9ihi.mongodb.net\n    at QueryReqWrap.onresolve [as oncomplete] (node:internal/dns/promises:294:17)","timestamp":"2026-07-01T09:19:13.886Z"}
+{"level":"error","message":"Failed to start server querySrv ECONNREFUSED _mongodb._tcp.cluster0.t9ihi.mongodb.net","stack":"Error: querySrv ECONNREFUSED _mongodb._tcp.cluster0.t9ihi.mongodb.net\n    at QueryReqWrap.onresolve [as oncomplete] (node:internal/dns/promises:294:17)","timestamp":"2026-07-01T09:19:41.060Z"}
+{"level":"error","message":"Failed to start server querySrv ECONNREFUSED _mongodb._tcp.cluster0.t9ihi.mongodb.net","stack":"Error: querySrv ECONNREFUSED _mongodb._tcp.cluster0.t9ihi.mongodb.net\n    at QueryReqWrap.onresolve [as oncomplete] (node:internal/dns/promises:294:17)","timestamp":"2026-07-01T09:19:57.832Z"}
+{"level":"info","message":"MongoDB connected: cluster0-shard-00-00.t9ihi.mongodb.net/Miam","timestamp":"2026-07-01T09:23:45.671Z"}
+{"level":"info","message":"API server running on port 5000 in development mode","timestamp":"2026-07-01T09:23:45.677Z"}
+{"level":"info","message":"MongoDB connected: cluster0-shard-00-00.t9ihi.mongodb.net/Miam","timestamp":"2026-07-01T09:33:30.126Z"}
+{"level":"info","message":"API server running on port 5000 in development mode","timestamp":"2026-07-01T09:33:30.131Z"}
+{"level":"info","message":"MongoDB connected: cluster0-shard-00-00.t9ihi.mongodb.net/Miam","timestamp":"2026-07-01T11:34:08.148Z"}
+{"level":"info","message":"API server running on port 5000 in development mode","timestamp":"2026-07-01T11:34:08.155Z"}
+{"level":"error","message":"Failed to start server querySrv ECONNREFUSED _mongodb._tcp.cluster0.t9ihi.mongodb.net","stack":"Error: querySrv ECONNREFUSED _mongodb._tcp.cluster0.t9ihi.mongodb.net\n    at QueryReqWrap.onresolve [as oncomplete] (node:internal/dns/promises:294:17)","timestamp":"2026-07-01T15:04:21.090Z"}
+{"level":"error","message":"Failed to start server querySrv ECONNREFUSED _mongodb._tcp.cluster0.t9ihi.mongodb.net","stack":"Error: querySrv ECONNREFUSED _mongodb._tcp.cluster0.t9ihi.mongodb.net\n    at QueryReqWrap.onresolve [as oncomplete] (node:internal/dns/promises:294:17)","timestamp":"2026-07-01T15:04:39.904Z"}
+{"level":"error","message":"Failed to start server querySrv ECONNREFUSED _mongodb._tcp.cluster0.t9ihi.mongodb.net","stack":"Error: querySrv ECONNREFUSED _mongodb._tcp.cluster0.t9ihi.mongodb.net\n    at QueryReqWrap.onresolve [as oncomplete] (node:internal/dns/promises:294:17)","timestamp":"2026-07-01T15:06:08.551Z"}
+{"level":"info","message":"Connecting to MongoDB (primary)","timestamp":"2026-07-01T15:06:59.823Z"}
+{"code":"ECONNREFUSED","level":"warn","message":"Primary MongoDB URI is unreachable, falling back to local MongoDB at mongodb://127.0.0.1:27017/miam_cms querySrv ECONNREFUSED _mongodb._tcp.cluster0.t9ihi.mongodb.net","timestamp":"2026-07-01T15:06:59.841Z"}
+{"level":"info","message":"Connecting to MongoDB (fallback)","timestamp":"2026-07-01T15:06:59.843Z"}
+{"level":"info","message":"MongoDB connected: 127.0.0.1/miam_cms","timestamp":"2026-07-01T15:06:59.890Z"}
+{"level":"info","message":"API server running on port 5000 in development mode","timestamp":"2026-07-01T15:06:59.894Z"}
+{"level":"error","message":"Failed to start server querySrv ECONNREFUSED _mongodb._tcp.cluster0.t9ihi.mongodb.net","stack":"Error: querySrv ECONNREFUSED _mongodb._tcp.cluster0.t9ihi.mongodb.net\n    at QueryReqWrap.onresolve [as oncomplete] (node:internal/dns/promises:294:17)","timestamp":"2026-07-01T15:08:09.300Z"}
+{"level":"info","message":"MongoDB connected: cluster0-shard-00-02.t9ihi.mongodb.net/Miam","timestamp":"2026-07-01T15:12:23.696Z"}
+{"level":"info","message":"API server running on port 5000 in development mode","timestamp":"2026-07-01T15:12:23.703Z"}

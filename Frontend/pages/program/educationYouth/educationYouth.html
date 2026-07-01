@@ -17,7 +17,7 @@
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
   
   <!-- <link rel="stylesheet" href="style.css"> -->
-  <link rel="stylesheet" href="/Frontend\pages\program\educationYouth\educationYouth.css">
+  <link rel="stylesheet" href="educationYouth.css">
 </head>
 
 <body>
@@ -38,20 +38,31 @@
   <!-- ═══════════════ FOOTER ═══════════════ -->
   <div id="footer-placeholder"></div>
 
-  <script src="/Frontend/js/componentLoader.js"></script>
+  <script src="../../../js/componentLoader.js"></script>
+  <script src="../../../js/siteConfig.js"></script>
+  <script src="../../../js/programHydrator.js"></script>
   <script>
-    // Layout
-    loadComponent('/Frontend/layout/header/header.html', 'header-placeholder');
-    loadComponent('/Frontend/layout/footer/footer.html', 'footer-placeholder');
+    (async function () {
+      const loaders = [
+        loadComponent('/Frontend/layout/header/header.html', 'header-placeholder'),
+        loadComponent('/Frontend/layout/footer/footer.html', 'footer-placeholder'),
+        loadComponent('/Frontend/component/program/educationYouth/educationYouthHero/educationYouthHero.html', 'hero-placeholder'),
+        loadComponent('/Frontend/component/program/educationYouth/educationYouthChallenge/educationYouthChallenge.html', 'challenge-placeholder'),
+        loadComponent('/Frontend/component/program/educationYouth/educationYouthImpact/educationYouthImpact.html', 'impact-placeholder'),
+        loadComponent('/Frontend/component/program/educationYouth/educationYouthAction/educationYouthAction.html', 'action-placeholder'),
+        loadComponent('/Frontend/component/program/educationYouth/educationYouthInitiative/educationYouthInitiative.html', 'educationYouthInitiative-placeholder'),
+      ];
 
-    // Page Components
-    loadComponent('/Frontend/component/program/educationYouth/educationYouthHero/educationYouthHero.html', 'hero-placeholder')
-    loadComponent('/Frontend/component/program/educationYouth/educationYouthChallenge/educationYouthChallenge.html', 'challenge-placeholder');
-    // loadComponent('Frontend/component/program/educationYouth/educationYouthInitiative/educationYouthInitiative.html', 'initiative-placeholder');
-    loadComponent('/Frontend/component/program/educationYouth/educationYouthImpact/educationYouthImpact.html', 'impact-placeholder');
-    loadComponent('/Frontend/component/program/educationYouth/educationYouthAction/educationYouthAction.html', 'action-placeholder');
-    loadComponent('/Frontend/component/program/educationYouth/educationYouthInitiative/educationYouthInitiative.html', 'educationYouthInitiative-placeholder');
-    </script>
+      await Promise.all(loaders);
+
+      if (window.MIAM_PROGRAM_PAGE && typeof window.MIAM_PROGRAM_PAGE.hydrateProgramPage === 'function') {
+        window.MIAM_PROGRAM_PAGE.hydrateProgramPage();
+      }
+    })();
+  </script>
+
+  <!-- Header JS -->
+  <script src="../../../layout/header/header.js" defer></script>
 
 </body>
 

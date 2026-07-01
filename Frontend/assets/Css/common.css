@@ -1,0 +1,48 @@
+:root {
+  --clr-teal: #2563eb;
+  --clr-teal-deep: #1d4ed8;
+  --clr-teal-bg: rgba(37, 99, 235, 0.1);
+  --clr-teal-muted: #bfdbfe;
+  --clr-coral: #d94a47;
+  --clr-coral-deep: #b83230;
+  --clr-forest-deep: #0b1f4d;
+  --bg-ivory: #fdf8f0;
+  --font-display: "Lora", Georgia, serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: #ffffff;
+  color: #333;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}

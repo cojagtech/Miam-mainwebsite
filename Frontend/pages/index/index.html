@@ -56,20 +56,29 @@
   <!-- ═══════════════ FOOTER ═══════════════ -->
   <div id="footer-placeholder"></div>
 
-  <script src="/Frontend/js/componentLoader.js"></script>
+  <script src="../../js/componentLoader.js"></script>
+  <script src="../../js/siteConfig.js"></script>
+  <script src="../../js/homepageHydrator.js"></script>
   <script>
-    // Layout
-    loadComponent('../../layout/header/header.html', 'header-placeholder');
-    loadComponent('../../layout/footer/footer.html', 'footer-placeholder');
+    (async function () {
+      const loaders = [
+        loadComponent('../../layout/header/header.html', 'header-placeholder'),
+        loadComponent('../../layout/footer/footer.html', 'footer-placeholder'),
+        loadComponent('../../component/index/hero/hero.html', 'hero-placeholder'),
+        loadComponent('../../component/index/makeDifferenceToday/makeDifferenceToday.html', 'make-difference-placeholder'),
+        loadComponent('../../component/index/ourFiveKeyProgram/ourFiveKeyProgram.html', 'five-key-program-placeholder'),
+        loadComponent('../../component/index/ourGuidingValue/ourGuidingValue.html', 'guiding-value-placeholder'),
+        loadComponent('../../component/index/ourImpactGlance/ourImpactGlance.html', 'impact-glance-placeholder'),
+        loadComponent('../../component/index/ourPartner/ourPartner.html', 'our-partner-placeholder'),
+        loadComponent('../../component/index/storiesOfChange/storiesOfChange.html', 'stories-of-change-placeholder'),
+      ];
 
-    // Page Components
-    loadComponent('../../component/index/hero/hero.html', 'hero-placeholder')
-    loadComponent('../../component/index/makeDifferenceToday/makeDifferenceToday.html', 'make-difference-placeholder');
-    loadComponent('../../component/index/ourFiveKeyProgram/ourFiveKeyProgram.html', 'five-key-program-placeholder');
-    loadComponent('../../component/index/ourGuidingValue/ourGuidingValue.html', 'guiding-value-placeholder');
-    loadComponent('../../component/index/ourImpactGlance/ourImpactGlance.html', 'impact-glance-placeholder');
-    loadComponent('../../component/index/ourPartner/ourPartner.html', 'our-partner-placeholder');
-    loadComponent('../../component/index/storiesOfChange/storiesOfChange.html', 'stories-of-change-placeholder');
+      await Promise.all(loaders);
+
+      if (window.MIAM_HOMEPAGE && typeof window.MIAM_HOMEPAGE.hydrateHomePage === 'function') {
+        window.MIAM_HOMEPAGE.hydrateHomePage();
+      }
+    })();
   </script>
 
 </body>

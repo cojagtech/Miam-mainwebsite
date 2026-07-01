@@ -14,7 +14,7 @@
    <link rel="canonical" href="https://miamcharitabletrust.com/about.html" />
 
    <!-- CSS -->
-    <link rel="stylesheet" href="../assets/Css/common.css">
+    <link rel="stylesheet" href="../../assets/Css/common.css">
     <!-- <link rel="stylesheet" href="../layout/header/header.css"> -->
     <!-- <link rel="stylesheet" href="../layout/footer/footer.css"> -->
    <!-- <link rel="stylesheet" href="/Frontend/component/aboutUs/aboutUsHero/aboutUsHero.css"> -->
@@ -32,9 +32,6 @@
 
 
 
-
-   <!-- SCRIPTS -->
-    <script type="module" src="/Frontend/component/aboutUs/achievement/achievement.js"></script>
 
 <!-- <link rel="icon" href="assets/logo/miam-logo.jpeg" type="image/jpeg" />
   <link rel="apple-touch-icon" href="../assets/logo/miam-logo.png" />
@@ -124,26 +121,34 @@
       <!-- ═══════════════ FOOTER ═══════════════ -->
       <div id="footer-placeholder"></div>
 
-      <script src="/Frontend/js/componentLoader.js"></script>
+      <script src="../../js/componentLoader.js"></script>
+      <script src="../../js/siteConfig.js"></script>
+      <script src="../../js/aboutHydrator.js"></script>
       <script>
-         
-         // Layout
-         loadComponent('/Frontend/layout/header/header.html', 'header-placeholder');
-         loadComponent('/Frontend/layout/footer/footer.html', 'footer-placeholder');
-         
-         // Page Components
-         loadComponent('/Frontend/component/aboutUs/aboutUsHero/aboutUsHero.html', 'hero-placeholder');
-         loadComponent('/Frontend/component/aboutUs/ourStory/ourStory.html', 'our-story-placeholder');
-         loadComponent('/Frontend/component/aboutUs/ourPurpose/ourPurpose.html', 'our-purpose-placeholder');
-         loadComponent('/Frontend/component/aboutUs/leadership/leadership.html', 'leadership-placeholder');
-         loadComponent('/Frontend/component/aboutUs/achievement/achievement.html', 'achievement-placeholder');
-         loadComponent('/Frontend/component/aboutUs/ourTeam/ourTeam.html', 'our-team-placeholder');
-         loadComponent('/Frontend/component/aboutUs/howWeWork/howWeWork.html', 'how-we-work-placeholder');
-         loadComponent('/Frontend/component/aboutUs/accountabilityFirst/accountabilityFirst.html', 'accountability-first-placeholder');
-         loadComponent('/Frontend/component/aboutUs/collaborationImpact/collaborationImpact.html', 'collaboration-impact');
-         loadComponent('/Frontend/component/aboutUs/joinMoment/joinMoment.html', 'join-moment');
+        (async function () {
+          const loaders = [
+            loadComponent('/Frontend/layout/header/header.html', 'header-placeholder'),
+            loadComponent('/Frontend/layout/footer/footer.html', 'footer-placeholder'),
+            loadComponent('/Frontend/component/aboutUs/aboutUsHero/aboutUsHero.html', 'hero-placeholder'),
+            loadComponent('/Frontend/component/aboutUs/ourStory/ourStory.html', 'our-story-placeholder'),
+            loadComponent('/Frontend/component/aboutUs/ourPurpose/ourPurpose.html', 'our-purpose-placeholder'),
+            loadComponent('/Frontend/component/aboutUs/leadership/leadership.html', 'leadership-placeholder'),
+            loadComponent('/Frontend/component/aboutUs/achievement/achievement.html', 'achievement-placeholder'),
+            loadComponent('/Frontend/component/aboutUs/ourTeam/ourTeam.html', 'our-team-placeholder'),
+            loadComponent('/Frontend/component/aboutUs/howWeWork/howWeWork.html', 'how-we-work-placeholder'),
+            loadComponent('/Frontend/component/aboutUs/accountabilityFirst/accountabilityFirst.html', 'accountability-first-placeholder'),
+            loadComponent('/Frontend/component/aboutUs/collaborationImpact/collaborationImpact.html', 'collaboration-impact'),
+            loadComponent('/Frontend/component/aboutUs/joinMoment/joinMoment.html', 'join-moment'),
+          ];
+
+          await Promise.all(loaders);
+
+          if (window.MIAM_ABOUT_PAGE && typeof window.MIAM_ABOUT_PAGE.hydrateAboutPage === 'function') {
+            window.MIAM_ABOUT_PAGE.hydrateAboutPage();
+          }
+        })();
       </script>
-      <script type="module" src="/Frontend/component/aboutUs/achievement/achievement.js"></script>
+      <script type="module" src="../../component/aboutUs/achievement/achievement.js"></script>
 
    </body>
 </html>
