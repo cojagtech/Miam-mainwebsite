@@ -1,41 +1,54 @@
 // Frontend/js/componentLoader.js
 
+function uniqueValues(values) {
+    return values.filter((value, index) => value !== null && value !== undefined && values.indexOf(value) === index);
+}
+
+function getFrontendBaseCandidates() {
+    const pathname = window.location.pathname.replace(/\\/g, '/');
+    const match = pathname.match(/^(.*?\/Frontend)(?:\/|$)/);
+    const currentBase = match ? match[1] : '';
+
+    return uniqueValues([
+        currentBase,
+        '/Miam-mainwebsite/Frontend',
+        '/Frontend',
+        '',
+    ]);
+}
+
+function getFrontendSuffix(pathname) {
+    const normalizedPath = pathname.replace(/\\/g, '/');
+    const match = normalizedPath.match(/(?:^|\/)(?:Miam-mainwebsite\/)?Frontend(\/.*)$/);
+    return match ? match[1] : null;
+}
+
 function getFrontendUrlCandidates(url) {
     if (!url) return [];
 
     const normalizedUrl = url.replace(/\\/g, '/');
-    let parsedUrl = null;
+    if (
+        normalizedUrl.startsWith('data:') ||
+        normalizedUrl.startsWith('blob:') ||
+        normalizedUrl.startsWith('#') ||
+        /^mailto:|^tel:|^https?:\/\//i.test(normalizedUrl)
+    ) {
+        return [normalizedUrl];
+    }
 
+    let parsedUrl = null;
     try {
         parsedUrl = new URL(normalizedUrl, window.location.href);
     } catch (error) {
         parsedUrl = null;
     }
 
-    const pathname = parsedUrl ? parsedUrl.pathname : normalizedUrl;
+    const pathname = parsedUrl ? parsedUrl.pathname.replace(/\\/g, '/') : normalizedUrl;
+    const suffix = getFrontendSuffix(pathname);
 
-    if (normalizedUrl.startsWith('data:') || normalizedUrl.startsWith('blob:') || normalizedUrl.startsWith('#')) {
-        return [normalizedUrl];
-    }
+    if (!suffix) return [normalizedUrl];
 
-    if (!pathname.startsWith('/Frontend/') && !pathname.startsWith('/Miam-mainwebsite/Frontend/')) {
-        return [normalizedUrl];
-    }
-
-    const candidates = [];
-    if (!pathname.startsWith('/Miam-mainwebsite/Frontend/')) {
-        candidates.push(`/Miam-mainwebsite${pathname}`);
-    }
-
-    candidates.push(pathname);
-
-    return Array.from(new Set(candidates)).map((candidate) => {
-        if (parsedUrl && /^https?:\/\//i.test(normalizedUrl)) {
-            return `${parsedUrl.origin}${candidate}`;
-        }
-
-        return candidate;
-    });
+    return uniqueValues(getFrontendBaseCandidates().map((base) => `${base}${suffix}`));
 }
 
 function applyFallbackUrl(element, attrName, url) {
@@ -60,6 +73,13 @@ function applyFallbackUrl(element, attrName, url) {
     }
 }
 
+function applyBestUrl(element, attrName, url) {
+    const candidates = getFrontendUrlCandidates(url);
+    if (candidates.length) {
+        element.setAttribute(attrName, candidates[0]);
+    }
+}
+
 async function loadComponent(url, placeholderId, position = "replace") {
     try {
         const componentCandidates = getFrontendUrlCandidates(new URL(url, window.location.href).pathname || url);
@@ -77,7 +97,6 @@ async function loadComponent(url, placeholderId, position = "replace") {
         }
 
         let html = await response.text();
-        html = html.replace(/(src|href)=("|')\/Frontend\//g, '$1=$2/Miam-mainwebsite/Frontend/');
         const placeholder = document.getElementById(placeholderId);
 
         if (!placeholder) return;
@@ -88,6 +107,7 @@ async function loadComponent(url, placeholderId, position = "replace") {
         const styles = temp.querySelectorAll('link[rel="stylesheet"]');
         const scripts = temp.querySelectorAll("script");
         const images = temp.querySelectorAll('img[src]');
+        const pathElements = temp.querySelectorAll('a[href], source[src], video[poster]');
 
         styles.forEach((oldLink) => {
             const href = oldLink.getAttribute("href");
@@ -112,6 +132,15 @@ async function loadComponent(url, placeholderId, position = "replace") {
             if (src) {
                 applyFallbackUrl(image, 'src', src);
             }
+        });
+
+        pathElements.forEach((element) => {
+            ['href', 'src', 'poster'].forEach((attrName) => {
+                const value = element.getAttribute(attrName);
+                if (value) {
+                    applyBestUrl(element, attrName, value);
+                }
+            });
         });
 
         if (position === "replace") {

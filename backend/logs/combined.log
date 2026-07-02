@@ -72,3 +72,9 @@
 {"level":"error","message":"Failed to start server querySrv ECONNREFUSED _mongodb._tcp.cluster0.t9ihi.mongodb.net","stack":"Error: querySrv ECONNREFUSED _mongodb._tcp.cluster0.t9ihi.mongodb.net\n    at QueryReqWrap.onresolve [as oncomplete] (node:internal/dns/promises:294:17)","timestamp":"2026-07-01T15:08:09.300Z"}
 {"level":"info","message":"MongoDB connected: cluster0-shard-00-02.t9ihi.mongodb.net/Miam","timestamp":"2026-07-01T15:12:23.696Z"}
 {"level":"info","message":"API server running on port 5000 in development mode","timestamp":"2026-07-01T15:12:23.703Z"}
+{"level":"info","message":"MongoDB connected: cluster0-shard-00-00.t9ihi.mongodb.net/Miam","timestamp":"2026-07-01T15:37:03.001Z"}
+{"level":"info","message":"API server running on port 5000 in development mode","timestamp":"2026-07-01T15:37:03.007Z"}
+{"level":"info","message":"MongoDB connected: cluster0-shard-00-01.t9ihi.mongodb.net/Miam","timestamp":"2026-07-02T05:15:07.948Z"}
+{"level":"info","message":"API server running on port 5000 in development mode","timestamp":"2026-07-02T05:15:07.958Z"}
+{"level":"info","message":"MongoDB connected: cluster0-shard-00-01.t9ihi.mongodb.net/Miam","timestamp":"2026-07-02T05:26:07.901Z"}
+{"level":"info","message":"API server running on port 5000 in development mode","timestamp":"2026-07-02T05:26:07.905Z"}
