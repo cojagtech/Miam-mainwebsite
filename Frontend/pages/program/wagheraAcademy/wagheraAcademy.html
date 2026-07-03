@@ -40,22 +40,31 @@
     <!-- ═══════════════ FOOTER ═══════════════ -->
     <div id="footer-placeholder"></div>
 
-    <script src="/Frontend/js/componentLoader.js"></script>
+    <script src="../../../js/componentLoader.js"></script>
+    <script src="../../../js/siteConfig.js"></script>
+    <script src="../../../js/programHydrator.js"></script>
     <script>
-        // Layout
-        loadComponent('/Frontend/layout/header/header.html', 'header-placeholder');
-        loadComponent('/Frontend/layout/footer/footer.html', 'footer-placeholder');
+        (async function () {
+            const loaders = [
+                loadComponent('/Frontend/layout/header/header.html', 'header-placeholder'),
+                loadComponent('/Frontend/layout/footer/footer.html', 'footer-placeholder'),
+                loadComponent('/Frontend/component/program/wagheraAcademy/wagheraAcademyHero/wagheraAcademyHero.html', 'hero-placeholder'),
+                loadComponent('/Frontend/component/program/wagheraAcademy/wagheraAcademyAboutUs/wagheraAcademyAboutUs.html', 'about-placeholder'),
+                loadComponent('/Frontend/component/program/wagheraAcademy/wagheraAcademychallenge/wagheraAcademychallenge.html', 'challenge-placeholder'),
+                loadComponent('/Frontend/component/program/wagheraAcademy/solution/solution.html', 'solution-placeholder'),
+                loadComponent('/Frontend/component/program/wagheraAcademy/whatWeOffer/whatWeOffer.html', 'whatWeOffer-placeholder'),
+                loadComponent('/Frontend/component/program/wagheraAcademy/learningResource/learningResource.html', 'learningResource-placeholder'),
+                loadComponent('/Frontend/component/program/wagheraAcademy/communityEducation/communityEducation.html', 'communityEducation-placeholder'),
+                loadComponent('/Frontend/component/program/wagheraAcademy/voiceOfChange/voiceOfChange.html', 'voiceOfChange-placeholder'),
+                loadComponent('/Frontend/component/program/wagheraAcademy/wagheraAcademyCTA/wagheraAcademyCTA.html', 'cta-placeholder'),
+            ];
 
-        // Page Components
-        loadComponent('/Frontend/component/program/wagheraAcademy/wagheraAcademyHero/wagheraAcademyHero.html', 'hero-placeholder')
-        loadComponent('/Frontend/component/program/wagheraAcademy/wagheraAcademyAboutUs/wagheraAcademyAboutUs.html', 'about-placeholder');
-        loadComponent('/Frontend/component/program/wagheraAcademy/wagheraAcademychallenge/wagheraAcademychallenge.html', 'challenge-placeholder');
-        loadComponent('/Frontend/component/program/wagheraAcademy/solution/solution.html', 'solution-placeholder');
-        loadComponent('/Frontend/component/program/wagheraAcademy/whatWeOffer/whatWeOffer.html', 'whatWeOffer-placeholder');
-        loadComponent('/Frontend/component/program/wagheraAcademy/learningResource/learningResource.html', 'learningResource-placeholder');
-        loadComponent('/Frontend/component/program/wagheraAcademy/communityEducation/communityEducation.html', 'communityEducation-placeholder');
-        loadComponent('/Frontend/component/program/wagheraAcademy/voiceOfChange/voiceOfChange.html', 'voiceOfChange-placeholder');
-        loadComponent('/Frontend/component/program/wagheraAcademy/wagheraAcademyCTA/wagheraAcademyCTA.html', 'cta-placeholder');
+            await Promise.all(loaders);
+
+            if (window.MIAM_PROGRAM_PAGE && typeof window.MIAM_PROGRAM_PAGE.hydrateProgramPage === 'function') {
+                window.MIAM_PROGRAM_PAGE.hydrateProgramPage();
+            }
+        })();
     </script>
 
 </body>

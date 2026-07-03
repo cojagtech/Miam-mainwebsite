@@ -52,27 +52,28 @@
 
   <!-- ═══════════════ FOOTER ═══════════════ -->
   <div id="footer-placeholder"></div>
-<script src="/Frontend/js/componentLoader.js"></script>
+<script src="../../../js/componentLoader.js"></script>
+<script src="../../../js/siteConfig.js"></script>
+<script src="../../../js/programHydrator.js"></script>
   <script>
-   
+    (async function () {
+      const loaders = [
+        loadComponent('/Frontend/layout/header/header.html', 'header-placeholder'),
+        loadComponent('/Frontend/layout/footer/footer.html', 'footer-placeholder'),
+        loadComponent('/Frontend/component/program/environment/environmentHero/environmentHero.html', 'environmentHero-placeholder'),
+        loadComponent('/Frontend/component/program/environment/environmentChallenges/environmentChallenges.html', 'environmentChallenges-placeholder'),
+        loadComponent('/Frontend/component/program/environment/environmentCta/environmentCta.html', 'environmentCta-placeholder'),
+        loadComponent('/Frontend/component/program/environment/environmentImpact/environmentImpact.html', 'environmentImpact-placeholder'),
+        loadComponent('/Frontend/component/program/environment/environmentInitiatives/environmentInitiatives.html', 'environmentInitiatives-placeholder'),
+      ];
 
-    // Layout
-    loadComponent('/Frontend/layout/header/header.html', 'header-placeholder');
-    loadComponent('/Frontend/layout/footer/footer.html', 'footer-placeholder');
+      await Promise.all(loaders);
 
-    // Page Components
-    loadComponent('/Frontend/component/program/environment/environmentHero/environmentHero.html', 'environmentHero-placeholder')
-    loadComponent('/Frontend/component/program/environment/environmentChallenges/environmentChallenges.html', 'environmentChallenges-placeholder');
-    loadComponent('/Frontend/component/program/environment/environmentCta/environmentCta.html', 'environmentCta-placeholder');
-    loadComponent('/Frontend/component/program/environment/environmentImpact/environmentImpact.html', 'environmentImpact-placeholder');
-    loadComponent('/Frontend/component/program/environment/environmentInitiatives/environmentInitiatives.html', 'environmentInitiatives-placeholder');
+      if (window.MIAM_PROGRAM_PAGE && typeof window.MIAM_PROGRAM_PAGE.hydrateProgramPage === 'function') {
+        window.MIAM_PROGRAM_PAGE.hydrateProgramPage();
+      }
+    })();
   </script>
-
-  <!-- Header JS -->
-  <script src="../js/header.js" defer></script>
-
-  <!-- Footer JS -->
-  <script src="/Frontend\layout\footer\footer.html" defer></script>
 
 </body>
 
