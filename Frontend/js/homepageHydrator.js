@@ -10,7 +10,12 @@
   };
 
   function escapeText(value) {
-    return value == null ? '' : String(value);
+    if (value === undefined || value === null) return '';
+    return String(value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
   }
 
   function resolveMediaUrl(url) {
@@ -26,7 +31,7 @@
   function setText(selector, value, root = document) {
     const node = root.querySelector(selector);
     if (node && value !== undefined && value !== null && value !== '') {
-      node.textContent = escapeText(value);
+      node.textContent = String(value);
     }
   }
 
@@ -37,14 +42,29 @@
     }
   }
 
-  function getHomeHero(page) {
-    return page && page.hero ? page.hero : null;
+  // Renders a heading while keeping the last word inside <em> (matches the
+  // static markup style: "Our Guiding <em>Values</em>"). Built with DOM APIs
+  // (not innerHTML) so CMS text can never inject markup.
+  function setEmphasisHeading(selector, text, root = document) {
+    if (!text) return;
+    const node = root.querySelector(selector);
+    if (!node) return;
+
+    const words = String(text).trim().split(/\s+/);
+    if (words.length === 0) return;
+
+    node.textContent = '';
+    const lastWord = words.pop();
+    if (words.length) {
+      node.appendChild(document.createTextNode(words.join(' ') + ' '));
+    }
+    const em = document.createElement('em');
+    em.textContent = lastWord;
+    node.appendChild(em);
   }
 
-  function getVisibleSections(page) {
-    return Array.isArray(page && page.sections)
-      ? page.sections.filter((section) => section && section.isVisible !== false)
-      : [];
+  function getHomeHero(page) {
+    return page && page.hero ? page.hero : null;
   }
 
   function programIcon(program) {
@@ -136,7 +156,7 @@
     }).join('');
   }
 
-  function renderPartners(partners) {
+  function renderPartnerLogos(partners) {
     const track = document.getElementById('partners-track');
     if (!track || !Array.isArray(partners) || partners.length === 0) return;
 
@@ -194,22 +214,45 @@
     }).join('');
   }
 
-  function hydrateHero(page) {
-    const hero = getHomeHero(page);
+  // ── HERO ──────────────────────────────────────────────────────────────
+  function hydrateHero(hero) {
     if (!hero) return;
+    if (hero.isVisible === false) return;
 
-    setText('.hero-v2__headline', hero.title ? hero.title : '', document);
-    setText('.hero-v2__desc', hero.body ? hero.body : '', document);
+    setText('.hero-v2__headline', hero.title, document);
+    setText('.hero-v2__desc', hero.body, document);
 
-    const kickerText = hero.subtitle || '';
-    if (kickerText) {
+    if (hero.subtitle) {
       const kicker = document.querySelector('.hero-v2__kicker');
       if (kicker) {
         kicker.childNodes.forEach((node) => {
           if (node.nodeType === Node.TEXT_NODE) {
-            node.textContent = ` ${kickerText}`;
+            node.textContent = ` ${hero.subtitle}`;
           }
         });
+      }
+    }
+
+    if (Array.isArray(hero.sanskritValues) && hero.sanskritValues.length) {
+      const valuesRoot = document.querySelector('.hero-v2__values');
+      if (valuesRoot) {
+        valuesRoot.innerHTML = hero.sanskritValues
+          .filter(Boolean)
+          .map((word) => `<span class="hero-v2__val">${escapeText(word)}</span>`)
+          .join('');
+      }
+    }
+
+    if (Array.isArray(hero.badges) && hero.badges.length) {
+      const badgesRoot = document.querySelector('.hero-v2__badges');
+      if (badgesRoot) {
+        badgesRoot.innerHTML = hero.badges
+          .filter(Boolean)
+          .map((badge) => `
+            <span class="hero-v2__badge">
+              <span class="material-icons-outlined">${escapeText(badge.icon || 'shield')}</span> ${escapeText(badge.label || '')}
+            </span>`)
+          .join('');
       }
     }
 
@@ -224,39 +267,192 @@
     }
   }
 
-  function hydrateSections(page) {
-    const sections = getVisibleSections(page);
-    if (!sections.length) return;
+  // ── GUIDING VALUES ───────────────────────────────────────────────────
+  function hydrateValues(values) {
+    if (!values) return;
+    const section = document.querySelector('.values-section');
+    if (!section) return;
+    if (values.isVisible === false) {
+      section.style.display = 'none';
+      return;
+    }
 
-    const featureSection = sections.find((section) => section.key === 'programs' || section.type === 'cards');
-    if (featureSection && Array.isArray(featureSection.blocks) && featureSection.blocks.length) {
-      const cardRoot = document.querySelector('.programs-grid');
-      if (cardRoot) {
-        cardRoot.innerHTML = featureSection.blocks.filter((block) => block && block.isVisible !== false).map((block, index) => {
-          const title = escapeText(block.title || 'Program');
-          const body = escapeText(block.body || block.subtitle || '');
-          const link = block.link && block.link.url ? block.link.url : '#programs';
-          const icon = escapeText(block.icon || 'apps');
-          const delayClass = index % 3 === 0 ? '' : index % 3 === 1 ? ' reveal-delay-1' : ' reveal-delay-2';
+    setText('.values-section .eyebrow', values.eyebrow, section);
+    setEmphasisHeading('.values-section .section-heading', values.heading, section);
+    setText('.values-section .section-sub', values.body, section);
 
-          return `
-            <article class="prog-card reveal${delayClass}">
-              <div class="prog-card__img-wrap prog-card__img-wrap--placeholder">
-                <span class="material-icons-outlined">${icon}</span>
-                <div class="prog-card__badge">
-                  <span class="material-icons-outlined">${icon}</span> ${escapeText(block.subtitle || 'Program')}
-                </div>
-              </div>
-              <div class="prog-card__body">
-                <h3 class="prog-card__title">${title}</h3>
-                <p class="prog-card__desc">${body}</p>
-                <a href="${escapeText(link)}" class="prog-card__cta">
-                  Explore More <span class="material-icons-outlined">arrow_forward</span>
-                </a>
-              </div>
-            </article>`;
-        }).join('');
+    const grid = section.querySelector('.values-grid');
+    const blocks = Array.isArray(values.blocks) ? values.blocks.filter((b) => b && b.isVisible !== false) : [];
+    if (grid && blocks.length) {
+      grid.innerHTML = blocks.map((block, index) => `
+        <div class="value-card reveal reveal-delay-${index + 1}">
+          <div class="value-card__icon">
+            <span class="material-icons-outlined">${escapeText(block.icon || 'favorite_border')}</span>
+          </div>
+          <span class="value-card__hindi">${escapeText(block.hindi || '')}</span>
+          <h3 class="value-card__title">${escapeText(block.title || '')}</h3>
+          <p class="value-card__label">${escapeText(block.subtitle || '')}</p>
+          <p class="value-card__desc">${escapeText(block.body || '')}</p>
+        </div>`).join('');
+    }
+  }
+
+  // ── FIVE KEY PROGRAMS (intro text only — cards come from /api/programs) ─
+  function hydrateProgramsIntro(programs) {
+    if (!programs) return;
+    const section = document.querySelector('.programs-section');
+    if (!section) return;
+    if (programs.isVisible === false) {
+      section.style.display = 'none';
+      return;
+    }
+
+    setText('.programs-section .eyebrow', programs.eyebrow, section);
+    setEmphasisHeading('.programs-section .section-heading', programs.heading, section);
+    setText('.programs-section .section-sub', programs.body, section);
+  }
+
+  // ── IMPACT AT A GLANCE ───────────────────────────────────────────────
+  function hydrateImpact(impact) {
+    if (!impact) return;
+    const section = document.querySelector('.impact-section');
+    if (!section) return;
+    if (impact.isVisible === false) {
+      section.style.display = 'none';
+      return;
+    }
+
+    setText('.impact-section .eyebrow', impact.eyebrow, section);
+    setEmphasisHeading('.impact-section .section-heading', impact.heading, section);
+    setText('.impact-section .section-sub', impact.body, section);
+
+    const grid = section.querySelector('.impact-counters');
+    const blocks = Array.isArray(impact.blocks) ? impact.blocks.filter((b) => b && b.isVisible !== false) : [];
+    if (grid && blocks.length) {
+      grid.innerHTML = blocks.map((block, index) => `
+        <div class="ic-card reveal reveal-delay-${index + 1}">
+          <div class="ic-card__icon">
+            <span class="material-icons-outlined">${escapeText(block.icon || 'insights')}</span>
+          </div>
+          <div class="ic-card__num">
+            <span data-count="${escapeText(block.value != null ? block.value : 0)}">0</span><span class="ic-card__suffix">${escapeText(block.suffix || '+')}</span>
+          </div>
+          <p class="ic-card__label">${escapeText(block.title || '')}</p>
+        </div>`).join('');
+
+      // Re-trigger the counter animation for the freshly-rendered numbers,
+      // in case the reveal/counter observer already fired before this ran.
+      if (typeof window.MIAM_RUN_COUNTERS === 'function') {
+        window.MIAM_RUN_COUNTERS(grid);
       }
+    }
+  }
+
+  // ── STORIES OF CHANGE (intro/link only — slides come from testimonials) ─
+  function hydrateStoriesIntro(stories) {
+    if (!stories) return;
+    const section = document.querySelector('.stories-section');
+    if (!section) return;
+    if (stories.isVisible === false) {
+      section.style.display = 'none';
+      return;
+    }
+
+    setText('.stories-section .eyebrow', stories.eyebrow, section);
+    setEmphasisHeading('.stories-section .section-heading', stories.heading, section);
+    setText('.stories-section .section-sub', stories.body, section);
+
+    if (stories.link) {
+      const ctaLink = section.querySelector('.stories-cta a');
+      if (ctaLink) {
+        if (stories.link.url) ctaLink.setAttribute('href', stories.link.url);
+        if (stories.link.label) {
+          const icon = ctaLink.querySelector('.material-icons-outlined');
+          ctaLink.textContent = '';
+          if (icon) ctaLink.appendChild(icon);
+          ctaLink.appendChild(document.createTextNode(' ' + stories.link.label));
+        }
+      }
+    }
+  }
+
+  // ── OUR PARTNERS (heading/CTA only — logos come from /api/partners) ─────
+  function hydratePartnersIntro(partnersSection) {
+    if (!partnersSection) return;
+    const section = document.querySelector('.partners-section');
+    if (!section) return;
+    if (partnersSection.isVisible === false) {
+      section.style.display = 'none';
+      return;
+    }
+
+    setText('.partners-section .partners-label', partnersSection.heading, section);
+
+    if (partnersSection.link) {
+      const ctaLink = section.querySelector('.partners-cta a');
+      if (ctaLink) {
+        if (partnersSection.link.url) ctaLink.setAttribute('href', partnersSection.link.url);
+        if (partnersSection.link.label) ctaLink.textContent = partnersSection.link.label;
+      }
+    }
+  }
+
+  // ── MAKE A DIFFERENCE TODAY (donate/CTA band) ───────────────────────────
+  function hydrateCta(cta) {
+    if (!cta) return;
+    const section = document.querySelector('.donate-band');
+    if (!section) return;
+    if (cta.isVisible === false) {
+      section.style.display = 'none';
+      return;
+    }
+
+    setText('.donate-band .eyebrow', cta.eyebrow, section);
+    setText('.donate-band__sub', cta.body, section);
+
+    if (cta.heading) {
+      const headingNode = section.querySelector('.donate-band__h');
+      if (headingNode) {
+        const words = String(cta.heading).trim().split(/\s+/);
+        const lastWord = words.pop();
+        headingNode.textContent = '';
+        if (words.length) headingNode.appendChild(document.createTextNode(words.join(' ') + ' '));
+        const br = document.createElement('br');
+        headingNode.appendChild(br);
+        const em = document.createElement('em');
+        em.textContent = lastWord;
+        headingNode.appendChild(em);
+      }
+    }
+
+    const ctaButtons = section.querySelectorAll('.donate-band__ctas a');
+    if (cta.primaryCta && ctaButtons[0]) {
+      if (cta.primaryCta.url) ctaButtons[0].setAttribute('href', cta.primaryCta.url);
+      if (cta.primaryCta.label) {
+        const icon = ctaButtons[0].querySelector('.material-icons-outlined');
+        ctaButtons[0].textContent = '';
+        if (icon) ctaButtons[0].appendChild(icon);
+        ctaButtons[0].appendChild(document.createTextNode(' ' + cta.primaryCta.label));
+      }
+    }
+    if (cta.secondaryCta && ctaButtons[1]) {
+      if (cta.secondaryCta.url) ctaButtons[1].setAttribute('href', cta.secondaryCta.url);
+      if (cta.secondaryCta.label) {
+        const icon = ctaButtons[1].querySelector('.material-icons-outlined');
+        ctaButtons[1].textContent = '';
+        if (icon) ctaButtons[1].appendChild(icon);
+        ctaButtons[1].appendChild(document.createTextNode(' ' + cta.secondaryCta.label));
+      }
+    }
+
+    const trustRoot = section.querySelector('.donate-band__trust');
+    const blocks = Array.isArray(cta.blocks) ? cta.blocks.filter((b) => b && b.isVisible !== false) : [];
+    if (trustRoot && blocks.length) {
+      trustRoot.innerHTML = blocks.map((block) => `
+        <span class="trust-chip">
+          <span class="material-icons-outlined">${escapeText(block.icon || 'shield')}</span>
+          ${escapeText(block.title || '')}
+        </span>`).join('');
     }
   }
 
@@ -283,8 +479,16 @@
     ]);
 
     if (homeResult.status === 'fulfilled' && homeResult.value && homeResult.value.data) {
-      hydrateHero(homeResult.value.data);
-      hydrateSections(homeResult.value.data);
+      const page = homeResult.value.data;
+      hydrateHero(getHomeHero(page));
+      hydrateValues(page.values);
+      hydrateProgramsIntro(page.programs);
+      hydrateImpact(page.impact);
+      hydrateStoriesIntro(page.stories);
+      hydratePartnersIntro(page.partners);
+      hydrateCta(page.cta);
+    } else if (homeResult.status === 'rejected') {
+      console.error('Failed to load /api/homepage:', homeResult.reason);
     }
 
     if (programsResult.status === 'fulfilled' && programsResult.value && Array.isArray(programsResult.value.data)) {
@@ -292,7 +496,7 @@
     }
 
     if (partnersResult.status === 'fulfilled' && partnersResult.value && Array.isArray(partnersResult.value.data)) {
-      renderPartners(partnersResult.value.data);
+      renderPartnerLogos(partnersResult.value.data);
     }
 
     if (testimonialsResult.status === 'fulfilled' && testimonialsResult.value && Array.isArray(testimonialsResult.value.data)) {

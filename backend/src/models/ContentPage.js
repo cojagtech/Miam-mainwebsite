@@ -1,5 +1,9 @@
 const mongoose = require('mongoose');
 
+// NOTE: Homepage no longer uses this model — its 7 sections each live in
+// their own dedicated collection under src/models/homepage/. ContentPage
+// is now used for generic single-page content like "About".
+
 const linkSchema = new mongoose.Schema({
   label: String,
   url: String,

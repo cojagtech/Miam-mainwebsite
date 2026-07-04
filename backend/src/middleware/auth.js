@@ -10,26 +10,11 @@ const getToken = (req) => {
   return null;
 };
 
-const verifyToken = (token) => {
-  const secrets = [env.jwtSecret, env.jwtFallbackSecret].filter(Boolean);
-
-  let lastError = null;
-  for (const secret of secrets) {
-    try {
-      return jwt.verify(token, secret);
-    } catch (error) {
-      lastError = error;
-    }
-  }
-
-  throw lastError || new Error('Invalid token');
-};
-
 const protect = asyncHandler(async (req, res, next) => {
   const token = getToken(req);
   if (!token) throw new ApiError(401, 'Authentication required');
 
-  const payload = verifyToken(token);
+  const payload = jwt.verify(token, env.jwtSecret);
   const user = await User.findById(payload.sub);
 
   if (!user || !user.isActive) {
@@ -44,7 +29,7 @@ const optionalAuth = asyncHandler(async (req, res, next) => {
   const token = getToken(req);
   if (!token) return next();
 
-  const payload = verifyToken(token);
+  const payload = jwt.verify(token, env.jwtSecret);
   const user = await User.findById(payload.sub);
   if (user && user.isActive) req.user = user;
   return next();

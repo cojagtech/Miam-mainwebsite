@@ -13,7 +13,6 @@ const env = {
   port: Number(process.env.PORT || 5000),
   mongoUri: process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/miam_cms',
   jwtSecret: process.env.JWT_SECRET || 'change-this-dev-secret',
-  jwtFallbackSecret: process.env.JWT_SECRET_FALLBACK || '',
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
   corsOrigin: toList(process.env.CORS_ORIGIN),
   uploadDir: path.resolve(process.cwd(), process.env.UPLOAD_DIR || 'uploads'),
