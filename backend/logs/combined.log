@@ -111,3 +111,5 @@
 {"details":null,"level":"error","message":"Invalid email or password","method":"POST","path":"/api/auth/login","stack":"Error: Invalid email or password\n    at E:\\maim projects\\MIAM-MAIN\\Miam-mainwebsite\\backend\\src\\controllers\\authController.js:48:11\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)","statusCode":401,"timestamp":"2026-07-03T10:40:47.874Z"}
 {"level":"info","message":"MongoDB connected: cluster0-shard-00-02.t9ihi.mongodb.net/Miam","timestamp":"2026-07-04T04:59:31.112Z"}
 {"level":"info","message":"API server running on port 5000 in development mode","timestamp":"2026-07-04T04:59:31.122Z"}
+{"level":"info","message":"MongoDB connected: cluster0-shard-00-02.t9ihi.mongodb.net/Miam","timestamp":"2026-07-04T06:31:26.310Z"}
+{"level":"info","message":"API server running on port 5000 in development mode","timestamp":"2026-07-04T06:31:26.315Z"}
