@@ -1,0 +1,5 @@
+.vscode/
+backend/.env
+backend/node_modules/
+Frontend/node_modules/
+backend/logs/
