@@ -1,0 +1,110 @@
+/* ═══════════════ SUPPORTING LIBRARIES SECTION ═══════════════ */
+
+.supporting-section {
+  padding: 4rem 5%;
+  background: var(--bg-ivory);
+}
+
+.supporting-section__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-header {
+  margin-bottom: 2rem;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 0.8rem;
+}
+
+.eyebrow--teal {
+  color: var(--clr-teal);
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  font-weight: 600;
+  color: var(--ink-primary);
+  margin-bottom: 1rem;
+}
+
+.section-heading em {
+  font-style: italic;
+  color: var(--clr-teal-deep);
+}
+
+.support-category-title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--ink-primary);
+  margin: 3rem 0 1rem;
+}
+
+.support-carousel {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-3);
+  animation: fadeUp 0.6s ease-out forwards;
+  opacity: 0;
+}
+
+.support-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-soft);
+  padding: var(--sp-5) var(--sp-3);
+  text-align: center;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--t-fast) var(--ease-smooth), box-shadow var(--t-fast) var(--ease-smooth);
+}
+
+.support-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+}
+
+.support-card .material-icons-outlined {
+  font-size: 40px !important;
+  color: var(--clr-teal);
+  margin-bottom: var(--sp-3);
+}
+
+.support-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--ink-primary);
+  margin-bottom: 0.5rem;
+}
+
+.support-card p {
+  color: var(--ink-secondary);
+  font-size: 0.9rem;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .support-carousel {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+}

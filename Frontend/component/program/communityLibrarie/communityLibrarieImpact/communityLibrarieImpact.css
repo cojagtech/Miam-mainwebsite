@@ -1,0 +1,116 @@
+/* ═══════════════ IMPACT SECTION ═══════════════ */
+
+.impact-section {
+  padding: 4rem 5%;
+  background: var(--bg-white);
+}
+
+.impact-section__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 0.8rem;
+}
+
+.eyebrow--teal {
+  color: var(--clr-teal);
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  font-weight: 600;
+  color: var(--ink-primary);
+  margin-bottom: 1rem;
+}
+
+.section-heading em {
+  font-style: italic;
+  color: var(--clr-teal-deep);
+}
+
+.impact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-4);
+}
+
+.impact-card {
+  background: var(--bg-ivory);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-soft);
+  padding: var(--sp-5);
+  text-align: center;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--t-fast) var(--ease-smooth);
+  animation: fadeUp 0.6s ease-out forwards;
+  opacity: 0;
+}
+
+.impact-card:nth-child(1) { animation-delay: 0s; }
+.impact-card:nth-child(2) { animation-delay: 0.1s; }
+.impact-card:nth-child(3) { animation-delay: 0.2s; }
+.impact-card:nth-child(4) { animation-delay: 0.15s; }
+.impact-card:nth-child(5) { animation-delay: 0.25s; }
+.impact-card:nth-child(6) { animation-delay: 0.35s; }
+
+.impact-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+}
+
+.impact-card strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--clr-teal-deep);
+  margin-bottom: 0.25rem;
+  line-height: 1.2;
+}
+
+.impact-card span {
+  display: block;
+  color: var(--ink-secondary);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .impact-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .impact-grid {
+    grid-template-columns: 1fr;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+}

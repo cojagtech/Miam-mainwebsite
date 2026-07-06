@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mïam Charitable Trust — Home</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet">
+
+  <!-- Material Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+  
+  <!-- <link rel="stylesheet" href="style.css"> -->
+  <link rel="stylesheet" href="/Frontend\pages\program\educationYouth\educationYouth.css">
+</head>
+
+<body>
+
+  <!-- ═══════════════ HEADER ═══════════════ -->
+  <div id="header-placeholder"></div>
+
+  <!-- ═══════════════ MAIN CONTENT ═══════════════ -->
+  <main>
+    <div id="educatingYoungMindHero-placeholder"></div>
+    <div id="educatingYoungMindWhyWeStarted-placeholder"></div>
+    <div id="educatingYoungMindCTA-placeholder"></div>
+    <div id="educatingYoungMindOurProgram-placeholder"></div>
+    <div id="educatingYoungMindImpact-placeholder"></div>
+  </main>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <div id="footer-placeholder"></div>
+
+  <script src="/Frontend\js\componentLoader.js"></script>
+  <script>
+    // Layout
+    loadComponent('/Frontend/layout/header/header.html', 'header-placeholder');
+    loadComponent('/Frontend/layout/footer/footer.html', 'footer-placeholder');
+
+    // Page Components
+    loadComponent('/Frontend/component/program/communityLibrarie/communityLibrarieHero/communityLibrarieHero.html', 'educatingYoungMindHero-placeholder')
+    loadComponent('/Frontend/component/program/communityLibrarie/communityLibrarieOurLibrary/communityLibrarieOurLibrary.html', 'educatingYoungMindWhyWeStarted-placeholder');
+    loadComponent('/Frontend/component/program/communityLibrarie/communityLibrarieWhyWeStarted/communityLibrarieWhyWeStarted.html', 'educatingYoungMindOurProgram-placeholder');
+    loadComponent('/Frontend/component/program/communityLibrarie/communityLibrarieSupporting/communityLibrarieSupporting.html', 'educatingYoungMindImpact-placeholder');
+    loadComponent('/Frontend/component/program/communityLibrarie/communityLibrarieImpact/communityLibrarieImpact.html', 'educatingYoungMindCTA-placeholder');
+    loadComponent('/Frontend/component/program/communityLibrarie/callToAction/callToAction.html', 'educatingYoungMindCTA-placeholder');
+    </script>
+
+</body>
+
+</html>
