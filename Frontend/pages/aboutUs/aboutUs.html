@@ -15,6 +15,7 @@
 
    <!-- CSS -->
     <link rel="stylesheet" href="../assets/Css/common.css">
+    <link rel="stylesheet" href="/Frontend\pages\aboutUs\aboutUs.css">
     <!-- <link rel="stylesheet" href="../layout/header/header.css"> -->
     <!-- <link rel="stylesheet" href="../layout/footer/footer.css"> -->
    <!-- <link rel="stylesheet" href="/Frontend/component/aboutUs/aboutUsHero/aboutUsHero.css"> -->
@@ -110,15 +111,24 @@
       <!-- ═══════════════ MAIN CONTENT ═══════════════ -->
       <main>
          <div id="hero-placeholder"></div>
-         <div id="our-story-placeholder"></div>
-         <div id="our-purpose-placeholder"></div>
+         <div id="aboutMiam-placeholder"></div>
+         <div id="VMPP-placeholder"></div>
+         <div id="miamDna-placeholder"></div>
+         <!-- <div id="our-story-placeholder"></div> -->
+         
+         <div id="brandDna-placeholder"></div>
+         <div id="brandPromise-placeholder"></div>
          <div id="leadership-placeholder"></div>
+         <div id="accountability-first-placeholder"></div>
+         <div id="whereWeWork-placeholder"></div>
+         <div id="makeDifferenceToday-placeholder"></div>
+    
+         <!-- <div id="our-purpose-placeholder"></div>
           <div id="achievement-placeholder"></div>
           <div id="our-team-placeholder"></div>
           <div id="how-we-work-placeholder"></div>
-          <div id="accountability-first-placeholder"></div>
           <div id="collaboration-impact"></div>
-          <div id="join-moment"></div>
+          <div id="join-moment"></div> -->
       </main>
 
       <!-- ═══════════════ FOOTER ═══════════════ -->
@@ -132,10 +142,18 @@
          loadComponent('/Frontend/layout/footer/footer.html', 'footer-placeholder');
          
          // Page Components
+        loadComponent('/Frontend/component/aboutUs/VMPP/VMPP.html', 'VMPP-placeholder');
+        loadComponent('/Frontend/component/aboutUs/aboutMiam/aboutMiam.html', 'aboutMiam-placeholder');
+        loadComponent('/Frontend/component/aboutUs/miamDna/miamDna.html', 'miamDna-placeholder');
+        loadComponent('/Frontend/component/aboutUs/brandDna/brandDna.html', 'brandDna-placeholder');
+        loadComponent('/Frontend/component/aboutUs/whereWeWork/whereWeWork.html', 'whereWeWork-placeholder');
+       
+        loadComponent('/Frontend/component/aboutUs/brandPromise/brandPromise.html', 'brandPromise-placeholder');
+        loadComponent('/Frontend/component/aboutUs/leadership/leadership.html', 'leadership-placeholder');
+    loadComponent('/Frontend/component/aboutUs/makeDifferenceToday/makeDifferenceToday.html', 'makeDifferenceToday-placeholder')
          loadComponent('/Frontend/component/aboutUs/aboutUsHero/aboutUsHero.html', 'hero-placeholder');
          loadComponent('/Frontend/component/aboutUs/ourStory/ourStory.html', 'our-story-placeholder');
          loadComponent('/Frontend/component/aboutUs/ourPurpose/ourPurpose.html', 'our-purpose-placeholder');
-         loadComponent('/Frontend/component/aboutUs/leadership/leadership.html', 'leadership-placeholder');
          loadComponent('/Frontend/component/aboutUs/achievement/achievement.html', 'achievement-placeholder');
          loadComponent('/Frontend/component/aboutUs/ourTeam/ourTeam.html', 'our-team-placeholder');
          loadComponent('/Frontend/component/aboutUs/howWeWork/howWeWork.html', 'how-we-work-placeholder');

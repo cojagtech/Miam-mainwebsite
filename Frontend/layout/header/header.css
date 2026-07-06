@@ -9,7 +9,7 @@
   --clr-coral: #d94a47;
   --clr-coral-deep: #b83230;
 
-  --bg-ivory: #fdf8f0;
+  --bg-ivory: #ffffff;
 
   --nav-bg: transparent;
   --nav-text: #ffffff;
@@ -183,7 +183,7 @@
   min-width: 300px;
   padding: 0.5rem;
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.97);
+  background: rgb(255, 255, 255);
   border: 1px solid rgba(37, 99, 235, 0.14);
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12);
   backdrop-filter: blur(16px);

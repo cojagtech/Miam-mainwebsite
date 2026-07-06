@@ -1,107 +1,116 @@
+<link rel="stylesheet" href="/Frontend/component/index/storiesOfChange/storiesOfChange.css">
 
-  <link rel="stylesheet" href="/Frontend/component/index/storiesOfChange/storiesOfChange.css">
-
- <!-- ═══════════════════════════════════════════
+<!-- ═══════════════════════════════════════════
        SECTION 4 — STORIES OF CHANGE
   ═══════════════════════════════════════════ -->
-  <section class="stories-section" id="stories" aria-label="Stories of Change">
-    <div class="s-inner">
-      <div class="s-header reveal">
-        <span class="eyebrow">From the Ground</span>
-        <h2 class="section-heading">Stories of <em>Change</em></h2>
-        <p class="section-sub">
-          Real voices, real impact. Watch how MIAM's work is transforming lives
-          in tribal and rural communities across India.
-        </p>
-      </div>
+<section class="stories-section" id="stories" aria-label="Stories of Change">
+  <div class="s-inner">
+    <div class="s-header reveal">
+      <span class="eyebrow">From the Ground</span>
+      <h2 class="section-heading">Stories of <em>Change</em></h2>
+      <p class="section-sub">
+        Real voices, real impact. Watch how MIAM's work is transforming lives
+        in tribal and rural communities across India.
+      </p>
+    </div>
 
-      <div class="stories-carousel" role="region" aria-label="Video stories carousel">
-        <div class="stories-track-wrap">
-          <div class="stories-swiper" id="stories-swiper">
-            <div class="stories-swiper-track">
+    <div class="stories-carousel" role="region" aria-label="Video stories cards">
+      <div class="stories-grid">
 
-              <!-- Slide 1 -->
-              <article class="story-card reveal stories-slide"> 
-                <div class="story-card__thumb">
-                  <iframe class="story-card__iframe"
-                    src="https://www.youtube.com/embed/0LBnANv0U88"
-                    title="MIAM Story of Change 1"
-                    loading="lazy"
-                    sandbox="allow-same-origin allow-scripts allow-popups allow-presentation"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowfullscreen>
-                  </iframe>
-                  <div class="story-card__play-overlay" onclick="activateVideo(this)" aria-label="Play video">
-                    <div class="story-card__play-btn">
-                      <span class="material-icons-outlined">play_arrow</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="story-card__body">
-                  <p style="font-size:.9rem;color:var(--ink-secondary);line-height:1.6;">
-                    Tribal youth share how free career coaching changed the trajectory of their families — one government job at a time.
-                  </p>
-                  <a href="https://youtube.com/shorts/0LBnANv0U88" target="_blank" rel="noopener" class="story-card__cta">
-                    Watch Full Video <span class="material-icons-outlined">open_in_new</span>
-                  </a>
-                </div>
-              </article>
+        <!-- Card 1 -->
+        <article class="story-card reveal">
+          <div class="story-card__thumb">
+            <iframe class="story-card__iframe" src="https://www.youtube.com/embed/0LBnANv0U88"
+              title="MIAM Story of Change 1" loading="lazy"
+              sandbox="allow-same-origin allow-scripts allow-popups allow-presentation"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+            <div class="story-card__play-overlay" onclick="activateVideo(this)" aria-label="Play video">
+              <div class="story-card__play-btn">
+                <span class="material-icons-outlined">play_arrow</span>
+              </div>
+            </div>
+          </div>
+          <div class="story-card__body">
+            <p style="font-size:.9rem;color:var(--ink-secondary);line-height:1.6;">
+              Tribal youth share how free career coaching changed the trajectory of their families — one government job
+              at a time.
+            </p>
+            <div class="story-card__ctas">
+              <a href="https://youtube.com/shorts/0LBnANv0U88" target="_blank" rel="noopener" class="story-card__cta">
+                Watch Full Video <span class="material-icons-outlined">open_in_new</span>
+              </a>
+              <a href="#" class="story-card__cta">
+                Read Full Story <span class="material-icons-outlined">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </article>
 
-              <!-- Slide 2 -->
-              <article class="story-card reveal reveal-delay-1 stories-slide">
-                <div class="story-card__thumb">
-                  <iframe class="story-card__iframe"
-                    src="https://www.youtube.com/embed/T7XUdTQ3kbc"
-                    title="MIAM Story of Change 2"
-                    loading="lazy"
-                    sandbox="allow-same-origin allow-scripts allow-popups allow-presentation"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowfullscreen>
-                  </iframe>
-                  <div class="story-card__play-overlay" onclick="activateVideo(this)" aria-label="Play video">
-                    <div class="story-card__play-btn">
-                      <span class="material-icons-outlined">play_arrow</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="story-card__body">
-                  <p style="font-size:.9rem;color:var(--ink-secondary);line-height:1.6;">
-                    Women from Gadchiroli's nursery cooperative speak about economic independence and pride in their community.
-                  </p>
-                  <a href="https://youtube.com/shorts/T7XUdTQ3kbc" target="_blank" rel="noopener" class="story-card__cta">
-                    Watch Full Video <span class="material-icons-outlined">open_in_new</span>
-                  </a>
-                </div>
-              </article>
+        <!-- Card 2 -->
+        <article class="story-card reveal reveal-delay-1">
+          <div class="story-card__thumb">
+            <iframe class="story-card__iframe" src="https://www.youtube.com/embed/T7XUdTQ3kbc"
+              title="MIAM Story of Change 2" loading="lazy"
+              sandbox="allow-same-origin allow-scripts allow-popups allow-presentation"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+            <div class="story-card__play-overlay" onclick="activateVideo(this)" aria-label="Play video">
+              <div class="story-card__play-btn">
+                <span class="material-icons-outlined">play_arrow</span>
+              </div>
+            </div>
+          </div>
+          <div class="story-card__body">
+            <p style="font-size:.9rem;color:var(--ink-secondary);line-height:1.6;">
+              Women from Gadchiroli's nursery cooperative speak about economic independence and pride in their
+              community.
+            </p>
+            <div class="story-card__ctas">
+              <a href="https://youtube.com/shorts/T7XUdTQ3kbc" target="_blank" rel="noopener" class="story-card__cta">
+                Watch Full Video <span class="material-icons-outlined">open_in_new</span>
+              </a>
+              <a href="#" class="story-card__cta">
+                Read Full Story <span class="material-icons-outlined">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </article>
 
-              <!-- Slide 3 -->
-              <article class="story-card reveal reveal-delay-2 stories-slide">
-                <div class="story-card__thumb">
-                  <iframe class="story-card__iframe"
-                    src="https://www.youtube.com/embed/wXv2GYWLcBw"
-                    title="MIAM Story of Change 3"
-                    loading="lazy"
-                    sandbox="allow-same-origin allow-scripts allow-popups allow-presentation"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowfullscreen>
-                  </iframe>
-                  <div class="story-card__play-overlay" onclick="activateVideo(this)" aria-label="Play video">
-                    <div class="story-card__play-btn">
-                      <span class="material-icons-outlined">play_arrow</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="story-card__body">
-                  <p style="font-size:.9rem;color:var(--ink-secondary);line-height:1.6;">
-                    Inside Chaprala Wildlife Sanctuary — how MIAM's plantation drive is restoring forest cover and biodiversity.
-                  </p>
-                  <a href="https://youtube.com/shorts/wXv2GYWLcBw" target="_blank" rel="noopener" class="story-card__cta">
-                    Watch Full Video <span class="material-icons-outlined">open_in_new</span>
-                  </a>
-                </div>
-              </article>
+        <!-- Card 3 -->
+        <article class="story-card reveal reveal-delay-2">
+          <div class="story-card__thumb">
+            <iframe class="story-card__iframe" src="https://www.youtube.com/embed/wXv2GYWLcBw"
+              title="MIAM Story of Change 3" loading="lazy"
+              sandbox="allow-same-origin allow-scripts allow-popups allow-presentation"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+            <div class="story-card__play-overlay" onclick="activateVideo(this)" aria-label="Play video">
+              <div class="story-card__play-btn">
+                <span class="material-icons-outlined">play_arrow</span>
+              </div>
+            </div>
+          </div>
+          <div class="story-card__body">
+            <p style="font-size:.9rem;color:var(--ink-secondary);line-height:1.6;">
+              Inside Chaprala Wildlife Sanctuary — how MIAM's plantation drive is restoring forest cover and
+              biodiversity.
+            </p>
+            <div class="story-card__ctas">
+              <a href="https://youtube.com/shorts/wXv2GYWLcBw" target="_blank" rel="noopener" class="story-card__cta">
+                Watch Full Video <span class="material-icons-outlined">open_in_new</span>
+              </a>
+              <a href="#" class="story-card__cta">
+                Read Full Story <span class="material-icons-outlined">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </article>
 
-              <!-- Slide 4 -->
+        <!-- Slide 4 (commented out, only first 3 shown as cards)
               <article class="story-card reveal reveal-delay-2 stories-slide">
                 <div class="story-card__thumb">
                   <iframe class="story-card__iframe"
@@ -128,118 +137,93 @@
                 </div>
               </article>
               <!-- Slide 5 -->
-              <article class="story-card reveal stories-slide">
-               <div class="story-card__thumb">
-                 <iframe class="story-card__iframe"
-                   src="https://www.youtube.com/embed/y6geK0yQCIc"
-                   title="MIAM Story of Change 5"
-                   loading="lazy"
-                   sandbox="allow-same-origin allow-scripts allow-popups allow-presentation"
-                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                   allowfullscreen>
-                 </iframe>
+        <!-- <article class="story-card reveal stories-slide">
+          <div class="story-card__thumb">
+            <iframe class="story-card__iframe" src="https://www.youtube.com/embed/y6geK0yQCIc"
+              title="MIAM Story of Change 5" loading="lazy"
+              sandbox="allow-same-origin allow-scripts allow-popups allow-presentation"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
 
-                 <div class="story-card__play-overlay" onclick="activateVideo(this)">
-                   <div class="story-card__play-btn">
-                     <span class="material-icons-outlined">play_arrow</span>
-                    </div>
-                  </div>
-                </div>
+            <div class="story-card__play-overlay" onclick="activateVideo(this)">
+              <div class="story-card__play-btn">
+                <span class="material-icons-outlined">play_arrow</span>
+              </div>
+            </div>
+          </div>
 
-                <div class="story-card__body">
-                  <a href="https://youtu.be/y6geK0yQCIc?si=NRDNIUcNjqLHJ5ob"
-                    target="_blank"
-                    rel="noopener"
-                    class="story-card__cta">
-                    Watch Full Video
-                    <span class="material-icons-outlined">open_in_new</span>
-                  </a>
-                </div>
-              </article>
+          <div class="story-card__body">
+            <a href="https://youtu.be/y6geK0yQCIc?si=NRDNIUcNjqLHJ5ob" target="_blank" rel="noopener"
+              class="story-card__cta">
+              Watch Full Video
+              <span class="material-icons-outlined">open_in_new</span>
+            </a>
+          </div>
+        </article>
 
-              <!-- Slide 6 -->
-              <article class="story-card reveal stories-slide">
-              <div class="story-card__thumb">
-                <iframe class="story-card__iframe"
-                  src="https://www.youtube.com/embed/xr2LD3K-qWY"
-                  title="MIAM Story of Change 6"
-                  loading="lazy"
-                  sandbox="allow-same-origin allow-scripts allow-popups allow-presentation"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowfullscreen>
-                </iframe>
+        <!-- Slide 6 -->
+        <!-- <article class="story-card reveal stories-slide">
+          <div class="story-card__thumb">
+            <iframe class="story-card__iframe" src="https://www.youtube.com/embed/xr2LD3K-qWY"
+              title="MIAM Story of Change 6" loading="lazy"
+              sandbox="allow-same-origin allow-scripts allow-popups allow-presentation"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
 
-                 <div class="story-card__play-overlay" onclick="activateVideo(this)">
-                   <div class="story-card__play-btn">
-                     <span class="material-icons-outlined">play_arrow</span>
-                   </div>
-                 </div>
-               </div>
+            <div class="story-card__play-overlay" onclick="activateVideo(this)">
+              <div class="story-card__play-btn">
+                <span class="material-icons-outlined">play_arrow</span>
+              </div>
+            </div>
+          </div>
 
-               <div class="story-card__body">
-                 <a href="https://youtu.be/xr2LD3K-qWY?si=ovLvB7JolFajDgqu"
-                   target="_blank"
-                   rel="noopener"
-                   class="story-card__cta">
-                   Watch Full Video
-                   <span class="material-icons-outlined">open_in_new</span>
-                 </a>
-               </div>
-              </article>
+          <div class="story-card__body">
+            <a href="https://youtu.be/xr2LD3K-qWY?si=ovLvB7JolFajDgqu" target="_blank" rel="noopener"
+              class="story-card__cta">
+              Watch Full Video
+              <span class="material-icons-outlined">open_in_new</span>
+            </a>
+          </div>
+        </article> -->
 
-              <!-- Slide 7 -->
-              <article class="story-card reveal stories-slide">
-               <div class="story-card__thumb">
-                 <iframe class="story-card__iframe"
-                   src="https://www.youtube.com/embed/GF4PAADgHEo"
-                   title="MIAM Story of Change 7"
-                   loading="lazy"
-                   sandbox="allow-same-origin allow-scripts allow-popups allow-presentation"
-                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                   allowfullscreen>
-                 </iframe>
+        <!-- Slide 7 -->
+        <!-- <article class="story-card reveal stories-slide">
+          <div class="story-card__thumb">
+            <iframe class="story-card__iframe" src="https://www.youtube.com/embed/GF4PAADgHEo"
+              title="MIAM Story of Change 7" loading="lazy"
+              sandbox="allow-same-origin allow-scripts allow-popups allow-presentation"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
 
-                 <div class="story-card__play-overlay" onclick="activateVideo(this)">
-                   <div class="story-card__play-btn">
-                     <span class="material-icons-outlined">play_arrow</span>
-                   </div>
-                 </div>
-               </div>
+            <div class="story-card__play-overlay" onclick="activateVideo(this)">
+              <div class="story-card__play-btn">
+                <span class="material-icons-outlined">play_arrow</span>
+              </div>
+            </div>
+          </div>
 
-               <div class="story-card__body">
-                 <a href="https://youtube.com/shorts/GF4PAADgHEo?si=XSSs_SCFHM6haf9v"
-                   target="_blank"
-                   rel="noopener"
-                   class="story-card__cta">
-                   Watch Full Video
-                   <span class="material-icons-outlined">open_in_new</span>
-                 </a>
-               </div>
-              </article>
+          <div class="story-card__body">
+            <a href="https://youtube.com/shorts/GF4PAADgHEo?si=XSSs_SCFHM6haf9v" target="_blank" rel="noopener"
+              class="story-card__cta">
+              Watch Full Video
+              <span class="material-icons-outlined">open_in_new</span>
+            </a>
+          </div>
+        </article> -->
+       
 
-            </div><!-- /stories-swiper-track -->
-          </div><!-- /stories-swiper -->
-        </div><!-- /stories-track-wrap -->
-
-        <!-- Controls -->
-        <div class="stories-controls" aria-label="Stories navigation">
-          <button class="stories-arrow" id="stories-prev" aria-label="Previous story">
-            <span class="material-icons-outlined">chevron_left</span>
-          </button>
-          <div class="stories-dots" id="stories-dots" aria-label="Carousel position" role="group"></div>
-          <button class="stories-arrow" id="stories-next" aria-label="Next story">
-            <span class="material-icons-outlined">chevron_right</span>
-          </button>
-        </div>
-      </div><!-- /stories-carousel -->
+      </div><!-- /stories-grid -->
+    </div><!-- /stories-carousel -->
 
 
-      <div class="stories-cta reveal">
-        <a href="https://www.youtube.com/@miamcharitabletrust" target="_blank" rel="noopener"
-           class="btn btn--outline">
-          <span class="material-icons-outlined">smart_display</span>
-          View All Stories on YouTube
-        </a>
-      </div>
+    <div class="stories-cta reveal">
+      <a href="https://www.youtube.com/@miamcharitabletrust" target="_blank" rel="noopener" class="btn btn--outline">
+        <span class="material-icons-outlined">smart_display</span>
+        View All Stories on YouTube
+      </a>
     </div>
-  </section>
+  </div>
+</section>

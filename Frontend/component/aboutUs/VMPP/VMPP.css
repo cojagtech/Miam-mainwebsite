@@ -1,0 +1,116 @@
+:root{
+  --red: #cf2b23;
+  --red-10: rgba(207,43,35,0.10);
+  --blue: #004e8f;
+  --blue-15: rgba(0,78,143,0.15);
+  --grey: #727271;
+  --bg: #ffffff;
+  --bg-deep: #f4f4f4;
+
+  --font-head: "Helvetica Now Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-sub: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
+}
+
+*{ box-sizing: border-box; }
+
+html,body{
+  margin:0;
+  padding:0;
+  background: var(--bg);
+  font-family: var(--font-body);
+}
+
+.fade-in{
+  animation: rise 0.7s cubic-bezier(0.2,0.7,0.2,1) forwards;
+}
+@keyframes rise{
+  to{ opacity:1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce){
+  .fade-in{ animation: none !important; opacity:1 !important; transform:none !important; }
+}
+
+/* ===== Vision / Mission / Purpose / Philosophy ===== */
+.vmp-section{
+  background: var(--bg);
+  padding: 7vh 6vw;
+}
+
+.vmp-container{
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.vmp-eyebrow{
+  font-family: var(--font-sub);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--blue);
+  text-align: center;
+  margin: 0 0 44px 0;
+}
+
+.vmp-grid{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px 3.5vw;
+  align-items: stretch; /* saare cards same height ke honge */
+}
+
+.vmp-card{
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translateY(14px);
+  height: 100%;
+}
+
+/* ===== Image box (ab text hamesha visible rahega, hover ki zarurat nahi) ===== */
+.vmp-card-image{
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: 4px;
+  overflow: hidden;
+  background: rgba(0, 78, 143, 0.94); /* seedha blue background, overlay wala look */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 22px 0;
+  padding: 24px;
+}
+
+/* Text ka box — ab ye hamesha visible hai, koi position/opacity transition nahi */
+.vmp-card-overlay{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto; /* agar text lamba ho to scroll ho jaayega, cut nahi hoga */
+}
+
+.vmp-card-overlay .vmp-card-text{
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+  text-align: center;
+}
+
+/* ===== Title (heading) ===== */
+.vmp-card-title{
+  font-family: var(--font-head);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--blue);
+  margin: 0;
+  text-align: center;
+}
+
+@media (max-width: 760px){
+  .vmp-grid{ grid-template-columns: 1fr; gap: 36px; }
+  .vmp-section{ padding: 50px 6vw; }
+  .vmp-eyebrow{ margin-bottom: 28px; font-size: 12px; }
+  .vmp-card-title{ font-size: 22px; }
+}

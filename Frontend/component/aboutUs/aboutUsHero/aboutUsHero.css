@@ -1,6 +1,7 @@
 /* ════════════════════════════════════════════════════
    ABOUT US HERO — Component Styles
    Depends on: assets/css/styles.css (tokens)
+   Fonts: Playfair Display (headline serif) + Inter (body)
 ════════════════════════════════════════════════════ */
 
 /* ── HERO ── */
@@ -24,22 +25,57 @@
 }
 
 .au-hero__content-inner {
-  max-width: 520px;
+  max-width: 560px;
 }
 
+.au-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #6fa8dc;
+  margin-bottom: 1.4rem;
+}
+.au-hero__eyebrow::before {
+  content: "";
+  width: 30px;
+  height: 2px;
+  background: #d94a47;
+}
+
+/* Title — serif, matching reference: bold line + italic accent lines */
 .au-hero__title {
-  font-family: "DM Sans", system-ui, sans-serif;
-  font-size: clamp(1.6rem, 3vw, 2.6rem);
-  font-weight: 800;
-  line-height: 1.2;
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  line-height: 1.16;
   color: #fff;
   letter-spacing: -0.01em;
-  text-transform: uppercase;
-  margin-bottom: 1.25rem;
+  text-transform: none;
+  margin-bottom: 1.5rem;
+}
+
+.au-hero__title .line-solid {
+  display: block;
+  color: #ffffff;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.au-hero__title .line-accent {
+  display: block;
+  color: #7ec0f0;
+  font-weight: 600;
+  font-style: italic;
 }
 
 .au-hero__desc {
-  font-size: clamp(0.95rem, 1.4vw, 1.05rem);
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: clamp(0.95rem, 1.4vw, 1.08rem);
   color: rgba(255, 255, 255, 0.78);
   line-height: 1.75;
   max-width: 480px;
@@ -59,15 +95,17 @@
   border: 2px solid #d94a47;
   padding: 0.7rem 1.6rem;
   border-radius: 22px;
+  font-family: "Inter", system-ui, sans-serif;
   font-weight: 700;
   font-size: 0.9rem;
   text-decoration: none;
   letter-spacing: 0.03em;
-  transition: background 0.2s, border-color 0.2s;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
 }
 .au-hero__actions .btn-primary:hover {
-  background: #d94a47;
+  background: #c33e3b;
   border-color: #fff;
+  transform: translateY(-1px);
 }
 
 .au-hero__actions .btn-outline {
@@ -76,15 +114,17 @@
   border: 2px solid rgba(255, 255, 255, 0.55);
   padding: 0.7rem 1.6rem;
   border-radius: 22px;
+  font-family: "Inter", system-ui, sans-serif;
   font-weight: 700;
   font-size: 0.9rem;
   text-decoration: none;
   letter-spacing: 0.03em;
-  transition: border-color 0.2s, background 0.2s;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
 }
 .au-hero__actions .btn-outline:hover {
   border-color: #fff;
   background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-1px);
 }
 
 .au-hero__media {
@@ -114,21 +154,21 @@
 }
 
 /* ── WAVE ── */
-.wave-au{
-    width:100%;
-    line-height:0;
-    overflow:hidden;
-    background:#0b1f4d;
+.wave-au {
+  width: 100%;
+  line-height: 0;
+  overflow: hidden;
+  background: #0b1f4d;
 }
 
-.wave-au svg{
-    display:block;
-    width:100%;
-    height:80px;
+.wave-au svg {
+  display: block;
+  width: 100%;
+  height: 80px;
 }
 
-.wave-au path{
-    fill:currentColor;
+.wave-au path {
+  fill: currentColor;
 }
 
 /* ── RESPONSIVE ── */
@@ -158,7 +198,7 @@
     background: linear-gradient(to top, #0b1f4d, rgba(11, 31, 77, 0));
   }
   .au-hero__title {
-    font-size: clamp(1.4rem, 5vw, 2rem);
+    font-size: clamp(1.7rem, 5vw, 2.2rem);
   }
 }
 

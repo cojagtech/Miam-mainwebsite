@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The MIAM DNA — MIAM Charitable Trust</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red: #cf2b23;
+    --blue: #004e8f;
+    --blue-bright: #5b8def;
+    --gold: #f0bf4c;
+    --grey: #727271;
+
+    --font-head: "Playfair Display", Georgia, "Times New Roman", serif;
+    --font-sub: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
+  }
+
+  *{ box-sizing: border-box; }
+
+  html,body{
+    margin:0;
+    padding:0;
+    font-family: var(--font-body);
+  }
+
+  .fade-in{
+    animation: rise 0.7s cubic-bezier(0.2,0.7,0.2,1) forwards;
+  }
+  @keyframes rise{
+    to{ opacity:1; transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .fade-in{ animation: none !important; opacity:1 !important; transform:none !important; }
+  }
+
+  /* ===== Section 4: The MIAM DNA ===== */
+  .dna-section{
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(120% 90% at 15% 0%, #23408c 0%, transparent 55%),
+      linear-gradient(155deg, #16255c 0%, #0c1740 55%, #070c28 100%);
+    padding: 100px 7vw 80px;
+  }
+
+  .dna-container{
+    position: relative;
+    z-index: 2;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  .dna-header{
+    max-width: 680px;
+    margin: 0 auto 60px;
+    text-align: center;
+  }
+
+  .dna-eyebrow{
+    font-family: var(--font-sub);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 0 0 18px 0;
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  .dna-title{
+    font-family: var(--font-head);
+    font-size: 46px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #ffffff;
+    margin: 0 0 20px 0;
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  .dna-title em{
+    font-style: italic;
+    font-weight: 600;
+    color: var(--blue-bright);
+  }
+
+  .dna-supporting{
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.65);
+    margin: 0;
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  .dna-grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  .dna-card{
+    position: relative;
+    padding: 34px 26px 30px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.10);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    text-align: center;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+  }
+  .dna-card:hover{
+    transform: translateY(-3px);
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(255,255,255,0.18);
+  }
+
+  .dna-icon{
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 22px;
+  }
+  .dna-icon svg{
+    width: 26px;
+    height: 26px;
+    stroke: var(--gold);
+    fill: none;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .dna-card-title{
+    font-family: var(--font-sub);
+    font-size: 19px;
+    font-weight: 600;
+    color: #ffffff;
+    margin: 0 0 10px 0;
+  }
+
+  .dna-card-text{
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.6);
+    margin: 0;
+  }
+
+  @media (max-width: 980px){
+    .dna-grid{ grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 640px){
+    .dna-grid{ grid-template-columns: 1fr; gap: 20px; }
+    .dna-section{ padding: 64px 6vw; }
+    .dna-title{ font-size: 32px; }
+    .dna-supporting{ font-size: 16px; }
+    .dna-header{ margin-bottom: 44px; }
+  }
+
+</style>
+</head>
+<body>
+
+<section class="dna-section">
+  <div class="dna-container">
+
+    <div class="dna-header">
+      <p class="dna-eyebrow fade-in" style="animation-delay:0.05s">The MIAM DNA</p>
+      <h2 class="dna-title fade-in" style="animation-delay:0.15s">Six Principles, <em>One Purpose</em></h2>
+      <p class="dna-supporting fade-in" style="animation-delay:0.25s">The six principles that define who we are, how we think, and how we create lasting impact.</p>
+    </div>
+
+    <div class="dna-grid">
+
+      <div class="dna-card fade-in" style="animation-delay:0.05s">
+        <div class="dna-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.35-9.5-8.5C.5 8.5 3 5 6.5 5c2 0 3.5 1.5 5.5 4 2-2.5 3.5-4 5.5-4C21 5 23.5 8.5 21.5 12.5 19 16.65 12 21 12 21z"/></svg>
+        </div>
+        <h3 class="dna-card-title">Humanity First</h3>
+        <p class="dna-card-text">We place human dignity, compassion, and opportunity at the heart of every decision.</p>
+      </div>
+
+      <div class="dna-card fade-in" style="animation-delay:0.12s">
+        <div class="dna-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.6 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.6-3.8-9S9.5 5.5 12 3z"/></svg>
+        </div>
+        <h3 class="dna-card-title">Culture Matters</h3>
+        <p class="dna-card-text">We respect local knowledge, traditions, and identity, recognising culture as a foundation for sustainable development.</p>
+      </div>
+
+      <div class="dna-card fade-in" style="animation-delay:0.19s">
+        <div class="dna-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V6l7-3z"/><path d="M9.5 12l1.8 1.8L14.7 10"/></svg>
+        </div>
+        <h3 class="dna-card-title">Values Guide Every Decision</h3>
+        <p class="dna-card-text">Integrity, responsibility, transparency, accountability, and ethical leadership shape everything we do.</p>
+      </div>
+
+      <div class="dna-card fade-in" style="animation-delay:0.26s">
+        <div class="dna-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="0.6" fill="var(--gold)" stroke="none"/></svg>
+        </div>
+        <h3 class="dna-card-title">Solve Root Causes</h3>
+        <p class="dna-card-text">We address the underlying causes of challenges rather than their symptoms to create sustainable solutions.</p>
+      </div>
+
+      <div class="dna-card fade-in" style="animation-delay:0.33s">
+        <div class="dna-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 4v16M6 8l-3.5 6a3.5 3.5 0 0 0 7 0L6 8zM18 8l-3.5 6a3.5 3.5 0 0 0 7 0L18 8zM4.5 8h3M14.5 8h3"/></svg>
+        </div>
+        <h3 class="dna-card-title">Create Balanced Solutions</h3>
+        <p class="dna-card-text">We believe lasting development is achieved when people, nature, livelihoods, and local institutions grow together.</p>
+      </div>
+
+      <div class="dna-card fade-in" style="animation-delay:0.40s">
+        <div class="dna-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 11L12 4l8 7"/><path d="M6 10v9h5v-5h2v5h5v-9"/></svg>
+        </div>
+        <h3 class="dna-card-title">Build Self-Reliant Communities</h3>
+        <p class="dna-card-text">Our ultimate goal is to enable communities to become resilient, independent, and capable of shaping their own future.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+</body>
+</html>
