@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Har Angan, Ek Fal Ka Ped</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+
+    <link rel="stylesheet" href="harAnganFalKaPed.css">
+</head>
+
+<body>
+
+    <!-- ═══════════════ HEADER ═══════════════ -->
+    <div id="header-placeholder"></div>
+
+    <!-- ═══════════════ MAIN CONTENT ═══════════════ -->
+    <main>
+        <div id="hero-placeholder"></div>
+        <div id="problem-placeholder"></div>
+        <div id="approach-placeholder"></div>
+        <div id="initiative-placeholder"></div>
+        <div id="impact-placeholder"></div>
+        <div id="cta-placeholder"></div>
+    </main>
+
+    <!-- ═══════════════ FOOTER ═══════════════ -->
+    <div id="footer-placeholder"></div>
+
+    <script src="/Frontend/js/componentLoader.js"></script>
+    <script>
+        // Layout
+        loadComponent('/Frontend/layout/header/header.html', 'header-placeholder');
+        loadComponent('/Frontend/layout/footer/footer.html', 'footer-placeholder');
+
+        // Page Components
+        loadComponent('/Frontend/component/program/harAnganFalKaPed/harAnganFalKaPedHero/harAnganFalKaPedHero.html', 'hero-placeholder')
+        loadComponent('/Frontend/component/program/harAnganFalKaPed/harAnganFalKaPedProblem/harAnganFalKaPedProblem.html', 'problem-placeholder');
+        loadComponent('/Frontend/component/program/harAnganFalKaPed/harAnganFalKaPedApproach/harAnganFalKaPedApproach.html', 'approach-placeholder');
+        loadComponent('/Frontend/component/program/harAnganFalKaPed/harAnganFalKaPedInitiative/harAnganFalKaPedInitiative.html', 'initiative-placeholder');
+        loadComponent('/Frontend/component/program/harAnganFalKaPed/harAnganFalKaPedImpact/harAnganFalKaPedImpact.html', 'impact-placeholder');
+        loadComponent('/Frontend/component/program/harAnganFalKaPed/harAnganFalKaPedCTA/harAnganFalKaPedCTA.html', 'cta-placeholder');
+    </script>
+
+</body>
+
+</html>

@@ -1,12 +1,11 @@
 /* ═══════════════════════════════════════════════════════
    COMPONENT: Environment / Challenges
    environmentChallenges.css
-   (Self-contained — no external CSS variables required)
    ═══════════════════════════════════════════════════════ */
 
 .env-challenges {
   padding: 5rem 1.5rem;
-  background: #FBF3E8;             /* warm cream surface */
+  background: var(--bg-surface, #f8f6ef);   /* theme warm surface */
   box-sizing: border-box;
 }
 
@@ -30,35 +29,35 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body, "DM Sans", sans-serif);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #B91C1C;
+  color: var(--env-green, #04831b);
   margin-bottom: 1rem;
 }
 .env-eyebrow--red .material-icons-outlined {
   font-size: 18px;
-  color: #B91C1C;
+  color: var(--env-green, #04831b);
 }
 
 .env-section-heading {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-display, "Lora", Georgia, serif);
   font-size: 2.4rem;
   font-weight: 700;
-  color: #1F2937;
+  color: var(--ink-primary, #0b1f4d);
   margin: 0 0 1.25rem;
   line-height: 1.2;
 }
 .env-section-heading em {
   font-style: italic;
-  color: #15803D;                  /* green emphasis word */
+  color: var(--env-green, #04831b);
   font-weight: 700;
 }
 
 .env-section-sub {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body, "DM Sans", sans-serif);
   font-size: 1rem;
   color: #6B7280;
   max-width: 720px;
@@ -68,7 +67,7 @@
 
 .env-challenges__grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   grid-auto-rows: 1fr;
   gap: 1.5rem;
   align-items: stretch;
@@ -79,10 +78,10 @@
   position: relative;
   background: #FFFFFF;
   border-radius: 20px;
-  border: 1.5px solid rgba(185, 28, 28, 0.12);
+  border: 1.5px solid rgba(4, 131, 27, 0.12);
   padding: 0;
   overflow: hidden;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 6px 20px rgba(11, 31, 77, 0.08);
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -90,13 +89,13 @@
 }
 .challenge-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 16px 36px rgba(185, 28, 28, 0.12);
-  border-color: rgba(185, 28, 28, 0.25);
+  box-shadow: 0 16px 36px rgba(4, 131, 27, 0.14);
+  border-color: rgba(4, 131, 27, 0.3);
 }
 
 .challenge-card__accent {
   height: 5px;
-  background: linear-gradient(90deg, #B91C1C 0%, #EF4444 100%);
+  background: linear-gradient(90deg, #04831b 0%, #6ee7a8 100%);
   width: 100%;
   flex-shrink: 0;
 }
@@ -104,7 +103,7 @@
 .challenge-card__icon-wrap {
   width: 56px;
   height: 56px;
-  background: #FEE2E2;             /* light red bg */
+  background: rgba(4, 131, 27, 0.1);       /* light green bg */
   border-radius: 16px;
   display: flex;
   align-items: center;
@@ -114,7 +113,7 @@
 }
 .challenge-card__icon-wrap .material-icons-outlined {
   font-size: 28px;
-  color: #B91C1C;
+  color: var(--env-green, #04831b);
   line-height: 1;
 }
 
@@ -122,9 +121,10 @@
   padding: 1.25rem 1.75rem 1.75rem;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 0.65rem;
   flex: 1;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body, "DM Sans", sans-serif);
 }
 
 .challenge-card__tag {
@@ -132,15 +132,15 @@
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #B91C1C;
-  opacity: 0.7;
+  color: var(--env-green, #04831b);
+  opacity: 0.75;
 }
 
 .challenge-card__title {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-display, "Lora", Georgia, serif);
   font-size: 1.3rem;
   font-weight: 700;
-  color: #1F2937;
+  color: var(--ink-primary, #0b1f4d);
   line-height: 1.25;
   margin: 0;
 }
@@ -152,10 +152,10 @@
   font-weight: 500;
 }
 .stat-num {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-display, "Lora", Georgia, serif);
   font-size: 1.35rem;
   font-weight: 700;
-  color: #B91C1C;
+  color: var(--env-green, #04831b);
 }
 
 .challenge-card__desc {
@@ -171,8 +171,8 @@
   position: relative;
   width: 100%;
   height: 80px;
-  color: #FFFFFF;                  /* the surface it transitions INTO */
-  background: #FBF3E8;             /* the surface it transitions FROM */
+  color: #FFFFFF;                          /* the surface it transitions INTO */
+  background: var(--bg-surface, #f8f6ef);  /* the surface it transitions FROM */
   line-height: 0;
 }
 .env-wave svg {
@@ -184,7 +184,7 @@
 /* ── Responsive ── */
 @media (max-width: 900px) {
   .env-challenges__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
     grid-auto-rows: auto;
   }
   .env-section-heading { font-size: 1.9rem; }
