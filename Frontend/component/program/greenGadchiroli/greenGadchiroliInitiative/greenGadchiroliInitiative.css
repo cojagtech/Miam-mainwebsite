@@ -39,6 +39,7 @@ html,body{ margin:0; padding:0; background:var(--env-hero-bg); font-family:var(-
 .initiatives-head{
   text-align:center;
   padding: 4.5rem 0 3rem 0;
+  background: linear-gradient(180deg, var(--env-hero-bg) 0%, var(--env-blue-mid) 100%);
 }
 
 .initiatives-eyebrow{

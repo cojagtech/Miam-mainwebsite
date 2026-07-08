@@ -14,6 +14,7 @@
   display: flex;
   align-items: center;
   background: var(--env-hero-bg);
+  order: 1; /* desktop: content first */
 }
 
 .hks-hero__content {
@@ -81,6 +82,7 @@
   width: 42%;
   min-height: 88vh;
   overflow: hidden;
+  order: 2; /* desktop: image second */
 }
 
 .hks-hero__right img {
@@ -90,6 +92,7 @@
   object-position: center;
   border: none;
   border-radius: 0;
+  display: block;
 }
 
 .hks-hero__right::before {
@@ -142,4 +145,163 @@
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: rgba(255, 255, 255, 0.55);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   RESPONSIVE BREAKPOINTS
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* Large tablets / small laptops */
+@media (max-width: 1200px) {
+  .hks-hero__content {
+    padding: 7rem 3rem 5rem 6%;
+    max-width: 640px;
+  }
+}
+
+/* Tablets — narrow the split, tighten padding */
+@media (max-width: 1024px) {
+  .hks-hero {
+    min-height: auto;
+  }
+
+  .hks-hero__left,
+  .hks-hero__right {
+    min-height: 60vh;
+  }
+
+  .hks-hero__left {
+    width: 55%;
+  }
+
+  .hks-hero__right {
+    width: 45%;
+  }
+
+  .hks-hero__content {
+    padding: 6rem 2.5rem 4rem 6%;
+    max-width: 100%;
+  }
+
+  .hks-hero__right::before {
+    width: 44%;
+  }
+}
+
+/* Small tablets / large phones — stack layout, image on top */
+@media (max-width: 860px) {
+  .hks-hero {
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  .hks-hero__left {
+    width: 100%;
+    order: 2; /* content below image */
+    min-height: auto;
+  }
+
+  .hks-hero__right {
+    width: 100%;
+    order: 1; /* image on top */
+    min-height: 46vh;
+    height: 46vh;
+  }
+
+  .hks-hero__right::before {
+    display: none; /* decorative blob only makes sense in the side-by-side layout */
+  }
+
+  .hks-hero__content {
+    padding: 3.5rem 6% 4rem;
+    max-width: 100%;
+    text-align: left;
+  }
+
+  .hks-hero__headline {
+    font-size: clamp(2.4rem, 8vw, 3.5rem);
+  }
+
+  .hks-hero__support {
+    max-width: 100%;
+  }
+
+  .hks-hero__scroll-cue {
+    display: none; /* not needed once content is short-form and stacked */
+  }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+  .hks-hero__right {
+    min-height: 38vh;
+    height: 38vh;
+  }
+
+  .hks-hero__content {
+    padding: 2.75rem 6% 3rem;
+  }
+
+  .hks-hero__launch-tag {
+    font-size: 0.65rem;
+    padding: 0.45rem 0.9rem;
+  }
+
+  .hks-hero__headline {
+    font-size: clamp(2rem, 9vw, 2.75rem);
+    line-height: 1.1;
+  }
+
+  .hks-hero__support {
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+}
+
+/* Small phones */
+@media (max-width: 380px) {
+  .hks-hero__right {
+    min-height: 32vh;
+    height: 32vh;
+  }
+
+  .hks-hero__content {
+    padding: 2.25rem 5.5% 2.5rem;
+  }
+
+  .hks-hero__headline {
+    font-size: clamp(1.75rem, 10vw, 2.25rem);
+  }
+}
+
+/* Landscape phones (short viewport height) */
+@media (max-width: 860px) and (max-height: 500px) and (orientation: landscape) {
+  .hks-hero {
+    flex-direction: row;
+  }
+
+  .hks-hero__left {
+    width: 55%;
+    order: 1;
+    min-height: 100vh;
+  }
+
+  .hks-hero__right {
+    width: 45%;
+    order: 2;
+    min-height: 100vh;
+    height: auto;
+  }
+
+  .hks-hero__right::before {
+    display: block;
+  }
+
+  .hks-hero__content {
+    padding: 2rem 4% 2rem 6%;
+  }
+
+  .hks-hero__headline {
+    font-size: clamp(1.75rem, 5vw, 2.5rem);
+  }
 }

@@ -3,28 +3,37 @@
   background: var(--bg-white);
 }
 
-.hks-initiative-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.75rem;
-}
 
+
+/* Main horizontal card layout */
 .hks-initiative-card {
+  max-width: 1050px;
+  margin: 0 auto;
   background: #ffffff;
   border: 1px solid var(--border-soft);
   border-radius: var(--r-xl);
   overflow: hidden;
   box-shadow: var(--shadow-card);
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  align-items: stretch;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .hks-initiative-card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-5px);
   box-shadow: var(--shadow-hover);
 }
 
+/* Snake section reverse layout: content left, image right */
+.hks-initiative-card--snake {
+  grid-template-columns: 1.05fr 0.95fr;
+}
+
+/* Image */
 .hks-initiative-card__image {
-  aspect-ratio: 16 / 10;
+  width: 100%;
+  min-height: 360px;
   overflow: hidden;
   background: linear-gradient(135deg, var(--env-blue), var(--env-green));
 }
@@ -33,67 +42,82 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
+  display: block;
 }
 
+.hks-initiative-card--snake .hks-initiative-card__image img {
+  object-position: center top;
+}
+
+/* Content */
 .hks-initiative-card__body {
-  padding: 1.8rem;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .hks-card-kicker {
   display: inline-flex;
   color: var(--env-green);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 800;
   letter-spacing: 0.13em;
   text-transform: uppercase;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.7rem;
 }
 
 .hks-initiative-card h3 {
   font-family: var(--font-display);
-  font-size: 1.55rem;
+  font-size: 1.45rem;
   color: var(--ink-primary);
-  margin-bottom: 1rem;
+  margin-bottom: 0.9rem;
   line-height: 1.2;
 }
 
 .hks-initiative-card h4 {
   font-family: var(--font-display);
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   color: var(--ink-primary);
-  margin: 1.25rem 0 0.8rem;
+  margin: 1.15rem 0 0.75rem;
 }
 
 .hks-initiative-card p {
   color: var(--ink-secondary);
-  font-size: 0.98rem;
-  line-height: 1.75;
-  margin-bottom: 1rem;
+  font-size: 0.94rem;
+  line-height: 1.7;
+  margin-bottom: 0.9rem;
 }
 
+/* List Cards */
 .hks-list-cards {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0.75rem;
+  gap: 0.65rem;
 }
 
 .hks-list-card {
   display: flex;
   align-items: center;
-  gap: 0.7rem;
+  gap: 0.65rem;
   background: var(--bg-surface);
   border: 1px solid rgba(4, 131, 27, 0.12);
-  border-radius: 14px;
-  padding: 0.85rem 1rem;
+  border-radius: 13px;
+  padding: 0.75rem 0.9rem;
   color: var(--ink-primary);
-  font-size: 0.92rem;
+  font-size: 0.86rem;
   font-weight: 700;
   line-height: 1.4;
 }
 
+.hks-awareness .hks-list-card {
+  background: #ffffff;
+}
+
 .hks-list-card .material-icons-outlined {
   color: var(--env-green);
-  font-size: 20px;
+  font-size: 19px;
   flex-shrink: 0;
 }
 
@@ -104,77 +128,81 @@
 .hks-list-card--stat strong {
   font-family: var(--font-display);
   color: var(--env-green);
-  font-size: 1.35rem;
+  font-size: 1.22rem;
   line-height: 1;
   flex-shrink: 0;
 }
 
-/* ===========================
-   Responsive Card Size Reduce
-=========================== */
-
-@media (max-width: 900px) {
-  .hks-initiative-grid {
-    grid-template-columns: 1fr;
-    max-width: 620px;
-    margin: 0 auto;
-    gap: 1.2rem;
+/* Tablet */
+@media (max-width: 1024px) {
+  .hks-initiative-card {
+    max-width: 900px;
+    grid-template-columns: 0.9fr 1.1fr;
   }
 
-  .hks-initiative-card {
-    border-radius: 18px;
+  .hks-initiative-card--snake {
+    grid-template-columns: 1.1fr 0.9fr;
   }
 
   .hks-initiative-card__image {
-    height: 220px;
-    aspect-ratio: auto;
-  }
-
-  .hks-initiative-card__image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
+    min-height: 330px;
   }
 
   .hks-initiative-card__body {
-    padding: 1.2rem;
+    padding: 1.5rem;
+  }
+}
+
+/* Small Tablet */
+@media (max-width: 850px) {
+  .hks-initiative-card,
+  .hks-initiative-card--snake {
+    max-width: 620px;
+    grid-template-columns: 1fr;
+  }
+
+  .hks-initiative-card--snake .hks-initiative-card__body {
+    order: 2;
+  }
+
+  .hks-initiative-card--snake .hks-initiative-card__image {
+    order: 1;
+  }
+
+  .hks-initiative-card__image {
+    min-height: 240px;
+    height: 240px;
+  }
+
+  .hks-initiative-card__body {
+    padding: 1.25rem;
   }
 
   .hks-initiative-card h3 {
-    font-size: 1.22rem;
-    margin-bottom: 0.75rem;
-  }
-
-  .hks-initiative-card h4 {
-    font-size: 1rem;
-    margin: 1rem 0 0.6rem;
+    font-size: 1.25rem;
   }
 
   .hks-initiative-card p {
     font-size: 0.88rem;
     line-height: 1.6;
-    margin-bottom: 0.75rem;
-  }
-
-  .hks-list-cards {
-    gap: 0.55rem;
   }
 
   .hks-list-card {
-    padding: 0.65rem 0.8rem;
+    padding: 0.68rem 0.8rem;
     font-size: 0.8rem;
-    border-radius: 12px;
   }
 }
 
+/* Mobile */
 @media (max-width: 768px) {
-  .hks-initiative-grid {
+  .hks-initiative-card {
     max-width: 520px;
+    border-radius: 18px;
   }
 
   .hks-initiative-card__image {
-    height: 200px;
+    height: 210px;
+    min-height: 210px;
   }
 
   .hks-initiative-card__body {
@@ -183,26 +211,40 @@
 
   .hks-card-kicker {
     font-size: 0.62rem;
-    margin-bottom: 0.55rem;
   }
 
   .hks-initiative-card h3 {
     font-size: 1.12rem;
   }
 
+  .hks-initiative-card h4 {
+    font-size: 0.95rem;
+  }
+
   .hks-initiative-card p {
     font-size: 0.84rem;
   }
+
+  .hks-list-cards {
+    gap: 0.55rem;
+  }
+
+  .hks-list-card {
+    font-size: 0.78rem;
+    padding: 0.62rem 0.72rem;
+  }
 }
 
+/* Small Mobile */
 @media (max-width: 480px) {
-  .hks-initiative-grid {
+  .hks-initiative-card {
     max-width: 100%;
-    gap: 1rem;
+    border-radius: 17px;
   }
 
   .hks-initiative-card__image {
-    height: 175px;
+    height: 180px;
+    min-height: 180px;
   }
 
   .hks-initiative-card__body {
@@ -210,9 +252,9 @@
   }
 
   .hks-list-card {
-    padding: 0.6rem 0.7rem;
-    font-size: 0.76rem;
+    align-items: flex-start;
     gap: 0.5rem;
+    font-size: 0.75rem;
   }
 
   .hks-list-card .material-icons-outlined {

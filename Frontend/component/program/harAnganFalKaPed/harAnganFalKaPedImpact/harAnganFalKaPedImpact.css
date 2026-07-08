@@ -72,3 +72,72 @@
     letter-spacing: 0.08em;
     line-height: 1.5;
 }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   RESPONSIVE BREAKPOINTS
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* Large tablets / small laptops — 3 per row */
+@media (max-width: 1024px) {
+    .hks-outcomes {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.1rem;
+    }
+}
+
+/* Tablets — keep 3 per row, tighten padding a touch */
+@media (max-width: 860px) {
+    .hks-outcome {
+        padding: 1.4rem 1rem;
+    }
+
+    .hks-outcome .material-icons-outlined {
+        font-size: 28px;
+        margin-bottom: 0.7rem;
+    }
+
+    .hks-outcome strong {
+        font-size: 1.75rem;
+    }
+
+    .hks-outcome p {
+        font-size: 0.8rem;
+    }
+}
+
+/* Large phones — 2 per row */
+@media (max-width: 640px) {
+    .hks-outcomes {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+
+    /* 5 cards in a 2-col grid leaves the last one alone in the final row,
+       pinned to the left column — center it instead without spanning both columns */
+    .hks-outcome:last-child {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: calc(50% - 0.5rem);
+    }
+}
+
+/* Small phones — 1 per row */
+@media (max-width: 420px) {
+    .hks-outcomes {
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+    }
+
+    .hks-outcome {
+        padding: 1.35rem 1.25rem;
+    }
+
+    .hks-outcome strong {
+        font-size: 1.5rem;
+        margin-bottom: 0.35rem;
+    }
+
+    .hks-outcome p {
+        line-height: 1.4;
+    }
+}
