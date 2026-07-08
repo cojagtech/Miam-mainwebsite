@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MIAM Libraries — Mïam Charitable Trust</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Material Icons -->
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined"
+      rel="stylesheet"
+    />
+
+    <!-- Global CSS -->
+    <link
+      rel="stylesheet"
+      href="/Frontend\pages\program\educationYouthDevelopment\careerAcademy\library\library.css"
+    />
+
+    <!-- Component CSS -->
+    <link
+      rel="stylesheet"
+      href="/Frontend/component/program/Library/libraryhero/libraryhero.css"
+    />
+    <link
+      rel="stylesheet"
+      href="/Frontend/component/program/Library/librarywhywestarted/librarywhywestarted.css"
+    />
+    <link
+      rel="stylesheet"
+      href="/Frontend/component/program/Library/librarythechallenge/librarythechallenge.css"
+    />
+    <link
+      rel="stylesheet"
+      href="/Frontend/component/program/Library/libraryoursolution/libraryoursolution.css"
+    />
+    <link
+      rel="stylesheet"
+      href="/Frontend/component/program/Library/libraryempowering/libraryempowering.css"
+    />
+    <link
+      rel="stylesheet"
+      href="/Frontend/component/program/Library/libraryourimpact/libraryourimpact.css"
+    />
+    <link
+      rel="stylesheet"
+      href="/Frontend/component/program/Library/libraryourlocation/libraryourlocation.css"
+    />
+    <link
+      rel="stylesheet"
+      href="/Frontend/component/program/Library/libraryourbelief/libraryourbelief.css"
+    />
+
+    <link
+      rel="stylesheet"
+      href="/Frontend/component/program/Library/librarycta/librarycta.css"
+    />
+  </head>
+
+  <body class="page-library">
+    <div id="header-placeholder"></div>
+
+    <main>
+      <div id="libraryhero-placeholder"></div>
+      <div id="librarywhy-placeholder"></div>
+      <div id="librarychallenge-placeholder"></div>
+      <div id="librarysolution-placeholder"></div>
+      <div id="librarywomen-placeholder"></div>
+      <div id="libraryimpact-placeholder"></div>
+      <div id="librarylocations-placeholder"></div>
+      <div id="librarybelief-placeholder"></div>
+      <div id="librarycta-placeholder"></div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="/Frontend/js/componentLoader.js"></script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        loadComponent(
+          "/Frontend/layout/header/header.html",
+          "header-placeholder",
+        );
+
+        loadComponent(
+          "/Frontend/layout/footer/footer.html",
+          "footer-placeholder",
+        );
+
+        loadComponent(
+          "/Frontend/component/program/library/libraryhero/libraryhero.html",
+          "libraryhero-placeholder",
+        );
+
+        loadComponent(
+          "/Frontend/component/program/library/librarywhywestarted/librarywhywestarted.html",
+          "librarywhy-placeholder",
+        );
+
+        loadComponent(
+          "/Frontend/component/program/library/librarythechallenge/librarythechallenge.html",
+          "librarychallenge-placeholder",
+        );
+
+        loadComponent(
+          "/Frontend/component/program/library/libraryoursolution/libraryoursolution.html",
+          "librarysolution-placeholder",
+        );
+
+        loadComponent(
+          "/Frontend/component/program/library/libraryempowering/libraryempowering.html",
+          "librarywomen-placeholder",
+        );
+
+        loadComponent(
+          "/Frontend/component/program/library/libraryourimpact/libraryourimpact.html",
+          "libraryimpact-placeholder",
+        );
+
+        loadComponent(
+          "/Frontend/component/program/library/libraryourlocation/libraryourlocation.html",
+          "librarylocations-placeholder",
+        );
+
+        loadComponent(
+          "/Frontend/component/program/library/libraryourbelief/libraryourbelief.html",
+          "librarybelief-placeholder",
+        );
+
+        loadComponent(
+          "/Frontend/component/program/library/librarycta/librarycta.html",
+          "librarycta-placeholder",
+        );
+      });
+    </script>
+
+    <script src="/Frontend/layout/header/header.js" defer></script>
+  </body>
+</html>

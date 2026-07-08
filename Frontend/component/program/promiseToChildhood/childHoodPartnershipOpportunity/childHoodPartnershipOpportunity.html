@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSR Partnership Opportunity • Promise to Childhood</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --blue-deep: #0b1f4d;
+  --blue-mid: #0f2a5e;
+  --red: #cf2b23;
+  --gold: #d9a24b;
+  --line-on-blue: rgba(255,255,255,0.16);
+
+  --font-head: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
+}
+
+*{ box-sizing: border-box; }
+html,body{ margin:0; padding:0; background:var(--blue-deep); font-family:var(--font-body); color:#fff; }
+
+.wrap{ margin:0 auto; padding:0 6vw; }
+
+/* ============ SECTION ============ */
+.section-csr{
+  background: linear-gradient(180deg, var(--blue-deep) 0%, var(--blue-mid) 100%);
+  padding: 13vh 0;
+  text-align:center;
+}
+
+.csr-eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin:0 0 28px 0;
+}
+.csr-eyebrow::before,
+.csr-eyebrow::after{
+  content:"";
+  width:26px; height:2px;
+  background:var(--gold);
+}
+
+.csr-statement{
+  font-family: var(--font-head);
+  font-weight:700;
+  font-style:italic;
+  font-size:clamp(26px, 3.2vw, 38px);
+  color:#fff;
+  line-height:1.35;
+  margin:0 0 26px 0;
+}
+
+.csr-invite{
+  font-size:17px;
+  line-height:1.85;
+  color:rgba(255,255,255,0.8);
+  max-width:640px;
+  margin:0 auto 6vh auto;
+}
+
+.csr-label{
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin:0 0 26px 0;
+}
+
+.csr-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:inline-flex;
+  flex-direction:column;
+  gap:14px;
+  text-align:left;
+}
+.csr-list li{
+  display:flex;
+  align-items:flex-start;
+  gap:14px;
+  font-size:16px;
+  font-weight:500;
+  color:#fff;
+  line-height:1.5;
+}
+.csr-list li .mark{
+  flex:0 0 auto;
+  width:24px; height:24px;
+  border-radius:50%;
+  border:1.5px solid var(--gold);
+  color:var(--gold);
+  font-weight:700;
+  font-size:12px;
+  display:flex; align-items:center; justify-content:center;
+  margin-top:1px;
+}
+
+@media (max-width: 640px){
+  .section-csr{ padding:10vh 0; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ============ SECTION: CSR PARTNERSHIP OPPORTUNITY ============ -->
+<section class="section-csr" id="csr-partnership">
+  <div class="wrap">
+    <p class="csr-eyebrow">CSR Partnership Opportunity</p>
+    <p class="csr-statement">Quality education is a shared responsibility.</p>
+    <p class="csr-invite">We invite corporations, CSR partners, foundations, and philanthropic organisations to join us in transforming government schools into centres of opportunity.</p>
+
+    <p class="csr-label">Together, we can</p>
+    <ul class="csr-list">
+      <li><span class="mark">✓</span> Strengthen government schools</li>
+      <li><span class="mark">✓</span> Empower teachers</li>
+      <li><span class="mark">✓</span> Develop future-ready children</li>
+      <li><span class="mark">✓</span> Create measurable and sustainable social impact</li>
+      <li><span class="mark">✓</span> Build stronger and more resilient rural communities</li>
+    </ul>
+  </div>
+</section>
+
+</body>
+</html>

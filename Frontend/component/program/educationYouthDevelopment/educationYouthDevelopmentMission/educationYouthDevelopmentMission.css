@@ -1,0 +1,41 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   EDUCATION & YOUTH DEVELOPMENT — MISSION
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.eyd-mission {
+  padding: 5.5rem 5%;
+  background: var(--bg-ivory);
+  text-align: center;
+}
+
+.eyd-mission__inner {
+  max-width: 820px;
+}
+
+.eyd-mission__statement {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  line-height: 1.6;
+  color: var(--ink-primary);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   RESPONSIVE BREAKPOINTS
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  .eyd-mission {
+    padding: 4.2rem 6%;
+  }
+
+  .eyd-mission__statement {
+    font-size: clamp(1.2rem, 5vw, 1.5rem);
+  }
+}
+
+@media (max-width: 420px) {
+  .eyd-mission {
+    padding: 3.4rem 6%;
+  }
+}

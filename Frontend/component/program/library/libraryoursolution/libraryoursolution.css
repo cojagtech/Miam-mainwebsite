@@ -1,0 +1,109 @@
+.library-solution {
+  padding: var(--section-pad);
+  background: var(--bg-white);
+}
+
+.library-solution__card {
+  max-width: 1080px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+}
+
+.library-solution__image {
+  min-height: 420px;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--env-blue), var(--clr-teal));
+}
+
+.library-solution__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.library-solution__content {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.library-solution__content h3 {
+  font-family: var(--font-display);
+  color: var(--ink-primary);
+  font-size: 1.55rem;
+  margin-bottom: 1rem;
+}
+
+.library-solution__list {
+  display: grid;
+  gap: 0.7rem;
+  margin-bottom: 1.2rem;
+}
+
+.library-solution__list div {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: var(--bg-surface);
+  border: 1px solid rgba(20, 184, 166, 0.12);
+  border-radius: 13px;
+  padding: 0.75rem 0.9rem;
+  color: var(--ink-primary);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.library-solution__list .material-icons-outlined {
+  color: var(--clr-teal);
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.library-solution__content p {
+  color: var(--ink-secondary);
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+@media (max-width: 850px) {
+  .library-solution__card {
+    grid-template-columns: 1fr;
+    max-width: 620px;
+  }
+
+  .library-solution__image {
+    min-height: 250px;
+    height: 250px;
+  }
+
+  .library-solution__content {
+    padding: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .library-solution__image {
+    min-height: 190px;
+    height: 190px;
+  }
+
+  .library-solution__content {
+    padding: 1rem;
+  }
+
+  .library-solution__content h3 {
+    font-size: 1.25rem;
+  }
+
+  .library-solution__list div {
+    align-items: flex-start;
+    font-size: 0.8rem;
+  }
+}

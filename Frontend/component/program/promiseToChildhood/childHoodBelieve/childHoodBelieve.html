@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Belief • Promise to Childhood</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --blue-deep: #0b1f4d;
+  --red: #cf2b23;
+  --ink: #10222f;
+  --grey: #5a6472;
+  --paper: #ffffff;
+  --line: rgba(0,0,0,0.08);
+
+  --font-head: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
+}
+
+*{ box-sizing: border-box; }
+html,body{ margin:0; padding:0; background:var(--paper); font-family:var(--font-body); color:var(--ink); }
+
+.wrap{margin:0 auto; padding:0 6vw; }
+
+/* ============ OUR BELIEF SECTION ============ */
+.section-belief{
+  background: var(--paper);
+  padding: 13vh 0;
+  text-align:center;
+}
+
+.belief-eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:var(--red);
+  margin:0 0 34px 0;
+}
+.belief-eyebrow::before,
+.belief-eyebrow::after{
+  content:"";
+  width:26px; height:2px;
+  background:var(--red);
+}
+
+.belief-statement{
+  font-family: var(--font-head);
+  font-weight:700;
+  font-size:clamp(26px, 3.2vw, 38px);
+  line-height:1.4;
+  color:var(--blue-deep);
+  margin:0 0 26px 0;
+}
+
+.belief-sub{
+  font-size:17px;
+  line-height:1.85;
+  color:var(--grey);
+  max-width:620px;
+  margin:0 auto;
+}
+
+.belief-sub em{
+  font-style:italic;
+  color:var(--ink);
+  font-weight:500;
+}
+
+@media (max-width: 640px){
+  .section-belief{ padding:10vh 0; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ============ SECTION: OUR BELIEF ============ -->
+<section class="section-belief" id="our-belief">
+  <div class="wrap">
+    <p class="belief-eyebrow">Our Belief</p>
+    <p class="belief-statement">Every child deserves an equal opportunity to learn, grow, lead, and succeed.</p>
+    <p class="belief-sub">Promise to Childhood is our commitment to making that opportunity a reality<em>—one child, one school, and one village at a time.</em></p>
+  </div>
+</section>
+
+</body>
+</html>

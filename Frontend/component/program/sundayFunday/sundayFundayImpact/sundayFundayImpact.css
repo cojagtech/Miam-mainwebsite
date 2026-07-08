@@ -1,0 +1,29 @@
+
+/* ═══════════════════════ OUR IMPACT ═══════════════════════ */
+.section-impact{
+  background: var(--paper);
+  padding: 11vh 0;
+}
+.impact-grid{
+  display:grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap:6vw;
+  align-items:center;
+}
+.impact-content p{
+  font-size:17px;
+  line-height:1.85;
+  color:var(--grey);
+  margin:0 0 20px 0;
+}
+.impact-content p:last-child{
+  margin-bottom:0;
+  font-family: var(--font-head);
+  font-style:italic;
+  font-weight:600;
+  font-size:clamp(18px, 1.9vw, 21px);
+  color:var(--blue-deep);
+  padding-top:20px;
+  border-top:1px solid var(--line);
+  line-height:1.5;
+}

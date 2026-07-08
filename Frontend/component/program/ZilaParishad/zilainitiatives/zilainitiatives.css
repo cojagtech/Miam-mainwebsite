@@ -1,0 +1,179 @@
+.school-initiatives {
+  padding: var(--section-pad);
+  /* background: var(--bg-surface); */
+}
+
+.school-initiatives__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.75rem;
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+.school-initiative-card {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  transform: translateY(0);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.school-initiative-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(20, 184, 166, 0.08),
+    rgba(143, 216, 255, 0.12)
+  );
+  opacity: 0;
+  z-index: 1;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.school-initiative-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 22px 55px rgba(11, 31, 77, 0.18);
+  border-color: rgba(20, 184, 166, 0.35);
+}
+
+.school-initiative-card:hover::before {
+  opacity: 1;
+}
+
+.school-initiative-card__image {
+  position: relative;
+  z-index: 0;
+  width: 100%;
+  height: 280px;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--env-blue), var(--clr-teal));
+}
+
+.school-initiative-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition:
+    transform 0.45s ease,
+    filter 0.45s ease;
+}
+
+.school-initiative-card:hover .school-initiative-card__image img {
+  transform: scale(1.08);
+  filter: brightness(0.92) saturate(1.1);
+}
+
+.school-initiative-card__body {
+  position: relative;
+  z-index: 2;
+  padding: 1.6rem;
+  background: #ffffff;
+}
+
+.school-card-kicker {
+  display: inline-flex;
+  color: var(--clr-teal);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  margin-bottom: 0.7rem;
+}
+
+.school-initiative-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  color: var(--ink-primary);
+  line-height: 1.2;
+  margin-bottom: 1.2rem;
+  transition: color 0.25s ease;
+}
+
+.school-initiative-card:hover h3 {
+  color: var(--clr-teal);
+}
+
+.school-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--clr-teal);
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  transition:
+    gap 0.25s ease,
+    color 0.25s ease;
+}
+
+.school-card-link .material-icons-outlined {
+  font-size: 18px;
+  transition: transform 0.25s ease;
+}
+
+.school-card-link:hover .material-icons-outlined,
+.school-initiative-card:hover .school-card-link .material-icons-outlined {
+  transform: translateX(4px);
+}
+
+.school-initiative-card:hover .school-card-link {
+  gap: 0.55rem;
+  color: var(--clr-teal);
+}
+
+@media (max-width: 900px) {
+  .school-initiatives__grid {
+    grid-template-columns: 1fr;
+    max-width: 620px;
+  }
+
+  .school-initiative-card__image {
+    height: 240px;
+  }
+}
+
+@media (max-width: 768px) {
+  .school-initiative-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .school-initiative-card:hover .school-initiative-card__image img {
+    transform: scale(1.04);
+  }
+
+  .school-initiative-card__image {
+    height: 210px;
+  }
+
+  .school-initiative-card__body {
+    padding: 1.2rem;
+  }
+
+  .school-initiative-card h3 {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .school-initiative-card__image {
+    height: 180px;
+  }
+
+  .school-initiative-card__body {
+    padding: 1rem;
+  }
+}
