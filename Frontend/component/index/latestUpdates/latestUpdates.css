@@ -1,9 +1,9 @@
 /* ═══════════════════════════════════════════════════════
    LATESTUPDATES.CSS — Latest Updates Section
-   ═══════════════════════════════════════════════════════ */
+═══════════════════════════════════════════════════════ */
 
 :root {
-  --clr-navy: #0A1A3A;
+  --clr-navy: #0a1a3a;
   --clr-navy-deep: #0b1f4d;
   --clr-amber: white;
   --clr-amber-deep: #004e8f;
@@ -74,6 +74,7 @@ a {
 /* ══════════════════════════════════════════════════
    SECTION COMMON HELPERS
 ══════════════════════════════════════════════════ */
+
 .s-inner {
   max-width: 1200px;
   margin: 0 auto;
@@ -120,6 +121,7 @@ a {
 /* ══════════════════════════════════════════════════
    SECTION — LATEST UPDATES
 ══════════════════════════════════════════════════ */
+
 .updates-section {
   padding: 6rem 0 6.5rem;
   background: var(--bg-surface);
@@ -137,8 +139,9 @@ a {
   overflow: hidden;
   box-shadow: var(--shadow-card);
   border: 1px solid var(--border-soft);
-  transition: transform var(--t-normal) var(--ease-smooth),
-              box-shadow var(--t-normal) var(--ease-smooth);
+  transition:
+    transform var(--t-normal) var(--ease-smooth),
+    box-shadow var(--t-normal) var(--ease-smooth);
   display: flex;
   flex-direction: column;
 }
@@ -148,13 +151,34 @@ a {
   box-shadow: var(--shadow-hover);
 }
 
+/* Updated Image Fit */
 .update-card__cover {
   position: relative;
-  height: 150px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, var(--clr-navy) 0%, var(--clr-navy-deep) 60%, #16326b 100%);
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    var(--clr-navy) 0%,
+    var(--clr-navy-deep) 60%,
+    #16326b 100%
+  );
+}
+
+.update-card__cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition:
+    transform 0.45s ease,
+    filter 0.45s ease;
+}
+
+.update-card:hover .update-card__cover img {
+  transform: scale(1.06);
+  filter: brightness(0.92);
 }
 
 .update-card__cover .material-icons-outlined {
@@ -223,7 +247,9 @@ a {
   font-size: 0.85rem;
   font-weight: 700;
   color: var(--clr-navy);
-  transition: gap var(--t-fast) var(--ease-smooth), color var(--t-fast) var(--ease-smooth);
+  transition:
+    gap var(--t-fast) var(--ease-smooth),
+    color var(--t-fast) var(--ease-smooth);
 }
 
 .update-card__cta .material-icons-outlined {
@@ -251,22 +277,32 @@ a {
   box-shadow: 0 10px 24px rgba(10, 26, 58, 0.25);
 }
 
-/* Animations (kept inert to match global pattern) */
+/* Animations */
 .reveal {
   opacity: 1;
   transform: none;
   visibility: visible;
 }
 
-.reveal-delay-1 { animation-delay: 0.1s; }
-.reveal-delay-2 { animation-delay: 0.2s; }
+.reveal-delay-1 {
+  animation-delay: 0.1s;
+}
+
+.reveal-delay-2 {
+  animation-delay: 0.2s;
+}
 
 /* ══════════════════════════════════════════════════
    RESPONSIVE
 ══════════════════════════════════════════════════ */
+
 @media (max-width: 900px) {
   .updates-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .update-card__cover {
+    height: 210px;
   }
 }
 
@@ -281,5 +317,23 @@ a {
 
   .updates-section {
     padding: 4.5rem 0 5rem;
+  }
+
+  .update-card__cover {
+    height: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .update-card__cover {
+    height: 180px;
+  }
+
+  .update-card__body {
+    padding: 1.35rem 1.15rem 1.6rem;
+  }
+
+  .update-card__title {
+    font-size: 1.08rem;
   }
 }
