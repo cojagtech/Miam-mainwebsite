@@ -11,9 +11,10 @@
 
 :root{
   --blue: #004e8f;
+  --blue-15: rgba(158, 213, 255, 0.15);
   --blue-deep: #0b1f4d;
-  --blue-10: rgba(0,78,143,0.07);
-  --red: #cf2b23;
+  /* --blue-10: rgba(163, 214, 255, 0.07); */
+  --blue-20: #cf2b23;
   --ink: #10222f;
   --grey: #5a6472;
   --paper: #ffffff;
@@ -43,14 +44,14 @@ html,body{ margin:0; padding:0; background:var(--paper); font-family:var(--font-
   font-weight:600;
   letter-spacing:0.22em;
   text-transform:uppercase;
-  color:var(--red);
+  color:var(--blue);
   margin:0 0 22px 0;
 }
 .model-eyebrow::before,
 .model-eyebrow::after{
   content:"";
   width:26px; height:2px;
-  background:var(--red);
+  background:var(--blue);
 }
 
 .model-heading{
@@ -91,7 +92,7 @@ html,body{ margin:0; padding:0; background:var(--paper); font-family:var(--font-
   display:flex;
   align-items:flex-start;
   gap:14px;
-  background: var(--blue-10);
+  background: var(--blue-15);
   border:1px solid rgba(0,78,143,0.14);
   border-radius:8px;
   padding:15px 18px;

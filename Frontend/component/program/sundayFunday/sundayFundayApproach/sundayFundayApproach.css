@@ -2,7 +2,7 @@
 .section-approach{
   background: linear-gradient(180deg, var(--blue-deep) 0%, var(--blue-mid) 100%);
   padding: 11vh 0;
-  color:#fff;
+  color:rgba(158, 213, 255, 0.15) !important;
 }
 .approach-grid{
   display:grid;
@@ -10,10 +10,11 @@
   gap:6vw;
   align-items:center;
 }
+
 .approach-content p{
   font-size:16.5px;
   line-height:1.85;
-  color:rgba(255,255,255,0.82);
+  color:rgba(255, 255, 255, 0.82);
   margin:0 0 26px 0;
 }
 .approach-label{
@@ -21,7 +22,7 @@
   font-weight:700;
   letter-spacing:0.14em;
   text-transform:uppercase;
-  color:var(--gold);
+  color:rgba(158, 213, 255, 0.15);
   margin:0 0 18px 0;
 }
 .approach-list{
@@ -45,10 +46,13 @@
   flex:0 0 auto;
   width:22px; height:22px;
   border-radius:50%;
-  border:1.5px solid var(--gold);
-  color:var(--gold);
+  border:1.5px solid rgba(158, 213, 255, 0.15);
+  color:rgba(158, 213, 255, 0.15);
   font-weight:700;
   font-size:11px;
   display:flex; align-items:center; justify-content:center;
   margin-top:1px;
+}
+.on-blue .eyebrow::before {
+    background: rgba(158, 213, 255, 0.15);
 }

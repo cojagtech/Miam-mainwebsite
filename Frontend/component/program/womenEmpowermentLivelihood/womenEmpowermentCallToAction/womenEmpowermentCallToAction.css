@@ -1,0 +1,25 @@
+
+/* ═══════════════════════ CALL TO ACTION (blue) ═══════════════════════ */
+.section-cta{
+  background: linear-gradient(180deg, var(--blue-deep) 0%, var(--blue-mid) 100%);
+  padding: 12vh 0; text-align:center;
+}
+.cta-heading{
+  font-family:var(--font-head); font-weight:700;
+  font-size:clamp(28px, 3.4vw, 40px); color:#fff; margin:0 0 22px 0;
+}
+.cta-copy{
+  font-size:17px; line-height:1.85; color:rgba(255,255,255,0.8);
+  max-width:680px; margin:0 auto 5vh auto;
+}
+.cta-actions{ display:flex; flex-wrap:wrap; justify-content:center; gap:1rem; }
+
+@media (max-width:900px){
+  .skills-grid{ grid-template-columns: repeat(2, 1fr); }
+  .impact-grid{ grid-template-columns: 1fr; gap:5vh 0; }
+  .impact-stat{ border-left:none; border-top:1px solid var(--line); padding-top:5vh; }
+  .impact-stat:first-child{ border-top:none; padding-top:0; }
+}
+@media (max-width:560px){
+  .skills-grid{ grid-template-columns: 1fr; }
+}

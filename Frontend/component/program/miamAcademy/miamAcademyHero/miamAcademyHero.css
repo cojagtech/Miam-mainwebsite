@@ -14,7 +14,7 @@
   font-size:0.78rem; font-weight:600; letter-spacing:0.22em; text-transform:uppercase;
   color:#6fa8dc; margin-bottom:1.4rem;
 }
-.hero__eyebrow::before{ content:""; width:30px; height:2px; background:var(--red); }
+.hero__eyebrow::before{ content:""; width:30px; height:2px; background:#2563eb; }
 .hero__title{
   font-family:var(--font-head); font-weight:700;
   font-size:clamp(1.9rem, 3.4vw, 2.9rem); line-height:1.25; color:#fff; margin:0 0 1.2rem 0;
@@ -49,3 +49,5 @@
   }
   .hero__title{ font-size:clamp(1.5rem,5vw,2rem); }
 }
+
+/* #2563eb */

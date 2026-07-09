@@ -13,7 +13,7 @@
 .impact-content p{
   font-size:17px;
   line-height:1.85;
-  color:var(--grey);
+  color:#004e8f;;
   margin:0 0 20px 0;
 }
 .impact-content p:last-child{

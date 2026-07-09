@@ -1,0 +1,28 @@
+/* ═══════════════════════ WHY WE STARTED (white, centered) ═══════════════════════ */
+.section-why{
+  background:var(--paper);
+  padding:11vh 0;
+  text-align:center;
+}
+.section-why .eyebrow{
+  justify-content:center;
+}
+.why-heading{
+  font-family:var(--font-head);
+  font-weight:700;
+  font-size:clamp(26px, 3vw, 36px);
+  color:var(--blue-deep);
+  margin:0 0 5vh 0;
+}
+.why-copy{
+  margin:0 auto;
+  max-width:78ch;
+}
+.why-copy p{
+  font-size:16.5px;
+  line-height:1.85;
+  color:var(--grey);
+  margin:0 auto 20px auto;
+  max-width:78ch;
+}
+.why-copy p:last-child{ margin-bottom:0; }

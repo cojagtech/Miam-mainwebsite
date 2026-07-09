@@ -1,0 +1,15 @@
+
+/* ═══════════════════════ OUR IMPACT (white) ═══════════════════════ */
+.section-impact{ background:var(--paper); padding:11vh 0 12vh 0; text-align:center; }
+.impact-intro{
+  font-size:17px; line-height:1.85; color:var(--grey);
+  max-width:700px; margin:0 auto 7vh auto;
+}
+.impact-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap:2vw; }
+.impact-stat{ padding:0 14px; border-left:1px solid var(--line); }
+.impact-stat:first-child{ border-left:none; }
+.impact-num{
+  font-family:var(--font-head); font-weight:800; font-size:clamp(38px, 4vw, 56px);
+  color:var(--blue); line-height:1; margin:0 0 14px 0; font-variant-numeric: tabular-nums;
+}
+.impact-label{ font-size:15px; font-weight:500; color:var(--grey); line-height:1.5; }
