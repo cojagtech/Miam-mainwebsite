@@ -1,134 +1,233 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Our Impact Vision • Promise to Childhood</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Impact Vision • Promise to Childhood</title>
 
-:root{
-  --blue-deep: #0b1f4d;
-  --blue-mid: #0f2a5e;
-  --red: #cf2b23;
-  --gold: #d9a24b;
-  --line-on-blue: rgba(255,255,255,0.16);
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-  --font-head: "Playfair Display", Georgia, "Times New Roman", serif;
-  --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
-}
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
 
-*{ box-sizing: border-box; }
-html,body{ margin:0; padding:0; background:var(--blue-deep); font-family:var(--font-body); color:#fff; }
+  <style>
+    :root {
+      --blue-deep: #0b1f4d;
+      --blue-mid: #0f2a5e;
+      --red: #cf2b23;
+      --gold: #d9a24b;
+      --line-on-blue: rgba(255, 255, 255, 0.16);
 
-.wrap{ margin:0 auto; padding:0 6vw; }
+      --font-head: "Playfair Display", Georgia, "Times New Roman", serif;
+      --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
+    }
 
-.eyebrow{
-  display:inline-flex;
-  align-items:center;
-  gap:10px;
-  font-size:13px;
-  font-weight:600;
-  letter-spacing:0.22em;
-  text-transform:uppercase;
-  color:var(--gold);
-  margin:0 0 22px 0;
-}
-.eyebrow::before{
-  content:"";
-  width:26px; height:2px;
-  background:var(--gold);
-}
+    * {
+      box-sizing: border-box;
+    }
 
-/* image space */
-.img-box{
-  position:relative;
-  aspect-ratio: 4/5;
-  border-radius:6px;
-  overflow:hidden;
-  background:
-    linear-gradient(160deg, rgba(255,255,255,0.07) 0%, transparent 55%),
-    linear-gradient(-20deg, rgba(217,74,71,0.12) 0%, transparent 50%),
-    #12295c;
-  border:1px solid var(--line-on-blue);
-  display:flex; align-items:center; justify-content:center;
-}
-.img-box .placeholder-mark{
-  display:flex; flex-direction:column; align-items:center; gap:8px;
-  color: rgba(255,255,255,0.35);
-  font-size:12px; letter-spacing:0.08em; text-transform:uppercase;
-}
-.img-box .placeholder-mark svg{ opacity:0.6; }
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--blue-deep);
+      font-family: var(--font-body);
+      color: #ffffff;
+      overflow-x: hidden;
+    }
 
-/* ============ SECTION ============ */
-.section-impact-vision{
-  background: linear-gradient(180deg, var(--blue-deep) 0%, var(--blue-mid) 100%);
-  padding: 12vh 0;
-}
+    img {
+      max-width: 100%;
+      display: block;
+    }
 
-.impact-vision-grid{
-  display:grid;
-  grid-template-columns: 0.85fr 1.15fr;
-  gap:6vw;
-  align-items:center;
-}
+    .wrap {
+      margin: 0 auto;
+      padding: 0 6vw;
+      max-width: 1180px;
+    }
 
-.impact-vision-copy p{
-  font-size:17px;
-  line-height:1.85;
-  color:rgba(255,255,255,0.82);
-  margin:0 0 20px 0;
-}
-.impact-vision-copy p:first-child{
-  font-family: var(--font-head);
-  font-weight:600;
-  font-style:italic;
-  font-size:clamp(20px, 2.2vw, 26px);
-  color:#fff;
-  line-height:1.5;
-}
-.impact-vision-copy p:last-child{
-  margin-bottom:0;
-  padding-top:20px;
-  border-top:1px solid var(--line-on-blue);
-  color:#fff;
-  font-weight:500;
-}
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin: 0 0 22px 0;
+    }
 
-@media (max-width: 900px){
-  .impact-vision-grid{ grid-template-columns:1fr; }
-  .img-box{ aspect-ratio:16/10; order:-1; }
-}
+    .eyebrow::before {
+      content: "";
+      width: 26px;
+      height: 2px;
+      background: var(--gold);
+    }
 
-</style>
+    /* ============ SECTION ============ */
+
+    .section-impact-vision {
+      background: linear-gradient(
+        180deg,
+        var(--blue-deep) 0%,
+        var(--blue-mid) 100%
+      );
+      padding: 10vh 0;
+    }
+
+    .impact-vision-grid {
+      display: grid;
+      grid-template-columns: minmax(260px, 430px) 1fr;
+      gap: 5vw;
+      align-items: center;
+    }
+
+    /* Image Card Fixed */
+    .img-box {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      height: 390px;
+      justify-self: center;
+      border-radius: 10px;
+      overflow: hidden;
+      background:
+        linear-gradient(160deg, rgba(255, 255, 255, 0.07) 0%, transparent 55%),
+        linear-gradient(-20deg, rgba(217, 74, 71, 0.12) 0%, transparent 50%),
+        #12295c;
+      border: 1px solid var(--line-on-blue);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+    }
+
+    .img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition:
+        transform 0.4s ease,
+        filter 0.4s ease;
+    }
+
+    .img-box:hover img {
+      transform: scale(1.05);
+      filter: brightness(0.95);
+    }
+
+    .impact-vision-copy p {
+      font-size: 17px;
+      line-height: 1.85;
+      color: rgba(255, 255, 255, 0.82);
+      margin: 0 0 20px 0;
+    }
+
+    .impact-vision-copy p:first-child {
+      font-family: var(--font-head);
+      font-weight: 600;
+      font-style: italic;
+      font-size: clamp(20px, 2.2vw, 26px);
+      color: #ffffff;
+      line-height: 1.5;
+    }
+
+    .impact-vision-copy p:last-child {
+      margin-bottom: 0;
+      padding-top: 20px;
+      border-top: 1px solid var(--line-on-blue);
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    /* Tablet */
+    @media (max-width: 900px) {
+      .section-impact-vision {
+        padding: 8vh 0;
+      }
+
+      .impact-vision-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .img-box {
+        order: -1;
+        max-width: 520px;
+        height: 320px;
+        margin: 0 auto;
+      }
+    }
+
+    /* Mobile */
+    @media (max-width: 560px) {
+      .wrap {
+        padding: 0 5vw;
+      }
+
+      .img-box {
+        max-width: 100%;
+        height: 240px;
+      }
+
+      .impact-vision-copy p {
+        font-size: 15.5px;
+        line-height: 1.75;
+      }
+
+      .eyebrow {
+        font-size: 11.5px;
+        letter-spacing: 0.16em;
+      }
+    }
+
+    /* Small Mobile */
+    @media (max-width: 420px) {
+      .img-box {
+        height: 210px;
+      }
+    }
+  </style>
 </head>
+
 <body>
+  <!-- ============ SECTION: OUR IMPACT VISION ============ -->
+  <section class="section-impact-vision" id="our-impact-vision">
+    <div class="wrap">
+      <div class="impact-vision-grid">
 
-<!-- ============ SECTION: OUR IMPACT VISION ============ -->
-<section class="section-impact-vision" id="our-impact-vision">
-  <div class="wrap">
-    <div class="impact-vision-grid">
-
-      <div class="img-box">
-        <div class="placeholder-mark">
-          <img src="/Frontend\assets\communityLibrary\_CG_3135.jpg" alt="">
+        <div class="img-box">
+          <img
+            src="/Frontend/assets/image/Child education/zilaParishad/promiseToChildhood/impact.JPG"
+            alt="Promise to Childhood Impact"
+          />
         </div>
-      </div>
 
-      <div>
-        <p class="eyebrow">Our Impact Vision</p>
-        <div class="impact-vision-copy">
-          <p>Education creates change far beyond the classroom.</p>
-          <p>A strong government school builds confident children, strengthens families, empowers communities, and contributes to the long-term development of an entire village.</p>
-          <p>By investing in children today, we are investing in the future of rural India.</p>
+        <div>
+          <p class="eyebrow">Our Impact Vision</p>
+
+          <div class="impact-vision-copy">
+            <p>Education creates change far beyond the classroom.</p>
+
+            <p>
+              A strong government school builds confident children, strengthens
+              families, empowers communities, and contributes to the long-term
+              development of an entire village.
+            </p>
+
+            <p>
+              By investing in children today, we are investing in the future of
+              rural India.
+            </p>
+          </div>
         </div>
-      </div>
 
+      </div>
     </div>
-  </div>
-</section>
-
+  </section>
 </body>
 </html>
