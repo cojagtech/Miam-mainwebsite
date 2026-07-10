@@ -1,0 +1,48 @@
+/* ═══════════════════════ IMPACT IN NUMBERS (blue) ═══════════════════════ */
+.section-numbers {
+  background: linear-gradient(180deg, var(--blue-deep) 0%, var(--blue-mid) 100%);
+  padding: 11vh 0;
+}
+
+.numbers-head {
+  text-align: center;
+  margin-bottom: 7vh;
+}
+
+.numbers-heading {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(28px, 3.2vw, 40px);
+  color: #fff;
+  margin: 0;
+}
+
+.numbers-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px 2vw;
+}
+
+.number-card {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line-on-blue);
+  border-radius: 10px;
+  padding: 30px 16px;
+}
+
+.number-val {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: clamp(30px, 3vw, 40px);
+  color: var(--gold);
+  line-height: 1;
+  margin: 0 0 12px 0;
+}
+
+.number-label {
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.82);
+  margin: 0;
+}
