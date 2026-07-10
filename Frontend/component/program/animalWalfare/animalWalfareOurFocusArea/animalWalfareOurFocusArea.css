@@ -1,0 +1,26 @@
+
+/* ═══════════════════════ OUR FOCUS AREAS (blue) ═══════════════════════ */
+.section-focus{
+  background: linear-gradient(180deg, var(--blue-deep) 0%, var(--blue-mid) 100%);
+  padding: 11vh 0;
+}
+.focus-head{ text-align:center; margin-bottom:7vh; }
+.focus-heading{
+  font-family:var(--font-head); font-weight:700;
+  font-size:clamp(28px, 3.2vw, 40px); color:#fff; margin:0;
+}
+.focus-grid{
+  display:grid; grid-template-columns: repeat(4, 1fr); gap:24px 2vw;
+}
+.focus-card{
+  background: rgba(255,255,255,0.06);
+  border:1px solid var(--line-on-blue);
+  border-radius:8px;
+  padding:20px;
+  text-align:center;
+}
+.focus-image{ aspect-ratio:1/1; margin-bottom:16px; }
+.focus-card h3{
+  font-family:var(--font-head); font-weight:700; font-size:16px;
+  color:#fff; margin:0; line-height:1.35;
+}

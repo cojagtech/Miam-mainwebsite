@@ -1,0 +1,120 @@
+/* ============================================================
+   MIAM CAREER ACADEMY — WAGHERA, NASHIK
+   Self-contained component (tokens + layout). No external theme
+   file needed — drop this anywhere.
+   ============================================================ */
+
+:root{
+  --blue: #004e8f;
+  --blue-deep: #0b1f4d;
+  --blue-08: rgba(0,78,143,0.08);
+  --blue-15: rgba(0,78,143,0.15);
+  --red: #cf2b23;
+  --gold: #d9a24b;
+  --gold-10: rgba(217,162,75,0.12);
+  --ink: #10222f;
+  --grey: #5a6472;
+  --paper: #ffffff;
+  --mist: #f5f6f6;
+  --line: rgba(0,0,0,0.08);
+
+  --font-head: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
+}
+
+.academy-waghera *{ box-sizing:border-box; }
+.academy-waghera{
+  background: var(--paper);
+  font-family: var(--font-body);
+  color: var(--ink);
+  padding: 10vh 0;
+}
+.academy-waghera .wrap{ max-width:1100px; margin:0 auto; padding:0 6vw; }
+
+/* header row: eyebrow + location pill */
+.aw-head{
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  flex-wrap:wrap; margin-bottom:10px;
+}
+.aw-eyebrow{
+  display:inline-flex; align-items:center; gap:10px;
+  font-size:13px; font-weight:600; letter-spacing:0.2em; text-transform:uppercase;
+  color:var(--red); margin:0;
+}
+.aw-eyebrow::before{ content:""; width:26px; height:2px; background:var(--red); }
+.aw-pill{
+  font-size:12.5px; font-weight:600; letter-spacing:0.03em;
+  color:var(--blue); background:var(--blue-08);
+  border:1px solid var(--blue-15); border-radius:999px;
+  padding:6px 14px; white-space:nowrap;
+}
+
+.aw-title{
+  font-family:var(--font-head); font-weight:700;
+  font-size:clamp(26px, 2.8vw, 34px); color:var(--blue-deep);
+  margin:0 0 5vh 0; line-height:1.2;
+}
+
+/* stat chips */
+.aw-stats{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom:7vh; }
+.aw-stat{
+  display:flex; align-items:baseline; gap:8px;
+  background:var(--mist); border:1px solid var(--line); border-radius:12px;
+  padding:14px 20px;
+}
+.aw-stat b{ font-family:var(--font-head); font-size:22px; color:var(--blue); }
+.aw-stat span{ font-size:12.5px; color:var(--grey); font-weight:500; }
+
+/* content blocks */
+.aw-block{
+  display:grid; grid-template-columns: 0.9fr 1.1fr; gap:5vw;
+  align-items:center; margin-bottom:8vh;
+}
+.aw-block:last-child{ margin-bottom:0; }
+.aw-block.reverse{ grid-template-columns: 1.1fr 0.9fr; }
+.aw-block.reverse .aw-media{ order:2; }
+.aw-block.reverse .aw-content{ order:1; }
+
+.aw-media{
+  position:relative; aspect-ratio:4/5; border-radius:18px; overflow:hidden;
+  box-shadow: 0 18px 40px -18px rgba(11,31,77,0.35);
+}
+.aw-media img{
+  width:100%; height:100%; object-fit:cover; display:block;
+}
+.aw-caption{
+  position:absolute; left:16px; bottom:16px; right:16px;
+  display:flex; align-items:center; gap:10px;
+  background:rgba(11,31,77,0.55); backdrop-filter:blur(6px);
+  border:1px solid rgba(255,255,255,0.18); border-radius:10px;
+  padding:10px 14px;
+}
+.aw-caption .bar{ width:3px; height:16px; background:var(--gold); border-radius:2px; flex:0 0 auto; }
+.aw-caption span{ color:#fff; font-size:12.5px; font-weight:500; letter-spacing:0.02em; }
+
+.aw-list-label{
+  font-size:13px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase;
+  color:var(--blue); margin:0 0 18px 0;
+}
+
+.aw-list{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2,1fr); gap:12px 16px; }
+.aw-list li{
+  display:flex; align-items:flex-start; gap:10px;
+  font-size:14.5px; font-weight:500; line-height:1.5; color:var(--ink);
+}
+.aw-list li .mark{
+  flex:0 0 auto; width:20px; height:20px; border-radius:6px;
+  background:var(--blue); color:#fff; font-weight:700; font-size:11px;
+  display:flex; align-items:center; justify-content:center; margin-top:1px;
+}
+
+@media (max-width:900px){
+  .aw-block, .aw-block.reverse{ grid-template-columns:1fr; }
+  .aw-media{ aspect-ratio:16/10; order:-1 !important; }
+  .aw-content{ order:2 !important; }
+  .aw-list{ grid-template-columns:1fr; }
+}
+@media (max-width:560px){
+  .aw-stats{ gap:10px; }
+  .aw-stat{ padding:12px 16px; }
+}
