@@ -27,7 +27,7 @@
 .ca-solution-head .section-title {
     font-size: clamp(1.7rem, 2.6vw, 2.35rem);
     line-height: 1.25;
-    color: var(--ink-primary, #16213e);
+    color: black;
     margin: 0;
 }
 
