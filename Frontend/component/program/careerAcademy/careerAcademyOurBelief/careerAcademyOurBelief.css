@@ -6,7 +6,7 @@
 
 .ca-belief {
     background: #ffffff;
-    padding: 6rem 1.5rem;
+    padding: 4.5rem 1.5rem;
 }
 
 .ca-belief__inner {
@@ -73,7 +73,7 @@
 /* ── Responsive ── */
 @media (max-width: 640px) {
     .ca-belief {
-        padding: 4rem 1.25rem;
+        padding: 3rem 1.25rem;
     }
 
     .ca-belief__tagline-wrap {

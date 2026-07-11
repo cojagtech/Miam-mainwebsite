@@ -6,11 +6,11 @@
 
 .ca-impact {
     background: #0B1F4D;
-    padding: 6rem 1.5rem;
+    padding: 4.5rem 1.5rem;
 }
 
 .ca-impact__inner {
-    max-width: 760px;
+    max-width: 820px;
     margin: 0 auto;
     text-align: center;
 }
@@ -57,6 +57,86 @@
 /* ── Responsive ── */
 @media (max-width: 640px) {
     .ca-impact {
-        padding: 4rem 1.25rem;
+        padding: 3rem 1.25rem;
+    }
+}
+
+/* ── Impact Stats ── */
+.ca-impact__stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 3rem;
+    padding-top: 3rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.ca-impact__stat {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 0 1rem;
+    min-width: 0;
+}
+
+.ca-impact__stat + .ca-impact__stat::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 4px;
+    bottom: 4px;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.ca-impact__stat .material-icons-outlined {
+    font-size: 26px;
+    color: #d9a847;
+}
+
+.ca-impact__stat-number {
+    font-size: clamp(1.9rem, 2.6vw, 2.4rem);
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1;
+}
+
+.ca-impact__stat-number span {
+    color: #d9a847;
+}
+
+.ca-impact__stat-label {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.65);
+    line-height: 1.5;
+    max-width: 190px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+    .ca-impact__stats {
+        grid-template-columns: 1fr;
+        row-gap: 2.25rem;
+        margin-top: 2.5rem;
+        padding-top: 2.5rem;
+    }
+
+    .ca-impact__stat {
+        padding: 0;
+    }
+
+    .ca-impact__stat + .ca-impact__stat::before {
+        left: 50%;
+        top: -1.15rem;
+        bottom: auto;
+        width: 32px;
+        height: 1px;
+        transform: translateX(-50%);
     }
 }

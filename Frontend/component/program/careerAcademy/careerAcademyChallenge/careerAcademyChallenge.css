@@ -4,7 +4,7 @@
 ════════════════════════════════════════════════════ */
 
 .ca-section {
-    padding: 6rem 0;
+    padding: 4.5rem 0;
 }
 
 .ca-section--navy {
@@ -112,7 +112,7 @@
 /* ── Responsive ── */
 @media (max-width: 900px) {
     .ca-section {
-        padding: 4rem 0;
+        padding: 3rem 0;
     }
 
     .ca-challenge-list {
