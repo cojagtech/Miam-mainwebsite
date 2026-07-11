@@ -9,180 +9,195 @@
       <img src="/Frontend/assets/logo/miam-logo.png" id="header-logo-img" alt="MIAM Logo" class="nav__logo-img--full">
     </a>
 
-    <!-- Nav Links -->
-    <ul class="nav__links" id="nav-links">
+    <!-- Nav Drawer (desktop: renders links inline | mobile/tablet: slide-in panel with its own logo + close button) -->
+    <div class="nav__drawer" id="nav-drawer">
 
-      <!-- HOME -->
-      <li>
-  <a href="/Frontend/pages/index/index.html" class="nav__link">
-    Home
-  </a>
-</li>
-
-      <!-- ABOUT US -->
-      <li>
-    <a href="/Frontend/pages/aboutUs/aboutUs.html" class="nav__link">
-        About Us
-    </a>
-</li>
-
-      <!-- PROGRAMS -->
-      <li class="nav__dropdown" id="nav-dropdown-programs">
-        <button class="nav__link nav__dropdown-trigger" aria-expanded="false" aria-haspopup="true">
-          Programs
-          <span class="material-icons-outlined nav__chevron">expand_more</span>
-        </button>
-        <ul class="nav__dropdown-menu" role="menu">
-          <li>
-            <a href="\Frontend\pages\program\environment\environment.html" class="nav__dropdown-link" role="menuitem">
-              <span class="material-icons-outlined nav__dd-icon">park</span>
-              <div><strong>Environment</strong><small>Plantation &amp; Conservation</small></div>
-            </a>
-          </li>
-          <li>
-            <a href="/Frontend\pages\program\womenEmpowermentAndLivelihood\womenEmpowermentAndLivelihood.html " class="nav__dropdown-link" role="menuitem">
-              <span class="material-icons-outlined nav__dd-icon">diversity_3</span>
-              <div><strong>Women Empowerment &amp; Livelihoods</strong><small>Rural empowerment</small></div>
-            </a>
-          </li>
-          <li>
-            <a href="/Frontend\pages\program\educationYouthDevelopment\educationYouthDevelopment.html" class="nav__dropdown-link" role="menuitem">
-              <span class="material-icons-outlined nav__dd-icon">school</span>
-              <div><strong>Child Education &amp; Youth Development</strong><small>Career coaching &amp; training</small></div>
-            </a>
-          </li>
-          <li>
-            <a href="/Frontend\pages\program\community\community.html" class="nav__dropdown-link" role="menuitem">
-              <span class="material-icons-outlined nav__dd-icon">celebration</span>
-              <div><strong>Community </strong><small>Health &amp; heritage</small></div>
-            </a>
-          </li>
-          <li>
-            <a href="/Frontend\pages\program\animalWelfare\animalWelfare.html" class="nav__dropdown-link" role="menuitem">
-              <span class="material-icons-outlined nav__dd-icon">pets</span>
-              <div><strong>Animal Welfare</strong><small>Jiva Daya — Compassion</small></div>
-            </a>
-          </li>
-          <li>
-            <a href="/Frontend\pages\program\awareness\awareness.html" class="nav__dropdown-link" role="menuitem">
-              <span class="material-icons-outlined nav__dd-icon">health_and_safety</span>
-              <div><strong>Awareness</strong><small>Wellbeing and Awareness </small></div>
-            </a>
-          </li>
-        </ul>
-      </li>
-
-      <!-- IMPACT -->
-       <li>
-    <a href="/Frontend/pages/impact/impact.html" class="nav__link">
-        Impact
-    </a>
-</li>
-      <!-- PARTNERSHIPS -->
-      <li class="nav__dropdown" id="nav-dropdown-partnerships">
-        <button class="nav__link nav__dropdown-trigger" aria-expanded="false" aria-haspopup="true">
-          Partnerships
-          <span class="material-icons-outlined nav__chevron">expand_more</span>
-        </button>
-        <ul class="nav__dropdown-menu" role="menu">
-          <li>
-            <a href="#csr" class="nav__dropdown-link" role="menuitem">
-              <span class="material-icons-outlined nav__dd-icon">business</span>
-              <div><strong>CSR Partnerships</strong><small>Corporate responsibility</small></div>
-            </a>
-          </li>
-          <li>
-            <a href="#ngo" class="nav__dropdown-link" role="menuitem">
-              <span class="material-icons-outlined nav__dd-icon">handshake</span>
-              <div><strong>NGO Partnerships</strong><small>Collaborative impact</small></div>
-            </a>
-          </li>
-          <li>
-            <a href="#government" class="nav__dropdown-link" role="menuitem">
-              <span class="material-icons-outlined nav__dd-icon">account_balance</span>
-              <div><strong>Government Partnerships</strong><small>Policy &amp; public sector</small></div>
-            </a>
-          </li>
-          <li>
-            <a href="#knowledge" class="nav__dropdown-link" role="menuitem">
-              <span class="material-icons-outlined nav__dd-icon">menu_book</span>
-              <div><strong>Knowledge &amp; Training</strong><small>Capacity building</small></div>
-            </a>
-          </li>
-        </ul>
-      </li>
-
-      <!-- MEDIA -->
-      <li class="nav__dropdown" id="nav-dropdown-media">
-        <button class="nav__link nav__dropdown-trigger" aria-expanded="false" aria-haspopup="true">
-          Media
-          <span class="material-icons-outlined nav__chevron">expand_more</span>
-        </button>
-        <ul class="nav__dropdown-menu" role="menu">
-          <li>
-            <a href="#photo-gallery" class="nav__dropdown-link" role="menuitem">
-              <span class="material-icons-outlined nav__dd-icon">photo_library</span>
-              <div><strong>Photo Gallery</strong><small>Moments on ground</small></div>
-            </a>
-          </li>
-          <li>
-            <a href="#video-gallery" class="nav__dropdown-link" role="menuitem">
-              <span class="material-icons-outlined nav__dd-icon">video_library</span>
-              <div><strong>Video Gallery</strong><small>Stories in motion</small></div>
-            </a>
-          </li>
-          <li>
-            <a href="#news" class="nav__dropdown-link" role="menuitem">
-              <span class="material-icons-outlined nav__dd-icon">newspaper</span>
-              <div><strong>News &amp; Updates</strong><small>Latest from Mïam</small></div>
-            </a>
-          </li>
-          <li>
-            <a href="#publications" class="nav__dropdown-link" role="menuitem">
-              <span class="material-icons-outlined nav__dd-icon">download</span>
-              <div><strong>Publications &amp; Downloads</strong><small>Reports &amp; resources</small></div>
-            </a>
-          </li>
-        </ul>
-      </li>
-
-      <!-- CONTACT US -->
-      <li class="nav__dropdown" id="nav-dropdown-contact">
-        <button class="nav__link nav__dropdown-trigger" aria-expanded="false" aria-haspopup="true">
-          Contact Us
-          <span class="material-icons-outlined nav__chevron">expand_more</span>
-        </button>
-        <ul class="nav__dropdown-menu" role="menu">
-          <li>
-            <a href="#contact-info" class="nav__dropdown-link" role="menuitem">
-              <span class="material-icons-outlined nav__dd-icon">contact_phone</span>
-              <div><strong>Contact Information</strong><small>Phone, email &amp; address</small></div>
-            </a>
-          </li>
-          <li>
-            <a href="#contact" class="nav__dropdown-link" role="menuitem">
-              <span class="material-icons-outlined nav__dd-icon">mail</span>
-              <div><strong>Get In Touch</strong><small>Send us a message</small></div>
-            </a>
-          </li>
-          <li>
-            <a href="#locations" class="nav__dropdown-link" role="menuitem">
-              <span class="material-icons-outlined nav__dd-icon">location_on</span>
-              <div><strong>Office Locations</strong><small>Find us near you</small></div>
-            </a>
-          </li>
-        </ul>
-      </li>
-
-      <!-- DONATE -->
-      <li>
-        <a href="#donate" class="btn btn--nav">
-          <span class="material-icons-outlined" style="font-size:16px">volunteer_activism</span>
-          Donate Now
+      <!-- Drawer header — only visible on mobile/tablet, since the slide-in
+           panel otherwise covers the main logo above -->
+      <div class="nav__drawer-header">
+        <a href="#home" class="nav__drawer-logo" aria-label="Mïam Charitable Trust Home">
+          <img src="/Frontend/assets/logo/miam-logo.png" alt="MIAM Logo">
         </a>
-      </li>
+        <button class="nav__drawer-close" id="drawer-close-btn" aria-label="Close menu">
+          <span class="material-icons-outlined">close</span>
+        </button>
+      </div>
 
-    </ul>
+      <!-- Nav Links -->
+      <ul class="nav__links" id="nav-links">
+
+        <!-- HOME -->
+        <li>
+    <a href="/Frontend/pages/index/index.html" class="nav__link">
+      Home
+    </a>
+  </li>
+
+        <!-- ABOUT US -->
+        <li>
+      <a href="/Frontend/pages/aboutUs/aboutUs.html" class="nav__link">
+          About Us
+      </a>
+  </li>
+
+        <!-- PROGRAMS -->
+        <li class="nav__dropdown" id="nav-dropdown-programs">
+          <button class="nav__link nav__dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+            Programs
+            <span class="material-icons-outlined nav__chevron">expand_more</span>
+          </button>
+          <ul class="nav__dropdown-menu" role="menu">
+            <li>
+              <a href="/Frontend/pages/program/environment/environment.html" class="nav__dropdown-link" role="menuitem">
+                <span class="material-icons-outlined nav__dd-icon">park</span>
+                <div><strong>Environment</strong><small>Plantation &amp; Conservation</small></div>
+              </a>
+            </li>
+            <li>
+              <a href="/Frontend/pages/program/womenEmpowermentAndLivelihood/womenEmpowermentAndLivelihood.html" class="nav__dropdown-link" role="menuitem">
+                <span class="material-icons-outlined nav__dd-icon">diversity_3</span>
+                <div><strong>Women Empowerment &amp; Livelihoods</strong><small>Rural empowerment</small></div>
+              </a>
+            </li>
+            <li>
+              <a href="/Frontend/pages/program/educationYouthDevelopment/educationYouthDevelopment.html" class="nav__dropdown-link" role="menuitem">
+                <span class="material-icons-outlined nav__dd-icon">school</span>
+                <div><strong>Child Education &amp; Youth Development</strong><small>Career coaching &amp; training</small></div>
+              </a>
+            </li>
+            <li>
+              <a href="/Frontend/pages/program/community/community.html" class="nav__dropdown-link" role="menuitem">
+                <span class="material-icons-outlined nav__dd-icon">celebration</span>
+                <div><strong>Community </strong><small>Health &amp; heritage</small></div>
+              </a>
+            </li>
+            <li>
+              <a href="/Frontend/pages/program/animalWelfare/animalWelfare.html" class="nav__dropdown-link" role="menuitem">
+                <span class="material-icons-outlined nav__dd-icon">pets</span>
+                <div><strong>Animal Welfare</strong><small>Jiva Daya — Compassion</small></div>
+              </a>
+            </li>
+            <li>
+              <a href="/Frontend/pages/program/awareness/awareness.html" class="nav__dropdown-link" role="menuitem">
+                <span class="material-icons-outlined nav__dd-icon">health_and_safety</span>
+                <div><strong>Awareness</strong><small>Wellbeing and Awareness </small></div>
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <!-- IMPACT -->
+         <li>
+      <a href="/Frontend/pages/impact/impact.html" class="nav__link">
+          Impact
+      </a>
+  </li>
+        <!-- PARTNERSHIPS -->
+        <li class="nav__dropdown" id="nav-dropdown-partnerships">
+          <button class="nav__link nav__dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+            Partnerships
+            <span class="material-icons-outlined nav__chevron">expand_more</span>
+          </button>
+          <ul class="nav__dropdown-menu" role="menu">
+            <li>
+              <a href="#csr" class="nav__dropdown-link" role="menuitem">
+                <span class="material-icons-outlined nav__dd-icon">business</span>
+                <div><strong>CSR Partnerships</strong><small>Corporate responsibility</small></div>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="nav__dropdown-link" role="menuitem">
+                <span class="material-icons-outlined nav__dd-icon">handshake</span>
+                <div><strong>NGO Partnerships</strong><small>Not yet revealed</small></div>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="nav__dropdown-link" role="menuitem">
+                <span class="material-icons-outlined nav__dd-icon">account_balance</span>
+                <div><strong>Government Partnerships</strong><small>Not yet revealed</small></div>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="nav__dropdown-link" role="menuitem">
+                <span class="material-icons-outlined nav__dd-icon">menu_book</span>
+                <div><strong>Knowledge &amp; Training</strong><small>Not yet revealed</small></div>
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <!-- MEDIA -->
+        <li class="nav__dropdown" id="nav-dropdown-media">
+          <button class="nav__link nav__dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+            Media
+            <span class="material-icons-outlined nav__chevron">expand_more</span>
+          </button>
+          <ul class="nav__dropdown-menu" role="menu">
+            <li>
+              <a href="#photo-gallery" class="nav__dropdown-link" role="menuitem">
+                <span class="material-icons-outlined nav__dd-icon">photo_library</span>
+                <div><strong>Photo Gallery</strong><small>Moments on ground</small></div>
+              </a>
+            </li>
+            <li>
+              <a href="#video-gallery" class="nav__dropdown-link" role="menuitem">
+                <span class="material-icons-outlined nav__dd-icon">video_library</span>
+                <div><strong>Video Gallery</strong><small>Stories in motion</small></div>
+              </a>
+            </li>
+            <li>
+              <a href="#news" class="nav__dropdown-link" role="menuitem">
+                <span class="material-icons-outlined nav__dd-icon">newspaper</span>
+                <div><strong>News &amp; Updates</strong><small>Latest from Mïam</small></div>
+              </a>
+            </li>
+            <li>
+              <a href="#publications" class="nav__dropdown-link" role="menuitem">
+                <span class="material-icons-outlined nav__dd-icon">download</span>
+                <div><strong>Publications &amp; Downloads</strong><small>Reports &amp; resources</small></div>
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <!-- CONTACT US -->
+        <li class="nav__dropdown" id="nav-dropdown-contact">
+          <button class="nav__link nav__dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+            Contact Us
+            <span class="material-icons-outlined nav__chevron">expand_more</span>
+          </button>
+          <ul class="nav__dropdown-menu" role="menu">
+            <li>
+              <a href="#contact-info" class="nav__dropdown-link" role="menuitem">
+                <span class="material-icons-outlined nav__dd-icon">contact_phone</span>
+                <div><strong>Contact Information</strong><small>Phone, email &amp; address</small></div>
+              </a>
+            </li>
+            <li>
+              <a href="#contact" class="nav__dropdown-link" role="menuitem">
+                <span class="material-icons-outlined nav__dd-icon">mail</span>
+                <div><strong>Get In Touch</strong><small>Send us a message</small></div>
+              </a>
+            </li>
+            <li>
+              <a href="#locations" class="nav__dropdown-link" role="menuitem">
+                <span class="material-icons-outlined nav__dd-icon">location_on</span>
+                <div><strong>Office Locations</strong><small>Find us near you</small></div>
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <!-- DONATE -->
+        <li>
+          <a href="#donate" class="btn btn--nav">
+            <span class="material-icons-outlined" style="font-size:16px">volunteer_activism</span>
+            Donate Now
+          </a>
+        </li>
+
+      </ul><!-- /.nav__links -->
+    </div><!-- /.nav__drawer -->
 
     <!-- Hamburger -->
     <button class="nav__hamburger" id="hamburger-btn" aria-label="Toggle menu" aria-expanded="false">
