@@ -1,70 +1,145 @@
 /* ============================================================
    VMPP — Vision · Mission · Purpose · Philosophy
-   Card-free, white-background, editorial layout.
+   Vision & Mission: image + text, side by side.
+   Purpose & Philosophy: stacked below, text only, no images.
    Self-contained: includes the MIAM color/type tokens so this
    component works on its own wherever it's dropped in.
    ============================================================ */
 
-:root{
+:root {
   --blue: #004e8f;
   --blue-deep: #0b1f4d;
-  --gold: #d9a24b;
+  --gold: #004e8f;
   --ink: #10222f;
   --grey: #5a6472;
   --paper: #ffffff;
-  --line: rgba(0,0,0,0.08);
+  --mist: #f5f6f6;
+  --line: rgba(0, 0, 0, 0.08);
 
   --font-head: "Playfair Display", Georgia, "Times New Roman", serif;
   --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
 }
 
-.vmp-section{
+.vmp-section {
   background: var(--paper);
   font-family: var(--font-body);
   color: var(--ink);
   padding: 10vh 0;
 }
 
-.vmp-section .wrap{
-  /* max-width: 1100px; */
+.vmp-section .wrap {
+  max-width: 1100px;
   margin: 0 auto;
   padding: 0 6vw;
   box-sizing: border-box;
 }
 
-.vmp-section *{ box-sizing: border-box; }
-
-.vmp-section .eyebrow{
-  display:inline-flex; align-items:center; gap:10px;
-  font-size:13px; font-weight:600; letter-spacing:0.22em; text-transform:uppercase;
-  color:#cf2b23; margin:0 0 20px 0;
-}
-.vmp-section .eyebrow::before{ content:""; width:26px; height:2px; background:#cf2b23; }
-.vmp-section .eyebrow.center{ justify-content:center; text-align:center; display:flex; }
-
-.vmp-grid{
-  display:grid;
-  grid-template-columns: repeat(4, 1fr);
-  margin-top:2vh;
+.vmp-section * {
+  box-sizing: border-box;
+  opacity: 1;
 }
 
-.vmp-item{
-  padding: 0 2.4rem;
-  border-left: 1px solid var(--line);
-}
-.vmp-item:first-child{
-  border-left: none;
-  padding-left: 0;
+.vmp-section .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #0b1f4d;
+  margin: 0 0 40px 0;
 }
 
-.vmp-rule{
+.vmp-section .eyebrow::before {
+  content: "";
+  width: 26px;
+  height: 2px;
+  background: #0b1f4d;
+}
+
+.vmp-section .eyebrow.center {
+  justify-content: center;
+  text-align: center;
+  display: flex;
+}
+
+/* ---------- Vision & Mission — image + text, side by side ---------- */
+.vmp-top {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4rem;
+  margin-bottom: 9vh;
+}
+
+.vmp-visual-item .vmp-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 26px;
+  background:
+    linear-gradient(160deg, rgba(0, 78, 143, 0.12) 0%, transparent 55%),
+    linear-gradient(-20deg, rgba(207, 43, 35, 0.08) 0%, transparent 50%),
+    var(--mist);
+  box-shadow: 0 16px 34px -18px rgba(11, 31, 77, 0.30);
+}
+
+.vmp-visual-item .vmp-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.vmp-visual-item .vmp-rule {
+  width: 30px;
+  height: 2px;
+  background: var(--gold);
+  margin: 0 0 18px 0;
+}
+
+.vmp-visual-item .vmp-heading {
+  font-family: var(--font-head);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(20px, 1.9vw, 25px);
+  color: var(--blue);
+  margin: 0 0 14px 0;
+}
+
+.vmp-visual-item .vmp-text {
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: var(--grey);
+  margin: 0;
+  max-width: 460px;
+}
+
+/* ---------- Purpose & Philosophy — stacked, text only ---------- */
+.vmp-bottom {
+  display: flex;
+  flex-direction: column;
+}
+
+.vmp-item {
+  padding: 4vh 0;
+  border-top: 1px solid var(--line);
+}
+
+.vmp-item:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.vmp-rule {
   width: 30px;
   height: 2px;
   background: var(--gold);
   margin: 0 0 22px 0;
 }
 
-.vmp-heading{
+.vmp-heading {
   font-family: var(--font-head);
   font-style: italic;
   font-weight: 600;
@@ -73,36 +148,27 @@
   margin: 0 0 16px 0;
 }
 
-.vmp-text{
-  font-size: 15px;
+.vmp-text {
+  font-size: 15.5px;
   line-height: 1.75;
   color: var(--grey);
   margin: 0;
+  max-width: 640px;
 }
 
-.vmp-tagline{
-  display:block;
+.vmp-tagline {
+  display: block;
   font-family: var(--font-body);
   font-weight: 700;
-  font-size: 15px;
+  font-size: 15.5px;
   color: var(--blue-deep);
   margin: 0 0 10px 0;
 }
 
-@media (max-width: 900px){
-  .vmp-grid{ grid-template-columns: repeat(2, 1fr); row-gap: 5vh; }
-  .vmp-item{
-    border-left: none;
-    border-top: 1px solid var(--line);
-    padding: 5vh 1.6rem 0 0;
+@media (max-width: 900px) {
+  .vmp-top {
+    grid-template-columns: 1fr;
+    gap: 6vh;
+    margin-bottom: 6vh;
   }
-  .vmp-item:nth-child(odd){ padding-right: 1.6rem; }
-  .vmp-item:nth-child(1),
-  .vmp-item:nth-child(2){ border-top:none; padding-top:0; }
-}
-
-@media (max-width: 560px){
-  .vmp-grid{ grid-template-columns: 1fr; row-gap: 5vh; }
-  .vmp-item{ padding: 5vh 0 0 0; }
-  .vmp-item:nth-child(1){ border-top:none; padding-top:0; }
 }

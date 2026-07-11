@@ -1,7 +1,4 @@
-.school-initiatives {
-  padding: var(--section-pad);
-  /* background: var(--bg-surface); */
-}
+
 
 .school-initiatives__grid {
   display: grid;
