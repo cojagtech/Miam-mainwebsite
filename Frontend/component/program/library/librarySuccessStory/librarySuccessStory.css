@@ -1,0 +1,399 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   LIBRARY — SUCCESS STORIES
+   3 launcher cards (Lahvit / Donwade / Other) + popup modals listing
+   each library's achievers as circle-overlap avatar cards.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.library-success {
+  padding: var(--section-pad);
+  background: var(--bg-white);
+}
+
+/* ── Launcher grid: 3 in a row ── */
+.library-success__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+}
+
+.library-success__card {
+  /* reset button defaults */
+  appearance: none;
+  border: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  background: var(--bg-white);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.library-success__card:hover,
+.library-success__card:focus-visible {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+  outline: none;
+}
+
+.library-success__media {
+  aspect-ratio: 16 / 11;
+  overflow: hidden;
+  background: var(--env-dark-gradient); /* placeholder tint while image space is empty */
+  flex-shrink: 0;
+}
+
+.library-success__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.library-success__card:hover .library-success__media img {
+  transform: scale(1.05);
+}
+
+.library-success__body {
+  padding: 1.6rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.library-success__body h3 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--ink-primary);
+  margin: 0;
+}
+
+.library-success__count {
+  display: inline-flex;
+  align-self: flex-start;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--env-green);
+  background: var(--env-green-bg);
+  border-radius: var(--r-pill);
+  padding: 0.3rem 0.8rem;
+}
+
+.library-success__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--env-green);
+  transition: gap 0.2s ease, color 0.2s ease;
+}
+
+.library-success__link .material-icons-outlined {
+  font-size: 18px;
+  transition: transform 0.25s ease;
+}
+
+.library-success__card:hover .library-success__link {
+  color: #036915;
+  gap: 0.6rem;
+}
+
+.library-success__card:hover .library-success__link .material-icons-outlined {
+  transform: translateX(3px);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   MODAL
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.library-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 4vh 5%;
+}
+
+.library-modal.is-open {
+  display: flex;
+}
+
+.library-modal__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 31, 77, 0.6);
+  backdrop-filter: blur(3px);
+  animation: libraryFadeIn 0.25s ease;
+}
+
+.library-modal__panel {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 920px;
+  max-height: 86vh;
+  overflow-y: auto;
+  background: var(--bg-white);
+  border-radius: var(--r-xl);
+  box-shadow: 0 30px 70px rgba(11, 31, 77, 0.35);
+  padding: 3rem 2.5rem 2.5rem;
+  animation: libraryPopIn 0.28s ease;
+}
+
+@keyframes libraryFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes libraryPopIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.library-modal__close {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.1rem;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-soft);
+  border-radius: 50%;
+  background: var(--bg-white);
+  color: var(--ink-primary);
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+.library-modal__close:hover {
+  background: var(--env-green);
+  color: #ffffff;
+  transform: rotate(90deg);
+}
+
+.library-modal__close .material-icons-outlined {
+  font-size: 20px;
+}
+
+.library-modal__header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.library-modal__header h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  color: var(--ink-primary);
+  margin: 0.3rem 0 0;
+}
+
+/* ── Achiever grid inside the modal ── */
+.library-modal__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem 1.5rem;
+}
+
+/* ── Achiever card: circle avatar overlapping a square card, same
+      pattern as the librarian bio cards ── */
+.library-achiever {
+  position: relative;
+  overflow: visible;
+  background: var(--bg-white);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-lg);
+  padding: 3.4rem 1rem 1.4rem;
+  margin-top: 42px;
+  text-align: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.library-achiever:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card);
+  border-color: rgba(4, 131, 27, 0.3);
+}
+
+.library-achiever__avatar {
+  position: absolute;
+  top: -42px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--env-dark-gradient);
+  box-shadow: 0 0 0 5px #ffffff, var(--shadow-card);
+  z-index: 2;
+  overflow: hidden;
+}
+
+.library-achiever__avatar .material-icons-outlined {
+  font-size: 34px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.library-achiever__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.library-achiever__body h4 {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  color: var(--ink-primary);
+  line-height: 1.3;
+  margin: 0 0 0.3rem;
+}
+
+.library-achiever__village {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-tertiary);
+  margin-bottom: 0.4rem;
+}
+
+.library-achiever__body p {
+  font-size: 0.85rem;
+  color: var(--ink-primary);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.library-achiever__body p strong {
+  color: var(--env-green);
+  font-weight: 700;
+}
+
+/* Lock page scroll while a modal is open */
+body.library-modal-open {
+  overflow: hidden;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 1024px) {
+  .library-success__grid {
+    gap: 1.4rem;
+  }
+
+  .library-modal__grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.25rem 1.25rem;
+  }
+}
+
+/* Tablet — launcher cards step to 2 columns */
+@media (max-width: 860px) {
+  .library-success__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .library-modal__panel {
+    padding: 2.75rem 1.75rem 2rem;
+  }
+
+  .library-modal__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Small tablet / large phone — launcher cards single column */
+@media (max-width: 640px) {
+  .library-success {
+    padding: 4rem 4% 3.5rem;
+  }
+
+  .library-success__grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .library-modal {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .library-modal__panel {
+    max-width: 100%;
+    max-height: 92vh;
+    width: 100%;
+    border-radius: 20px 20px 0 0;
+    padding: 2.5rem 1.25rem 2rem;
+    animation: libraryPopInMobile 0.28s ease;
+  }
+
+  @keyframes libraryPopInMobile {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .library-modal__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem 1rem;
+  }
+
+  .library-achiever {
+    padding: 2.6rem 0.75rem 1.1rem;
+    margin-top: 32px;
+  }
+
+  .library-achiever__avatar {
+    width: 64px;
+    height: 64px;
+    top: -32px;
+  }
+
+  .library-achiever__avatar .material-icons-outlined {
+    font-size: 26px;
+  }
+
+  .library-achiever__body h4 {
+    font-size: 0.92rem;
+  }
+
+  .library-achiever__body p {
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .library-modal__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.75rem 0.85rem;
+  }
+
+  .library-modal__header {
+    margin-bottom: 2rem;
+  }
+
+  .library-modal__close {
+    width: 36px;
+    height: 36px;
+    top: 0.85rem;
+    right: 0.85rem;
+  }
+}

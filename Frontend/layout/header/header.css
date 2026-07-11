@@ -65,6 +65,8 @@
   height: 100%;
   margin: 0 auto;
   padding: 0 2rem;
+  padding-left: max(2rem, env(safe-area-inset-left));
+  padding-right: max(2rem, env(safe-area-inset-right));
   display: flex;
   align-items: center;
 }
@@ -80,6 +82,21 @@
   width: auto;
   display: block;
   object-fit: contain;
+}
+
+/* ── Nav drawer wrapper ──
+   Desktop: a transparent pass-through so .nav__links lays out exactly as
+   if it were a direct child of .nav__container (unchanged desktop look).
+   Mobile/tablet: becomes the slide-in panel (see media query below). */
+.nav__drawer {
+  display: contents;
+}
+
+/* Drawer header (logo + close button) — only rendered inside the
+   mobile/tablet slide-in panel; hidden entirely on desktop since the
+   main logo above is already visible there. */
+.nav__drawer-header {
+  display: none;
 }
 
 /* Links */
@@ -181,6 +198,7 @@
   top: calc(100%);
   left: 50%;
   min-width: 300px;
+  max-width: calc(100vw - 2rem);
   padding: 0.5rem;
   border-radius: 16px;
   background: rgb(255, 255, 255);
@@ -197,7 +215,7 @@
 }
 
 .nav__dropdown.is-open .nav__dropdown-menu,
-.nav__dropdown:hover > .nav__dropdown-menu {
+.nav__dropdown:hover>.nav__dropdown-menu {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
@@ -213,8 +231,8 @@
 
 #nav-dropdown-contact.is-open .nav__dropdown-menu,
 #nav-dropdown-media.is-open .nav__dropdown-menu,
-#nav-dropdown-contact:hover > .nav__dropdown-menu,
-#nav-dropdown-media:hover > .nav__dropdown-menu {
+#nav-dropdown-contact:hover>.nav__dropdown-menu,
+#nav-dropdown-media:hover>.nav__dropdown-menu {
   transform: translateY(0);
 }
 
@@ -270,7 +288,9 @@
   flex-direction: column;
   justify-content: center;
   gap: 5px;
-  z-index: 1010;
+  /* Stays above the drawer so it always remains tappable to close the menu */
+  position: relative;
+  z-index: 10002;
 }
 
 .nav__hamburger:hover {
@@ -307,6 +327,12 @@
   transform: rotate(-45deg) translate(5px, -5px);
 }
 
+/* Lock the page behind the drawer so it can't scroll while the mobile
+   menu is open */
+body.nav-open {
+  overflow: hidden;
+}
+
 /* Mobile */
 @media (max-width: 1024px) {
   .nav {
@@ -319,6 +345,8 @@
 
   .nav__container {
     padding: 0 1rem;
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
   }
 
   .nav__logo-img--full {
@@ -348,36 +376,107 @@
     pointer-events: auto;
   }
 
-  .nav__links {
+  /* Drawer wrapper becomes the actual slide-in panel */
+  .nav__drawer {
+    display: flex;
+    flex-direction: column;
     position: fixed;
     top: 0;
     right: 0;
     z-index: 10001;
     width: min(340px, 90vw);
     height: 100dvh;
-    padding: 80px 1.25rem 2rem;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    overflow-y: auto;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
     background: var(--clr-forest-deep);
     box-shadow: -8px 0 40px rgba(0, 0, 0, 0.3);
     border-left: 1px solid rgba(255, 255, 255, 0.06);
     transform: translateX(100%);
     transition: transform 0.32s var(--ease-smooth);
+    /* Hard clamp: nothing may visually spill past the panel's edges,
+       regardless of how wide the nested dropdown content wants to be */
+    overflow-x: hidden;
+    max-width: 100vw;
   }
 
-  .nav__links.open {
+  .nav__drawer.open {
     transform: translateX(0);
   }
 
-  .nav__links > li {
+  /* Drawer header: logo (brand stays visible while menu is open) + close */
+  .nav__drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-shrink: 0;
+    padding: 18px 1.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .nav__drawer-logo {
+    display: inline-flex;
+    align-items: center;
+    line-height: 1;
+  }
+
+  .nav__drawer-logo img {
+    height: 36px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+  }
+
+  .nav__drawer-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.85);
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease, color 0.2s ease;
+  }
+
+  .nav__drawer-close:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    transform: rotate(90deg);
+  }
+
+  .nav__drawer-close .material-icons-outlined {
+    font-size: 20px;
+  }
+
+  /* Scrollable link list fills the remaining drawer height */
+  .nav__links {
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    height: auto;
     width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 1.25rem 2rem;
+    box-sizing: border-box;
+  }
+
+  .nav__links>li {
+    width: 100%;
+    min-width: 0;
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   }
 
-  .nav__links > li:last-child {
+  .nav__links>li:last-child {
     border-bottom: 0;
     margin-top: 1rem;
   }
@@ -385,6 +484,7 @@
   .nav__link,
   .nav.scrolled .nav__link {
     width: 100%;
+    min-width: 0;
     height: auto;
     min-height: 44px;
     justify-content: space-between;
@@ -393,6 +493,7 @@
     color: rgba(255, 255, 255, 0.85) !important;
     background: transparent;
     font-size: 0.95rem;
+    box-sizing: border-box;
   }
 
   .nav__link:hover,
@@ -404,6 +505,8 @@
   .nav__dropdown {
     height: auto;
     display: block;
+    width: 100%;
+    min-width: 0;
   }
 
   .nav__chevron {
@@ -417,10 +520,15 @@
   .nav__dropdown-menu,
   #nav-dropdown-contact .nav__dropdown-menu,
   #nav-dropdown-media .nav__dropdown-menu {
-    position: static;
+    position: relative;
+    top: auto;
+    left: 170px;
+    right: auto;
+    width: 100%;
     min-width: 0;
+    max-width: 100%;
     max-height: 0;
-    margin: 0 0.5rem 0.5rem;
+    margin: 0 0 0.5rem;
     padding: 0 0.25rem;
     overflow: hidden;
     opacity: 1;
@@ -432,7 +540,12 @@
     background: rgba(255, 255, 255, 0.05);
     box-shadow: none;
     backdrop-filter: none;
+    box-sizing: border-box;
     transition: max-height 0.3s ease, padding 0.3s ease;
+  }
+
+  .nav__dropdown-menu li {
+    min-width: 0;
   }
 
   .nav__dropdown.is-open .nav__dropdown-menu {
@@ -441,9 +554,14 @@
   }
 
   .nav__dropdown-link {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
     padding: 0.6rem 0.75rem;
     border-radius: 8px;
-    gap: 0.65rem;
     color: rgba(255, 255, 255, 0.75);
   }
 
@@ -451,14 +569,23 @@
     background: rgba(255, 255, 255, 0.08);
   }
 
+  .nav__dropdown-link>div {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
   .nav__dropdown-link strong {
     color: rgba(255, 255, 255, 0.92);
     font-size: 0.82rem;
+    overflow-wrap: break-word;
+    word-break: break-word;
   }
 
   .nav__dropdown-link small {
     color: rgba(255, 255, 255, 0.45);
     font-size: 0.68rem;
+    overflow-wrap: break-word;
+    word-break: break-word;
   }
 
   .nav__dd-icon {
@@ -475,6 +602,68 @@
     padding: 0.85rem 1.5rem;
     border-radius: 12px;
     font-size: 0.9rem;
+  }
+}
+
+/* Small tablets / large phones — trim drawer + logo further */
+@media (max-width: 640px) {
+  .nav__logo-img--full {
+    height: 38px;
+  }
+
+  .nav__drawer {
+    width: min(320px, 92vw);
+  }
+}
+
+/* Small phones — drawer goes full-width, tighten spacing */
+@media (max-width: 420px) {
+  .nav__container {
+    padding-left: max(0.85rem, env(safe-area-inset-left));
+    padding-right: max(0.85rem, env(safe-area-inset-right));
+  }
+
+  .nav__logo-img--full {
+    height: 34px;
+  }
+
+  .nav__drawer {
+    width: 100vw;
+  }
+
+  .nav__drawer-header {
+    padding: 16px 1rem;
+  }
+
+  .nav__links {
+    padding: 8px 1rem 2rem;
+  }
+
+  .nav__hamburger {
+    width: 36px;
+    height: 36px;
+    margin-left: 0.5rem;
+  }
+}
+
+/* Landscape phones (short viewport height) — keep the drawer usable */
+@media (max-width: 1024px) and (max-height: 480px) and (orientation: landscape) {
+  .nav__drawer-header {
+    padding: 12px 1.25rem;
+  }
+
+  .nav__links {
+    padding-top: 4px;
+  }
+
+  .nav__links>li:last-child {
+    margin-top: 0.5rem;
+  }
+
+  .nav__link,
+  .nav.scrolled .nav__link {
+    min-height: 38px;
+    padding: 0.6rem 1rem;
   }
 }
 

@@ -3,12 +3,14 @@
 (function () {
   function initHeader() {
     const nav = document.getElementById("nav");
+    const navDrawer = document.getElementById("nav-drawer");
     const navLinks = document.getElementById("nav-links");
     const hamburgerBtn = document.getElementById("hamburger-btn");
+    const drawerCloseBtn = document.getElementById("drawer-close-btn");
     const navBackdrop = document.getElementById("nav-backdrop");
     const dropdowns = document.querySelectorAll(".nav__dropdown");
 
-    if (!nav || !navLinks || !hamburgerBtn || nav.dataset.initialized === "true") {
+    if (!nav || !navDrawer || !navLinks || !hamburgerBtn || nav.dataset.initialized === "true") {
       return false;
     }
 
@@ -33,7 +35,7 @@
 
     const closeMenu = () => {
       hamburgerBtn.classList.remove("active");
-      navLinks.classList.remove("open");
+      navDrawer.classList.remove("open");
       navBackdrop?.classList.remove("open");
       document.body.classList.remove("nav-open");
       hamburgerBtn.setAttribute("aria-expanded", "false");
@@ -42,7 +44,7 @@
 
     const openMenu = () => {
       hamburgerBtn.classList.add("active");
-      navLinks.classList.add("open");
+      navDrawer.classList.add("open");
       navBackdrop?.classList.add("open");
       document.body.classList.add("nav-open");
       hamburgerBtn.setAttribute("aria-expanded", "true");
@@ -56,6 +58,9 @@
     hamburgerBtn.addEventListener("click", () => {
       hamburgerBtn.classList.contains("active") ? closeMenu() : openMenu();
     });
+
+    // Dedicated close button inside the drawer header
+    drawerCloseBtn?.addEventListener("click", closeMenu);
 
     // Backdrop
     navBackdrop?.addEventListener("click", closeMenu);
