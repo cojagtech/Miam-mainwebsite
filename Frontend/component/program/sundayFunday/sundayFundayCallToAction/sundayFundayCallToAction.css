@@ -31,18 +31,26 @@
   letter-spacing:0.02em;
   transition: transform 0.2s ease, background 0.2s ease;
 }
-.btn-primary{
-  background:var(--red);
-  color:#fff;
-  border:2px solid var(--red);
+.btn-primary {
+  background: #cf2b23;
+  /* Red */
+  color: #fff;
+  border: 2px solid #cf2b23;
 }
-.btn-primary:hover{ background:#a8221c; border-color:#a8221c; transform:translateY(-1px); }
+
+.btn-primary:hover {
+  background: #a8221c;
+  border-color: #a8221c;
+  color: #fff;
+}
 .btn-outline{
   background:transparent;
   color:var(--blue-deep);
   border:2px solid var(--line);
 }
-.btn-outline:hover{ border-color:var(--blue-deep); background:var(--blue-10); transform:translateY(-1px); }
+.btn-outline:hover{ border-color:var(--blue-deep); 
+  background:var(--blue-10); 
+  transform:translateY(-1px); }
  
 @media (max-width:900px){
   .approach-grid,

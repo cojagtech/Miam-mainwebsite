@@ -9,7 +9,7 @@
     --primary: var(--ink-primary, #16213e);
     --secondary: var(--ink-secondary, #5a6478);
     background: #ffffff;
-    padding: 6rem 0;
+    padding: 4.5rem 0;
 }
 
 .ca-container {
@@ -154,7 +154,7 @@
 /* ── Responsive ── */
 @media (max-width: 900px) {
     .ca-why {
-        padding: 4rem 0;
+        padding: 3rem 0;
     }
 
     .ca-why-grid {
