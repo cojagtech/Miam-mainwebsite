@@ -165,48 +165,6 @@
   filter: blur(25px);
 }
 
-/* Leaf decorations */
-.env-hero__leaves {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-}
-
-.leaf {
-  position: absolute;
-  font-size: 2rem;
-  opacity: 0.8;
-  animation: floatLeaf 5s ease-in-out infinite;
-}
-
-.leaf--1 {
-  top: 18%;
-  right: 12%;
-}
-
-.leaf--2 {
-  top: 52%;
-  right: 8%;
-  animation-delay: 1s;
-}
-
-.leaf--3 {
-  bottom: 18%;
-  left: 18%;
-  animation-delay: 2s;
-}
-
-@keyframes floatLeaf {
-  0%,
-  100% {
-    transform: translateY(0) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-14px) rotate(8deg);
-  }
-}
-
 /* Tablet */
 @media (max-width: 992px) {
   .env-hero-layout {
@@ -346,15 +304,6 @@
     width: 100%;
     justify-content: center;
   }
-
-  .leaf {
-    display: none;
-  }
-}
-
-/* ── Respect prefers-reduced-motion ── */
-@media (prefers-reduced-motion: reduce) {
-  .leaf { animation: none; }
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -448,6 +397,7 @@
   .env-hero-layout .scroll-mouse__dot { animation: none; }
 }
 
+/* Read More toggle content */
 .hks-hero__more-content {
   display: none;
 }
@@ -456,26 +406,26 @@
   display: block;
 }
 
+/* Read More button — red background, white text, pill shape */
 .hks-hero__read-btn {
+  display: inline-flex;
+  align-items: center;
   margin-top: 12px;
-  background: transparent;
-  border: none;
-  color: #04831b;
+  background: #cf2b23;
+  border: 1px solid #cf2b23;
+  color: #ffffff;
   font-family: var(--font-body, "DM Sans", sans-serif);
   font-weight: 600;
   cursor: pointer;
-  padding: 0;
-  font-size: 15px;
+  padding: 0.55rem 1.3rem;
+  border-radius: 999px;
+  font-size: 14px;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
 }
 
 .hks-hero__read-btn:hover {
-  text-decoration: underline;
-}
-
-.hks-hero__more-content {
-  display: none;
-}
-
-.hks-hero__more-content.active {
-  display: block;
+  background: #a81f19;
+  border-color: #a81f19;
+  transform: translateY(-2px);
+  text-decoration: none;
 }

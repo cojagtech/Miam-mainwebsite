@@ -1,21 +1,86 @@
 /* ═══════════════════════════════════════
    WHERE WE WORK — component styles
+   Layout: heading block on top (full width),
+   map card full width below.
 ═══════════════════════════════════════ */
+
+:root{
+  --blue: #004e8f;
+  --blue-deep: #0b1f4d;
+  --gold: #d9a24b;
+  --coral: #cf2b23;
+  --ink: #10222f;
+  --ink-secondary: #5a6472;
+  --border-soft: rgba(0,0,0,0.08);
+  --shadow-hover: 0 22px 50px rgba(11,31,77,0.16);
+
+  --font-head: "Lora", "Playfair Display", Georgia, serif;
+  --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
+}
+
+.au-sec--white{ background:#fff; }
+.au-inner{ max-width:1100px; margin:0 auto; padding:0 6vw; }
+
 .where-work-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 0.85fr) minmax(360px, 1.15fr);
-    gap: 4rem;
-    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: 2.4rem;
+}
+
+/* ---------- heading block ---------- */
+.where-work-content{
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.where-work-content .eyebrow{
+  display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  font-family: var(--font-body);
+  font-size:13px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase;
+  color: var(--coral); margin:0 0 18px 0;
+}
+.where-work-content .eyebrow::before{ content:""; width:26px; height:2px; background:var(--coral); }
+
+.where-work-content .section-heading{
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(30px, 4vw, 46px);
+  line-height: 1.15;
+  color: var(--ink);
+  margin: 0 0 18px 0;
+  text-align: center;
+}
+.where-work-content .section-heading em{
+  font-style: italic;
+  color: var(--blue);
 }
 
 .where-work-content p {
     color: var(--ink-secondary);
     font-size: 1.08rem;
     line-height: 1.75;
-    margin-bottom: 2rem;
+    margin: 0 0 2rem 0;
+    text-align: center;
 }
 
+.where-work-content .btn--primary{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  font-family: var(--font-body);
+  font-weight:600; font-size:15px;
+  color:#fff; background:var(--coral);
+  border:1px solid var(--coral);
+  padding:14px 24px; border-radius:999px;
+  text-decoration:none;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+.where-work-content .btn--primary:hover{
+  background:#a81f19; border-color:#a81f19; transform:translateY(-2px);
+}
+
+/* ---------- map card — now full width ---------- */
 .where-map-card {
+    width: 100%;
     overflow: hidden;
     border-radius: 28px;
     border: 1px solid var(--border-soft);
@@ -24,7 +89,7 @@
 }
 
 .where-map-card__map {
-    min-height: 430px;
+    min-height: 560px;
     position: relative;
     overflow: hidden;
     background: #e9f2ff;
@@ -40,8 +105,8 @@
 
 .map-pin-card {
     position: absolute;
-    top: 16px;
-    left: 16px;
+    top: 20px;
+    left: 20px;
     z-index: 2;
     pointer-events: none;
     display: flex;
@@ -63,7 +128,7 @@
 }
 
 .map-pin-card strong {
-    font-family: "Lora", serif;
+    font-family: var(--font-head);
     font-size: 1.22rem;
 }
 
@@ -79,7 +144,7 @@
     display: flex;
     align-items: center;
     gap: 0.6rem;
-    padding: 1rem 1.25rem;
+    padding: 1.1rem 1.4rem;
     color: var(--ink-secondary);
     font-weight: 700;
     font-size: 0.9rem;
@@ -87,21 +152,14 @@
 }
 
 .where-map-card__footer .material-icons-outlined {
-    color: var(--clr-coral);
+    color: var(--coral);
     font-size: 21px !important;
 }
 
 /* Responsive */
-@media (max-width: 980px) {
-    .where-work-layout {
-        grid-template-columns: 1fr;
-        gap: 2.4rem;
-    }
-}
-
 @media (max-width: 720px) {
     .where-map-card__map {
-        min-height: 320px;
+        min-height: 380px;
     }
 
     .where-map-card__footer {
@@ -111,6 +169,7 @@
 
 @media (max-width: 460px) {
     .map-pin-card {
-        min-width: 150px;
+        min-width: 140px;
+        padding: 0.7rem 0.9rem;
     }
 }
