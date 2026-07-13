@@ -130,6 +130,10 @@
   color: #6EE7A8;
 }
 
+.env-impact-stat__plus{
+  font-size: 2rem;
+}
+
 .env-impact-stat__label {
   font-size: 0.88rem;
   font-weight: 600;

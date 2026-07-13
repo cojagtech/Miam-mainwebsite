@@ -134,7 +134,7 @@
 .founder-pull-quote {
 
   font-family: "Lora", serif;
-  font-size: clamp(1.2rem, 2.2vw, 1.65rem);
+  font-size: clamp(1.2rem, 1.2vw, 1.65rem);
   font-style: italic;
   font-weight: 600;
   line-height: 1.55;
