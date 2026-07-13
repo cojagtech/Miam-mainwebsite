@@ -1,7 +1,4 @@
-.library-challenge {
-  padding: var(--section-pad);
-  /* background: var(--bg-surface); */
-}
+
 
 .library-challenge__grid {
   display: grid;
