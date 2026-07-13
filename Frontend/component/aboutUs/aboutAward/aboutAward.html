@@ -1,0 +1,168 @@
+<link rel="stylesheet" href="../../component/aboutUs/aboutAward/aboutAward.css">
+
+<section class="aa-section aa-sec--ivory" id="awards">
+    <div class="aa-inner">
+        <div class="aa-sec-header aa-reveal">
+            <span class="aa-eyebrow aa-eyebrow--coral">
+                <span class="material-icons-outlined"
+                    style="font-size: 14px; vertical-align: middle; margin-right: 4px">emoji_events</span>Achievements
+            </span>
+            <h2 class="aa-heading">Awards &amp; <em>Recognition</em></h2>
+            <p class="aa-sub">
+                Recognition received for our commitment towards social impact,
+                environmental conservation, community empowerment and sustainable
+                development.
+            </p>
+        </div>
+
+        <div class="aa-grid">
+            <div class="aa-card aa-reveal">
+                <div class="aa-card__image">
+                    <img src="../../assets/image/aboutUs/awards/awardHIFFA.png" alt="HIFAA Award" loading="lazy" />
+                    <span class="aa-badge">2025</span>
+                </div>
+                <div class="aa-card__content">
+                    <h3>HIFAA Award for Outstanding Social Impact</h3>
+                    <span class="aa-date">June 2025</span>
+                </div>
+            </div>
+
+            <div class="aa-card aa-reveal aa-reveal-delay-1">
+                <div class="aa-card__image">
+                    <img src="../../assets/image/aboutUs/awards/awardDadasahebPhalke.jpg" alt="Dadasaheb Phalke Award"
+                        loading="lazy" />
+                    <span class="aa-badge">2024</span>
+                </div>
+                <div class="aa-card__content">
+                    <h3>Dadasaheb Phalke Award</h3>
+                    <span class="aa-date">Best Social Worker 2024</span>
+                </div>
+            </div>
+
+            <div class="aa-card aa-reveal aa-reveal-delay-2">
+                <div class="aa-card__image">
+                    <img src="../../assets/image/aboutUs/awards/awardKareenaKapoor.jpg" alt="GJEPC Recognition Award"
+                        loading="lazy" />
+                    <span class="aa-badge">2024</span>
+                </div>
+                <div class="aa-card__content">
+                    <h3>GJEPC Recognition Award</h3>
+                    <span class="aa-date">Presented by Kareena Kapoor</span>
+                </div>
+            </div>
+
+            <div class="aa-card aa-reveal aa-reveal-delay-3">
+                <div class="aa-card__image">
+                    <img src="../../assets/image/aboutUs/awards/awardNewsmakers.jpg" alt="Newsmaker Award"
+                        loading="lazy" />
+                    <span class="aa-badge">2024</span>
+                </div>
+                <div class="aa-card__content">
+                    <h3>Newsmaker Achiever Award</h3>
+                    <span class="aa-date">May 2024</span>
+                </div>
+            </div>
+
+            <div class="aa-card aa-reveal">
+                <div class="aa-card__image">
+                    <img src="../../assets/image/aboutUs/awards/awardHindiAcademy.jpg" style="object-position: 50% 10%;" alt="Vishwa Hindi Academy"
+                        loading="lazy" />
+                    <span class="aa-badge">2024</span>
+                </div>
+                <div class="aa-card__content">
+                    <h3>Vishwa Hindi Academy Mumbai</h3>
+                    <span class="aa-date">March 2024</span>
+                </div>
+            </div>
+
+            <div class="aa-card aa-reveal aa-reveal-delay-1">
+                <div class="aa-card__image">
+                    <img src="../../assets/image/aboutUs/awards/awardMidDay.jpg" style="object-position: 50% 10%;" alt="Mid-Day Award" loading="lazy" />
+                    <span class="aa-badge">2023</span>
+                </div>
+                <div class="aa-card__content">
+                    <h3>Mid-Day Award for Social Impact</h3>
+                    <span class="aa-date">November 2023</span>
+                </div>
+            </div>
+
+            <div class="aa-card aa-reveal aa-reveal-delay-2">
+                <div class="aa-card__image">
+                    <img src="../../assets/image/aboutUs/awards/awardDocumentary.jpg"  alt="CineDreams Award"
+                        loading="lazy" />
+                    <span class="aa-badge">2024</span>
+                </div>
+                <div class="aa-card__content">
+                    <h3>Best Indian Documentary</h3>
+                    <span class="aa-date">CineDreams International Film Festival</span>
+                </div>
+            </div>
+
+            <div class="aa-card aa-reveal aa-reveal-delay-3">
+                <div class="aa-card__image">
+                    <img src="../../assets/image/aboutUs/awards/awardChapralaLetter.jpg"  alt="Forest Department Award"
+                        loading="lazy" />
+                    <span class="aa-badge">Recognition</span>
+                </div>
+                <div class="aa-card__content">
+                    <h3>Forest Department Appreciation</h3>
+                    <span class="aa-date">Chaprala Wildlife Sanctuary</span>
+                </div>
+            </div>
+
+            <!-- Hidden card: Founder's Best Social Worker award (Mid-Day 2023) -->
+            <div class="aa-card aa-card--hidden" id="awardCard9">
+                <div class="aa-card__image">
+                    <img src="../../assets/image/aboutUs/awards/awardEducationLetter.jpg" style="object-position: 50% 10%;"
+                        alt="Additional Award Recognition" loading="lazy"/>
+                    <span class="aa-badge">2025</span>
+                </div>
+
+                <div class="aa-card__content">
+                    <h3>Additional Recognition Award</h3>
+                    <span class="aa-date">Social Impact Recognition</span>
+                </div>
+            </div>
+        </div>
+        <div class="aa-viewmore-wrap">
+            <button type="button" class="aa-viewmore-btn" id="awardsToggleBtn">
+                View More
+            </button>
+        </div>
+    </div>
+</section>
+
+<script>
+    const awardsToggleBtn = document.getElementById("awardsToggleBtn");
+    const awardCard9 = document.getElementById("awardCard9");
+
+    if (awardsToggleBtn && awardCard9) {
+        awardsToggleBtn.addEventListener("click", () => {
+            const isVisible = awardCard9.classList.toggle("aa-is-visible");
+
+            awardsToggleBtn.textContent = isVisible ? "View Less" : "View More";
+        });
+    }
+
+    const revealItems = document.querySelectorAll(".aa-reveal");
+
+    if (revealItems.length) {
+        if ("IntersectionObserver" in window) {
+            const revealObserver = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add("aa-is-visible");
+                            revealObserver.unobserve(entry.target);
+                        }
+                    });
+                },
+                { threshold: 0.12 }
+            );
+
+            revealItems.forEach((item) => revealObserver.observe(item));
+        } else {
+            revealItems.forEach((item) => item.classList.add("aa-is-visible"));
+        }
+    }
+</script>
