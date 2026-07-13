@@ -1,38 +1,69 @@
-
 /* ═══════════════════════ STORIES OF CHANGE (blue) ═══════════════════════ */
-.section-stories{
+.section-stories {
   background: linear-gradient(180deg, var(--blue-deep) 0%, var(--blue-mid) 100%);
   padding: 11vh 0 12vh 0;
 }
-.stories-head{ text-align:center; margin-bottom:8vh; }
-.stories-heading{
-  font-family:var(--font-head); font-weight:700;
-  font-size:clamp(28px, 3.2vw, 40px); color:#fff; margin:0;
+
+.stories-head {
+  text-align: center;
+  margin-bottom: 8vh;
 }
 
-.story-card{
-  display:grid;
+.stories-heading {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(28px, 3.2vw, 40px);
+  color: #fff;
+  margin: 0;
+}
+.story-card {
+  display: grid;
   grid-template-columns: 0.75fr 1.25fr;
-  gap:5vw;
-  align-items:start;
-  background: rgba(255,255,255,0.06);
-  border:1px solid var(--line-on-blue);
-  border-radius:12px;
-  padding:3.5vh 3vw;
-  margin-bottom:4vh;
+  gap: 5vw;
+  align-items: center;   /* was: align-items: start */
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line-on-blue);
+  border-radius: 12px;
+  padding: 3.5vh 3vw;
+  margin-bottom: 4vh;
 }
-.story-card:last-child{ margin-bottom:0; }
-.story-photo{ aspect-ratio:4/5; }
-.story-mark{
-  font-family:var(--font-head); font-weight:700; font-size:52px; line-height:1;
-  color:var(--blue-light); opacity:0.4; margin:0 0 -6px 0;
+
+.story-card:last-child {
+  margin-bottom: 0;
 }
-.story-quote{
-  font-size:16px; line-height:1.85; color:rgba(255,255,255,0.85); margin:0 0 16px 0;
+
+.story-photo {
+  aspect-ratio: 4/5;
 }
-.story-quote:last-of-type{ margin-bottom:20px; }
-.story-name{
-  font-family:var(--font-head); font-weight:700; font-style:italic;
-  font-size:19px; color:#fff; margin:0;
-  padding-top:18px; border-top:1px solid var(--line-on-blue);
+
+.story-mark {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 52px;
+  line-height: 1;
+  color: var(--blue-light);
+  opacity: 0.4;
+  margin: 0 0 -6px 0;
+}
+
+.story-quote {
+  font-size: 16px;
+  line-height: 1.85;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0 0 16px 0;
+}
+
+.story-quote:last-of-type {
+  margin-bottom: 20px;
+}
+
+.story-name {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-style: italic;
+  font-size: 19px;
+  color: #fff;
+  margin: 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-on-blue);
 }

@@ -10,77 +10,66 @@
 .solution {
     background: #fff;
 }
-
-.solution-grid {
-    display: grid;
-    grid-template-columns: 0.9fr 1.1fr;
-    gap: 60px;
-    align-items: center;
-    width: 80%;
+.container {
+    max-width: 1200px;
     margin: auto;
+    padding: 0 16px;
 }
-
 .solution-copy p {
     color: var(--slate);
     font-size: 1.25rem;
+    text-align: center;
     margin: auto;
-    width: 100%;
+    width: 50%;
 }
 
 .support-list {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-    align-content: start;
-}
-
-.support-list .support-item:last-child {
-    grid-column: 1 / -1;
-}
-
-@media (max-width:640px) {
-    .support-list {
-        grid-template-columns: 1fr;
-    }
-
-    .support-list .support-item:last-child {
-        grid-column: auto;
-    }
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+    margin-top: 32px;
 }
 
 .support-item {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 16px;
-    background: var(--white);
+    background: #fff;
     border: 1px solid var(--line);
-    padding: 16px 20px;
     border-radius: 12px;
+    overflow: hidden;
     transition: transform .2s, box-shadow .2s;
 }
 
 .support-item:hover {
-    transform: translateX(4px);
+    transform: translateY(-4px);
     box-shadow: 0 8px 20px -8px rgba(12, 31, 74, 0.15);
 }
 
-.support-item .num {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    flex-shrink: 0;
-    background: var(--navy);
-    color: var(--mint);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Playfair Display', serif;
-    font-weight: 700;
-    font-size: 14px;
+.support-img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
 }
 
-.support-item span.label {
+.support-item .label {
+    width: 100%;
+    text-align: center;
+    padding: 12px 10px;
+    background: #fff;
     font-weight: 500;
     color: var(--ink);
     font-size: 15.5px;
+}
+
+@media (max-width: 900px) {
+    .support-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .support-list {
+        grid-template-columns: 1fr;
+    }
 }
