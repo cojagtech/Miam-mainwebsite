@@ -18,8 +18,9 @@ html,body{ margin:0; padding:0; background:#0b1f4d; }
   overflow: hidden;
   background: #0b1f4d;
   display: grid;
-  grid-template-columns: 45% 55%;
+  grid-template-columns: 50% 50%;
   align-items: stretch;
+  min-height: 100vh;
 }
 
 .pc-hero__content {
@@ -56,14 +57,25 @@ html,body{ margin:0; padding:0; background:#0b1f4d; }
 }
 
 .pc-hero__title {
-  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  /* font-family: "Playfair Display", Georgia, "Times New Roman", serif;
   font-weight: 700;
   font-style: normal;
   font-size: clamp(2rem, 3.6vw, 3rem);
   line-height: 1.18;
   color: #ffffff;
   letter-spacing: -0.01em;
-  margin: 0 0 1.6rem 0;
+  margin: 0 0 1.6rem 0; */
+  font-family: 'Playfair Display', serif;
+  /* font-family: var(--font-display); */
+  font-size: clamp(3rem, 5.8vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: #ffffff;
+  margin-bottom: 1.3rem;
+}
+.pc-hero__title em{
+  color: #8fd8ff;
+  font-style: italic;
 }
 
 .pc-hero__quote {
@@ -171,7 +183,7 @@ html,body{ margin:0; padding:0; background:#0b1f4d; }
     <div class="pc-hero__content-inner">
       <!-- <p class="pc-hero__eyebrow">Promise to Childhood</p> -->
 
-      <h1 class="pc-hero__title">Promise to Childhood</h1>
+      <h1 class="pc-hero__title">A Promise to Every <em>Child's Future</em> </h1>
 
       <blockquote class="pc-hero__quote">
         "When a government school transforms, it is not just a classroom that changes—it is the beginning of transforming an entire village."

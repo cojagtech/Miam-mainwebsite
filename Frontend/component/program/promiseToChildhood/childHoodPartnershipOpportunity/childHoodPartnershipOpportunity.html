@@ -41,7 +41,7 @@ html,body{ margin:0; padding:0; background:var(--blue-deep); font-family:var(--f
   font-weight:600;
   letter-spacing:0.22em;
   text-transform:uppercase;
-  color:var(--blue);
+  color:rgba(255, 255, 255, 0.72) !important;
   margin:0 0 28px 0;
 }
 .csr-eyebrow::before,
@@ -74,8 +74,14 @@ html,body{ margin:0; padding:0; background:var(--blue-deep); font-family:var(--f
   font-weight:700;
   letter-spacing:0.14em;
   text-transform:uppercase;
-  color:var(--blue);
+  color:rgba(255, 255, 255, 0.72);
   margin:0 0 26px 0;
+}
+.csr-label::before,
+.csr-label::after{
+  content:"";
+  width:26px; height:2px;
+  background:rgba(255, 255, 255, 0.72);
 }
 
 .csr-list{
