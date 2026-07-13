@@ -58,16 +58,23 @@
     font-weight: 600;
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: var(--gold);
+    color: rgba(255, 255, 255, 0.72) ;
     margin: 0 0 22px 0;
   }
-
+ 
+  .eyebrow::after {
+    content: "";
+    width: 26px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.72) !important; ;
+  }
   .eyebrow::before {
     content: "";
     width: 26px;
     height: 2px;
-    background: var(--gold);
+    background:  rgba(255, 255, 255, 0.72) !important;
   }
+  
 
   /* ============ SECTION ============ */
 
@@ -308,7 +315,7 @@
         </div>
 
         <div>
-          <p class="eyebrow">Our Impact Vision</p>
+          <p class="eyebrow" style="color: rgba(255, 255, 255, 0.72) !important ;">Our Impact Vision</p>
 
           <div class="impact-vision-copy">
             <p>Education creates change far beyond the classroom.</p>
