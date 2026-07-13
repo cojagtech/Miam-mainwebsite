@@ -1,9 +1,7 @@
-.hks-initiatives {
+.hks-initiatives, .hks-awareness {
   padding: var(--section-pad);
   background: var(--bg-white);
 }
-
-
 
 /* Main horizontal card layout */
 .hks-initiative-card {
