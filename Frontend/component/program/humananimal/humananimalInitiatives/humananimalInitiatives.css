@@ -9,6 +9,8 @@
 .hks-initiative-card {
   max-width: 1050px;
   margin: 0 auto;
+  height: 460px;
+  /* fixed so both cards below match — raise/lower to taste */
   background: #ffffff;
   border: 1px solid var(--border-soft);
   border-radius: var(--r-xl);
@@ -30,15 +32,38 @@
   grid-template-columns: 1.05fr 0.95fr;
 }
 
-/* Image */
+/* Image slot (now hosts the slider) */
 .hks-initiative-card__image {
+  position: relative;
   width: 100%;
   min-height: 360px;
   overflow: hidden;
   background: linear-gradient(135deg, var(--env-blue), var(--env-green));
 }
 
-.hks-initiative-card__image img {
+/* ═══════════════ SLIDER ═══════════════ */
+.hks-slider {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+  overflow: hidden;
+}
+
+.hks-slider__track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hks-slider__slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+}
+
+.hks-slider__slide img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -46,8 +71,110 @@
   display: block;
 }
 
-.hks-initiative-card--snake .hks-initiative-card__image img {
+.hks-initiative-card--snake .hks-slider__slide img {
   object-position: center top;
+}
+
+/* Prev/next — hidden by default, shown on hover or keyboard focus */
+.hks-slider__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: rgba(11, 31, 77, 0.55);
+  color: #ffffff;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, background 0.2s ease, transform 0.2s ease;
+  z-index: 2;
+}
+
+.hks-slider:hover .hks-slider__nav,
+.hks-slider:focus-within .hks-slider__nav {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.hks-slider__nav:hover {
+  background: var(--env-green);
+}
+
+.hks-slider__nav--prev {
+  left: 12px;
+}
+
+.hks-slider__nav--next {
+  right: 12px;
+}
+
+.hks-slider__nav .material-icons-outlined {
+  font-size: 22px;
+}
+
+/* Dots */
+.hks-slider__dots {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 2;
+}
+
+.hks-slider__dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.hks-slider__dot:hover {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.hks-slider__dot.is-active {
+  background: #ffffff;
+  transform: scale(1.25);
+}
+
+/* Location tag — bottom-right corner of the image slot */
+.hks-location-tag {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--env-green);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+  padding: 0.4rem 0.7rem 0.4rem 0.55rem;
+  border-radius: 999px;
+  box-shadow: 0 6px 16px rgba(11, 31, 77, 0.35);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.hks-location-tag .material-icons-outlined {
+  font-size: 15px;
+  flex-shrink: 0;
 }
 
 /* Content */
@@ -56,6 +183,22 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
+}
+
+.hks-initiative-card--snake .hks-initiative-card__body {
+  /* overflow-y: auto; */
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(4, 131, 27, 0.35) transparent;
+}
+
+.hks-initiative-card--snake .hks-initiative-card__body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.hks-initiative-card--snake .hks-initiative-card__body::-webkit-scrollbar-thumb {
+  background: rgba(4, 131, 27, 0.35);
+  border-radius: 999px;
 }
 
 .hks-card-kicker {
@@ -155,6 +298,7 @@
 
 /* Small Tablet */
 @media (max-width: 850px) {
+
   .hks-initiative-card,
   .hks-initiative-card--snake {
     max-width: 620px;
@@ -190,6 +334,26 @@
   .hks-list-card {
     padding: 0.68rem 0.8rem;
     font-size: 0.8rem;
+  }
+
+  .hks-slider__nav {
+    width: 34px;
+    height: 34px;
+  }
+
+  .hks-slider__nav .material-icons-outlined {
+    font-size: 20px;
+  }
+
+  .hks-location-tag {
+    font-size: 0.68rem;
+    padding: 0.35rem 0.6rem 0.35rem 0.5rem;
+    right: 10px;
+    bottom: 10px;
+  }
+
+  .hks-location-tag .material-icons-outlined {
+    font-size: 14px;
   }
 }
 
@@ -233,6 +397,39 @@
     font-size: 0.78rem;
     padding: 0.62rem 0.72rem;
   }
+
+  /* Touch devices can't hover — keep nav visible but lighter, so the
+     slider is still usable without a hover state */
+  .hks-slider__nav {
+    opacity: 0.85;
+    pointer-events: auto;
+    width: 32px;
+    height: 32px;
+    background: rgba(11, 31, 77, 0.45);
+  }
+
+  .hks-slider__nav--prev {
+    left: 8px;
+  }
+
+  .hks-slider__nav--next {
+    right: 8px;
+  }
+
+  .hks-slider__dots {
+    bottom: 8px;
+  }
+
+  .hks-location-tag {
+    font-size: 0.64rem;
+    padding: 0.32rem 0.55rem 0.32rem 0.45rem;
+    right: 8px;
+    bottom: 8px;
+  }
+
+  .hks-location-tag .material-icons-outlined {
+    font-size: 13px;
+  }
 }
 
 /* Small Mobile */
@@ -263,5 +460,41 @@
 
   .hks-list-card--stat strong {
     font-size: 1.05rem;
+  }
+
+  .hks-slider__nav {
+    width: 28px;
+    height: 28px;
+  }
+
+  .hks-slider__nav .material-icons-outlined {
+    font-size: 18px;
+  }
+
+  .hks-slider__dot {
+    width: 6px;
+    height: 6px;
+  }
+
+  .hks-location-tag {
+    font-size: 0.6rem;
+    padding: 0.28rem 0.5rem 0.28rem 0.4rem;
+    gap: 3px;
+    right: 6px;
+    bottom: 6px;
+  }
+
+  .hks-location-tag .material-icons-outlined {
+    font-size: 12px;
+  }
+}
+
+/* Devices without hover capability (touch) — always show nav so the
+   slider remains operable, matching the mobile breakpoint treatment
+   above even on larger touch screens (e.g. tablets in landscape) */
+@media (hover: none) {
+  .hks-slider__nav {
+    opacity: 0.85;
+    pointer-events: auto;
   }
 }
