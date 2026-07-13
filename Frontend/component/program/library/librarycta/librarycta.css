@@ -37,6 +37,9 @@
   gap: 1rem;
   margin-top: 2rem;
 }
+/* .library-cta__actions.hover{
+  background-color: red !important;
+} */
 
 @media (max-width: 768px) {
   .library-cta__actions {
