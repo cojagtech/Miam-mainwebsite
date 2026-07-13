@@ -1,46 +1,294 @@
-<link rel="stylesheet" href="/Frontend\component\program\sponsorship\sponsorshipSolution\sponsorshipSolution.css">
-<section class="section solution">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow eyebrow--green">Built Around the Student</span>
-      <h2 class="section-heading">
-        Our <em>Solution</em>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sponsorship Solution — Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16281F;
+    --paper:#F6F4EE;
+    --green:#2E6B4F;
+    --green-deep:#1B3D2C;
+    --gold:#D98B3F;
+    --card:#FFFFFF;
+    --line:#E4E1D3;
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:white;
+    font-family:'Public Sans', sans-serif;
+    color:var(--ink);
+  }
+
+  
+
+  .solution-container{
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  /* ---------- Section head ---------- */
+  .solution-head{
+    text-align:center;
+    margin-bottom: 20px;
+  }
+
+  .solution-eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color: blue;
+  }
+
+  .solution-eyebrow::before{
+    content:"";
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:white;
+    display:inline-block;
+  }
+
+  .solution-heading{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size: clamp(32px, 4.4vw, 46px);
+    line-height:1.15;
+    margin: 14px 0 0;
+    color: black;
+  }
+
+  .solution-heading-highlight{
+    font-style:italic;
+    color: blue;
+  }
+
+  .solution-copy{
+    max-width: 620px;
+    margin: 22px auto 56px;
+    text-align:center;
+  }
+
+  .solution-copy-text{
+    font-size:16.5px;
+    line-height:1.7;
+    color: rgba(22,40,31,.72);
+    margin:0;
+  }
+
+  /* ---------- Shared visual recipe (sizing set per-item below) ---------- */
+  .solution-hero-item,
+  .solution-fees-item,
+  .solution-books-item,
+  .solution-support-item,
+  .solution-stationery-item,
+  .solution-uniforms-item{
+    position:relative;
+    border-radius:16px;
+    overflow:visible;
+  }
+
+  .solution-fees-img,
+  .solution-books-img,
+  .solution-support-img,
+  .solution-stationery-img,
+  .solution-uniforms-img{
+    
+    display:block;
+    width:100%;
+    object-fit:cover;
+    border-radius:16px;
+    border:1px solid var(--line);
+    background: linear-gradient(135deg, #EFE9DA, #E3EDE4);
+    color: transparent;
+  }
+
+  .solution-fees-label,
+  .solution-books-label,
+  .solution-support-label,
+  .solution-stationery-label,
+  .solution-uniforms-label{
+    position:absolute;
+    left:18px;
+    bottom:-16px;
+    background: var(--card);
+    border:1px solid var(--line);
+    padding:9px 16px 9px 26px;
+    font-size:14px;
+    font-weight:600;
+    color: black;
+    border-radius: 999px;
+    box-shadow: 0 6px 16px rgba(27,61,44,.12);
+    white-space:nowrap;
+  }
+
+  .solution-fees-label::before,
+  .solution-books-label::before,
+  .solution-support-label::before,
+  .solution-stationery-label::before,
+  .solution-uniforms-label::before{
+    content:"";
+    position:absolute;
+    left:10px;
+    top:50%;
+    transform:translateY(-50%);
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background: blue;
+  }
+
+  /* ---------- Top standalone hero item (School/College Fees) ---------- */
+  .solution-hero-item{
+    margin-bottom: 56px;
+    display:flex;
+    align-items:center;
+    gap: 36px;
+    background: var(--card);
+    border:1px solid var(--line);
+    border-radius: 20px;
+    /* padding: 20px; */
+  }
+
+  .solution-fees-img{
+    width: 656px;
+    height: 428px;
+    flex: 0 0 220px;
+    object-fit: contain;      /* full photo visible, nothing cropped */
+    background: #FFFFFF;
+    border-radius: 14px;
+  }
+
+  .solution-fees-label{
+    position: static;          /* no more floating tag for the hero */
+    background: none;
+    border: none;
+    box-shadow: none;
+    padding: 0 0 0 18px;
+    font-family:'Fraunces', serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: black;
+    white-space: normal;
+  }
+
+  .solution-fees-label::before{
+    content:"";
+    display:block;
+    width: 34px;
+    height: 3px;
+    border-radius: 2px;
+    background: #FFFFFF;
+    margin-bottom: 10px;
+    position: static;
+    transform: none;
+  }
+
+  @media (max-width: 560px){
+    .solution-hero-item{
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .solution-fees-img{
+      width: 100%;
+      height: 240px;
+      flex-basis: auto;
+    }
+    .solution-fees-label{
+      padding-left: 0;
+    }
+  }
+
+  /* ---------- 2x2 grid for the remaining four ---------- */
+  .solution-grid{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px 28px;
+  }
+
+  .solution-books-img,
+  .solution-support-img,
+  .solution-stationery-img,
+  .solution-uniforms-img{
+    height: 190px;
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 720px){
+    .solution-section{ padding: 64px 18px 72px; }
+    .solution-grid{
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference){
+    .solution-fees-img,
+    .solution-books-img,
+    .solution-support-img,
+    .solution-stationery-img,
+    .solution-uniforms-img{
+      transition: transform .25s ease;
+    }
+    .solution-hero-item:hover .solution-fees-img,
+    .solution-books-item:hover .solution-books-img,
+    .solution-support-item:hover .solution-support-img,
+    .solution-stationery-item:hover .solution-stationery-img,
+    .solution-uniforms-item:hover .solution-uniforms-img{
+      transform: translateY(-2px);
+    }
+  }
+</style>
+</head>
+<body>
+
+<section class="solution-section">
+  <div class="solution-container">
+    <div class="solution-head">
+      <span class="solution-eyebrow">Built Around the Student</span>
+      <h2 class="solution-heading">
+        Our <em class="solution-heading-highlight">Solution</em>
       </h2>
     </div>
     <div class="solution-copy">
-      <p>MIAM Charitable Trust identifies deserving students and provides educational support based on their needs,
+      <p class="solution-copy-text">MIAM Charitable Trust identifies deserving students and provides educational support based on their needs,
         covering everything required to stay in the classroom and keep moving forward.</p>
     </div>
 
-    <div class="support-list">
-      <div class="support-item">
-        <img src="/Frontend\assets\image\books&LearningMaterials (1).jpg" alt="Books & Learning Materials"
-          class="support-img" />
-        <div class="label">Books & Learning Materials</div>
-      </div>
-      <div class="support-item">
-        <img src="/Frontend\assets\image\otherEssentialEducationalSupport (1).jpg" alt="Other Essential Educational Support"
-          class="support-img" />
-        <div class="label">Educational Support</div>
-        <!-- Other Essential  -->
-      </div>
-      <div class="support-item">
-        <img src="/Frontend\assets\image\schoolorCollegeFees (1).png" alt="School or College Fees"
-          class="support-img" />
-        <div class="label">School or College Fees </div>
-      </div>
-      <div class="support-item">
-        <img src="/Frontend\assets\image\stationery (1).jpg" alt="Stationery"
-          class="support-img" />
-        <div class="label">Stationery</div>
-      </div>
-      <div class="support-item">
-        <img src="/Frontend\assets\image\uniforms (1).jpg" alt="Uniforms"
-          class="support-img" />
-        <div class="label">Uniforms</div>
-      </div>
+    <div class="solution-hero-item solution-fees-item">
+      <img src="/Frontend/assets/image/schoolorCollegeFees (1).png" alt="School or College Fees" class="solution-fees-img" />
+      <div class="solution-fees-label">School or College Fees</div>
+    </div>
 
+    <div class="solution-grid">
+      <div class="solution-books-item">
+        <img src="/Frontend/assets/image/books&LearningMaterials (1).jpg" alt="Books & Learning Materials" class="solution-books-img" />
+        <div class="solution-books-label">Books & Learning Materials</div>
+      </div>
+      <div class="solution-support-item">
+        <img src="/Frontend/assets/image/otherEssentialEducationalSupport (1).jpg" alt="Other Essential Educational Support" class="solution-support-img" />
+        <div class="solution-support-label">Educational Support</div>
+      </div>
+      <div class="solution-stationery-item">
+        <img src="/Frontend/assets/image/stationery (1).jpg" alt="Stationery" class="solution-stationery-img" />
+        <div class="solution-stationery-label">Stationery</div>
+      </div>
+      <div class="solution-uniforms-item">
+        <img src="/Frontend/assets/image/uniforms (1).jpg" alt="Uniforms" class="solution-uniforms-img" />
+        <div class="solution-uniforms-label">Uniforms</div>
+      </div>
     </div>
 
   </div>
 </section>
+
+</body>
+</html>
