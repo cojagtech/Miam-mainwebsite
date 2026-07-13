@@ -11,9 +11,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(50% 60% at 10% 20%, rgba(20, 184, 166, 0.22), transparent),
-    radial-gradient(40% 50% at 90% 80%, rgba(143, 216, 255, 0.12), transparent);
+  background:#163680;
   pointer-events: none;
 }
 
