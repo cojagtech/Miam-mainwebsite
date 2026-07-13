@@ -3,7 +3,7 @@
    ═══════════════════════════════════════════════════════════════════════════ */
 
 .eyd-focus {
-  padding: 2vh;
+  padding: var(--section-pad);
   background: var(--bg-white);
 }
 

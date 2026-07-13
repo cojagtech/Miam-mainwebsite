@@ -117,14 +117,18 @@
 }
 
 /* ---------- Purpose & Philosophy — stacked, text only ---------- */
+/* ---------- Purpose & Philosophy — stacked, text only ---------- */
 .vmp-bottom {
   display: flex;
   flex-direction: column;
+  text-align: center;          /* NEW */
+  align-items: center;         /* NEW */
 }
 
 .vmp-item {
   padding: 4vh 0;
   border-top: 1px solid var(--line);
+  width: 100%;                 /* NEW */
 }
 
 .vmp-item:first-child {
@@ -136,7 +140,7 @@
   width: 30px;
   height: 2px;
   background: var(--gold);
-  margin: 0 0 22px 0;
+  margin: 0 auto 22px auto;    /* CHANGED: auto centers it */
 }
 
 .vmp-heading {
@@ -152,7 +156,7 @@
   font-size: 15.5px;
   line-height: 1.75;
   color: var(--grey);
-  margin: 0;
+  margin: 0 auto;              /* CHANGED: auto centers the block */
   max-width: 640px;
 }
 

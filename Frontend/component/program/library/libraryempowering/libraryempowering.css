@@ -1,6 +1,8 @@
 .library-women {
   padding: var(--section-pad);
+  padding-top: 0px !important;
 }
+
 
 .library-women__title {
   text-align: center;

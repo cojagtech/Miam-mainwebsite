@@ -1,75 +1,42 @@
-:root {
-    --slate: #475569;
-    --cream: #f8f6ef;
-    --line: rgba(11, 31, 77, 0.12);
-    --navy: #0b1f4d;
-    --mint: #dff7e8;
-    --ink: #0b1f4d;
+/* Top standalone image - full width */
+.container > .support-item {
+  width: 100%;
+  margin-bottom: 24px;
 }
 
-.solution {
-    background: #fff;
-}
-.container {
-    max-width: 1200px;
-    margin: auto;
-    padding: 0 16px;
-}
-.solution-copy p {
-    color: var(--slate);
-    font-size: 1.25rem;
-    text-align: center;
-    margin: auto;
-    width: 50%;
+.container > .support-item .support-img {
+  width: 100%;
+  height: 300px;        /* apni pasand se adjust karo */
+  object-fit: cover;
+  border-radius: 8px;
 }
 
+/* 2x2 grid for the remaining 4 */
 .support-list {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 16px;
-    margin-top: 32px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
 }
 
-.support-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    overflow: hidden;
-    transition: transform .2s, box-shadow .2s;
+.support-list .support-item {
+  width: 100%;
 }
 
-.support-item:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 20px -8px rgba(12, 31, 74, 0.15);
+.support-list .support-img {
+  width: 100%;
+  height: 180px;         /* apni pasand se adjust karo */
+  object-fit: cover;
+  border-radius: 8px;
 }
 
-.support-img {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-}
-
+/* Optional: label styling */
 .support-item .label {
-    width: 100%;
-    text-align: center;
-    padding: 12px 10px;
-    background: #fff;
-    font-weight: 500;
-    color: var(--ink);
-    font-size: 15.5px;
+  text-align: center;
+  margin-top: 8px;
+  font-weight: 600;
 }
-
-@media (max-width: 900px) {
-    .support-list {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 480px) {
-    .support-list {
-        grid-template-columns: 1fr;
-    }
+@media (max-width: 600px) {
+  .support-list {
+    grid-template-columns: 1fr;
+  }
 }

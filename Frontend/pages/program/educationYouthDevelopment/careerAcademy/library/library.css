@@ -138,8 +138,8 @@ a {
 }
 
 .library-btn--primary:hover {
-  background: var(--clr-teal);
-  border-color: var(--clr-teal);
+  background: #ce3735;
+  /* border-color: var(--clr-teal); */
   color: #ffffff;
   transform: translateY(-2px);
   box-shadow: 0 10px 24px rgba(20, 184, 166, 0.25);

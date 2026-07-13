@@ -5,7 +5,7 @@
    ═══════════════════════════════════════════════════════════════════════════ */
 
 .library-success {
-  padding: var(--section-pad);
+  /* padding: var(--section-pad); */
   background: var(--bg-white);
 }
 
@@ -173,14 +173,14 @@
   border: 1px solid var(--border-soft);
   border-radius: 50%;
   background: var(--bg-white);
-  color: var(--ink-primary);
+  color: black;
   cursor: pointer;
   transition: background 0.2s ease, transform 0.2s ease, color 0.2s ease;
 }
 
 .library-modal__close:hover {
   background: var(--env-green);
-  color: #ffffff;
+  color:black;
   transform: rotate(90deg);
 }
 
