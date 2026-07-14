@@ -1,38 +1,81 @@
-
 /* ═══════════════════════ SKILL DEVELOPMENT PROGRAMMES (blue) ═══════════════════════ */
-.section-skills{
+.section-skills {
   background: linear-gradient(180deg, var(--blue-deep) 0%, var(--blue-mid) 100%);
   padding: 11vh 0;
 }
-.skills-head{ text-align:center; margin-bottom:6vh; }
-.skills-heading{
-  font-family:var(--font-head); font-weight:700;
-  font-size:clamp(28px, 3.2vw, 40px); color:#fff; margin:0;
+
+.skills-head {
+  text-align: center;
+  margin-bottom: 6vh;
 }
-.skills-grid{
-  display:grid; grid-template-columns: repeat(5, 1fr); gap:26px 2vw;
+
+.skills-heading {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(28px, 3.2vw, 40px);
+  color: #fff;
+  margin: 0;
 }
-.skill-card{
-  display:flex; flex-direction:column;
-  background: rgba(255,255,255,0.06);
-  border:1px solid var(--line-on-blue);
-  border-radius:8px;
-  padding:18px;
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 26px 2vw;
 }
-.skill-image{ aspect-ratio:4/3; margin-bottom:16px; }
-.skill-num{
-  font-family:var(--font-head); font-weight:700; font-size:13px;
-  color:var(--blue-light); margin:0 0 4px 0;
+
+.skill-card {
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line-on-blue);
+  border-radius: 8px;
+  padding: 18px;
 }
-.skill-card h3{
-  font-family:var(--font-head); font-weight:700; font-size:16.5px;
-  color:#fff; margin:0 0 14px 0; line-height:1.3; flex-grow:1;
+
+.skill-image {
+  aspect-ratio: 4/3;
+  margin-bottom: 16px;
 }
-.btn-know-more{
-  display:inline-flex; align-items:center; gap:6px;
-  background:rgb(196, 4, 4); color:#fff;
-  font-family:var(--font-body); font-weight:600; font-size:13px;
-  padding:9px 16px; border-radius:30px; text-decoration:none; width:fit-content;
+
+.skill-image .placeholder-mark img{
+  object-fit: cover;
+}
+
+.skill-num {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--blue-light);
+  margin: 0 0 4px 0;
+}
+
+.skill-card h3 {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 16.5px;
+  color: #fff;
+  margin: 0 0 14px 0;
+  line-height: 1.3;
+  flex-grow: 1;
+}
+
+.btn-know-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgb(196, 4, 4);
+  color: #fff;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 13px;
+  padding: 9px 16px;
+  border-radius: 30px;
+  text-decoration: none;
+  width: fit-content;
   transition: background 0.2s ease, transform 0.2s ease;
 }
-.btn-know-more:hover{ background:#a40202; transform:translateX(2px); }
+
+.btn-know-more:hover {
+  background: #a40202;
+  transform: translateX(2px);
+}
