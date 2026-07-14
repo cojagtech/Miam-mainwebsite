@@ -33,7 +33,6 @@
   margin: 0;
 }
 
-<<<<<<< HEAD
 .sn-heading::before,
 .sn-heading::after {
   content: "";
@@ -49,11 +48,6 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-=======
-.numbers-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);  
->>>>>>> c7599970b5a5039e6d4a78d5ceee0fd85a7be109
   gap: 28px 2vw;
 }
 
