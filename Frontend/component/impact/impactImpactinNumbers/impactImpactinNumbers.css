@@ -1,6 +1,11 @@
+<<<<<<< HEAD
 /* ═══════════════════════ IMPACT IN NUMBERS (white theme) ═══════════════════════ */
 
 .sn-section {
+=======
+/* ═══════════════════════ IMPACT IN NUMBERS (blue) ═══════════════════════ */
+.section-numbers {
+>>>>>>> c7599970b5a5039e6d4a78d5ceee0fd85a7be109
   background: #ffffff;
   padding: 11vh 0;
 }
@@ -28,6 +33,7 @@
   margin: 0;
 }
 
+<<<<<<< HEAD
 .sn-heading::before,
 .sn-heading::after {
   content: "";
@@ -43,6 +49,11 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
+=======
+.numbers-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);  
+>>>>>>> c7599970b5a5039e6d4a78d5ceee0fd85a7be109
   gap: 28px 2vw;
 }
 
@@ -50,8 +61,13 @@
   flex: 0 1 calc(25% - 1.5vw);
   min-width: 220px;
   text-align: center;
+<<<<<<< HEAD
   background: #f5f7fb;
   border: 1px solid #e3e8f0;
+=======
+  background: rgba(144, 183, 255, 0.181);
+  border: 1px solid var(--deep-blue);
+>>>>>>> c7599970b5a5039e6d4a78d5ceee0fd85a7be109
   border-radius: 10px;
   padding: 30px 16px;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
@@ -74,7 +90,11 @@
 .sn-label {
   font-size: 14px;
   line-height: 1.5;
+<<<<<<< HEAD
   color: #475569;
+=======
+  color: var(--blue-deep);
+>>>>>>> c7599970b5a5039e6d4a78d5ceee0fd85a7be109
   margin: 0;
 }
 

@@ -20,6 +20,7 @@
   margin-bottom: 3rem;
 }
 .au-sec-header .section-heading {
+  color: #004E8F;
   margin-bottom: 0.6rem;
 }
 
@@ -109,7 +110,7 @@
   font-family: "Lora", serif;
   font-size: 1.2rem;
   font-weight: 700;
-  color: #1a1a1a;
+  color: #cf2b23;
   margin-bottom: 0.3rem;
 }
 .board-card__role {
@@ -156,7 +157,7 @@
   font-family: "Lora", serif;
   font-size: 1.1rem;
   font-weight: 600;
-  color: #1a1a1a;
+  color: #004E8F;
   margin-bottom: 0.45rem;
 }
 .team-placeholder__text p {
