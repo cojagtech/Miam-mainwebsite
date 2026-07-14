@@ -29,7 +29,7 @@
     font-weight: 600;
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: var(--gold);
+    color: #004E8F;
     margin-bottom: 1.4rem;
 }
 .hero__title-accent {
@@ -39,7 +39,7 @@
     content: "";
     width: 30px;
     height: 2px;
-    background: var(--gold);
+    background: #004E8F;
 }
 
 .hero__title {

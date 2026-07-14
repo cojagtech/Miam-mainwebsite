@@ -47,7 +47,7 @@
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #0b1f4d;
+  color: #24499f;
   margin: 0 0 40px 0;
 }
 
@@ -55,13 +55,13 @@
   content: "";
   width: 26px;
   height: 2px;
-  background: #0b1f4d;
+  background: #24499f;
 }
 .vmp-section .eyebrow::after {
   content: "";
   width: 26px;
   height: 2px;
-  background: #0b1f4d;
+  background: #24499f;
 }
 
 .vmp-section .eyebrow.center {
@@ -101,7 +101,7 @@
 .vmp-visual-item .vmp-rule {
   width: 30px;
   height: 2px;
-  background: var(--gold);
+  background: #004E8F;
   margin: 0 0 18px 0;
 }
 
@@ -145,7 +145,7 @@
 .vmp-rule {
   width: 30px;
   height: 2px;
-  background: var(--gold);
+  background: #004E8F;
   margin: 0 auto 22px auto;    /* CHANGED: auto centers it */
 }
 

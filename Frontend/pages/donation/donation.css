@@ -41,7 +41,7 @@ html {
 body {
   font-family: var(--font-body);
   background: var(--bg-white);
-  color: var(--ink-primary);
+  color: #004E8F;
   line-height: 1.6;
   overflow-x: hidden;
 }
@@ -92,7 +92,7 @@ a {
   font-size: clamp(2rem, 4vw, 3rem);
   font-weight: 700;
   line-height: 1.15;
-  color: var(--ink-primary);
+  color: #004E8F;
 }
 
 .donation-heading em {

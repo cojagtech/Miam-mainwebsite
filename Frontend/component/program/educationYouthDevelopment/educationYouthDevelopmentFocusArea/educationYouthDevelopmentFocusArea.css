@@ -3,7 +3,7 @@
    ═══════════════════════════════════════════════════════════════════════════ */
 
 .eyd-focus {
-  padding: var(--section-pad);
+  /* padding: var(--section-pad); */
   background: var(--bg-white);
 }
 
@@ -34,7 +34,22 @@
   grid-template-columns: 1fr;
   gap: 0.85rem;
 }
+.eyd-focus .eyebrow--green {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: #004E8F !important;
+}
 
+.eyd-focus .eyebrow--green::before,
+.eyd-focus .eyebrow--green::after {
+  content: "";
+  width: 36px;
+  height: 2px;
+  background: #004E8F !important;
+  flex-shrink: 0;
+}
 .hks-list-card {
   display: flex;
   align-items: center;
@@ -43,7 +58,7 @@
   border: 1px solid rgba(4, 131, 27, 0.14);
   border-radius: 14px;
   padding: 1rem 1.15rem;
-  color: var(--ink-primary);
+  color: #004E8F;
   font-size: 1rem;
   font-weight: 700;
   line-height: 1.4;

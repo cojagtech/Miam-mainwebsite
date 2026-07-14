@@ -27,22 +27,37 @@
 
       /* ═══════════════════════ STORIES OF CHANGE ═══════════════════════ */
       .section-stories {
-        background: linear-gradient(180deg, var(--blue-deep) 0%, var(--blue-mid) 100%);
+        background:#0b1f4d;
         padding: 11vh 0 12vh 0;
       }
       .stories-head {
         text-align: center;
         margin-bottom: 8vh;
       }
-      .stories-eyebrow {
-        font-family: var(--font-body);
-        font-weight: 500;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        font-size: 12px;
-        color: var(--blue-light);
-        margin: 0 0 14px 0;
-      }
+     .stories-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  font-family: var(--font-body);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.72);
+  margin: 0 0 14px 0;
+}
+
+.stories-eyebrow::before,
+.stories-eyebrow::after {
+  content: "";
+  display: block;
+  width: 26px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.72);
+  flex-shrink: 0;
+}
       .stories-heading {
         font-family: var(--font-head);
         font-weight: 700;
@@ -133,7 +148,7 @@
         width: 6px;
         height: 6px;
         border-radius: 50%;
-        background: #fff;
+        background: #f5efef;
         flex-shrink: 0;
       }
 

@@ -103,7 +103,7 @@
 .partner-provides__card p {
   position: relative;
   z-index: 1;
-  color: var(--ink-primary);
+  color: #004E8F;
   font-size: 0.95rem;
   font-weight: 800;
   line-height: 1.45;

@@ -16,6 +16,29 @@
 .au-sec {
   padding: 1.5rem 0;
 }
+.au-sec-header .eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  margin-bottom: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #cf2b23;
+}
+
+.au-sec-header .eyebrow::before,
+.au-sec-header .eyebrow::after {
+  content: "";
+  display: block;
+  width: 26px;
+  height: 2px;
+  background: #cf2b23;
+  flex-shrink: 0;
+}
 
 /* =======================
       Heading
@@ -150,9 +173,7 @@
   line-height: 1.85;
 }
 
-.founder-body p {
-  /* margin-bottom: 1.25rem; */
-}
+
 
 .founder-body p:last-child {
   margin-bottom: 0;

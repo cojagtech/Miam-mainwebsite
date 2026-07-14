@@ -24,7 +24,7 @@
   border-radius: var(--r-xl);
   padding: 1.45rem 1rem;
   box-shadow: var(--shadow-card);
-  color: var(--ink-primary);
+  color: #004E8F;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -118,7 +118,7 @@
   font-size: 0.95rem;
   font-weight: 800;
   line-height: 1.35;
-  color: var(--ink-primary);
+  color: #004E8F;
   transition: color 0.3s ease;
 }
 

@@ -68,7 +68,7 @@
 .library-challenge__card p {
   position: relative;
   z-index: 1;
-  color: var(--ink-primary);
+  color: #004E8F;
   font-size: 0.92rem;
   font-weight: 700;
   line-height: 1.45;

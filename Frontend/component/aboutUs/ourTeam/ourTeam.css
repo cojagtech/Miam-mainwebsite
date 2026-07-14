@@ -2,7 +2,22 @@
    BEHIND THE WORK (Our Team) — Component Styles
    Depends on: assets/css/styles.css (tokens)
 ════════════════════════════════════════════════════ */
+/* ── Our Team Heading Only ── */
+#team .section-heading {
+  font-family: "Helvetica Now Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: #004e8f;
+  margin: 0;
+}
 
+#team .section-heading em {
+  font-style: italic;
+  font-weight: 600;
+  color: #cf2b23;
+}
 .au-inner {
   max-width: 1200px;
   margin: 0 auto;

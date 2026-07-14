@@ -1,54 +1,89 @@
 .library-cta {
   padding: 6rem 5% 7rem;
-  background: var(--env-dark-gradient);
+  background: #ffffff;
   text-align: center;
-  color: #ffffff;
+  color: #004E8F;
   position: relative;
   overflow: hidden;
 }
 
-.library-cta::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:#163680;
-  pointer-events: none;
+.library-cta::before{
+  display:none;
 }
 
-.library-cta__inner {
-  position: relative;
-  z-index: 1;
-  max-width: 850px;
-  margin: 0 auto;
+.library-cta__inner{
+  position:relative;
+  z-index:1;
+  max-width:850px;
+  margin:0 auto;
 }
 
-.library-cta .library-section-heading {
-  color: #ffffff;
+/* Eyebrow */
+.library-eyebrow--light{
+  color:#cf2b23;
 }
 
-.library-cta .library-section-heading em {
-  color: var(--clr-accent-light);
+.library-eyebrow--light::before,
+.library-eyebrow--light::after{
+  background:#cf2b23;
 }
 
-.library-cta__actions {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-top: 2rem;
+/* Heading */
+.library-cta .library-section-heading{
+  color:#004E8F;
 }
-/* .library-cta__actions.hover{
-  background-color: red !important;
-} */
 
-@media (max-width: 768px) {
-  .library-cta__actions {
-    flex-direction: column;
+.library-cta .library-section-heading em{
+  color:#cf2b23;
+  font-style:italic;
+}
+
+/* Buttons */
+.library-cta__actions{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:1rem;
+  margin-top:2.3rem;
+}
+
+/* Primary Button */
+.library-btn--primary{
+  background:#cf2b23;
+  border:2px solid #cf2b23;
+  color:#fff;
+}
+
+.library-btn--primary:hover{
+  background:#a9221d;
+  border-color:#a9221d;
+  transform:translateY(-3px);
+  box-shadow:0 12px 28px rgba(207,43,35,.25);
+}
+
+/* Outline Button */
+.library-btn--ghost{
+  background:transparent;
+  color:#004E8F;
+  border:2px solid rgba(0,78,143,.35);
+}
+
+.library-btn--ghost:hover{
+  background:#004E8F;
+  color:#fff;
+  border-color:#004E8F;
+  transform:translateY(-3px);
+  box-shadow:0 12px 28px rgba(0,78,143,.18);
+}
+
+@media (max-width:768px){
+  .library-cta__actions{
+    flex-direction:column;
   }
 }
 
-@media (max-width: 480px) {
-  .library-cta {
-    padding: 4rem 5%;
+@media (max-width:480px){
+  .library-cta{
+    padding:4rem 5%;
   }
 }

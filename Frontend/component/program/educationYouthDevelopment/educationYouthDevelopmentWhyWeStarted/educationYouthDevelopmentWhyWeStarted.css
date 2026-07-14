@@ -40,7 +40,7 @@
 .eyd-why__card h3 {
   font-family: var(--font-display);
   font-size: 1.3rem;
-  color: var(--ink-primary);
+  color: #004E8F;
   line-height: 1.25;
   margin-bottom: 0.75rem;
 }

@@ -36,7 +36,7 @@
   font-family: var(--font-display);
   font-size: clamp(2rem, 5vw, 2.8rem);
   font-weight: 600;
-  color: var(--ink-primary);
+  color: #004E8F;
   margin-bottom: 1rem;
 }
 
@@ -93,12 +93,12 @@
 
 .btn--outline-dark {
   background: transparent;
-  color: var(--ink-primary);
-  border: 2px solid var(--ink-primary);
+  color: #004E8F;
+  border: 2px solid #004E8F;
 }
 
 .btn--outline-dark:hover {
-  background: var(--ink-primary);
+  background: #004E8F;
   color: white;
 }
 

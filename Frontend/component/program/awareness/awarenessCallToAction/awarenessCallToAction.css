@@ -23,7 +23,7 @@
   font-size: 0.75rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #24499f;;
+  color: #cf2b23;
   margin-bottom: 0.8rem;
 }
 .cw-eyebrow::before,
@@ -31,20 +31,21 @@
   content: "";
   width: 32px;
   height: 2px;
-  background: #24499f;;
+  background: #cf2b23;
   display: inline-block;
 }
 .cw-cta-heading {
   font-family: 'Lora', Georgia, serif;
   font-size: clamp(2rem, 5vw, 2.8rem);
   font-weight: 600;
-  color: #0b1f4d;
+  color: #cf2b23;;
+  
   margin: 0;
 }
 
 .cw-cta-heading em {
   font-style: italic;
-  color: #cf2b23;
+  color: #004E8F;
 }
 
 .cw-cta-description {

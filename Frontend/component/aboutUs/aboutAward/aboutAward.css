@@ -3,7 +3,38 @@
    Fully scoped to .aa-* classes and --aa-* custom properties so
    this file cannot collide with any other section's styles.
 ═══════════════════════════════════════════════════════════ */
+.aa-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
 
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--aa-teal);
+  margin-bottom: 0.9rem;
+  font-family: "DM Sans", sans-serif;
+}
+
+.aa-eyebrow::before,
+.aa-eyebrow::after {
+  content: "";
+  display: block;
+  width: 26px;
+  height: 2px;
+  background: #cf2b23;
+  flex-shrink: 0;
+}
+
+.aa-eyebrow--coral {
+  color: var(--aa-coral);
+}
+
+.awards-gallery-section .au-sec-header .eyebrow .material-icons-outlined {
+  font-size: 14px;
+}
 .aa-section {
   --aa-bg-ivory: #fdf8f0;
   --aa-bg-white: #ffffff;

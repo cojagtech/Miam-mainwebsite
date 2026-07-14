@@ -50,7 +50,7 @@ img {
     font-weight: 600;
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: red;
+    color: #004E8F;
     margin: 0 0 20px 0;
 }
 
@@ -58,19 +58,18 @@ img {
     content: "";
     width: 26px;
     height: 2px;
-    background: red;
-}
+    background: #004E8F;
 
 .eyebrow.center {
     justify-content: center;
 }
 
 .on-blue .eyebrow {
-    color: var(--gold);
+    color: #004E8F;
 }
 
 .on-blue .eyebrow::before {
-    background: var(--gold);
+    background: #004E8F;
 }
 
 /* image space — light theme */
@@ -101,4 +100,4 @@ img {
 
 .img-box .placeholder-mark svg {
     opacity: 0.6;
-}
+}}

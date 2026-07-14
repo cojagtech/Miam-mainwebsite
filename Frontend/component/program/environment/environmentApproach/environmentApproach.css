@@ -28,16 +28,30 @@
 }
 
 .env-eyebrow--green {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 0.4rem;
+  justify-content: center;
+  gap: 12px;
+
+  width: fit-content;
+  margin: 0 auto 1rem;
+
   font-family: Arial, Helvetica, sans-serif;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #15803D;
-  margin-bottom: 1rem;
+}
+
+.env-eyebrow--green::before,
+.env-eyebrow--green::after {
+  content: "";
+  display: block;
+  width: 26px;
+  height: 2px;
+  background: #15803D;
+  flex-shrink: 0;
 }
 .env-eyebrow--green .material-icons-outlined {
   font-size: 18px;
@@ -178,7 +192,7 @@
 .env-approach-closing__rule {
   width: 56px;
   height: 2px;
-  background: #D97706;
+  background:  #15803D;
   margin: 0 auto 1.5rem;
 }
 .env-approach-closing__text {
@@ -186,7 +200,7 @@
   font-style: italic;
   font-weight: 700;
   font-size: clamp(1.15rem, 2vw, 1.45rem);
-  color: #1F2937;
+  color: #004E8F;
   max-width: 640px;
   margin: 0 auto;
   line-height: 1.5;

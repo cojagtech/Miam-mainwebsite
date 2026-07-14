@@ -69,7 +69,7 @@
 .library-success__body h3 {
   font-family: var(--font-display);
   font-size: 1.35rem;
-  color: var(--ink-primary);
+  color: #004E8F;
   margin: 0;
 }
 
@@ -80,7 +80,7 @@
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--env-green);
+  color: red;
   background: var(--env-green-bg);
   border-radius: var(--r-pill);
   padding: 0.3rem 0.8rem;
@@ -93,7 +93,7 @@
   margin-top: 0.4rem;
   font-size: 0.9rem;
   font-weight: 700;
-  color: var(--env-green);
+  color: #004E8F;
   transition: gap 0.2s ease, color 0.2s ease;
 }
 
@@ -103,7 +103,7 @@
 }
 
 .library-success__card:hover .library-success__link {
-  color: #036915;
+  color: #1432c8;
   gap: 0.6rem;
 }
 
@@ -173,14 +173,14 @@
   border: 1px solid var(--border-soft);
   border-radius: 50%;
   background: var(--bg-white);
-  color: black;
+  color: #004E8F;
   cursor: pointer;
   transition: background 0.2s ease, transform 0.2s ease, color 0.2s ease;
 }
 
 .library-modal__close:hover {
   background: var(--env-green);
-  color:black;
+  color:#004E8F;
   transform: rotate(90deg);
 }
 
@@ -196,7 +196,7 @@
 .library-modal__header h3 {
   font-family: var(--font-display);
   font-size: clamp(1.5rem, 3vw, 2rem);
-  color: var(--ink-primary);
+  color: #004E8F;
   margin: 0.3rem 0 0;
 }
 
@@ -259,7 +259,7 @@
 .library-achiever__body h4 {
   font-family: var(--font-display);
   font-size: 1.02rem;
-  color: var(--ink-primary);
+  color: #004E8F;
   line-height: 1.3;
   margin: 0 0 0.3rem;
 }
@@ -270,19 +270,19 @@
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--ink-tertiary);
+  color: #004E8F;
   margin-bottom: 0.4rem;
 }
 
 .library-achiever__body p {
   font-size: 0.85rem;
-  color: var(--ink-primary);
+  color: #004E8F;
   margin: 0;
   line-height: 1.5;
 }
 
 .library-achiever__body p strong {
-  color: var(--env-green);
+  color: #004E8F;
   font-weight: 700;
 }
 

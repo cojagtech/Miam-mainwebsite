@@ -40,7 +40,7 @@
   font-size:13px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase;
   color: var(--coral); margin:0 0 18px 0;
 }
-.where-work-content .eyebrow::before{ content:""; width:26px; height:2px; background:var(--coral); }
+.where-work-content .eyebrow::before, .where-work-content .eyebrow::after{ content:""; width:26px; height:2px; background:var(--coral); }
 
 .where-work-content .section-heading{
   font-family: var(--font-head);

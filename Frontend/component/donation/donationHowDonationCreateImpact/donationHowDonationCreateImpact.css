@@ -40,7 +40,7 @@
 
 .donation-flow__step p {
   font-family: var(--font-display);
-  color: var(--ink-primary);
+  color: #004E8F;
   font-weight: 700;
   font-size: 1.08rem;
 }

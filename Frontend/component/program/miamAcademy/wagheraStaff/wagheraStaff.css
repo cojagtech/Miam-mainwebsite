@@ -9,7 +9,7 @@
 
 .library-women__title h3 {
     font-family: var(--font-display);
-    color: var(--ink-primary);
+    color: #004E8F;
     font-size: 1.8rem;
     margin-bottom: 80px;
 }
@@ -80,7 +80,7 @@
 /* ── Body copy ── */
 .library-women__body h4 {
     font-family: var(--font-display);
-    color: var(--ink-primary);
+    color: #004E8F;
     font-size: 1.3rem;
     margin-bottom: 0.3rem;
 }

@@ -60,7 +60,7 @@
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--red);
+  color: #004E8F;
   margin: 0;
 }
 
@@ -68,13 +68,13 @@
   content: "";
   width: 26px;
   height: 2px;
-  background: var(--red);
+  background: #004E8F;
 }
 .aw-eyebrow::after {
   content: "";
   width: 26px;
   height: 2px;
-  background: var(--red);
+  background: #004E8F;
 }
 
 .aw-pill {
@@ -168,14 +168,14 @@
   content: "";
   width: 20px;
   height: 2px;
-  background: var(--gold);
+  background: #004E8F;
   flex: 0 0 auto;
 }
 .aw-list-label::after {
   content: "";
   width: 20px;
   height: 2px;
-  background: var(--gold);
+  background: #004E8F;
   flex: 0 0 auto;
 }
 

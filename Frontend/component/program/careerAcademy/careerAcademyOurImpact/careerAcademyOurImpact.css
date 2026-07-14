@@ -32,15 +32,29 @@
     color: #004e8f;
 }
 
-.ca-impact__eyebrow {
-    display: inline-block;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #ffffff;
-    margin-bottom: 1.75rem;
+.ca-impact__eyebrow{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+
+    font-family:Arial, Helvetica, sans-serif;
+    font-size:.78rem;
+    font-weight:700;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+
+    color:rgba(255, 255, 255, 0.72);
+    margin-bottom:1.75rem;
+}
+
+.ca-impact__eyebrow::before,
+.ca-impact__eyebrow::after{
+    content:"";
+    width:36px;
+    height:2px;
+    background:rgba(255, 255, 255, 0.72);
+    flex-shrink:0;
 }
 
 .ca-impact__text {

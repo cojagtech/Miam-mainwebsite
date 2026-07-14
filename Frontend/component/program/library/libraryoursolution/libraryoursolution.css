@@ -36,7 +36,7 @@
 
 .library-solution__content h3 {
   font-family: var(--font-display);
-  color: var(--ink-primary);
+  color: #004E8F;
   font-size: 1.55rem;
   margin-bottom: 1rem;
 }
@@ -55,7 +55,7 @@
   border: 1px solid rgba(20, 184, 166, 0.12);
   border-radius: 13px;
   padding: 0.75rem 0.9rem;
-  color: var(--ink-primary);
+  color: #004E8F;
   font-size: 0.9rem;
   font-weight: 700;
 }

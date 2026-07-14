@@ -57,7 +57,7 @@
 
 .library-location-card__body h3 {
   font-family: var(--font-display);
-  color: var(--ink-primary);
+  color: #004E8F;
   font-size: 1.35rem;
 }
 

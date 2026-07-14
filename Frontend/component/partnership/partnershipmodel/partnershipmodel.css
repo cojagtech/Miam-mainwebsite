@@ -32,7 +32,7 @@
 
 .partner-model__step h3 {
   font-family: var(--font-display);
-  color: var(--ink-primary);
+  color: #004E8F;
   font-size: 1.45rem;
   margin: 0 0 0.6rem;
 }

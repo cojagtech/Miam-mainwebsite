@@ -52,7 +52,7 @@ img {
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--blue-deep);
+  color: #004E8F;
   margin: 0 0 20px 0;
 }
 
@@ -60,13 +60,13 @@ img {
   content: "";
   width: 26px;
   height: 2px;
-  background: var(--blue-deep);
+  background: #004E8F;
 }
 .eyebrow::after {
   content: "";
   width: 26px;
   height: 2px;
-  background: var(--blue-deep);
+  background: #004E8F;
 }
 
 .eyebrow.center {
@@ -123,12 +123,12 @@ img {
 }
 
 .btn-outline.on-light {
-  color: var(--blue-deep);
+  color: #004E8F;
   border-color: var(--line);
 }
 
 .btn-outline.on-light:hover {
-  border-color: var(--blue-deep);
+  border-color: #004E8F;
   background: var(--blue-10);
 }
 

@@ -1,70 +1,161 @@
-.school-goal {
-  padding: var(--section-pad);
-  background: var(--bg-white);
-}
+/* ═══════════════════════════════════════════════════════════════
+   ZILA PARISHAD — GOAL + CTA
+   ═══════════════════════════════════════════════════════════════ */
 
-.school-goal__card {
-  max-width: 850px;
-  margin: 0 auto;
-  background: var(--bg-surface);
-  border: 1px solid rgba(20, 184, 166, 0.14);
-  border-left: 5px solid var(--clr-teal);
-  border-radius: 0 var(--r-xl) var(--r-xl) 0;
-  padding: 2.2rem 2.4rem;
-  box-shadow: var(--shadow-card);
-  text-align: center;
-}
 
-.school-goal__card p {
-  color: var(--ink-secondary);
-  font-size: 1.08rem;
-  line-height: 1.8;
-  max-width: 720px;
-  margin: 0 auto;
-}
+
+/* ═══════════════════════ CTA SECTION ═══════════════════════ */
 
 .school-goal-cta {
-  padding: 6rem 5% 7rem;
-  background:#163680;
-  text-align: center;
-  color: #ffffff;
   position: relative;
   overflow: hidden;
-}
-
-.school-goal-cta::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(50% 60% at 10% 20%, rgba(20, 184, 166, 0.22), transparent),
-    radial-gradient(40% 50% at 90% 80%, rgba(143, 216, 255, 0.12), transparent);
-  pointer-events: none;
+  padding: 6.5rem 5% 7rem;
+  background: #ffffff;
+  text-align: center;
+  border-bottom: 10px solid #0b1f4d;
 }
 
 .school-goal-cta__inner {
   position: relative;
   z-index: 1;
-  max-width: 850px;
+  max-width: 900px;
+  margin: 0 auto;
 }
 
-.school-goal-cta .school-section-heading {
-  color: #ffffff;
+
+/* ── Small red eyebrow ── */
+
+.school-goal-cta__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  font-family: var(--font-body, "DM Sans", sans-serif);
+  font-size: 0.76rem;
+  font-weight: 700;
+
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+
+  color: #cf2b23;
+
+  margin-bottom: 1.25rem;
 }
 
-.school-goal-cta .school-section-heading em {
-  color: var(--clr-accent-light);
+
+/* ── Main Heading ── */
+
+.school-goal-cta__heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  margin: 0;
+
+  font-family: var(--font-display, "Playfair Display", Georgia, serif);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 700;
+  line-height: 1.08;
+  text-align: center;
 }
+
+
+/* Blue first line */
+
+.school-goal-cta__heading span {
+  display: block;
+  color: #004E8F;
+  font-style: normal;
+}
+
+
+/* Red italic second line */
+
+.school-goal-cta__heading em {
+  display: block;
+  margin-top: 0.15rem;
+
+  color: #cf2b23;
+
+  font-family: var(--font-display, "Playfair Display", Georgia, serif);
+  font-style: italic;
+  font-weight: 600;
+}
+
+
+/* ═══════════════════════ CTA BUTTONS ═══════════════════════ */
 
 .school-goal-cta__actions {
   display: flex;
   justify-content: center;
+  align-items: center;
   flex-wrap: wrap;
+
   gap: 1rem;
   margin-top: 2rem;
 }
 
+.school-goal-cta__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  min-width: 190px;
+  padding: 0.85rem 2rem;
+
+  background: #ffffff;
+
+  border: 2px solid rgba(80, 69, 150, 0.5);
+  border-radius: 999px;
+
+  font-family: var(--font-body, "DM Sans", sans-serif);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+
+  color: #004E8F;
+  text-decoration: none;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.school-goal-cta__btn .material-icons-outlined {
+  font-size: 18px;
+  color: #004E8F;
+
+  transition: color 0.25s ease;
+}
+
+
+/* ── Button Hover ── */
+
+.school-goal-cta__btn:hover {
+  background: #004E8F;
+  border-color: #004E8F;
+  color: #ffffff;
+
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 10px 25px rgba(0, 78, 143, 0.18);
+}
+
+.school-goal-cta__btn:hover .material-icons-outlined {
+  color: #ffffff;
+}
+
+
+/* ═══════════════════════ RESPONSIVE ═══════════════════════ */
+
 @media (max-width: 768px) {
+
   .school-goal__card {
     padding: 1.6rem;
     border-radius: 18px;
@@ -75,17 +166,56 @@
     font-size: 0.95rem;
   }
 
+
+  .school-goal-cta {
+    padding: 5rem 5% 5.5rem;
+    border-bottom-width: 7px;
+  }
+
+  .school-goal-cta__eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.17em;
+  }
+
+  .school-goal-cta__heading {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+
   .school-goal-cta__actions {
     flex-direction: column;
+    width: 100%;
+    margin-top: 1.75rem;
+  }
+
+  .school-goal-cta__btn {
+    width: 100%;
+    max-width: 320px;
   }
 }
 
+
 @media (max-width: 480px) {
+
   .school-goal-cta {
     padding: 4rem 5%;
   }
 
   .school-goal__card {
     padding: 1.35rem;
+  }
+
+  .school-goal-cta__heading {
+    font-size: clamp(1.8rem, 10vw, 2.5rem);
+    line-height: 1.12;
+  }
+
+  .school-goal-cta__eyebrow {
+    font-size: 0.62rem;
+    line-height: 1.6;
+  }
+
+  .school-goal-cta__btn {
+    padding: 0.8rem 1.4rem;
+    font-size: 0.85rem;
   }
 }

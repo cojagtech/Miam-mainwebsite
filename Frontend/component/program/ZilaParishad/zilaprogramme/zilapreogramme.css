@@ -2,7 +2,26 @@
   padding: var(--section-pad);
   background: var(--bg-white);
 }
+/* Programme Overview Heading Colors */
+.programme-overview__heading {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.25em;
+}
 
+.programme-overview__heading-red {
+  color: #cf2b23;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.programme-overview__heading-blue {
+  color: #004E8F;
+  font-style: italic;
+  font-weight: 600;
+}
 .programme-overview__grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -65,7 +84,7 @@
   align-items: center;
   justify-content: center;
   background: var(--clr-teal-bg);
-  color: var(--clr-teal);
+  color: #004E8F;
   font-size: 28px;
   transition:
     transform 0.3s ease,
@@ -84,7 +103,7 @@
 .programme-overview__card p {
   position: relative;
   z-index: 1;
-  color: var(--ink-primary);
+  color: #004E8F;
   font-size: 0.95rem;
   font-weight: 700;
   line-height: 1.45;

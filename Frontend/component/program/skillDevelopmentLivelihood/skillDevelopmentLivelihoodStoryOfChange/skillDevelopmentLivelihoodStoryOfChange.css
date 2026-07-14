@@ -1,6 +1,6 @@
 /* ═══════════════════════ STORIES OF CHANGE (blue) ═══════════════════════ */
 .section-stories {
-  background: linear-gradient(180deg, var(--blue-deep) 0%, var(--blue-mid) 100%);
+  background: #24499f !important;
   padding: 11vh 0 12vh 0;
 }
 

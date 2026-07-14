@@ -86,25 +86,41 @@
     text-align: center;
   }
 
-  .promise-eyebrow{
-    font-family: var(--font-sub);
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--rugved);
-    margin: 0 0 28px 0;
-    opacity: 0;
-    transform: translateY(10px);
-  }
+.promise-eyebrow {
+  font-family: var(--font-sub);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #cf2b23;
+  margin: 0 0 28px 0;
 
+  /* Left-right lines alignment */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.promise-eyebrow::before,
+.promise-eyebrow::after {
+  content: "";
+  display: block;
+  width: 26px;
+  height: 2px;
+  background: #cf2b23;
+  flex-shrink: 0;
+}
   .promise-statement{
     font-family: var(--font-head);
     font-size: 44px;
     line-height: 1.35;
     font-weight: 700;
     letter-spacing: -0.01em;
-    color: #111111;
+    color:  #004E8F;
     margin: 0;
     opacity: 0;
     transform: translateY(14px);

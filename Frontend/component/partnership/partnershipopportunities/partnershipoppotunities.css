@@ -42,7 +42,7 @@
 
 .partner-opportunity-card h3 {
   font-family: var(--font-display);
-  color: var(--ink-primary);
+  color: #004E8F;
   font-size: 1.25rem;
   margin: 0 0 0.7rem;
 }
@@ -94,13 +94,13 @@
   top: 1rem;
   right: 1.2rem;
   font-size: 2rem;
-  color: var(--ink-primary);
+  color: #004E8F;
 }
 
 .partner-popup__box h3 {
   font-family: var(--font-display);
   font-size: 1.8rem;
-  color: var(--ink-primary);
+  color: #004E8F;
   margin: 0 0 0.5rem;
 }
 
@@ -123,7 +123,7 @@
 
 .partner-popup__chips span {
   background: var(--clr-teal-bg);
-  color: var(--ink-primary);
+  color: #004E8F;
   border: 1px solid rgba(20, 184, 166, 0.18);
   padding: 0.55rem 0.8rem;
   border-radius: var(--r-pill);

@@ -1,116 +1,185 @@
 /* ════════════════════════════════════════════════════
-   CTA BAND — Component CSS
-   careerAcademy/careerAcademyCallToAction/careerAcademyCallToAction.css
+   CTA BAND — White Premium Theme
 ════════════════════════════════════════════════════ */
 
 .ca-cta-band {
-    padding: 4.5rem 5%;
-    background: linear-gradient(135deg, #0a1a3a 0%, #0b1f4d 50%, #0f2e5a 100%);
-    color: #fff;
+    /* padding-bottom: 6.5rem 5%; */
+    padding-bottom: 5rem;
+    background: #ffffff;
     text-align: center;
     position: relative;
     overflow: hidden;
 }
 
-.ca-cta-band::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-        radial-gradient(ellipse at 20% 50%, rgba(37, 99, 235, .22), transparent 60%),
-        radial-gradient(ellipse at 85% 30%, rgba(255, 255, 255, .12), transparent 60%);
-    pointer-events: none;
-}
-
 .ca-cta-band__inner {
-    position: relative;
-    max-width: 760px;
+    max-width: 1080px;
     margin: 0 auto;
 }
 
+/* ─────────────────────────────
+   Eyebrow
+───────────────────────────── */
+
 .ca-cta-band__eyebrow {
     display: inline-block;
-    font-size: .68rem;
+    font-size: .78rem;
     font-weight: 700;
-    letter-spacing: .18em;
+    letter-spacing: .24em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.72);
-    margin-bottom: .75rem;
+    color: #cf2b23;
+    margin-bottom: 1.2rem;
 }
+
+/* ─────────────────────────────
+   Heading
+───────────────────────────── */
 
 .ca-cta-band__h {
     font-family: var(--font-display);
-    font-size: clamp(1.8rem, 4.5vw, 3rem);
+    font-size: clamp(2.8rem, 5vw, 4.9rem);
+    line-height: 1.08;
     font-weight: 700;
-    color: #fff;
-    margin-bottom: 1rem;
-    line-height: 1.2;
+    color: #004E8F;
+    margin: 0 0 1.3rem;
 }
 
 .ca-cta-band__h em {
-    color: rgba(255, 255, 255, 0.72);
+    display: block;
+    margin-top: .15rem;
+    color: #cf2b23;
     font-style: italic;
 }
 
+/* ─────────────────────────────
+   Description
+───────────────────────────── */
+
 .ca-cta-band__sub {
-    font-size: 1.04rem;
-    color: rgba(255, 255, 255, .8);
-    line-height: 1.7;
-    max-width: 620px;
-    margin: 0 auto 2.5rem;
+    max-width: 700px;
+    margin: 0 auto 2.8rem;
+
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #727271;
 }
+
+/* ─────────────────────────────
+   Buttons
+───────────────────────────── */
 
 .ca-cta-band__ctas {
     display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
     justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.2rem;
 }
 
 .ca-cta-band__ctas .btn {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    justify-content: center;
+    gap: .65rem;
+
+    min-width: 260px;
+    height: 62px;
+
+    padding: 0 2rem;
+
+    border-radius: 999px;
+    border: 2px solid rgba(0, 78, 143, .35);
+
+    background: #ffffff;
+    color: #004E8F;
+
+    font-size: 1.05rem;
+    font-weight: 700;
+
+    transition:
+        transform .3s ease,
+        background .3s ease,
+        color .3s ease,
+        box-shadow .3s ease,
+        border-color .3s ease;
+}
+
+.ca-cta-band__ctas .btn:hover {
+    background: #004E8F;
+    color: #ffffff;
+    border-color: #004E8F;
+    transform: translateY(-4px);
+    box-shadow: 0 18px 42px rgba(0, 78, 143, .18);
 }
 
 .ca-cta-band__ctas .btn .material-icons-outlined {
-    font-size: 20px;
-    line-height: 1;
+    font-size: 22px;
 }
 
-/* Trust badges */
+/* ─────────────────────────────
+   Trust Pills
+───────────────────────────── */
+
 .ca-trust-pills {
     display: flex;
-    flex-wrap: wrap;
-    gap: .75rem;
     justify-content: center;
-    margin-top: 2.5rem;
+    flex-wrap: wrap;
+    gap: .85rem;
+    margin-top: 3rem;
 }
 
 .ca-trust-pill {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    background: rgba(255, 255, 255, .08);
-    border: 1px solid rgba(255, 255, 255, .16);
-    border-radius: 100px;
-    padding: .3rem .9rem;
-    font-size: .7rem;
-    font-weight: 600;
-    letter-spacing: .08em;
+    gap: 6px;
+
+    padding: .55rem 1rem;
+
+    border-radius: 999px;
+    border: 1px solid rgba(0, 78, 143, .12);
+
+    background: #f8fbff;
+
+    font-size: .74rem;
+    font-weight: 700;
+    letter-spacing: .05em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, .78);
+
+    color: #004E8F;
 }
 
 .ca-trust-pill .material-icons-outlined {
-    font-size: 13px !important;
-    color: rgba(255, 255, 255, 0.72);
+    font-size: 14px;
+    color: #004E8F;
 }
 
-/* ── Responsive ── */
-@media (max-width: 640px) {
-    .ca-cta-band__ctas {
-        flex-direction: column;
-        align-items: center;
+/* ─────────────────────────────
+   Responsive
+───────────────────────────── */
+
+@media (max-width:768px){
+
+    .ca-cta-band{
+        padding:5rem 5%;
+    }
+
+    .ca-cta-band__h{
+        font-size:clamp(2.2rem,8vw,3.4rem);
+    }
+
+    .ca-cta-band__sub{
+        font-size:.97rem;
+    }
+
+    .ca-cta-band__ctas{
+        flex-direction:column;
+    }
+
+    .ca-cta-band__ctas .btn{
+        width:100%;
+        max-width:360px;
+    }
+
+    .ca-trust-pills{
+        margin-top:2rem;
     }
 }

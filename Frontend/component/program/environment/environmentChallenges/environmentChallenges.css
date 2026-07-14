@@ -26,16 +26,30 @@
 }
 
 .env-eyebrow--red {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 0.4rem;
+  justify-content: center;
+  gap: 12px;
+
+  width: fit-content;
+  margin: 0 auto 1rem;
+
   font-family: var(--font-body, "DM Sans", sans-serif);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--env-green, #04831b);
-  margin-bottom: 1rem;
+}
+
+.env-eyebrow--red::before,
+.env-eyebrow--red::after {
+  content: "";
+  display: block;
+  width: 26px;
+  height: 2px;
+  background: var(--env-green, #04831b);
+  flex-shrink: 0;
 }
 .env-eyebrow--red .material-icons-outlined {
   font-size: 18px;
@@ -46,7 +60,7 @@
   font-family: var(--font-display, "Lora", Georgia, serif);
   font-size: 2.4rem;
   font-weight: 700;
-  color: var(--ink-primary, #0b1f4d);
+  color: #004E8F !important;
   margin: 0 0 1.25rem;
   line-height: 1.2;
 }
@@ -103,7 +117,7 @@
 .challenge-card__icon-wrap {
   width: 56px;
   height: 56px;
-  background: rgba(4, 131, 27, 0.1);       /* light green bg */
+  /* background: rgba(4, 131, 27, 0.1);       light green bg */
   border-radius: 16px;
   display: flex;
   align-items: center;
@@ -140,14 +154,14 @@
   font-family: var(--font-display, "Lora", Georgia, serif);
   font-size: 1.3rem;
   font-weight: 700;
-  color: var(--ink-primary, #0b1f4d);
+  color: #004E8F;
   line-height: 1.25;
   margin: 0;
 }
 
 .challenge-card__stat {
   font-size: 0.95rem;
-  color: #374151;
+  color: #004E8F;
   line-height: 1.55;
   font-weight: 500;
 }

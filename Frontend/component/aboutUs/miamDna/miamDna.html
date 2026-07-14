@@ -61,18 +61,33 @@
     text-align: center;
   }
 
-  .dna-eyebrow{
-    font-family: var(--font-sub);
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin: 0 0 18px 0;
-    opacity: 0;
-    transform: translateY(10px);
-  }
+.dna-eyebrow{
+  font-family: var(--font-sub);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #cf2b23;
+  margin: 0 0 18px 0;
 
+  /* Add these */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.dna-eyebrow::before,
+.dna-eyebrow::after {
+  content: "";
+  display: block;
+  width: 26px;
+  height: 2px;
+  background: #cf2b23;
+}
   .dna-title{
     font-family: var(--font-head);
     font-size: 46px;
@@ -137,7 +152,7 @@
   .dna-icon svg{
     width: 26px;
     height: 26px;
-    stroke: var(--gold);
+    stroke: #004E8F;
     fill: none;
     stroke-width: 1.6;
     stroke-linecap: round;

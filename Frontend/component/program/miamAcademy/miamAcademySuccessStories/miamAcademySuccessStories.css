@@ -65,7 +65,7 @@
   font-size: 13px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--ss-red);
+  color: #004E8F;
   white-space: nowrap;
 }
 
@@ -176,7 +176,22 @@
   line-height: 1.4;
   max-width: 100%;
 }
+.ss-heading{
+    font-family: "Playfair Display", serif;
+    font-weight:700;
+    font-size:clamp(24px,3vw,34px);
+    line-height:1.25;
+    margin:10px 0 8px;
+}
 
+.ss-heading-red{
+    color:#cf2b23;
+}
+
+.ss-heading-blue{
+    color:#004E8F;
+    font-style:normal;
+}
 /* ---- Group accent: Waghera ring uses red instead of navy ---- */
 .ss-group:nth-of-type(2) .ss-photo {
   box-shadow: inset 0 0 0 5px var(--ss-red);

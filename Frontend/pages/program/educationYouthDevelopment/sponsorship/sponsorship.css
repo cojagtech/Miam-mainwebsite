@@ -114,13 +114,14 @@ a {
     font-family: var(--font-display);
     font-size: clamp(2rem, 4vw, 3rem);
     font-weight: 700;
-    color: var(--ink-primary);
+    color: #cf2b23; 
     line-height: 1.15;
     margin-bottom: 1rem;
 }
 
 .section-heading em {
-    color: var(--env-green);
+    color: #004E8F
+    ;
     font-style: italic;
 }
 
@@ -182,7 +183,7 @@ a {
 .hks-btn--outline-dark {
     background: transparent;
     border-color: var(--border-soft);
-    color: var(--ink-primary);
+    color: #004E8F;
 }
 
 .hks-btn--outline-dark:hover {
@@ -310,6 +311,6 @@ a {
 
 .section-head h2 {
     font-size: 40px;
-    color: var(--navy);
+    color: #cf2b23; 
     font-weight: 700;
 }

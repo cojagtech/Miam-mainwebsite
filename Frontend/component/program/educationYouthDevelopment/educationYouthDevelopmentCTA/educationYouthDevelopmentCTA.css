@@ -8,12 +8,9 @@
   text-align: center;
 }
 
-.hks-cta__inner {
-  max-width: 850px;
-}
 
 .hks-cta .section-heading em {
-  color: var(--env-green);
+  color: #004E8F;
 }
 
 .hks-cta__sub {

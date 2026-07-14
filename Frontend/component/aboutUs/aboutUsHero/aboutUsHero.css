@@ -32,22 +32,21 @@
 .au-hero__eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+
+  background: #7eb6e8;
+  color: #0b1f4d;
+
+  padding: 0.5rem 1rem;
+  border-radius: 100px;
+
   font-family: "Inter", system-ui, sans-serif;
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #6fa8dc;
-  margin-bottom: 1.4rem;
-}
-.au-hero__eyebrow::before {
-  content: "";
-  width: 30px;
-  height: 2px;
-  background: #d94a47;
-}
 
+  margin-bottom: 1.4rem;
+}s
 /* Title — serif, matching reference: bold line + italic accent lines */
 .au-hero__title {
   font-family: "Playfair Display", Georgia, "Times New Roman", serif;

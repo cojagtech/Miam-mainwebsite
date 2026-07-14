@@ -60,7 +60,7 @@
 body {
   font-family: var(--font-body);
   background: var(--bg-white);
-  color: var(--ink-primary);
+  color: #004E8F;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }

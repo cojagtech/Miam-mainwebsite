@@ -38,22 +38,25 @@
   .solution-eyebrow{
     display:inline-flex;
     align-items:center;
-    gap:8px;
+    justify-content:center;
+    gap:12px;
+
     font-size:13px;
     font-weight:700;
     letter-spacing:.14em;
     text-transform:uppercase;
-    color: blue;
-  }
+    color:#004E8F;
+}
 
-  .solution-eyebrow::before{
+.solution-eyebrow::before,
+.solution-eyebrow::after{
     content:"";
-    width:6px;
-    height:6px;
-    border-radius:50%;
-    background:white;
-    display:inline-block;
-  }
+    width:36px;      /* line length */
+    height:2px;      /* line thickness */
+    background:#004E8F;
+    display:block;
+    flex-shrink:0;
+}
 
   .solution-heading{
     font-family:'Fraunces', serif;
@@ -61,12 +64,12 @@
     font-size: clamp(32px, 4.4vw, 46px);
     line-height:1.15;
     margin: 14px 0 0;
-    color: black;
+    color: #cf2b23;
   }
 
   .solution-heading-highlight{
     font-style:italic;
-    color: blue;
+    color: #004E8F;
   }
 
   .solution-copy{
@@ -121,7 +124,7 @@
     padding:9px 16px 9px 26px;
     font-size:14px;
     font-weight:600;
-    color: black;
+    color: #004E8F;
     border-radius: 999px;
     box-shadow: 0 6px 16px rgba(27,61,44,.12);
     white-space:nowrap;
@@ -178,7 +181,7 @@
     font-family:'Fraunces', serif;
     font-size: 24px;
     font-weight: 600;
-    color: black;
+    color: #004E8F;
     white-space: normal;
   }
 
@@ -188,7 +191,7 @@
     width: 34px;
     height: 3px;
     border-radius: 2px;
-    background: var(--gold);
+    background: #004E8F;
     margin: 0 auto 10px;
     position: static;
     transform: none;

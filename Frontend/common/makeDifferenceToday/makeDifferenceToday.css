@@ -32,7 +32,7 @@
   font-family: var(--font-display, "Lora", Georgia, serif);
   font-size: clamp(2rem, 4vw, 3rem);
   font-weight: 700;
-  color: var(--ink-primary, #0b1f4d);
+  color: #004E8F;
   line-height: 1.15;
   margin-bottom: 1rem;
 }

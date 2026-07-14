@@ -3,7 +3,7 @@
   /* background: #163680; */
   background: white;
   text-align: center;
-   color: var(--ink-primary);
+   color: #004E8F;
   position: relative;
   overflow: hidden;
 }
@@ -26,7 +26,7 @@
 }
 
 .partner-final-cta .partner-heading {
-  color: var(--ink-primary);
+  color: #004E8F;
 }
 
 .partner-final-cta .partner-heading em {
@@ -34,7 +34,7 @@
 }
 
 .partner-final-cta p {
-   color: var(--ink-primary);
+   color: #004E8F;
   max-width: 760px;
   margin: 0 auto 2rem;
   line-height: 1.8;

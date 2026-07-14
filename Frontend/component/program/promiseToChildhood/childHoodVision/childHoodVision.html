@@ -1,91 +1,117 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Our Vision • Promise to Childhood</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Vision • Promise to Childhood</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --blue-deep: #0b1f4d;
+        --blue-mid: #0f2a5e;
+        --blue: #cf2b23;
+        --blue: #d9a24b;
+        --line-on-blue: rgba(255, 255, 255, 0.16);
 
-:root{
-  --blue-deep: #0b1f4d;
-  --blue-mid: #0f2a5e;
-  --blue: #cf2b23;
-  --blue: #d9a24b;
-  --line-on-blue: rgba(255,255,255,0.16);
+        --font-head: "Playfair Display", Georgia, "Times New Roman", serif;
+        --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
+      }
 
-  --font-head: "Playfair Display", Georgia, "Times New Roman", serif;
-  --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
-}
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--blue-deep);
+        font-family: var(--font-body);
+        color: #fff;
+      }
 
-*{ box-sizing: border-box; }
-html,body{ margin:0; padding:0; background:var(--blue-deep); font-family:var(--font-body); color:#fff; }
+      .wrap {
+        margin: 0 auto;
+        padding: 0 6vw;
+      }
 
-.wrap{ margin:0 auto; padding:0 6vw; }
+      /* ============ OUR VISION SECTION ============ */
+      .section-vision {
+        background: linear-gradient(
+          180deg,
+          var(--blue-deep) 0%,
+          var(--blue-mid) 100%
+        );
+        padding: 10vh 0;
+        text-align: center;
+      }
 
-/* ============ OUR VISION SECTION ============ */
-.section-vision{
-  background: linear-gradient(180deg, var(--blue-deep) 0%, var(--blue-mid) 100%);
-  padding: 10vh 0;
-  text-align:center;
-}
+      .vision-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.72);
+        margin: 0 0 32px 0;
+      }
+      .vision-eyebrow::before,
+      .vision-eyebrow::after {
+        content: "";
+        width: 26px;
+        height: 2px;
+        background: rgba(255, 255, 255, 0.72);
+      }
 
-.vision-eyebrow{
-  display:inline-flex;
-  align-items:center;
-  gap:10px;
-  font-size:13px;
-  font-weight:600;
-  letter-spacing:0.22em;
-  text-transform:uppercase;
-  color: rgba(255, 255, 255, 0.72);
-  margin:0 0 32px 0;
-}
-.vision-eyebrow::before,
-.vision-eyebrow::after{
-  content:"";
-  width:26px; height:2px;
-  background:rgba(255, 255, 255, 0.72);
-}
+      .vision-statement {
+        font-family: var(--font-head);
+        font-weight: 700;
+        font-size: clamp(24px, 3vw, 34px);
+        line-height: 1.45;
+        color: #fff;
+        /* max-width:760px; */
+        margin: 0 auto 32px auto;
+      }
 
-.vision-statement{
-  font-family: var(--font-head);
-  font-weight:700;
-  font-size:clamp(24px, 3vw, 34px);
-  line-height:1.45;
-  color:#fff;
-  /* max-width:760px; */
-  margin:0 auto 32px auto;
-}
+      .vision-sub {
+        font-size: 16.5px;
+        line-height: 1.85;
+        color: rgba(255, 255, 255, 0.78);
+        /* max-width:680px; */
+        margin: 0 auto;
+        padding-top: 32px;
+        border-top: 1px solid var(--line-on-blue);
+      }
 
-.vision-sub{
-  font-size:16.5px;
-  line-height:1.85;
-  color:rgba(255,255,255,0.78);
-  /* max-width:680px; */
-  margin:0 auto;
-  padding-top:32px;
-  border-top:1px solid var(--line-on-blue);
-}
-
-@media (max-width: 640px){
-  .section-vision{ padding:7vh 0; }
-}
-
-</style>
-</head>
-<body>
-
-<!-- ============ SECTION: OUR VISION ============ -->
-<section class="section-vision" id="our-vision">
-  <div class="wrap">
-    <p class="vision-eyebrow">Our Vision</p>
-    <p class="vision-statement">To transform government schools into centres of excellence where every child receives quality education, holistic development, and equal opportunities to succeed.</p>
-    <p class="vision-sub">Our vision is to ensure that students from government schools are equally prepared to build successful careers in leading companies, public service, higher education, entrepreneurship, and leadership.</p>
-  </div>
-</section>
-
-</body>
+      @media (max-width: 640px) {
+        .section-vision {
+          padding: 7vh 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ============ SECTION: OUR VISION ============ -->
+    <section class="section-vision" id="our-vision">
+      <div class="wrap">
+        <p class="vision-eyebrow">Our Vision</p>
+        <p class="vision-statement">
+          To transform government schools into centres of excellence where every
+          child receives quality education, holistic development, and equal
+          opportunities to succeed.
+        </p>
+        <p class="vision-sub">
+          Our vision is to ensure that students from government schools are
+          equally prepared to build successful careers in leading companies,
+          public service, higher education, entrepreneurship, and leadership.
+        </p>
+      </div>
+    </section>
+  </body>
 </html>

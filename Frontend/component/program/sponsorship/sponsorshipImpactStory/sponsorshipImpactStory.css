@@ -2,7 +2,27 @@
    SPONSORSHIP — IMPACT STORIES
    Classic editorial layout: alternating image / text rows
    ═══════════════════════════════════════════════════════════════════════════ */
+.eyebrow--green{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:0.85rem;
 
+  font-size:0.75rem;
+  font-weight:700;
+  letter-spacing:0.16em;
+  text-transform:uppercase;
+  color:#004E8F;
+}
+
+.eyebrow--green::before,
+.eyebrow--green::after{
+  content:"";
+  width:38px;
+  height:2px;
+  background:#004E8F;
+  flex-shrink:0;
+}
 .eyd-story-section {
   padding: var(--section-pad);
   background: var(--bg-white);
@@ -92,7 +112,7 @@
   font-weight: 600;
   font-size: clamp(1.4rem, 2.4vw, 1.85rem);
   line-height: 1.35;
-  color: var(--ink-primary);
+  color: #004E8F;
   margin-bottom: 1rem;
 }
 

@@ -32,7 +32,7 @@ body {
     #0f2e5a 100%
   );
 
-  --clr-teal: #14b8a6;
+  --clr-teal: #004E8F ;
   --clr-teal-bg: rgba(20, 184, 166, 0.1);
   --clr-accent-light: #8fd8ff;
 
@@ -83,13 +83,23 @@ a {
 .school-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  justify-content: center;
+  gap: 14px;
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   margin-bottom: 1rem;
-  color: var(--clr-teal);
+  color: #004E8F;
+}
+
+.school-eyebrow::before,
+.school-eyebrow::after {
+  content: "";
+  width: 36px;
+  height: 2px;
+  background: #004E8F;
+  flex-shrink: 0;
 }
 
 .school-eyebrow--light {
@@ -100,7 +110,7 @@ a {
   font-family: var(--font-display);
   font-size: clamp(2rem, 4vw, 3rem);
   font-weight: 700;
-  color: var(--ink-primary);
+  color: #004E8F;
   line-height: 1.15;
   margin-bottom: 1rem;
 }

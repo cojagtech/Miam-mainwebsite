@@ -11,7 +11,23 @@
 .hks-section-header .section-sub {
   margin-top: 0.5rem;
 }
+/* Three Pillars. One Mission. — lines on both sides */
+.eyd-initiatives .eyebrow--green {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: #004E8F !important;
+}
 
+.eyd-initiatives .eyebrow--green::before,
+.eyd-initiatives .eyebrow--green::after {
+  content: "";
+  width: 36px;
+  height: 2px;
+  background: #004E8F !important;
+  flex-shrink: 0;
+}
 /* ── 3-col grid — stays 3 across desktop and most tablets ── */
 .eyd-initiative-grid {
   display: grid;
@@ -76,7 +92,7 @@
 .hks-initiative-card h3 {
   font-family: var(--font-display);
   font-size: 1.4rem;
-  color: var(--ink-primary);
+  color: #004E8F;
   line-height: 1.2;
   margin: 0;
 }
