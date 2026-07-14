@@ -3,8 +3,9 @@
    ═══════════════════════════════════════════════════════════════════════════ */
 
 .eyd-why {
-  padding: var(--section-pad);
+  padding: 10vh ;
   background: var(--bg-white);
+  /* margin-top: -8%; */
 }
 
 .eyd-why__grid {

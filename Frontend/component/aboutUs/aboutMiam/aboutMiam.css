@@ -102,16 +102,7 @@ body {
     opacity: 0.5;
 }
 
-.eyebrow {
-    font-family: var(--font-sub);
-    font-size: 14px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: blue  !important; 
-    margin: 0 0 20px 0;
-    opacity: 0;
-    transform: translateY(10px);
-}
+
 
 .headline {
     font-family: var(--font-head);

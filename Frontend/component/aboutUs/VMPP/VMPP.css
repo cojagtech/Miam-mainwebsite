@@ -57,6 +57,12 @@
   height: 2px;
   background: #0b1f4d;
 }
+.vmp-section .eyebrow::after {
+  content: "";
+  width: 26px;
+  height: 2px;
+  background: #0b1f4d;
+}
 
 .vmp-section .eyebrow.center {
   justify-content: center;
