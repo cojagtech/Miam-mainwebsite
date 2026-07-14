@@ -70,6 +70,12 @@
   height: 2px;
   background: var(--red);
 }
+.aw-eyebrow::after {
+  content: "";
+  width: 26px;
+  height: 2px;
+  background: var(--red);
+}
 
 .aw-pill {
   font-size: 12.5px;
@@ -119,7 +125,7 @@
 
 /* ── Media ── */
 .img-box {
-  position: relative;
+  /* position: relative; */
   aspect-ratio: 4/5;
   border-radius: 18px;
   overflow: hidden;
@@ -165,6 +171,13 @@
   background: var(--gold);
   flex: 0 0 auto;
 }
+.aw-list-label::after {
+  content: "";
+  width: 20px;
+  height: 2px;
+  background: var(--gold);
+  flex: 0 0 auto;
+}
 
 .aw-list {
   list-style: none;
@@ -183,7 +196,7 @@
   font-weight: 500;
   line-height: 1.5;
   color: var(--ink);
-  background: var(--mist);
+  background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 10px;
   padding: 10px 12px 10px 10px;
@@ -306,4 +319,14 @@
   .aw-list-label {
     font-size: 12px;
   }
+}
+
+.img-column {
+  display: grid;
+  grid-template-rows: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.img-column .img-box {
+  aspect-ratio: 4 / 2.5;
 }

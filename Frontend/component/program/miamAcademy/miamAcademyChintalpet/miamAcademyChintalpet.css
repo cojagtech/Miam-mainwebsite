@@ -69,6 +69,12 @@
   height: 2px;
   background: var(--red);
 }
+.ag-eyebrow::after {
+  content: "";
+  width: 26px;
+  height: 2px;
+  background: var(--red);
+}
 
 .ag-pill {
   font-size: 12.5px;
@@ -204,6 +210,13 @@
   background: var(--gold);
   flex: 0 0 auto;
 }
+.ag-list-label::after {
+  content: "";
+  width: 20px;
+  height: 2px;
+  background: var(--gold);
+  flex: 0 0 auto;
+}
 
 /* barrier chips — negative list gets its own visual identity */
 .ag-barriers {
@@ -266,7 +279,7 @@
   font-weight: 500;
   line-height: 1.5;
   color: var(--ink);
-  background: var(--mist);
+  background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 10px;
   padding: 10px 12px 10px 10px;

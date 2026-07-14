@@ -2,7 +2,7 @@
 .section-approach{
   background: linear-gradient(180deg, var(--blue-deep) 0%, var(--blue-mid) 100%);
   padding: 11vh 0;
-  color:rgba(158, 213, 255, 0.15) !important;
+  color:rgba(255, 255, 255, 0.82);
 }
 .approach-grid{
   display:grid;
@@ -22,7 +22,7 @@
   font-weight:700;
   letter-spacing:0.14em;
   text-transform:uppercase;
-  color:rgba(158, 213, 255, 0.15);
+  color:rgba(255, 255, 255, 0.82);
   margin:0 0 18px 0;
 }
 .approach-list{
@@ -46,13 +46,16 @@
   flex:0 0 auto;
   width:22px; height:22px;
   border-radius:50%;
-  border:1.5px solid rgba(158, 213, 255, 0.15);
-  color:rgba(158, 213, 255, 0.15);
+  border:1.5px solid rgba(255, 255, 255, 0.35);
+  color:rgba(255, 255, 255, 0.82);
   font-weight:700;
   font-size:11px;
   display:flex; align-items:center; justify-content:center;
   margin-top:1px;
 }
 .on-blue .eyebrow::before {
-    background: rgba(158, 213, 255, 0.15);
+    background: rgba(255, 255, 255, 0.82);
+}
+.on-blue .eyebrow::after {
+    background: rgba(255, 255, 255, 0.82);
 }

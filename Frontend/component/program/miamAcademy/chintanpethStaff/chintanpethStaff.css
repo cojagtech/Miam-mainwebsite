@@ -1,0 +1,182 @@
+.library-women {
+    padding: var(--section-pad);
+}
+
+.library-women__title {
+    text-align: center;
+    margin-bottom: 2.4rem;
+}
+
+.library-women__title h3 {
+    font-family: var(--font-display);
+    color: var(--ink-primary);
+    font-size: 1.8rem;
+    margin-bottom: 80px;
+}
+
+.library-women__grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.library-women__grid + .library-women__grid {
+    margin-top: 3rem;
+}
+
+.library-women__card {
+    flex: 0 1 240px;
+}
+
+/* ── Card: rectangle with a rounded top edge that the avatar overlaps ── */
+.library-women__card {
+    position: relative;
+    overflow: visible;
+    background: var(--bg-white, #ffff);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--r-xl);
+    padding: 5.5rem 1.75rem 2rem;
+    margin-top: 74px;
+    /* reserves space for the top half of the avatar that sits outside the card */
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.library-women__card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+    border-color: rgba(20, 184, 166, 0.35);
+}
+
+/* ── Circular avatar — pinned so exactly half sits above the card's top edge ── */
+.library-women__avatar {
+    position: absolute;
+    top: -120px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--env-blue), var(--clr-teal, #14b8a6));
+    box-shadow: 0 0 0 6px #ffffff, var(--shadow-card);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+    z-index: 2;
+}
+
+.library-women__card:hover .library-women__avatar {
+    box-shadow: 0 0 0 6px #ffffff, var(--shadow-hover);
+    transform: translateX(-50%) scale(1.03);
+}
+
+.library-women__avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    scale: 1.2;
+    object-position: center 5px;
+    transition: transform 0.45s ease;
+}
+
+.library-women__card:hover .library-women__avatar img {
+    transform: scale(1.08);
+}
+
+/* ── Body copy ── */
+.library-women__body h4 {
+    font-family: var(--font-display);
+    color: var(--ink-primary);
+    font-size: 1.3rem;
+    margin-bottom: 0.3rem;
+}
+
+.library-women__body span {
+    display: block;
+    color: var(--clr-teal, #14b8a6);
+    font-weight: 800;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 0.35rem;
+}
+
+.library-women__body p {
+    color: var(--ink-secondary);
+    font-size: 0.92rem;
+    margin-bottom: 0.9rem;
+}
+
+.library-women__body strong {
+    display: inline-flex;
+    align-items: center;
+    color: #b83230;
+    background: rgba(184, 50, 48, 0.08);
+    border: 1px solid rgba(184, 50, 48, 0.18);
+    border-radius: 999px;
+    padding: 0.4rem 0.95rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 900px) {
+    .library-women__grid {
+        gap: 1.75rem;
+    }
+
+    .library-women__avatar {
+        width: 132px;
+        height: 132px;
+        top: -66px;
+    }
+
+    .library-women__card {
+        margin-top: 66px;
+        padding-top: 5rem;
+    }
+}
+
+/* Tablet — single column, cards centered and capped so they don't stretch */
+@media (max-width: 700px) {
+    .library-women__grid {
+        max-width: 340px;
+        gap: 2.75rem;
+    }
+
+    .library-women__card {
+        flex: 0 1 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .library-women__title {
+        margin-bottom: 1.8rem;
+    }
+
+    .library-women__avatar {
+        width: 116px;
+        height: 116px;
+        top: -58px;
+    }
+
+    .library-women__card {
+        margin-top: 58px;
+        padding: 4.4rem 1.4rem 1.6rem;
+    }
+
+    .library-women__body h4 {
+        font-size: 1.15rem;
+    }
+
+    .library-women__body p {
+        font-size: 0.88rem;
+    }
+}

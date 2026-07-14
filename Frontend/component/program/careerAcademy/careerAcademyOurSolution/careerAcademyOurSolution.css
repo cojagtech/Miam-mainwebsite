@@ -27,7 +27,7 @@
 .ca-solution-head .section-title {
     font-size: clamp(1.7rem, 2.6vw, 2.35rem);
     line-height: 1.25;
-    color: black;
+    color: #0b1f4d;
     margin: 0;
 }
 
@@ -84,7 +84,7 @@
     display: flex;
     align-items: center;
     gap: 0.65rem;
-    background: var(--bg-surface, #f8f6ef);
+    background: #ffff;
     border: 1px solid rgba(11, 31, 77, .08);
     border-radius: 12px;
     padding: 0.75rem 0.9rem;
@@ -103,7 +103,7 @@
 
 .ca-programme-list .material-icons-outlined {
     font-size: 20px;
-    color: var(--env-green, #04831b);
+    color:#0b1f4d ;
     flex-shrink: 0;
 }
 
