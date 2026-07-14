@@ -4,7 +4,6 @@
 ════════════════════════════════════════════════════ */
 
 .ca-why {
-    --gold: #004e8f;
     --navy: var(--clr-navy, #0b1f4d);
     --primary: var(--ink-primary, #16213e);
     --secondary: var(--ink-secondary, #5a6478);
@@ -31,7 +30,7 @@
     font-weight: 700;
     letter-spacing: .12em;
     text-transform: uppercase;
-    color: var(--gold);
+    color: var(--navy);
     margin-bottom: .75rem;
 }
 
@@ -50,18 +49,24 @@
     align-items: stretch;
 }
 
-/* ── Vision panel (replaces photo) ── */
+/* ── Vision panel (photo) ── */
 .ca-why-vision {
     position: relative;
     background: linear-gradient(155deg, var(--navy) 0%, #142a5e 100%);
     border-radius: 24px;
-    padding: 3rem 2.25rem 2.25rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
     min-height: 340px;
     box-shadow: 0 20px 60px rgba(11, 31, 77, .18);
     overflow: hidden;
+}
+
+.ca-why-vision img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
 }
 
 .ca-why-vision::before {
@@ -69,7 +74,7 @@
     position: absolute;
     inset: 0;
     background:
-        radial-gradient(circle at 85% 15%, rgba(200, 149, 46, .22) 0%, transparent 55%),
+        radial-gradient(circle at 85% 15%, rgba(255, 255, 255, .10) 0%, transparent 55%),
         radial-gradient(circle at 10% 90%, rgba(255, 255, 255, .06) 0%, transparent 45%);
     pointer-events: none;
 }
@@ -78,7 +83,7 @@
     font-family: Georgia, 'Times New Roman', serif;
     font-size: 4.5rem;
     line-height: 1;
-    color: var(--gold);
+    color: rgba(255, 255, 255, 0.72);
     opacity: .85;
     margin-bottom: .25rem;
 }
@@ -97,7 +102,7 @@
     width: 46px;
     height: 3px;
     border-radius: 3px;
-    background: var(--gold);
+    background: rgba(255, 255, 255, 0.72);
     margin-bottom: 1.5rem;
 }
 
@@ -120,7 +125,7 @@
 
 .ca-why-vision__badge .material-icons-outlined {
     font-size: 14px !important;
-    color: var(--gold);
+    color: rgba(255, 255, 255, 0.72);
 }
 
 /* ── Text ── */
@@ -164,7 +169,6 @@
 
     .ca-why-vision {
         min-height: 260px;
-        padding: 2.5rem 1.75rem 1.75rem;
     }
 
     .ca-why-head {
