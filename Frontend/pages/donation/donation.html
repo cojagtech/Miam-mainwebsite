@@ -1,268 +1,82 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Donations • MIAM Charitable Trust</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="donation.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Donations — Mïam Charitable Trust</title>
 
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
 
+    <!-- Icons -->
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined"
+      rel="stylesheet"
+    />
 
+    <!-- Loader -->
+    <link rel="stylesheet" href="/Frontend/common/loader/loader.css" />
 
-<!-- ═══════════════════════ OUR VISION (blue) ═══════════════════════ -->
-<section class="section-statement bg-blue on-blue" id="our-vision">
-  <div class="wrap">
-    <p class="eyebrow center">Our Vision</p>
-    <p class="statement-text">To build compassionate communities where every individual has access to the basic resources needed to live with dignity, confidence, and hope.</p>
-  </div>
-</section>
+    <!-- Component CSS -->
+    <link rel="stylesheet" href="/Frontend/component/donation/donationHero/donationHero.css" />
+    <link rel="stylesheet" href="/Frontend/component/donation/donationWhyWeStarted/donationWhyWeStarted.css" />
+    <link rel="stylesheet" href="/Frontend/component/donation/donationOurVision/donationOurVision.css" />
+    <link rel="stylesheet" href="/Frontend/component/donation/donationOurMission/donationOurMission.css" />
+    <link rel="stylesheet" href="/Frontend/component/donation/donationWhyDonateMiam/donationWhyDonateMiam.css" />
+    <link rel="stylesheet" href="/Frontend/component/donation/donationWhereYourDonationGo/donationWhereYourDonationGo.css" />
+    <link rel="stylesheet" href="/Frontend/component/donation/donationCategories/donationCategories.css" />
+    <link rel="stylesheet" href="/Frontend/component/donation/donationHowDonationCreateImpact/donationHowDonationCreateImpact.css" />
+    <link rel="stylesheet" href="/Frontend/component/donation/donationImpactGlance/donationImpactGlance.css" />
+    <link rel="stylesheet" href="/Frontend/component/donation/donationBecomeADoner/donationBecomeADoner.css" />
 
-<!-- ═══════════════════════ OUR MISSION (white) ═══════════════════════ -->
-<section class="section-statement bg-white" id="our-mission">
-  <div class="wrap">
-    <p class="eyebrow center">Our Mission</p>
-    <p class="statement-text">To connect generous donors with meaningful community needs through transparent, responsible, and impact-driven donation programmes that improve lives across rural and tribal India.</p>
-  </div>
-</section>
+    <!-- Common Donation CSS -->
+    <link rel="stylesheet" href="/Frontend/pages/donation/donation.css" />
+  </head>
 
-<!-- ═══════════════════════ WHY DONATE WITH MIAM (blue) ═══════════════════════ -->
-<section class="section-categories" id="why-donate" style="padding-bottom:11vh;">
-  <div class="wrap">
-    <div class="on-blue" style="text-align:center; margin-bottom:7vh;">
-      <p class="eyebrow center">Why Donate With MIAM</p>
-      <h2 class="section-heading">Why Donate With MIAM</h2>
-    </div>
+  <body class="page-donation">
+    <div id="header-placeholder"></div>
 
-    <div class="info-grid">
-      <div class="info-card on-blue-card">
-        <div class="info-num">01</div>
-        <h3>Community First</h3>
-        <p>Every donation is based on real community needs identified through our local teams.</p>
-      </div>
-      <div class="info-card on-blue-card">
-        <div class="info-num">02</div>
-        <h3>Direct Impact</h3>
-        <p>Your contribution reaches children, women, students, elderly people, and vulnerable families who need it most.</p>
-      </div>
-      <div class="info-card on-blue-card">
-        <div class="info-num">03</div>
-        <h3>Transparency</h3>
-        <p>Every donation is responsibly distributed with accountability and proper documentation.</p>
-      </div>
-      <div class="info-card on-blue-card">
-        <div class="info-num">04</div>
-        <h3>Lasting Change</h3>
-        <p>Many donated items continue creating value long after they are received by improving education, health, livelihoods, and quality of life.</p>
-      </div>
-    </div>
-  </div>
-</section>
+    <main>
+      <div id="donation-hero-placeholder"></div>
+      <div id="donation-why-we-started-placeholder"></div>
+      <div id="donation-our-vision-placeholder"></div>
+      <div id="donation-our-mission-placeholder"></div>
+      <div id="donation-why-donate-miam-placeholder"></div>
+      <div id="donation-where-your-donation-go-placeholder"></div>
+      <div id="donation-categories-placeholder"></div>
+      <div id="donation-how-donation-create-impact-placeholder"></div>
+      <div id="donation-impact-glance-placeholder"></div>
+      <div id="donation-become-a-doner-placeholder"></div>
+    </main>
 
-<!-- ═══════════════════════ WHERE YOUR DONATIONS GO (white) ═══════════════════════ -->
-<section class="section-why on-white" id="where-donations-go">
-  <div class="wrap">
-    <div style="text-align:center; margin-bottom:7vh;">
-      <p class="eyebrow center">Where Your Donations Go</p>
-      <h2 class="section-heading">Where Your Donations Go</h2>
-      <p style="font-size:16.5px; color:var(--grey); max-width:640px; margin:20px auto 0 auto; line-height:1.8;">Your support helps us provide essential resources across our programmes, including:</p>
-    </div>
+    <div id="footer-placeholder"></div>
 
-    <div class="info-grid">
-      <div class="info-card on-white-card">
-        <div class="info-num">01</div>
-        <h3>Education Support</h3>
-        <p>Helping children continue learning with school essentials and educational resources.</p>
-      </div>
-      <div class="info-card on-white-card">
-        <div class="info-num">02</div>
-        <h3>Women Empowerment</h3>
-        <p>Supporting women with tools and equipment that encourage livelihoods and self-reliance.</p>
-      </div>
-      <div class="info-card on-white-card">
-        <div class="info-num">03</div>
-        <h3>Community Well-being</h3>
-        <p>Providing essential household items that improve everyday living conditions.</p>
-      </div>
-      <div class="info-card on-white-card">
-        <div class="info-num">04</div>
-        <h3>Health &amp; Nutrition</h3>
-        <p>Supporting hospitals, patients, and vulnerable families with nutrition and healthcare-related assistance.</p>
-      </div>
-      <div class="info-card on-white-card">
-        <div class="info-num">05</div>
-        <h3>Emergency &amp; Humanitarian Relief</h3>
-        <p>Providing timely support during emergencies and periods of urgent community need.</p>
-      </div>
-    </div>
-  </div>
-</section>
+    <script src="/Frontend/js/componentLoader.js"></script>
 
-<!-- ═══════════════════════ DONATION CATEGORIES (blue) ═══════════════════════ -->
-<section class="section-categories" id="donation-categories">
-  <div class="wrap">
-    <div class="on-blue" style="text-align:center; margin-bottom:7vh;">
-      <p class="eyebrow center">Donation Categories</p>
-      <h2 class="section-heading">Donation Categories</h2>
-    </div>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        loadComponent("/Frontend/layout/header/header.html", "header-placeholder");
+        loadComponent("/Frontend/layout/footer/footer.html", "footer-placeholder");
 
-    <div class="categories-grid">
+        loadComponent("/Frontend/component/donation/donationHero/donationHero.html", "donation-hero-placeholder");
+        loadComponent("/Frontend/component/donation/donationWhyWeStarted/donationWhyWeStarted.html", "donation-why-we-started-placeholder");
+        loadComponent("/Frontend/component/donation/donationOurVision/donationOurVision.html", "donation-our-vision-placeholder");
+        loadComponent("/Frontend/component/donation/donationOurMission/donationOurMission.html", "donation-our-mission-placeholder");
+        loadComponent("/Frontend/component/donation/donationWhyDonateMiam/donationWhyDonateMiam.html", "donation-why-donate-miam-placeholder");
+        loadComponent("/Frontend/component/donation/donationWhereYourDonationGo/donationWhereYourDonationGo.html", "donation-where-your-donation-go-placeholder");
+        loadComponent("/Frontend/component/donation/donationCategories/donationCategories.html", "donation-categories-placeholder");
+        loadComponent("/Frontend/component/donation/donationHowDonationCreateImpact/donationHowDonationCreateImpact.html", "donation-how-donation-create-impact-placeholder");
+        loadComponent("/Frontend/component/donation/donationImpactGlance/donationImpactGlance.html", "donation-impact-glance-placeholder");
+        loadComponent("/Frontend/component/donation/donationBecomeADoner/donationBecomeADoner.html", "donation-become-a-doner-placeholder");
+      });
+    </script>
 
-      <div class="category-card">
-        <div class="img-box on-dark category-image"><div class="placeholder-mark"><span>Image</span></div></div>
-        <div class="category-body"><h3>School Bags</h3><p>Giving children the confidence to begin every school day with pride.</p></div>
-      </div>
-
-      <div class="category-card">
-        <div class="img-box on-dark category-image"><div class="placeholder-mark"><span>Image</span></div></div>
-        <div class="category-body"><h3>Notebooks</h3><p>Providing every child the opportunity to learn, write, and dream.</p></div>
-      </div>
-
-      <div class="category-card">
-        <div class="img-box on-dark category-image"><div class="placeholder-mark"><span>Image</span></div></div>
-        <div class="category-body"><h3>Educational School Trips</h3><p>Creating learning experiences beyond the classroom.</p></div>
-      </div>
-
-      <div class="category-card">
-        <div class="img-box on-dark category-image"><div class="placeholder-mark"><span>Image</span></div></div>
-        <div class="category-body"><h3>T-Shirts</h3><p>Promoting dignity, belonging, and confidence among children and youth.</p></div>
-      </div>
-
-      <div class="category-card">
-        <div class="img-box on-dark category-image"><div class="placeholder-mark"><span>Image</span></div></div>
-        <div class="category-body"><h3>Mobile Phones</h3><p>Connecting families with opportunities, education, and essential communication.</p></div>
-      </div>
-
-      <div class="category-card">
-        <div class="img-box on-dark category-image"><div class="placeholder-mark"><span>Image</span></div></div>
-        <div class="category-body"><h3>Volleyball Kits</h3><p>Encouraging teamwork, fitness, leadership, and confidence.</p></div>
-      </div>
-
-      <div class="category-card">
-        <div class="img-box on-dark category-image"><div class="placeholder-mark"><span>Image</span></div></div>
-        <div class="category-body"><h3>Sports Shoes</h3><p>Helping young people participate confidently in sports and physical development.</p></div>
-      </div>
-
-      <div class="category-card">
-        <div class="img-box on-dark category-image"><div class="placeholder-mark"><span>Image</span></div></div>
-        <div class="category-body"><h3>Wheelchairs &amp; Mobility Support</h3><p>Restoring independence and improving quality of life for individuals with mobility challenges.</p></div>
-      </div>
-
-      <div class="category-card">
-        <div class="img-box on-dark category-image"><div class="placeholder-mark"><span>Image</span></div></div>
-        <div class="category-body"><h3>Computers</h3><p>Creating digital learning opportunities and expanding access to education.</p></div>
-      </div>
-
-      <div class="category-card">
-        <div class="img-box on-dark category-image"><div class="placeholder-mark"><span>Image</span></div></div>
-        <div class="category-body"><h3>Cooking Ranges</h3><p>Supporting livelihood programmes while improving household well-being.</p></div>
-      </div>
-
-      <div class="category-card">
-        <div class="img-box on-dark category-image"><div class="placeholder-mark"><span>Image</span></div></div>
-        <div class="category-body"><h3>Cooking Essentials</h3><p>Helping families prepare safe and nutritious meals.</p></div>
-      </div>
-
-      <div class="category-card">
-        <div class="img-box on-dark category-image"><div class="placeholder-mark"><span>Image</span></div></div>
-        <div class="category-body"><h3>Food Packets</h3><p>Providing immediate relief to families facing food insecurity.</p></div>
-      </div>
-
-      <div class="category-card">
-        <div class="img-box on-dark category-image"><div class="placeholder-mark"><span>Image</span></div></div>
-        <div class="category-body"><h3>Grocery Kits</h3><p>Supporting vulnerable households with essential daily nutrition.</p></div>
-      </div>
-
-      <div class="category-card">
-        <div class="img-box on-dark category-image"><div class="placeholder-mark"><span>Image</span></div></div>
-        <div class="category-body"><h3>Blankets</h3><p>Keeping families warm and protected during winter.</p></div>
-      </div>
-
-      <div class="category-card">
-        <div class="img-box on-dark category-image"><div class="placeholder-mark"><span>Image</span></div></div>
-        <div class="category-body"><h3>Umbrellas</h3><p>Providing protection during seasonal rains for rural communities.</p></div>
-      </div>
-
-      <div class="category-card">
-        <div class="img-box on-dark category-image"><div class="placeholder-mark"><span>Image</span></div></div>
-        <div class="category-body"><h3>Sarees &amp; Clothing</h3><p>Restoring dignity by providing clothing to women and families in need.</p></div>
-      </div>
-
-      <div class="category-card">
-        <div class="img-box on-dark category-image"><div class="placeholder-mark"><span>Image</span></div></div>
-        <div class="category-body"><h3>Support for Niradhaar Women</h3><p>Standing beside women who need care, security, and hope.</p></div>
-      </div>
-
-      <div class="category-card">
-        <div class="img-box on-dark category-image"><div class="placeholder-mark"><span>Image</span></div></div>
-        <div class="category-body"><h3>Wedding Chairs &amp; Stage Support</h3><p>Helping economically disadvantaged families celebrate important life events with dignity.</p></div>
-      </div>
-
-      <div class="category-card">
-        <div class="img-box on-dark category-image"><div class="placeholder-mark"><span>Image</span></div></div>
-        <div class="category-body"><h3>Fruit Distribution</h3><p>Providing nutritious fruits to patients and families in government hospitals.</p></div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════ HOW YOUR DONATION CREATES IMPACT (white) ═══════════════════════ -->
-<section class="section-flow" id="how-it-works">
-  <div class="wrap">
-    <div style="text-align:center;">
-      <p class="eyebrow center">How Your Donation Creates Impact</p>
-      <h2 class="section-heading" style="color:var(--blue-deep);">How Your Donation Creates Impact</h2>
-    </div>
-
-    <div class="flow-list">
-      <div class="flow-step"><div class="node">1</div><div class="label">You Donate</div></div>
-      <div class="flow-step"><div class="node">2</div><div class="label">Essential Resources Collected</div></div>
-      <div class="flow-step"><div class="node">3</div><div class="label">Needs Identified by MIAM</div></div>
-      <div class="flow-step"><div class="node">4</div><div class="label">Community Distribution</div></div>
-      <div class="flow-step"><div class="node">5</div><div class="label">Lives Improved</div></div>
-      <div class="flow-step"><div class="node">6</div><div class="label">Hope Restored</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════ IMPACT AT A GLANCE (blue) ═══════════════════════ -->
-<section class="section-glance" id="impact-at-a-glance">
-  <div class="wrap">
-    <div class="on-blue" style="text-align:center;">
-      <p class="eyebrow center">Impact at a Glance</p>
-      <h2 class="section-heading">Impact at a Glance</h2>
-    </div>
-
-    <div class="glance-grid">
-      <div class="glance-card"><p><strong>500+</strong> Families Supported</p></div>
-      <div class="glance-card"><p><strong>250+</strong> Students Received Educational Kits</p></div>
-      <div class="glance-card"><p><strong>100+</strong> Women Supported</p></div>
-      <div class="glance-card"><p><strong>Thousands</strong> of Essential Items Distributed</p></div>
-      <div class="glance-card"><p><strong>Multiple</strong> Villages Reached</p></div>
-      <div class="glance-card"><p><strong>Year-Round</strong> Community Support Initiatives</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════ BECOME A DONOR (CTA, white) ═══════════════════════ -->
-<section class="section-cta" id="become-a-donor">
-  <div class="wrap">
-    <p class="eyebrow center">Become a Donor</p>
-    <h2 class="cta-heading">Every Contribution Matters. Every Act of Kindness Lives On.</h2>
-    <div class="cta-copy">
-      <p>Whether you wish to donate educational materials, clothing, food, mobility aids, household essentials, or support community initiatives through CSR or individual giving, your generosity can create lasting impact.</p>
-      <p>Together, we can ensure that no child misses an opportunity, no family is left unsupported, and no community is left behind.</p>
-    </div>
-    <div class="cta-actions">
-      <a href="#" class="btn btn-primary">Donate Now</a>
-    </div>
-  </div>
-</section>
-
-</body>
+    <script src="/Frontend/layout/header/header.js" defer></script>
+    <script src="/Frontend/common/loader/pageLoader.js"></script>
+  </body>
 </html>
