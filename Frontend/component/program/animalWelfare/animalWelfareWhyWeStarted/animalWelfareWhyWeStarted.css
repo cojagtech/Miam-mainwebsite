@@ -25,11 +25,7 @@
 }
 
 .why-card {
-<<<<<<< HEAD
   background: #fff;
-=======
-  background: var(--mist);
->>>>>>> 9e800e1d5c507f379d2e29a37ff05505aa35437f
   border: 1px solid var(--line);
   border-radius: 10px;
   padding: 34px 28px;
