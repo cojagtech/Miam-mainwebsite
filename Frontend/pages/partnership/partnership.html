@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Partnership — Mïam Charitable Trust</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Material Icons -->
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+
+    <!-- Page CSS -->
+    <link rel="stylesheet" href="/Frontend/pages/partnership/partnership.css" />
+    <link rel="stylesheet" href="/Frontend/common/loader/loader.css" />
+
+    <!-- Component CSS -->
+    <link
+      rel="stylesheet"
+      href="/Frontend/component/partnership/partnershiphero/partnershiphero.css"
+    />
+
+    <link
+      rel="stylesheet"
+      href="/Frontend/component/partnership/partnershipphilosophy/partnershipphilosophy.css"
+    />
+
+    <link
+      rel="stylesheet"
+      href="/Frontend/component/partnership/partnershipmodel/partnershipmodel.css"
+    />
+
+    <link
+      rel="stylesheet"
+      href="/Frontend\component\partnership\partnershipmiamprovide\partnershipmiamprovide.css"
+    />
+
+    <link
+      rel="stylesheet"
+      href="/Frontend/component/partnership/partnershipopportunities/partnershipopportunities.css"
+    />
+
+    <link
+      rel="stylesheet"
+      href="/Frontend/component/partnership/partnershipwithmiam/partnershipwithmiam.css"
+    />
+
+    <link
+      rel="stylesheet"
+      href="/Frontend/component/partnership/partnershiparea/partnershiparea.css"
+    />
+
+    <link
+      rel="stylesheet"
+      href="/Frontend/component/partnership/partnershipprocess/partnershipprocess.css"
+    />
+
+    <link
+      rel="stylesheet"
+      href="/Frontend/component/partnership/partnershipimpact/partnershipimpact.css"
+    />
+
+    <link
+      rel="stylesheet"
+      href="/Frontend/component/partnership/partnershipbecomeapartner/partnershipbecomeapartner.css"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "DM Sans", system-ui, sans-serif;
+        background: #ffffff;
+        line-height: 1.6;
+        color: #0b1f4d;
+        overflow-x: hidden;
+      }
+    </style>
+  </head>
+
+  <body class="page-partnership">
+    <!-- HEADER -->
+    <div id="header-placeholder"></div>
+
+    <!-- MAIN CONTENT -->
+    <main>
+      <div id="partnership-hero-placeholder"></div>
+      <div id="partnership-philosophy-placeholder"></div>
+      <div id="partnership-model-placeholder"></div>
+      <div id="partnership-miam-provide-placeholder"></div>
+      <div id="partnership-opportunities-placeholder"></div>
+      <div id="partner-with-miam-placeholder"></div>
+      <div id="partnership-area-placeholder"></div>
+      <div id="partnership-process-placeholder"></div>
+      <div id="partnership-impact-placeholder"></div>
+      <div id="become-partner-placeholder"></div>
+    </main>
+
+    <!-- FOOTER -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Component Loader -->
+    <script src="/Frontend/js/componentLoader.js"></script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        /* Layout Components */
+        loadComponent(
+          "/Frontend/layout/header/header.html",
+          "header-placeholder",
+        );
+
+        loadComponent(
+          "/Frontend/layout/footer/footer.html",
+          "footer-placeholder",
+        );
+
+        /* Partnership Components */
+        loadComponent(
+          "/Frontend/component/partnership/partnershiphero/partnershiphero.html",
+          "partnership-hero-placeholder",
+        );
+
+        loadComponent(
+          "/Frontend/component/partnership/partnershipphilosophy/partnershipphilosophy.html",
+          "partnership-philosophy-placeholder",
+        );
+
+        loadComponent(
+          "/Frontend/component/partnership/partnershipmodel/partnershipmodel.html",
+          "partnership-model-placeholder",
+        );
+
+        loadComponent(
+          "/Frontend/component/partnership/partnershipmiamprovide/partnershipmiamprovide.html",
+          "partnership-miam-provide-placeholder",
+        );
+
+        loadComponent(
+          "/Frontend/component/partnership/partnershipopportunities/partnershipopportunities.html",
+          "partnership-opportunities-placeholder",
+        );
+
+        loadComponent(
+          "/Frontend/component/partnership/partnershipwithmiam/partnershipwithmiam.html",
+          "partner-with-miam-placeholder",
+        );
+
+        loadComponent(
+          "/Frontend/component/partnership/partnershiparea/partnershiparea.html",
+          "partnership-area-placeholder",
+        );
+
+        loadComponent(
+          "/Frontend/component/partnership/partnershipprocess/partnershipprocess.html",
+          "partnership-process-placeholder",
+        );
+
+        loadComponent(
+          "/Frontend/component/partnership/partnershipimpact/partnershipimpact.html",
+          "partnership-impact-placeholder",
+        );
+
+        loadComponent(
+          "/Frontend/component/partnership/partnershipbecomeapartner/partnershipbecomeapartner.html",
+          "become-partner-placeholder",
+        );
+      });
+    </script>
+
+    <!-- Header JS -->
+    <script src="/Frontend/layout/header/header.js" defer></script>
+
+    <!-- Page Loader JS -->
+    <script src="/Frontend/common/loader/pageLoader.js"></script>
+  </body>
+</html>
