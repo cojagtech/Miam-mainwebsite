@@ -68,6 +68,12 @@ img {
   height: 2px;
   background: var(--red);
 }
+.eyebrow::after {
+  content: "";
+  width: 26px;
+  height: 2px;
+  background: var(--red);
+}
 
 .eyebrow.center {
   justify-content: center;

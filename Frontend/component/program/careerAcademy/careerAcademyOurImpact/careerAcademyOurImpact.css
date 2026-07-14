@@ -39,7 +39,7 @@
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #004e8f;
+    color: #ffffff;
     margin-bottom: 1.75rem;
 }
 
@@ -93,7 +93,7 @@
 
 .ca-impact__stat .material-icons-outlined {
     font-size: 26px;
-    color: #d9a847;
+    color: #ffffff;
 }
 
 .ca-impact__stat-number {
@@ -104,7 +104,7 @@
 }
 
 .ca-impact__stat-number span {
-    color: #d9a847;
+    color: #ffffff;
 }
 
 .ca-impact__stat-label {

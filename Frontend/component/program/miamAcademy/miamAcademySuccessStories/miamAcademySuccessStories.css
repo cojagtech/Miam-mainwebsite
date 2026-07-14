@@ -136,6 +136,18 @@
   display: block;
 }
 
+.ss-initials {
+  display: none;
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  font-size: 34px;
+  color: var(--ss-navy);
+}
+
+.ss-photo--fallback .ss-initials {
+  display: block;
+}
+
 .ss-name {
   font-family: "Playfair Display", serif;
   font-weight: 700;

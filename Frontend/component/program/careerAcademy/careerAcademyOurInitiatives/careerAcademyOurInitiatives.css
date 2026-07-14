@@ -5,7 +5,7 @@
    ═══════════════════════════════════════════════════════ */
 
 .ca-initiatives {
-  /* padding: 5rem 1.5rem; */
+  padding: 4rem 1.5rem 5.5rem;
   background: #FFFFFF;
   margin-top: -1px;
   box-sizing: border-box;
@@ -36,7 +36,7 @@
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #004e8f;
+  color: #0b1f4d;
 }
 
 .ca-eyebrow .material-icons-outlined {
@@ -185,6 +185,6 @@
   }
 
   .ca-initiatives {
-    padding: 3.5rem 1.25rem;
+    padding: 3.5rem 1.25rem 4.5rem;
   }
 }
