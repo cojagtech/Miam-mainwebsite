@@ -487,102 +487,132 @@
 </section>
 
 <script>
-  document.addEventListener("DOMContentLoaded", function () {
-    /* Read More */
-    const readButtons = document.querySelectorAll(".programme-read-btn");
+  (function () {
+    function initProgrammes() {
+      var section = document.getElementById("programmes");
 
-    readButtons.forEach(function (button) {
-      button.addEventListener("click", function () {
-        const content = button.closest(".programme-content");
-        const extraInfo = content.querySelector(".programme-extra");
+      // Section isn't in the DOM yet (component not injected yet) — retry later.
+      if (!section) return false;
 
-        if (!extraInfo) return;
+      // Already wired up (guards against double-init if this script runs twice).
+      if (section.dataset.initialized === "true") return true;
+      section.dataset.initialized = "true";
 
-        extraInfo.classList.toggle("is-open");
+      /* Read More */
+      var readButtons = section.querySelectorAll(".programme-read-btn");
 
-        const isOpen = extraInfo.classList.contains("is-open");
+      readButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          var content = button.closest(".programme-content");
+          var extraInfo = content.querySelector(".programme-extra");
 
-        button.textContent = isOpen ? "Read Less" : "Read More";
-        button.setAttribute("aria-expanded", isOpen ? "true" : "false");
+          if (!extraInfo) return;
+
+          extraInfo.classList.toggle("is-open");
+
+          var isOpen = extraInfo.classList.contains("is-open");
+
+          button.textContent = isOpen ? "Read Less" : "Read More";
+          button.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        });
       });
-    });
 
-    /* Auto + Manual Image Slider */
-    const sliders = document.querySelectorAll("[data-programme-slider]");
+      /* Auto + Manual Image Slider */
+      var sliders = section.querySelectorAll("[data-programme-slider]");
 
-    sliders.forEach(function (slider) {
-      const track = slider.querySelector(".programme-slider-track");
-      const slides = slider.querySelectorAll(".programme-slide");
-      const prevBtn = slider.querySelector(".programme-slider-btn--prev");
-      const nextBtn = slider.querySelector(".programme-slider-btn--next");
-      const dotsWrap = slider.querySelector(".programme-slider-dots");
+      sliders.forEach(function (slider) {
+        var track = slider.querySelector(".programme-slider-track");
+        var slides = slider.querySelectorAll(".programme-slide");
+        var prevBtn = slider.querySelector(".programme-slider-btn--prev");
+        var nextBtn = slider.querySelector(".programme-slider-btn--next");
+        var dotsWrap = slider.querySelector(".programme-slider-dots");
 
-      let currentIndex = 0;
-      let autoSlide;
+        var currentIndex = 0;
+        var autoSlide;
 
-      slides.forEach(function (_, index) {
-        const dot = document.createElement("button");
-        dot.type = "button";
-        dot.className = "programme-slider-dot";
-        dot.setAttribute("aria-label", "Go to image " + (index + 1));
+        slides.forEach(function (_, index) {
+          var dot = document.createElement("button");
+          dot.type = "button";
+          dot.className = "programme-slider-dot";
+          dot.setAttribute("aria-label", "Go to image " + (index + 1));
 
-        dot.addEventListener("click", function () {
-          currentIndex = index;
+          dot.addEventListener("click", function () {
+            currentIndex = index;
+            updateSlider();
+            restartAutoSlide();
+          });
+
+          dotsWrap.appendChild(dot);
+        });
+
+        var dots = slider.querySelectorAll(".programme-slider-dot");
+
+        function updateSlider() {
+          track.style.transform = "translateX(-" + currentIndex * 100 + "%)";
+
+          dots.forEach(function (dot, index) {
+            dot.classList.toggle("is-active", index === currentIndex);
+          });
+        }
+
+        function nextSlide() {
+          currentIndex = (currentIndex + 1) % slides.length;
           updateSlider();
+        }
+
+        function prevSlide() {
+          currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+          updateSlider();
+        }
+
+        function startAutoSlide() {
+          autoSlide = setInterval(nextSlide, 2500);
+        }
+
+        function stopAutoSlide() {
+          clearInterval(autoSlide);
+        }
+
+        function restartAutoSlide() {
+          stopAutoSlide();
+          startAutoSlide();
+        }
+
+        nextBtn.addEventListener("click", function () {
+          nextSlide();
           restartAutoSlide();
         });
 
-        dotsWrap.appendChild(dot);
-      });
-
-      const dots = slider.querySelectorAll(".programme-slider-dot");
-
-      function updateSlider() {
-        track.style.transform = "translateX(-" + currentIndex * 100 + "%)";
-
-        dots.forEach(function (dot, index) {
-          dot.classList.toggle("is-active", index === currentIndex);
+        prevBtn.addEventListener("click", function () {
+          prevSlide();
+          restartAutoSlide();
         });
-      }
 
-      function nextSlide() {
-        currentIndex = (currentIndex + 1) % slides.length;
+        slider.addEventListener("mouseenter", stopAutoSlide);
+        slider.addEventListener("mouseleave", startAutoSlide);
+
         updateSlider();
-      }
-
-      function prevSlide() {
-        currentIndex = (currentIndex - 1 + slides.length) % slides.length;
-        updateSlider();
-      }
-
-      function startAutoSlide() {
-        autoSlide = setInterval(nextSlide, 2500);
-      }
-
-      function stopAutoSlide() {
-        clearInterval(autoSlide);
-      }
-
-      function restartAutoSlide() {
-        stopAutoSlide();
         startAutoSlide();
+      });
+
+      return true;
+    }
+
+    // Try immediately — the markup above is already in the DOM by the
+    // time this script tag runs, whether the page loaded it normally or
+    // fetched/injected it as a component after the initial page load.
+    if (initProgrammes()) return;
+
+    // Fallback: in case this script executes before its own markup has
+    // been attached to the DOM, keep checking briefly.
+    var waitForSection = setInterval(function () {
+      if (initProgrammes()) {
+        clearInterval(waitForSection);
       }
+    }, 100);
 
-      nextBtn.addEventListener("click", function () {
-        nextSlide();
-        restartAutoSlide();
-      });
-
-      prevBtn.addEventListener("click", function () {
-        prevSlide();
-        restartAutoSlide();
-      });
-
-      slider.addEventListener("mouseenter", stopAutoSlide);
-      slider.addEventListener("mouseleave", startAutoSlide);
-
-      updateSlider();
-      startAutoSlide();
-    });
-  });
+    setTimeout(function () {
+      clearInterval(waitForSection);
+    }, 5000);
+  })();
 </script>
