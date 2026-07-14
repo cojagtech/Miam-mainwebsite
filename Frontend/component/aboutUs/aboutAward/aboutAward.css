@@ -11,7 +11,7 @@
   --aa-coral: #d94a47;
   --aa-teal: #2f7a6b;
   --aa-amber: #fcd34d;
-  --aa-ink-primary: #16202b;
+  --aa-ink-primary: #004E8F;
   --aa-ink-tertiary: #8b93a3;
   --aa-border: #e8e1d2;
   --aa-shadow: 0 10px 32px rgba(11, 31, 77, 0.08);
@@ -22,7 +22,7 @@
 }
 
 .aa-sec--ivory {
-  background: var(--aa-bg-ivory);
+  background: varwhite(--aa-bg-ivory, #fdf8f0);
 }
 
 .aa-inner {

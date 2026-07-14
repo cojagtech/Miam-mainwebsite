@@ -80,7 +80,7 @@ a {
     font-family: var(--font-display);
     font-size: 2.5rem;
     font-weight: 700;
-    color: var(--ink-primary);
+    color: var(--clr-blue);
     margin-bottom: 1.75rem;
     line-height: 1.2;
 }

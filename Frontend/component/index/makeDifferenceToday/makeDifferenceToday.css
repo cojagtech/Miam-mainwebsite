@@ -73,13 +73,13 @@ a {
 ══════════════════════════════════════════════════ */
 .donate-band {
   padding: 7rem 5%;
-  background: linear-gradient(135deg, #0A1A3A 0%, #0b1f4d 50%, #0f2e5a 100%);
+  background: #fff;
   color: #fff;
   text-align: center;
   position: relative;
   overflow: hidden;
 }
-
+/* 
 .donate-band::before {
   content: '';
   position: absolute;
@@ -88,7 +88,7 @@ a {
     radial-gradient(ellipse at 25% 50%, rgba(37,99,235,.22), transparent 60%),
     radial-gradient(ellipse at 80% 30%, rgba(217,74,71,.15), transparent 60%);
   pointer-events: none;
-}
+} */
 
 .donate-band__inner {
   position: relative;
@@ -111,7 +111,7 @@ a {
   font-size: clamp(2rem, 5vw, 3.4rem);
   font-weight: 700;
   line-height: 1.15;
-  color: #fff;
+  color: var(--clr-blue);
   margin: .75rem 0 1.25rem;
 }
 
@@ -152,13 +152,13 @@ a {
 
 .btn--band-ghost {
   background: transparent !important;
-  color: #fff !important;
-  border: 2px solid rgba(255,255,255,.4) !important;
+  color: var(--clr-blue) !important;
+  border: 2px solid rgba(20, 2, 93, 0.4) !important;
 }
 
 .btn--band-ghost:hover {
-  background: rgba(255,255,255,.12) !important;
-  border-color: rgba(255,255,255,.7) !important;
+  background: rgba(0, 0, 0, 0.12) !important;
+  border-color: rgba(255, 0, 0, 0.7) !important;
 }
 
 .donate-band__trust {
