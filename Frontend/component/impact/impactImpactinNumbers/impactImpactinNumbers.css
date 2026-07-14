@@ -1,48 +1,100 @@
-/* ═══════════════════════ IMPACT IN NUMBERS (blue) ═══════════════════════ */
-.section-numbers {
-  background: linear-gradient(180deg, var(--blue-deep) 0%, var(--blue-mid) 100%);
+/* ═══════════════════════ IMPACT IN NUMBERS (white theme) ═══════════════════════ */
+
+.sn-section {
+  background: #ffffff;
   padding: 11vh 0;
 }
 
-.numbers-head {
+.sn-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 5%;
+}
+
+.sn-head {
   text-align: center;
   margin-bottom: 7vh;
 }
 
-.numbers-heading {
+/* ---- heading with dash lines on both sides ---- */
+.sn-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.2rem;
   font-family: var(--font-head);
   font-weight: 700;
   font-size: clamp(28px, 3.2vw, 40px);
-  color: #fff;
+  color: #004E8F;
   margin: 0;
 }
 
-.numbers-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
+.sn-heading::before,
+.sn-heading::after {
+  content: "";
+  height: 2px;
+  width: 40px;
+  background: #004E8F;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* ---- grid: wraps + centers incomplete last row ---- */
+.sn-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 28px 2vw;
 }
 
-.number-card {
+.sn-card {
+  flex: 0 1 calc(25% - 1.5vw);
+  min-width: 220px;
   text-align: center;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid var(--line-on-blue);
+  background: #f5f7fb;
+  border: 1px solid #e3e8f0;
   border-radius: 10px;
   padding: 30px 16px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.number-val {
+.sn-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px -14px rgba(11, 31, 77, 0.18);
+}
+
+.sn-val {
   font-family: var(--font-head);
   font-weight: 800;
   font-size: clamp(30px, 3vw, 40px);
-  color: var(--gold);
+  color: #004e8f;
   line-height: 1;
   margin: 0 0 12px 0;
 }
 
-.number-label {
+.sn-label {
   font-size: 14px;
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.82);
+  color: #475569;
   margin: 0;
+}
+
+@media (max-width: 900px) {
+  .sn-card {
+    flex: 0 1 calc(50% - 1.5vw);
+  }
+
+  .sn-heading {
+    gap: 0.8rem;
+  }
+
+  .sn-heading::before,
+  .sn-heading::after {
+    width: 24px;
+  }
+}
+
+@media (max-width: 560px) {
+  .sn-card {
+    flex: 0 1 100%;
+  }
 }

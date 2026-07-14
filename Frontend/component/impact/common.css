@@ -50,15 +50,15 @@ img {
     font-weight: 600;
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: var(--red);
+    color: red;
     margin: 0 0 20px 0;
 }
 
-.eyebrow::before {
+.eyebrow::before,.eyebrow::after {
     content: "";
     width: 26px;
     height: 2px;
-    background: var(--red);
+    background: red;
 }
 
 .eyebrow.center {

@@ -32,8 +32,10 @@
     color: var(--gold);
     margin-bottom: 1.4rem;
 }
-
-.hero__eyebrow::before {
+.hero__title-accent {
+    color: #8fd8ff;
+}
+.hero__eyebrow::before,.hero__eyebrow::after {
     content: "";
     width: 30px;
     height: 2px;

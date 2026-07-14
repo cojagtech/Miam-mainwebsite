@@ -63,7 +63,7 @@
   font-family: var(--font-head);
   font-weight: 700;
   font-size: 19px;
-  color: var(--blue-deep);
+  color: #004E8F;
   margin: 0 0 10px 0;
 }
 
@@ -82,7 +82,7 @@
   margin-top: 0.4rem;
   font-size: 0.9rem;
   font-weight: 700;
-  color: var(--blue-deep);
+  color: #24499f;
   transition: gap 0.2s ease, color 0.2s ease;
 }
 
@@ -92,7 +92,7 @@
 }
 
 .library-success__link:hover {
-  color: #036915;
+  color: #193169;
   gap: 0.6rem;
 }
 

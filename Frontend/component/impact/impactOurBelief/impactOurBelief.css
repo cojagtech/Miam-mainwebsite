@@ -1,7 +1,7 @@
 /* ═══════════════════════ OUR BELIEF (white) ═══════════════════════ */
 .section-belief {
   background: var(--paper);
-  padding: 13vh 0;
+  /* padding: 13vh 0; */
   text-align: center;
 }
 
@@ -10,7 +10,7 @@
   font-weight: 700;
   font-size: clamp(24px, 2.8vw, 34px);
   line-height: 1.5;
-  color: var(--blue-deep);
+  color: #004E8F;
   max-width: 820px;
   margin: 0 auto;
 }
