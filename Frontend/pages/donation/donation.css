@@ -1,0 +1,174 @@
+:root {
+  --bg-white: #ffffff;
+  --bg-surface: #f8f6ef;
+  --env-hero-bg: #0b1f4d;
+  --env-blue: #004e8f;
+
+  --clr-teal: #14b8a6;
+  --clr-teal-bg: rgba(20, 184, 166, 0.1);
+  --clr-accent-light: #8fd8ff;
+
+  --ink-primary: #24499f;
+  --ink-secondary: #727271;
+
+  --border-soft: rgba(11, 31, 77, 0.1);
+  --border-light: rgba(255, 255, 255, 0.16);
+
+  --shadow-card: 0 8px 24px rgba(11, 31, 77, 0.08);
+  --shadow-hover: 0 18px 45px rgba(11, 31, 77, 0.16);
+
+  --font-display: "Lora", serif;
+  --font-body: "DM Sans", sans-serif;
+
+  --r-pill: 999px;
+  --r-lg: 18px;
+  --r-xl: 24px;
+
+  --max-w: 1200px;
+  --section-pad: 6rem 5%;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-white);
+  color: var(--ink-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+}
+
+.wrap {
+  max-width: var(--max-w);
+  margin: 0 auto;
+}
+
+.donation-section-header {
+  text-align: center;
+  max-width: 850px;
+  margin: 0 auto 3.5rem;
+}
+
+.donation-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--clr-teal);
+  margin-bottom: 1rem;
+}
+
+.donation-eyebrow::before,
+.donation-eyebrow::after {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: var(--clr-teal);
+}
+
+.donation-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink-primary);
+}
+
+.donation-heading em {
+  color: var(--clr-teal);
+  font-style: italic;
+}
+
+.donation-sub {
+  max-width: 760px;
+  margin: 1rem auto 0;
+  color: var(--ink-secondary);
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.donation-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.9rem 1.7rem;
+  border-radius: var(--r-pill);
+  font-size: 0.92rem;
+  font-weight: 800;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.donation-btn--primary {
+  background: #b83230;
+  color: #ffffff;
+  border-color: #b83230;
+}
+
+.donation-btn--primary:hover {
+  background: var(--clr-teal);
+  border-color: var(--clr-teal);
+  transform: translateY(-2px);
+}
+
+.donation-dark {
+  background: linear-gradient(180deg, var(--env-hero-bg) 0%, #0f2a5e 100%);
+}
+
+.donation-dark .donation-heading {
+  color: #ffffff;
+}
+
+.donation-dark .donation-eyebrow {
+  color: var(--clr-accent-light);
+}
+
+.donation-dark .donation-eyebrow::before,
+.donation-dark .donation-eyebrow::after {
+  background: var(--clr-accent-light);
+}
+
+@media (max-width: 768px) {
+  :root {
+    --section-pad: 4.5rem 5%;
+  }
+
+  .donation-section-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .donation-heading {
+    font-size: clamp(1.85rem, 8vw, 2.7rem);
+  }
+
+  .donation-sub {
+    font-size: 0.95rem;
+  }
+
+  .donation-btn {
+    width: 100%;
+  }
+}

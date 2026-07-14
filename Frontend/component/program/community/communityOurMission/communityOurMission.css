@@ -19,7 +19,7 @@
   font-size: 0.75rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #0b1f4d;
+  color: #24499f;
   opacity: 0.75;
   margin-bottom: 1rem;
 }
@@ -29,6 +29,16 @@
   font-weight: 700;
   font-size: clamp(1.5rem, 2.8vw, 2rem);
   line-height: 1.5;
-  color: #0b1f4d;
+  color: #24499f;
   margin: 0;
+}
+
+
+.cw-mission-eyebrow::before,
+.cw-mission-eyebrow::after {
+  content: "";
+  width: 24px;
+  height: 2px;
+  background: currentColor;
+  opacity: 0.6;
 }

@@ -1,6 +1,6 @@
 /* ═══════════════════════ IMPACT IN NUMBERS (blue) ═══════════════════════ */
 .section-numbers {
-  background: linear-gradient(180deg, var(--blue-deep) 0%, var(--blue-mid) 100%);
+  background: #ffffff;
   padding: 11vh 0;
 }
 
@@ -13,20 +13,20 @@
   font-family: var(--font-head);
   font-weight: 700;
   font-size: clamp(28px, 3.2vw, 40px);
-  color: #fff;
+  color: #004E8F;
   margin: 0;
 }
 
 .numbers-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, 1fr);  
   gap: 28px 2vw;
 }
 
 .number-card {
   text-align: center;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid var(--line-on-blue);
+  background: rgba(144, 183, 255, 0.181);
+  border: 1px solid var(--deep-blue);
   border-radius: 10px;
   padding: 30px 16px;
 }
@@ -43,6 +43,6 @@
 .number-label {
   font-size: 14px;
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.82);
+  color: var(--blue-deep);
   margin: 0;
 }

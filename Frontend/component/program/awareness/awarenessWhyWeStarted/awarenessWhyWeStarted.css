@@ -1,39 +1,49 @@
-/* ═══════════════ WHY WE STARTED SECTION (community) ═══════════════ */
+/* ═══════════════ WHY WE STARTED SECTION (Awareness) ═══════════════ */
 
-.cw-why-section {
+.awn-section {
   padding: 4rem 5%;
   background: #ffffff;
 }
 
-.cw-why-section__inner {
+.awn-section__inner {
   max-width: 1200px;
   margin: 0 auto;
 }
 
-.cw-section-header {
+.awn-header {
   text-align: center;
   margin-bottom: 2.5rem;
 }
 
-.cw-eyebrow {
+.awn-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.9rem;
+  font-family: "Inter", sans-serif;
   font-weight: 700;
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #0f766e;
+  color: #143a94;
 }
 
-.cw-why-grid {
+.awn-eyebrow::before,
+.awn-eyebrow::after {
+  content: "";
+  width: 32px;
+  height: 2px;
+  background: #15388a;
+  display: inline-block;
+}
+
+.awn-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
   margin-top: 2.5rem;
 }
 
-.cw-why-card {
+.awn-card {
   background: #ffffff;
   padding: 2rem;
   border-radius: 1.25rem;
@@ -41,66 +51,53 @@
   border: 1px solid #e9eef3;
   transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
     box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  animation: cwFadeUp 0.6s ease-out forwards;
+  animation: awnFadeUp 0.6s ease-out forwards;
   opacity: 0;
 }
 
-.cw-why-card:nth-child(2) {
+.awn-card:nth-child(2) {
   animation-delay: 0.15s;
 }
 
-.cw-why-card:nth-child(3) {
+.awn-card:nth-child(3) {
   animation-delay: 0.3s;
 }
 
-.cw-why-card:hover {
+.awn-card:hover {
   transform: translateY(-6px);
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.1);
 }
 
-.cw-why-card__icon {
+/* ---- icon: single color, line style, no background circle ---- */
+.awn-card__icon {
   width: 56px;
   height: 56px;
-  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: 1rem;
+  color: #004e8f !important;
 }
 
-.cw-why-card--teal .cw-why-card__icon {
-  background: #ccfbf1;
-  color: #0f766e;
+.awn-card__icon .material-icons-outlined {
+  font-size: 32px;
+  color: #004e8f;
 }
 
-.cw-why-card--coral .cw-why-card__icon {
-  background: #fdecea;
-  color: #e07a5f;
-}
-
-.cw-why-card--amber .cw-why-card__icon {
-  background: #fef3c7;
-  color: #d97706;
-}
-
-.cw-why-card__icon .material-icons-outlined {
-  font-size: 28px;
-}
-
-.cw-why-card h3 {
+.awn-card h3 {
   font-family: 'Lora', Georgia, serif;
   font-size: 1.25rem;
-  color: #1e2b3c;
+  color: #24499f;;
   margin-bottom: 0.5rem;
 }
 
-.cw-why-card p {
+.awn-card p {
   color: #4a5b6e;
   line-height: 1.6;
   font-size: 0.95rem;
 }
 
-@keyframes cwFadeUp {
+@keyframes awnFadeUp {
   from {
     opacity: 0;
     transform: translateY(20px);
@@ -112,7 +109,12 @@
 }
 
 @media (max-width: 900px) {
-  .cw-why-grid {
+  .awn-grid {
     grid-template-columns: 1fr;
+  }
+
+  .awn-eyebrow::before,
+  .awn-eyebrow::after {
+    width: 20px;
   }
 }

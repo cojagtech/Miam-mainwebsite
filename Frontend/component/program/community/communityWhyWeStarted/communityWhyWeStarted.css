@@ -69,18 +69,18 @@
 }
 
 .cw-why-card--teal .cw-why-card__icon {
-  background: #ccfbf1;
-  color: #0f766e;
+  background: #cddcfb;
+  color: #2563eb;
 }
 
 .cw-why-card--coral .cw-why-card__icon {
-  background: #fdecea;
-  color: #e07a5f;
+  background: #cddcfb;
+  color: #2563eb;
 }
 
 .cw-why-card--amber .cw-why-card__icon {
-  background: #fef3c7;
-  color: #d97706;
+  background: #cddcfb;
+  color: #2563eb;
 }
 
 .cw-why-card__icon .material-icons-outlined {
@@ -115,4 +115,13 @@
   .cw-why-grid {
     grid-template-columns: 1fr;
   }
+}
+
+.cw-eyebrow::before,
+.cw-eyebrow::after {
+  content: "";
+  width: 24px;
+  height: 2px;
+  background: currentColor;
+  opacity: 0.6;
 }

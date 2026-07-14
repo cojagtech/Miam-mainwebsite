@@ -1,0 +1,35 @@
+.donation-why-started {
+  padding: var(--section-pad);
+  background: var(--bg-white);
+}
+
+.donation-why-started__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+.donation-why-started__grid p {
+  background: #ffffff;
+  border: 1px solid rgba(20, 184, 166, 0.14);
+  border-radius: var(--r-xl);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+  color: var(--ink-secondary);
+  line-height: 1.75;
+  transition: 0.3s ease;
+}
+
+.donation-why-started__grid p:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+  border-color: rgba(20, 184, 166, 0.35);
+}
+
+@media (max-width: 700px) {
+  .donation-why-started__grid {
+    grid-template-columns: 1fr;
+  }
+}

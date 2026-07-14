@@ -1,0 +1,75 @@
+.donation-where {
+  padding: var(--section-pad);
+  background: var(--bg-white);
+}
+
+.donation-where__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+.donation-where__card {
+  background: #ffffff;
+  border: 1px solid rgba(20, 184, 166, 0.14);
+  border-radius: var(--r-xl);
+  padding: 1.7rem 1.3rem;
+  box-shadow: var(--shadow-card);
+  transition: 0.3s ease;
+}
+
+.donation-where__card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-hover);
+  border-color: rgba(20, 184, 166, 0.35);
+}
+
+.donation-where__card span {
+  width: 52px;
+  height: 52px;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  background: var(--clr-teal-bg);
+  color: var(--clr-teal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+}
+
+.donation-where__card h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--ink-primary);
+  margin-bottom: 0.7rem;
+}
+
+.donation-where__card p {
+  color: var(--ink-secondary);
+  font-size: 0.93rem;
+  line-height: 1.65;
+}
+
+.donation-where__card--wide {
+  grid-column: span 4;
+}
+
+@media (max-width: 1000px) {
+  .donation-where__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .donation-where__card--wide {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 580px) {
+  .donation-where__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .donation-where__card--wide {
+    grid-column: span 1;
+  }
+}

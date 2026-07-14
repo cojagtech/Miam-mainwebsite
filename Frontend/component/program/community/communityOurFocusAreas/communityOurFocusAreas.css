@@ -25,7 +25,7 @@
   font-size: 0.75rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #0b1f4d;
+  color: #24499f;
   opacity: 0.85;
 }
 
@@ -251,3 +251,12 @@
     height: 56px;
   }
 }
+
+    .cwf-eyebrow::before,
+    .cwf-eyebrow::after {
+      content: "";
+      width: 24px;
+      height: 2px;
+      background: currentColor;
+      opacity: 0.6;
+    }
