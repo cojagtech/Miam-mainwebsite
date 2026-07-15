@@ -269,7 +269,7 @@ a {
   gap: 8px;
 }
 
-.scroll-ring {
+/* .scroll-ring {
   width: 24px;
   height: 38px;
   border: 2px solid rgba(255, 255, 255, 0.35);
@@ -304,7 +304,7 @@ a {
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.45);
-}
+} */
 
 /* Animations */
 .reveal {

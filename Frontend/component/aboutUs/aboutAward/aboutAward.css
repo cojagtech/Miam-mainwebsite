@@ -24,7 +24,7 @@
   display: block;
   width: 26px;
   height: 2px;
-  background: #cf2b23;
+  background: #004E8F;
   flex-shrink: 0;
 }
 
@@ -81,7 +81,7 @@
   font-family: "DM Sans", sans-serif;
 }
 .aa-eyebrow--coral {
-  color: var(--aa-coral);
+  color: #004E8F  ;
 }
 
 .aa-heading {

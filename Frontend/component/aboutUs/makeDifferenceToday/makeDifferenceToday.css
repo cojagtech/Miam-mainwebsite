@@ -6,12 +6,12 @@
   --clr-coral: #d94a47;
   --clr-coral-deep: #b83230;
   --clr-blue: #004E8F;
-  
+
   --font-display: "Lora", Georgia, serif;
   --font-body: "DM Sans", system-ui, sans-serif;
-  
+
   --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
-  --t-fast: 0.25s;
+  --t-fast: 0.25s;  
   --t-normal: 0.5s;
 }
 
@@ -80,6 +80,7 @@ a {
   position: relative;
   overflow: hidden;
 }
+
 /* 
 .donate-band::before {
   content: '';
@@ -98,15 +99,29 @@ a {
 }
 
 .eyebrow {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #cf2b23;
+  color: #004E8F;
   margin-bottom: 0.75rem;
 }
 
+.eyebrow::before,
+.eyebrow::after {
+  content: "";
+  display: block;
+  width: 35px;      /* Adjust line length */
+  height: 2px;      /* Line thickness */
+  background-color: #004E8F;
+  border-radius: 2px;
+}
+
+ 
 .donate-band__h {
   font-family: var(--font-display);
   font-size: clamp(2rem, 5vw, 3.4rem);
@@ -123,7 +138,7 @@ a {
 
 .donate-band__sub {
   font-size: 1.08rem;
-  color: rgba(255,255,255,.8);
+  color: rgba(255, 255, 255, .8);
   line-height: 1.7;
   max-width: 640px;
   margin: 0 auto 2.75rem;
@@ -141,14 +156,14 @@ a {
   background: var(--clr-coral) !important;
   border-color: var(--clr-coral) !important;
   color: #fff !important;
-  box-shadow: 0 6px 24px rgba(217,74,71,.4) !important;
+  box-shadow: 0 6px 24px rgba(217, 74, 71, .4) !important;
 }
 
 .btn--band-primary:hover {
   background: var(--clr-coral-deep) !important;
   border-color: var(--clr-coral-deep) !important;
   transform: translateY(-2px);
-  box-shadow: 0 10px 30px rgba(217,74,71,.45) !important;
+  box-shadow: 0 10px 30px rgba(217, 74, 71, .45) !important;
 }
 
 .btn--band-ghost {
@@ -174,15 +189,15 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  background: rgba(255,255,255,.08);
-  border: 1px solid rgba(255,255,255,.16);
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(255, 255, 255, .16);
   border-radius: 100px;
   padding: .3rem .9rem;
   font-size: .7rem;
   font-weight: 600;
   letter-spacing: .08em;
   text-transform: uppercase;
-  color: rgba(255,255,255,.78);
+  color: rgba(255, 255, 255, .78);
 }
 
 .trust-chip .material-icons-outlined {
@@ -197,10 +212,21 @@ a {
   visibility: visible;
 }
 
-.reveal-delay-1 { animation-delay: 0.1s; }
-.reveal-delay-2 { animation-delay: 0.2s; }
-.reveal-delay-3 { animation-delay: 0.3s; }
-.reveal-delay-4 { animation-delay: 0.4s; }
+.reveal-delay-1 {
+  animation-delay: 0.1s;
+}
+
+.reveal-delay-2 {
+  animation-delay: 0.2s;
+}
+
+.reveal-delay-3 {
+  animation-delay: 0.3s;
+}
+
+.reveal-delay-4 {
+  animation-delay: 0.4s;
+}
 
 /* ══════════════════════════════════════════════════
    RESPONSIVE

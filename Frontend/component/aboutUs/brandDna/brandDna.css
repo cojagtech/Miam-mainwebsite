@@ -61,7 +61,7 @@
   font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--red);
+  color: #004E8F;
   margin: 0 0 18px 0;
 
   /* Lines ko text ke left-right mein align karega */
@@ -80,7 +80,7 @@
   display: block;
   width: 26px;
   height: 2px;
-  background: var(--red);
+  background: #004E8F;
   flex-shrink: 0;
 }
   .bdna-title{

@@ -59,7 +59,7 @@
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #cf2b23;
+  color: #004E8F !important;
 
   /* Important */
   display: inline-flex !important;
@@ -77,7 +77,35 @@
   display: inline-block;
   width: 26px;
   height: 2px;
-  background-color: #cf2b23;
+  background-color: #004E8F;
+  flex: 0 0 26px;
+}
+
+.eyebrowblue {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72) !important;
+
+  /* Important */
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  margin: 0 0 18px 0;
+}
+
+/* Left and right lines */
+.eyebrowblue::before,
+.eyebrowblue::after {
+  content: "";
+  display: inline-block;
+  width: 26px;
+  height: 2px;
+  background-color: rgba(255, 255, 255, 0.72);
   flex: 0 0 26px;
 }
 
@@ -852,7 +880,7 @@
   <section class="section-focus" id="focus-areas">
     <div class="wrap">
       <div class="focus-head">
-  <p class="eyebrow">Our Focus Areas</p>
+  <p class="eyebrowblue">Our Focus Areas</p>
 </div>
 
       <div class="focus-grid">
