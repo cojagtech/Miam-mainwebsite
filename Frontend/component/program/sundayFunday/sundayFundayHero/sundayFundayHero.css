@@ -156,12 +156,14 @@ img {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.55rem;
 
   width: fit-content;
   padding: 0.65rem 1.4rem;
   margin: 0 0 1.4rem 0;
 
-  background: #7fb5e3;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(127, 181, 227, 0.35);
   border-radius: 999px;
 
   font-family: var(--font-body);
@@ -171,8 +173,16 @@ img {
   line-height: 1.4;
   text-transform: uppercase;
 
-  color: #0b1f4d;
+  color: #7fb5e3;
 }
+
+.hero__eyebrow svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: #7fb5e3;
+}
+
 
 /* Remove left and right lines completely */
 .hero__eyebrow::before,
@@ -184,7 +194,7 @@ img {
 .hero__title {
   font-family: var(--font-head);
   font-weight: 700;
-  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-size: clamp(4rem, 3.6vw, 3rem);
   line-height: 1.2;
   color: #fff;
   margin: 0 0 1.4rem 0;
