@@ -30,9 +30,9 @@
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--blue-deep);
+  color: #79c8f5;
   margin-bottom: 2.5rem;
-  background: var(--blue-light);
+  background: #004e8f38;
   padding: 5px 10px;
   border-radius: 30px;
 }
