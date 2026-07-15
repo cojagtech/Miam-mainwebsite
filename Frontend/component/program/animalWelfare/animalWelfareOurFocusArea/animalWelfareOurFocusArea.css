@@ -7,6 +7,115 @@
 .focus-head {
   text-align: center;
   margin-bottom: 7vh;
+}/* ════════════════════════════════════════════════════
+   SECTION HEADER
+   — WHERE WE FOCUS —
+   Our Focus Areas
+════════════════════════════════════════════════════ */
+
+.focus-head {
+  text-align: center;
+  margin-bottom: 7vh;
+}
+
+
+/* ─────────────────────────────────────────────────
+   EYEBROW
+   — WHERE WE FOCUS —
+───────────────────────────────────────────────── */
+
+.focus-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 0.8rem;
+  margin-bottom: 0.9rem;
+
+  font-family: var(--font-body, "DM Sans", system-ui, sans-serif);
+  font-size: 0.75rem;
+  font-weight: 700;
+
+  line-height: 1.4;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+
+  color: rgba(255, 255, 255, 0.72);
+}
+
+
+/* Blue dash on both sides */
+
+.focus-eyebrow::before,
+.focus-eyebrow::after {
+  content: "";
+
+  display: inline-block;
+  flex-shrink: 0;
+
+  width: 32px;
+  height: 2px;
+
+  background: rgba(255, 255, 255, 0.72);
+}
+
+
+/* ─────────────────────────────────────────────────
+   MAIN HEADING
+   Our = Red
+   Focus Areas = Blue
+───────────────────────────────────────────────── */
+
+.focus-heading {
+  margin: 0;
+
+  font-family: var(--font-display, "Lora", Georgia, serif);
+  font-size: clamp(2.3rem, 4vw, 3.6rem);
+  font-weight: 700;
+
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+
+/* Our — Red */
+
+.focus-heading-red {
+  color: #cf2b23;
+}
+
+
+/* Focus Areas — Blue */
+
+.focus-heading-blue {
+  color: rgb(255, 255, 255);
+}
+
+
+/* ════════════════════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════════════════════ */
+
+@media (max-width: 700px) {
+
+  .focus-head {
+    margin-bottom: 3rem;
+  }
+
+  .focus-eyebrow {
+    gap: 0.6rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+  }
+
+  .focus-eyebrow::before,
+  .focus-eyebrow::after {
+    width: 20px;
+  }
+
+  .focus-heading {
+    font-size: clamp(2rem, 9vw, 2.7rem);
+  }
 }
 
 .focus-heading {
