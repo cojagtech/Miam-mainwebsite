@@ -298,7 +298,7 @@
   function renderError(msg) {
     return `<div style="text-align:center;padding:4rem 1rem;color:var(--ink-secondary)">
       <span class="material-icons-outlined" style="font-size:64px;opacity:.4">article</span>
-      <h2 style="font-family:'Lora',serif;color:var(--clr-forest-deep);margin-top:.75rem">${msg}</h2>
+      <h2 style="font-family:'Lora',serif;color:#004E8F;margin-top:.75rem">${msg}</h2>
       <a href="blog.html" class="btn btn--primary" style="margin-top:1rem"><span class="material-icons-outlined">arrow_back</span> All articles</a>
     </div>`;
   }

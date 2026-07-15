@@ -6,7 +6,7 @@
   display: flex;
   align-items: center;
   overflow: hidden;
-  background: var(--clr-forest-deep);
+  background: #004e8f;
 }
 
 .hero__left {
@@ -186,8 +186,15 @@
 }
 
 @keyframes scrollDot {
-  0%, 100% { top: 6px; opacity: 1; }
-  50% { top: 18px; opacity: 0.3; }
+  0%,
+  100% {
+    top: 6px;
+    opacity: 1;
+  }
+  50% {
+    top: 18px;
+    opacity: 0.3;
+  }
 }
 
 @keyframes fadeUp {
@@ -225,7 +232,7 @@
   width: 34%;
   height: 250%;
   z-index: 2;
-  background: var(--clr-forest-deep);
+  background: #004e8f;
   border-radius: 45% 55% 60% 40% / 30% 60% 40% 70%;
   filter: blur(25px);
 }
@@ -271,7 +278,7 @@
     width: 40%;
     height: 55%;
     z-index: 2;
-    background: var(--clr-forest-deep);
+    background: #004e8f;
     border-radius: 50% 50% 0 0 / 100% 100% 0 0;
     filter: blur(20px);
   }
@@ -283,7 +290,7 @@
     z-index: 1;
     background: linear-gradient(
       to top,
-      var(--clr-forest-deep) 0%,
+      #004e8f 0%,
       rgba(11, 31, 77, 0.95) 5%,
       rgba(11, 31, 77, 0.7) 15%,
       rgba(11, 31, 77, 0.25) 30%,
