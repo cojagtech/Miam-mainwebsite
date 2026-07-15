@@ -13,6 +13,29 @@
   color: rgba(255, 255, 255, 0.72);
 }
 
+
+  .donation-eyebrowblue1 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 1rem;
+}
+
+  .donation-eyebrowblue1::before,
+  .donation-eyebrowblue1::after {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+
 /* Grid */
 .donation-categories__grid {
   display: grid;
@@ -60,28 +83,6 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-}
-
-.donation-category-card__image::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 45%;
-  background: linear-gradient(
-    to top,
-    rgba(11, 31, 77, 0.72),
-    transparent
-  );
-  pointer-events: none;
-}
-
-.donation-category-card__image span {
-  position: relative;
-  z-index: 1;
-  font-size: 0.72rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
 }
 
 /* Use when you add real image */

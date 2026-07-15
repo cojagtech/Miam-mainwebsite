@@ -14,6 +14,30 @@
   align-items: center;
 }
 
+.eyebrow--green {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+
+  color: #04831b;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+
+  margin: 0 0 1rem 0;
+}
+
+.eyebrow--green::before,
+.eyebrow--green::after {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: #04831b;
+  display: inline-block;
+}
+
 .hks-approach-light__text .section-heading {
   /* text-align: left; */
   text-align: center;

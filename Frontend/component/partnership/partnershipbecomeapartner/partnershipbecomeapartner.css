@@ -25,12 +25,36 @@
   margin: 0 auto;
 }
 
+.partner-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #24499f;
+  margin-bottom: 1rem;
+}
+ 
+.partner-eyebrow::before,
+.partner-eyebrow::after {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: #24499f;
+}
+.partner-eyebrow--light {
+  color: rgba(255, 255, 255, 0.72);
+}
+
 .partner-final-cta .partner-heading {
   color: #004E8F;
 }
 
 .partner-final-cta .partner-heading em {
-  color: var(--clr-teal);
+  color: #cf2b23;
 }
 
 .partner-final-cta p {

@@ -45,7 +45,7 @@
 }
 
 .school-hero__headline {
-  font-family: 'Playfair Display', serif;
+  font-family: 'lora serif', var(--font-display);
   /* font-family: var(--font-display); */
   font-size: clamp(3rem, 5.8vw, 5.5rem);
   font-weight: 700;
@@ -99,8 +99,9 @@
   border-radius: 45% 55% 60% 40% / 30% 60% 40% 70%;
   filter: blur(25px);
 }
+
 /* Scroll cue */
-.hero-v2__scroll {
+/* .hero-v2__scroll {
   position: absolute;
   bottom: 2.5rem;
   left: 50%;
@@ -111,31 +112,44 @@
   align-items: center;
   gap: 8px;
 }
+
 .scroll-ring {
   width: 24px;
   height: 38px;
-  border: 2px solid rgba(255,255,255,.35);
+  border: 2px solid rgba(255, 255, 255, .35);
   border-radius: 12px;
   display: flex;
   justify-content: center;
   padding-top: 8px;
 }
+
 .scroll-ring__dot {
   width: 4px;
   height: 8px;
   background: #fff;
   border-radius: 4px;
-  animation: scroll-bounce-hp 2.2s infinite;
-}
+  animation: scroll-bounce-hp 2.2s infinite; */
+
+
 @keyframes scroll-bounce-hp {
-  0%, 100% { transform: translateY(0); opacity: 1; }
-  55%       { transform: translateY(10px); opacity: .25; }
+
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  55% {
+    transform: translateY(10px);
+    opacity: .25;
+  }
 }
+
 .hero-v2__scroll span {
   font-size: .62rem;
   letter-spacing: .2em;
   text-transform: uppercase;
-  color: rgba(255,255,255,.45);
+  color: rgba(255, 255, 255, .45);
 }
 
 
@@ -165,13 +179,11 @@
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: linear-gradient(
-      to top,
-      var(--env-hero-bg) 0%,
-      rgba(11, 31, 77, 0.82) 18%,
-      rgba(11, 31, 77, 0.35) 42%,
-      transparent 100%
-    );
+    background: linear-gradient(to top,
+        var(--env-hero-bg) 0%,
+        rgba(11, 31, 77, 0.82) 18%,
+        rgba(11, 31, 77, 0.35) 42%,
+        transparent 100%);
   }
 
   .school-hero__content {

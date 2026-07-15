@@ -70,7 +70,8 @@ body {
 .problem-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  justify-content: center;
+  gap: 0.75rem;
   font-family: var(--font-body);
   font-size: 0.75rem;
   font-weight: 700;
@@ -78,6 +79,15 @@ body {
   text-transform: uppercase;
   color: var(--env-green);
   margin: 0 0 1rem 0;
+}
+
+.problem-eyebrow::before,
+.problem-eyebrow::after {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: var(--env-green);
+  display: inline-block;
 }
 
 .problem-heading {

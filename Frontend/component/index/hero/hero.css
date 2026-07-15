@@ -10,10 +10,10 @@
   --clr-teal: #2563eb;
   --clr-teal-light: #60a5fa;
   --clr-forest-deep: #0b1f4d;
-  
+
   --font-display: "Lora", Georgia, serif;
   --font-body: "DM Sans", system-ui, sans-serif;
-  
+
   --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
   --t-fast: 0.25s;
   --t-normal: 0.5s;
@@ -106,7 +106,7 @@ a {
   display: flex;
   align-items: center;
   overflow: hidden;
-  background: var(--clr-forest-deep);
+  background: #004e8f;
 }
 
 .hero-v2__media {
@@ -127,13 +127,19 @@ a {
 
 /* Dark gradient overlay */
 .hero-v2__media::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(135deg, rgba(5,15,35,.96) 0%, rgba(11,31,77,.82) 40%, rgba(37,99,235,.25) 75%, transparent 100%),
-    linear-gradient(to top, rgba(5,15,35,.88) 0%, transparent 55%);
+    linear-gradient(
+      135deg,
+      rgba(5, 15, 35, 0.96) 0%,
+      rgba(11, 31, 77, 0.82) 40%,
+      rgba(37, 99, 235, 0.25) 75%,
+      transparent 100%
+    ),
+    linear-gradient(to top, rgba(5, 15, 35, 0.88) 0%, transparent 55%);
 }
 
 .hero-v2__content {
@@ -150,13 +156,13 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(217,74,71,.85);
+  background: rgba(217, 74, 71, 0.85);
   color: #fff;
-  padding: .45rem 1.4rem;
+  padding: 0.45rem 1.4rem;
   border-radius: 100px;
-  font-size: .75rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: .1em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   margin-bottom: 2rem;
 }
@@ -170,15 +176,15 @@ a {
 }
 
 .hero-v2__val {
-  font-family: 'Lora', serif;
+  font-family: "Lora", serif;
   font-size: 4.55rem;
   font-style: italic;
-  color: rgba(255,255,255,.65);
-  letter-spacing: .06em;
+  color: rgba(255, 255, 255, 0.65);
+  letter-spacing: 0.06em;
 }
 
 .hero-v2__val + .hero-v2__val::before {
-  content: '•';
+  content: "•";
   margin-right: 1.25rem;
   color: var(--clr-coral);
   font-style: normal;
@@ -186,7 +192,7 @@ a {
 
 /* Headline */
 .hero-v2__headline {
-  font-family: 'Lora', serif;
+  font-family: "Lora", serif;
   font-size: clamp(2.4rem, 5.5vw, 4.6rem);
   font-weight: 700;
   line-height: 1.1;
@@ -203,7 +209,7 @@ a {
 /* Description */
 .hero-v2__desc {
   font-size: clamp(1rem, 1.6vw, 1.18rem);
-  color: rgba(255,255,255,.8);
+  color: rgba(255, 255, 255, 0.8);
   line-height: 1.7;
   max-width: 580px;
   margin-bottom: 2.75rem;
@@ -225,7 +231,7 @@ a {
 .hero-v2__badges {
   display: flex;
   flex-wrap: wrap;
-  gap: .75rem;
+  gap: 0.75rem;
   margin-top: 3.5rem;
 }
 
@@ -233,17 +239,17 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(255,255,255,.1);
+  background: rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255,255,255,.22);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 100px;
-  padding: .35rem 1rem;
-  font-size: .7rem;
+  padding: 0.35rem 1rem;
+  font-size: 0.7rem;
   font-weight: 600;
-  letter-spacing: .1em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(255,255,255,.9);
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .hero-v2__badge .material-icons-outlined {
@@ -263,10 +269,10 @@ a {
   gap: 8px;
 }
 
-.scroll-ring {
+/* .scroll-ring {
   width: 24px;
   height: 38px;
-  border: 2px solid rgba(255,255,255,.35);
+  border: 2px solid rgba(255, 255, 255, 0.35);
   border-radius: 12px;
   display: flex;
   justify-content: center;
@@ -282,16 +288,23 @@ a {
 }
 
 @keyframes scroll-bounce-hp {
-  0%, 100% { transform: translateY(0); opacity: 1; }
-  55%       { transform: translateY(10px); opacity: .25; }
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  55% {
+    transform: translateY(10px);
+    opacity: 0.25;
+  }
 }
 
 .hero-v2__scroll span {
-  font-size: .62rem;
-  letter-spacing: .2em;
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: rgba(255,255,255,.45);
-}
+  color: rgba(255, 255, 255, 0.45);
+} */
 
 /* Animations */
 .reveal {
@@ -300,11 +313,21 @@ a {
   visibility: visible;
 }
 
-.reveal-delay-1 { animation-delay: 0.1s; }
-.reveal-delay-2 { animation-delay: 0.2s; }
-.reveal-delay-3 { animation-delay: 0.3s; }
-.reveal-delay-4 { animation-delay: 0.4s; }
-.reveal-delay-5 { animation-delay: 0.5s; }
+.reveal-delay-1 {
+  animation-delay: 0.1s;
+}
+.reveal-delay-2 {
+  animation-delay: 0.2s;
+}
+.reveal-delay-3 {
+  animation-delay: 0.3s;
+}
+.reveal-delay-4 {
+  animation-delay: 0.4s;
+}
+.reveal-delay-5 {
+  animation-delay: 0.5s;
+}
 
 /* ══════════════════════════════════════════════════
    RESPONSIVE
@@ -321,13 +344,13 @@ a {
   }
 
   .hero-v2__kicker {
-    font-size: .65rem;
-    padding: .4rem 1rem;
+    font-size: 0.65rem;
+    padding: 0.4rem 1rem;
     margin-bottom: 1.25rem;
   }
 
   .hero-v2__values {
-    gap: .6rem;
+    gap: 0.6rem;
     margin-bottom: 1.5rem;
   }
 
@@ -341,31 +364,31 @@ a {
   }
 
   .hero-v2__desc {
-    font-size: .92rem;
+    font-size: 0.92rem;
     margin-bottom: 1.75rem;
   }
 
   .hero-v2__ctas {
     flex-direction: column;
-    gap: .75rem;
+    gap: 0.75rem;
   }
 
   .hero-v2__ctas .btn {
     width: 100%;
     justify-content: center;
     padding: 14px 20px;
-    font-size: .9rem;
+    font-size: 0.9rem;
   }
 
   .hero-v2__badges {
-    gap: .5rem;
+    gap: 0.5rem;
     margin-top: 2rem;
     flex-wrap: wrap;
   }
 
   .hero-v2__badge {
-    font-size: .62rem;
-    padding: .3rem .75rem;
+    font-size: 0.62rem;
+    padding: 0.3rem 0.75rem;
   }
 
   .hero-v2__scroll {
@@ -383,7 +406,7 @@ a {
   }
 
   .hero-v2__kicker {
-    font-size: .6rem;
+    font-size: 0.6rem;
   }
 }
 

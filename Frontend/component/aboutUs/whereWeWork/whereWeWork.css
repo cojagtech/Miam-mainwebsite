@@ -38,9 +38,9 @@
   display:inline-flex; align-items:center; justify-content:center; gap:10px;
   font-family: var(--font-body);
   font-size:13px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase;
-  color: var(--coral); margin:0 0 18px 0;
+  color: #004E8F; margin:0 0 18px 0;
 }
-.where-work-content .eyebrow::before, .where-work-content .eyebrow::after{ content:""; width:26px; height:2px; background:var(--coral); }
+.where-work-content .eyebrow::before, .where-work-content .eyebrow::after{ content:""; width:26px; height:2px; background:#004E8F; }
 
 .where-work-content .section-heading{
   font-family: var(--font-head);

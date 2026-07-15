@@ -60,21 +60,7 @@ a {
   margin-bottom: 3.5rem;
 }
 
-.partner-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--clr-teal);
-  margin-bottom: 1rem;
-}
 
-.partner-eyebrow--light {
-  color: rgba(255, 255, 255, 0.72);
-}
 
 .partner-heading {
   font-family: var(--font-display);
@@ -86,7 +72,7 @@ a {
 }
 
 .partner-heading em {
-  color: var(--clr-teal);
+  color:#cf2b23;
   font-style: italic;
 }
 

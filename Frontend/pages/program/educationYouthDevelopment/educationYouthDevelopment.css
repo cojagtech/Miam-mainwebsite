@@ -122,6 +122,16 @@ a {
   flex-shrink: 0;
   color: #004E8F;
 }
+
+.eyebrow--green::before,
+.eyebrow--green::after {
+  content: "";
+  width: 36px;
+  height: 2px;
+  background: #004E8F;
+  flex-shrink: 0;
+  color: #004E8F;
+}
 .eyebrow--light {
     color: rgba(255, 255, 255, 0.72);
 }

@@ -1,4 +1,6 @@
-/* ═══════════════════════ IMPACT IN NUMBERS (white theme) ═══════════════════════ */
+/* ═══════════════════════
+   IMPACT IN NUMBERS
+═══════════════════════ */
 
 .sn-section {
   background: #ffffff;
@@ -11,34 +13,68 @@
   padding: 0 5%;
 }
 
+/* ── Header ── */
+
 .sn-head {
   text-align: center;
   margin-bottom: 7vh;
 }
 
-/* ---- heading with dash lines on both sides ---- */
-.sn-heading {
+/* ── Eyebrow with lines ── */
+
+.sn-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 1.2rem;
-  font-family: var(--font-head);
+  justify-content: center;
+  gap: 14px;
+
+  margin-bottom: 1.2rem;
+
+  font-family: var(--font-body, "Inter", sans-serif);
+  font-size: 0.75rem;
   font-weight: 700;
-  font-size: clamp(28px, 3.2vw, 40px);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+
   color: #004E8F;
-  margin: 0;
 }
 
-.sn-heading::before,
-.sn-heading::after {
+.sn-eyebrow::before,
+.sn-eyebrow::after {
   content: "";
+  width: 36px;
   height: 2px;
-  width: 40px;
   background: #004E8F;
-  display: inline-block;
   flex-shrink: 0;
 }
 
-/* ---- grid: wraps + centers incomplete last row ---- */
+/* ── Main Heading ── */
+
+.sn-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.25em;
+
+  margin: 0;
+
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(28px, 3.2vw, 40px);
+  line-height: 1.2;
+}
+
+.sn-heading-red {
+  color: #cf2b23;
+}
+
+.sn-heading-blue {
+  color: #004E8F;
+}
+
+/* ── Grid ── */
+
 .sn-grid {
   display: flex;
   flex-wrap: wrap;
@@ -46,15 +82,22 @@
   gap: 28px 2vw;
 }
 
+/* ── Cards ── */
+
 .sn-card {
   flex: 0 1 calc(25% - 1.5vw);
   min-width: 220px;
   text-align: center;
+
   background: #f5f7fb;
   border: 1px solid #e3e8f0;
   border-radius: 10px;
+
   padding: 30px 16px;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .sn-card:hover {
@@ -66,9 +109,9 @@
   font-family: var(--font-head);
   font-weight: 800;
   font-size: clamp(30px, 3vw, 40px);
-  color: #004e8f;
+  color: #004E8F;
   line-height: 1;
-  margin: 0 0 12px 0;
+  margin: 0 0 12px;
 }
 
 .sn-label {
@@ -78,23 +121,26 @@
   margin: 0;
 }
 
+/* ── Responsive ── */
+
 @media (max-width: 900px) {
   .sn-card {
     flex: 0 1 calc(50% - 1.5vw);
-  }
-
-  .sn-heading {
-    gap: 0.8rem;
-  }
-
-  .sn-heading::before,
-  .sn-heading::after {
-    width: 24px;
   }
 }
 
 @media (max-width: 560px) {
   .sn-card {
     flex: 0 1 100%;
+  }
+
+  .sn-eyebrow {
+    font-size: 0.68rem;
+    gap: 10px;
+  }
+
+  .sn-eyebrow::before,
+  .sn-eyebrow::after {
+    width: 24px;
   }
 }
