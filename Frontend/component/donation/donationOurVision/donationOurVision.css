@@ -3,6 +3,27 @@
   background: linear-gradient(180deg, var(--env-hero-bg) 0%, #0f2a5e 100%);
   overflow: hidden;
 }
+.donation-vision__content .donation-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 1rem;
+}
+
+.donation-vision__content .donation-eyebrow::before,
+.donation-vision__content .donation-eyebrow::after {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: #24499f;
+}
+
 
 .donation-vision__grid {
   display: grid;
@@ -25,18 +46,7 @@
   box-shadow: 0 22px 55px rgba(0, 0, 0, 0.22);
 }
 
-.donation-vision__image-card::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 45%;
-  background: linear-gradient(
-    to top,
-    rgba(11, 31, 77, 0.78),
-    transparent
-  );
-  pointer-events: none;
-}
+ 
 
 .donation-vision__image-card img {
   width: 100%;
@@ -72,12 +82,12 @@
 }
 
 .donation-vision__content .donation-eyebrow {
-  color: var(--clr-accent-light);
+  color: rgba(255, 255, 255, 0.72)  ;
 }
 
 .donation-vision__content .donation-eyebrow::before,
 .donation-vision__content .donation-eyebrow::after {
-  background: var(--clr-accent-light);
+  background: rgba(255, 255, 255, 0.72) ;
 }
 
 .donation-vision__content .donation-heading {
@@ -86,7 +96,7 @@
 }
 
 .donation-vision__content .donation-heading em {
-  color: var(--clr-accent-light);
+  color: #cf2b23;
   font-style: italic;
 }
 

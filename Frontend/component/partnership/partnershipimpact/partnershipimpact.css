@@ -4,14 +4,46 @@
   color: #ffffff;
 }
 
+.blue .partner-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 1rem;
+}
+ 
+.blue .partner-eyebrow::before,
+.blue .partner-eyebrow::after {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.72);
+}
+.partner-eyebrow--light {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+
 .partner-impact .partner-heading {
   color: #ffffff;
 }
 
 .partner-impact .partner-heading em {
-  color: var(--clr-accent-light);
+  color: #cf2b23;
 }
-
+.partner{
+  display: block;
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.72);
+  max-width: 760px;
+  margin: 0 auto;
+}
 .partner-impact__grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

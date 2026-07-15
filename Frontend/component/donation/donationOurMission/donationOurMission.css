@@ -4,6 +4,27 @@
   overflow: hidden;
 }
 
+.donation-mission__content .donation-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #24499f;
+  margin-bottom: 1rem;
+}
+
+.donation-mission__content .donation-eyebrow::before,
+.donation-mission__content .donation-eyebrow::after {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: #24499f;
+}
+
 .donation-mission__grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -22,7 +43,7 @@
 }
 
 .donation-mission__content .donation-heading em {
-  color: var(--clr-teal);
+  color: #cf2b23;
   font-style: italic;
 }
 
@@ -44,7 +65,6 @@
     linear-gradient(160deg, rgba(255, 255, 255, 0.08) 0%, transparent 55%),
     linear-gradient(-20deg, rgba(20, 184, 166, 0.14) 0%, transparent 50%),
     #12295c;
-  border: 1px solid rgba(20, 184, 166, 0.16);
   box-shadow: var(--shadow-card);
   transition:
     transform 0.3s ease,
@@ -58,19 +78,7 @@
   border-color: rgba(20, 184, 166, 0.35);
 }
 
-.donation-mission__image-card::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 45%;
-  background: linear-gradient(
-    to top,
-    rgba(11, 31, 77, 0.78),
-    transparent
-  );
-  pointer-events: none;
-}
-
+ 
 .donation-mission__image-card img {
   width: 100%;
   height: 100%;

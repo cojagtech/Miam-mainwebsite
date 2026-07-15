@@ -25,7 +25,7 @@
   --r-xl: 24px;
 
   --max-w: 1200px;
-  --section-pad: 6rem 5%;
+  --section-pad: 3rem 5%;
 }
 
 * {
@@ -66,27 +66,6 @@ a {
   margin: 0 auto 3.5rem;
 }
 
-.donation-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--clr-teal);
-  margin-bottom: 1rem;
-}
-
-.donation-eyebrow::before,
-.donation-eyebrow::after {
-  content: "";
-  width: 28px;
-  height: 2px;
-  background: var(--clr-teal);
-}
-
 .donation-heading {
   font-family: var(--font-display);
   font-size: clamp(2rem, 4vw, 3rem);
@@ -96,7 +75,7 @@ a {
 }
 
 .donation-heading em {
-  color: var(--clr-teal);
+  color: #cf2b23;
   font-style: italic;
 }
 
