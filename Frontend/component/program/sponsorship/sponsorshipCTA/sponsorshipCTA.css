@@ -12,8 +12,12 @@
   max-width: 850px;
 }
 
+.hks-cta .section-heading{
+  color: #004e8f;
+}
+
 .hks-cta .section-heading em {
-  color: var(--env-green);
+  color: #cf2b23;
 }
 
 .hks-cta__sub {

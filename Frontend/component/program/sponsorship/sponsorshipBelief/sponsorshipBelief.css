@@ -19,11 +19,22 @@
 }
 
 .section-heading-accent{
-  color: rgba(255, 255, 255, 0.72);
+  color: rgb(255, 255, 255);
+  margin-bottom: 2rem;
 }
 
 .section-heading .heading-accent{
-  color: var(--env-green);
+  color: #fa2217;
+}
+.ey-grey::before, .ey-grey::after{
+  content:"";
+  width:38px;
+  height:2px;
+  background:#ffffff;
+  flex-shrink:0;
+}
+.ey-grey{
+  color: rgba(255, 255, 255)
 }
 
 .eyd-vision__inner {
