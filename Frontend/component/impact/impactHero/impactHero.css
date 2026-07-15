@@ -1,148 +1,345 @@
-/* ═══════════════════════ HERO (blue, split with image) ═══════════════════════ */
+/* ═══════════════════════════════════════════════════════
+   IMPACT HERO
+   Desktop: Content Left | Full-height Image Right
+   Mobile: Image Top | Content Bottom
+═══════════════════════════════════════════════════════ */
+
+
+/* ─────────────────────────────────────────
+   HERO SECTION
+───────────────────────────────────────── */
+
 .hero {
     position: relative;
-    overflow: hidden;
-    background: var(--blue-deep);
     display: grid;
     grid-template-columns: 48% 52%;
     align-items: stretch;
+
+    min-height: 700px;
+
+    background: var(--blue-deep, #0b1f4d);
+    overflow: hidden;
 }
+
+
+/* ─────────────────────────────────────────
+   LEFT CONTENT
+───────────────────────────────────────── */
 
 .hero__content {
     position: relative;
     z-index: 3;
-    padding: 5rem 4rem 5rem 5%;
+
     display: flex;
     align-items: center;
-    background: var(--blue-deep);
+
+    padding: 5rem 4rem 5rem 5%;
+
+    background: var(--blue-deep, #0b1f4d);
 }
 
 .hero__content-inner {
-    max-width: 560px;
+    width: 100%;
+    max-width: 650px;
 }
+
+
+/* ─────────────────────────────────────────
+   EYEBROW
+───────────────────────────────────────── */
 
 .hero__eyebrow {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 10px;
+
+    width: fit-content;
+    padding: 0.5rem 1.5rem;
+
+    margin: 0 0 1.8rem 0;
+
+    font-family: "Inter", sans-serif;
     font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.22em;
+    font-weight: 700;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: #004E8F;
-    margin-bottom: 1.4rem;
-}
-.hero__title-accent {
+
     color: #8fd8ff;
+
+    background: rgba(0, 78, 143, 0.18);
+    border: 1px solid rgba(0, 120, 110, 0.5);
+    border-radius: 999px;
 }
-.hero__eyebrow::before,.hero__eyebrow::after {
-    content: "";
-    width: 30px;
-    height: 2px;
-    background: #004E8F;
+
+/* Purane left-right dash remove */
+.hero__eyebrow::before,
+.hero__eyebrow::after {
+    display: none;
 }
+
+/* ─────────────────────────────────────────
+   MAIN HEADING
+───────────────────────────────────────── */
 
 .hero__title {
-    font-family: var(--font-head);
+    margin: 0 0 1.8rem;
+
+    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+    font-size: clamp(2.8rem, 3vw, 5.5rem);
     font-weight: 700;
-    font-size: clamp(1.9rem, 3.4vw, 2.9rem);
-    line-height: 1.22;
-    color: #fff;
-    margin: 0 0 1.2rem 0;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+
+    color: #ffffff;
 }
 
-.hero__desc {
-    font-size: clamp(0.95rem, 1.4vw, 1.08rem);
-    color: rgba(255, 255, 255, 0.78);
-    line-height: 1.75;
-    max-width: 500px;
-    margin: 0;
+
+/* Light blue italic text */
+
+.hero__title-accent {
+    display: block;
+
+    color: #8fd8ff;
+
+    font-style: italic;
+    font-weight: 600;
+    line-height: 1.08;
 }
+
+
+/* ─────────────────────────────────────────
+   DESCRIPTION
+───────────────────────────────────────── */
+
+.hero__desc {
+    max-width: 620px;
+    margin: 0;
+
+    font-family: "Inter", sans-serif;
+    font-size: clamp(1rem, 1.3vw, 1.2rem);
+    font-weight: 400;
+    line-height: 1.65;
+
+    color: rgba(255, 255, 255, 0.82);
+}
+
+
+/* ─────────────────────────────────────────
+   RIGHT IMAGE AREA
+───────────────────────────────────────── */
 
 .hero__media {
     position: relative;
-    height: 100%;
-    align-self: stretch;
     z-index: 1;
+
+    min-width: 0;
+    min-height: 100%;
+
+    overflow: hidden;
 }
 
-.hero__bg {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
+
+/* Dark blue fade between content and image */
 
 .hero__media::before {
     content: "";
+
     position: absolute;
-    left: 0;
+    z-index: 2;
+
     top: 0;
     bottom: 0;
-    width: 140px;
-    z-index: 2;
-    background: linear-gradient(to right, var(--blue-deep), rgba(11, 31, 77, 0));
+    left: 0;
+
+    width: 150px;
+
+    background: linear-gradient(
+        to right,
+        var(--blue-deep, #0b1f4d) 0%,
+        rgba(11, 31, 77, 0.75) 25%,
+        rgba(11, 31, 77, 0) 100%
+    );
+
+    pointer-events: none;
 }
+
+
+/* ─────────────────────────────────────────
+   IMAGE WRAPPER
+───────────────────────────────────────── */
 
 .hero__placeholder {
+    position: absolute;
+    inset: 0;
+
     width: 100%;
     height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    flex-direction: column;
-    background:
-        linear-gradient(160deg, rgba(255, 255, 255, 0.06) 0%, transparent 55%),
-        linear-gradient(-20deg, rgba(217, 74, 71, 0.12) 0%, transparent 50%), #12295c;
-    color: rgba(255, 255, 255, 0.4);
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+
+    overflow: hidden;
+
+    background: #12295c;
 }
 
-.hero__placeholder svg {
-    opacity: 0.6;
+
+/* ─────────────────────────────────────────
+   ACTUAL IMAGE
+───────────────────────────────────────── */
+
+.hero__placeholder img,
+.hero__bg {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+    object-position: center;
 }
 
-@media (max-width:900px) {
+
+/* ═══════════════════════════════════════════════════════
+   TABLET
+═══════════════════════════════════════════════════════ */
+
+@media (max-width: 1100px) {
+
     .hero {
-        grid-template-columns: 1fr;
-        grid-template-rows: auto auto;
+        grid-template-columns: 52% 48%;
     }
 
     .hero__content {
-        padding: 3rem 5% 3.5rem;
-        order: 2;
-    }
-
-    .hero__media {
-        order: 1;
-        height: 55vw;
-        min-height: 240px;
-        max-height: 420px;
-    }
-
-    .hero__media::before {
-        width: unset;
-        height: 80px;
-        top: unset;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: linear-gradient(to top, var(--blue-deep), rgba(11, 31, 77, 0));
+        padding: 4rem 3rem 4rem 5%;
     }
 
     .hero__title {
-        font-size: clamp(1.5rem, 5vw, 2rem);
+        font-size: clamp(2.4rem, 4vw, 3.5rem);
+    }
+
+    .hero__desc {
+        font-size: 1rem;
     }
 }
+
+
+/* ═══════════════════════════════════════════════════════
+   MOBILE / TABLET PORTRAIT
+═══════════════════════════════════════════════════════ */
+
+@media (max-width: 900px) {
+
+    .hero {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+
+        min-height: auto;
+    }
+
+
+    /* Image first */
+
+    .hero__media {
+        order: 1;
+
+        width: 100%;
+        height: 55vw;
+        min-height: 280px;
+        max-height: 450px;
+    }
+
+
+    /* Content second */
+
+    .hero__content {
+        order: 2;
+
+        padding: 3rem 5% 3.5rem;
+    }
+
+
+    /* Change horizontal fade to vertical fade */
+
+    .hero__media::before {
+        top: auto;
+        right: 0;
+        bottom: 0;
+        left: 0;
+
+        width: 100%;
+        height: 100px;
+
+        background: linear-gradient(
+            to top,
+            var(--blue-deep, #0b1f4d) 0%,
+            rgba(11, 31, 77, 0.7) 35%,
+            rgba(11, 31, 77, 0) 100%
+        );
+    }
+
+
+    .hero__title {
+        font-size: clamp(2rem, 7vw, 3rem);
+    }
+
+
+    .hero__desc {
+        max-width: 100%;
+        font-size: 1rem;
+        line-height: 1.7;
+    }
+}
+
+
+/* ═══════════════════════════════════════════════════════
+   SMALL MOBILE
+═══════════════════════════════════════════════════════ */
+
+@media (max-width: 600px) {
+
+    .hero__media {
+        height: 65vw;
+        min-height: 240px;
+        max-height: 350px;
+    }
+
+    .hero__content {
+        padding: 2.5rem 5% 3rem;
+    }
+
+    .hero__eyebrow {
+        font-size: 0.68rem;
+        letter-spacing: 0.18em;
+        gap: 9px;
+    }
+
+    .hero__eyebrow::before,
+    .hero__eyebrow::after {
+        width: 24px;
+    }
+
+    .hero__title {
+        font-size: clamp(2rem, 10vw, 2.7rem);
+        line-height: 1.08;
+        margin-bottom: 1.4rem;
+    }
+
+    .hero__desc {
+        font-size: 0.95rem;
+        line-height: 1.7;
+    }
+}
+
+
+/* ═══════════════════════════════════════════════════════
+   WAVE
+═══════════════════════════════════════════════════════ */
 
 .wave {
     width: 100%;
     line-height: 0;
     overflow: hidden;
-    background: var(--blue-mid);
+
+    background: var(--blue-mid, #0f2a5e);
 }
 
 .wave svg {

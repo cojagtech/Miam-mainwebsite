@@ -28,7 +28,116 @@
   color: #24499f;
   opacity: 0.85;
 }
+/* ════════════════════════════════════════════════════
+   SECTION HEADER
+   WHERE WE FOCUS
+   Our Focus Areas
+════════════════════════════════════════════════════ */
 
+.cwf-section-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+
+/* ────────────────────────────────────────────────
+   EYEBROW — WHERE WE FOCUS
+──────────────────────────────────────────────── */
+
+.cwf-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 0.9rem;
+
+  margin-bottom: 0.9rem;
+
+  font-family: "DM Sans", system-ui, sans-serif !important;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.4;
+
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+
+  color: #24499f;
+}
+
+
+/* Blue dash on both sides */
+
+.cwf-eyebrow::before,
+.cwf-eyebrow::after {
+  content: "";
+
+  width: 32px;
+  height: 2px;
+
+  display: inline-block;
+  flex-shrink: 0;
+
+  background: #24499f;
+
+  opacity: 0.85;
+}
+
+
+/* ────────────────────────────────────────────────
+   MAIN HEADING — OUR FOCUS AREAS
+──────────────────────────────────────────────── */
+
+.cwf-heading {
+  margin: 0;
+
+  font-family: "Lora", Georgia, serif !important;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.2;
+
+  letter-spacing: -0.02em;
+}
+
+
+/* Our Focus — RED */
+
+.cwf-heading-red {
+  color: #cf2b23;
+}
+
+
+/* Areas — BLUE */
+
+.cwf-heading-blue {
+  color: #24499f;
+}
+
+
+/* ════════════════════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════════════════════ */
+
+@media (max-width: 700px) {
+
+  .cwf-section-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .cwf-eyebrow {
+    gap: 0.65rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+  }
+
+  .cwf-eyebrow::before,
+  .cwf-eyebrow::after {
+    width: 22px;
+  }
+
+  .cwf-heading {
+    font-size: clamp(1.8rem, 8vw, 2.4rem);
+  }
+}
 /* ─── grid: 3 wide cards instead of 5 icon cards ─── */
 .cw-focus-grid--detailed {
   display: grid;

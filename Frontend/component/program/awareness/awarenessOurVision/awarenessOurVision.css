@@ -1,8 +1,10 @@
-/* ═══════════════ OUR VISION SECTION (Awareness) ═══════════════ */
+/* ═══════════════════════════════════════════════════════
+   OUR VISION — AWARENESS
+═══════════════════════════════════════════════════════ */
 
 .aov-section {
-    padding: 4rem 5%;
-    background: #fff;
+    padding: 4.5rem 5%;
+    background: #ffffff;
     text-align: center;
 }
 
@@ -11,17 +13,24 @@
     margin: 0 auto;
 }
 
+
+/* ── Eyebrow: — THE FUTURE WE ENVISION — ── */
+
 .aov-eyebrow {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 0.9rem;
+
+    margin: 0 0 1rem;
+
     font-family: "Inter", sans-serif;
+    font-size: 0.78rem;
     font-weight: 700;
-    font-size: 0.75rem;
     letter-spacing: 0.15em;
     text-transform: uppercase;
-    color: #24499f;;
-    margin-bottom: 1rem;
+
+    color: #004E8F;
 }
 
 .aov-eyebrow::before,
@@ -29,15 +38,73 @@
     content: "";
     width: 32px;
     height: 2px;
-    background: #24499f;;
-    display: inline-block;
+    background: #004E8F;
+    flex-shrink: 0;
 }
 
-.aov-text {
-    font-family: 'Lora', Georgia, serif;
+
+/* ── Heading: Our Vision ── */
+
+.aov-heading {
+    margin: 0 0 1.25rem;
+
+    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+    font-size: clamp(2rem, 3.2vw, 2.8rem);
     font-weight: 700;
-    font-size: clamp(1.5rem, 2.8vw, 2rem);
-    line-height: 1.5;
-    color: #004e8f;
-    margin: 0;
+    line-height: 1.2;
+}
+
+.aov-heading__red {
+    color: #cf2b23;
+}
+
+.aov-heading__blue {
+    color: #004E8F;
+}
+
+
+/* ── Description ── */
+
+.aov-text {
+    max-width: 700px;
+    margin: 0 auto;
+
+    font-family: "Inter", sans-serif;
+    font-size: 1.05rem;
+    font-weight: 400;
+    line-height: 1.75;
+
+    color: #5a6472;
+}
+
+
+/* ═══════════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════════ */
+
+@media (max-width: 600px) {
+
+    .aov-section {
+        padding: 5rem;
+    }
+
+    .aov-eyebrow {
+        gap: 0.6rem;
+        font-size: 0.68rem;
+        letter-spacing: 0.12em;
+    }
+
+    .aov-eyebrow::before,
+    .aov-eyebrow::after {
+        width: 22px;
+    }
+
+    .aov-heading {
+        font-size: 2rem;
+    }
+
+    .aov-text {
+        font-size: 0.95rem;
+        line-height: 1.7;
+    }
 }

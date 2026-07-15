@@ -13,6 +13,103 @@
 .awp-section-header {
   text-align: center;
   margin-bottom: 3rem;
+}/* ═══════════════════════════════════════════════
+   AWARENESS PROGRAMS — SECTION HEADER
+═══════════════════════════════════════════════ */
+
+.awp-section-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+
+/* ── Eyebrow: — INFORMING MINDS, INSPIRING ACTION — ── */
+
+.awp-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+
+  margin: 0 0 1rem;
+
+  font-family: "Inter", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+
+  color: #004E8F;
+  opacity: 1;
+}
+
+.awp-eyebrow::before,
+.awp-eyebrow::after {
+  content: "";
+  width: 32px;
+  height: 2px;
+  background: #004E8F;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+
+/* ── Main Heading: Awareness Programs ── */
+
+.awp-main-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.22em;
+
+  margin: 0;
+
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 3.2vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+
+/* Awareness = Red */
+
+.awp-main-heading__red {
+  color: #cf2b23;
+}
+
+
+/* Programs = Regular Blue */
+
+.awp-main-heading__blue {
+  color: #004E8F;
+}
+
+
+/* ═══════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════ */
+
+@media (max-width: 600px) {
+
+  .awp-section-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .awp-eyebrow {
+    gap: 0.6rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+  }
+
+  .awp-eyebrow::before,
+  .awp-eyebrow::after {
+    width: 20px;
+  }
+
+  .awp-main-heading {
+    font-size: 2rem;
+  }
 }
 
 .awp-eyebrow {
