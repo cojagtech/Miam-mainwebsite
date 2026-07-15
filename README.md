@@ -5,3 +5,5 @@ hero white text = #fff
 button-red bg = #d94a47
 icon color : #24499f;
 white heading = rgba(255, 255, 255, 0.72)
+light green : #6ee7a8
+green normal : #04831b
