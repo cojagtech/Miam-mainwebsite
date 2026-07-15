@@ -13,6 +13,29 @@
   color: rgba(255, 255, 255, 0.72);
 }
 
+
+  .donation-eyebrowblue1 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 1rem;
+}
+
+  .donation-eyebrowblue1::before,
+  .donation-eyebrowblue1::after {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+
 /* Grid */
 .donation-categories__grid {
   display: grid;

@@ -3,7 +3,7 @@
   background: linear-gradient(180deg, var(--env-hero-bg) 0%, #0f2a5e 100%);
   overflow: hidden;
 }
-.donation-vision__content .donation-eyebrow {
+ .donation-eyebrowbl {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -16,12 +16,12 @@
   margin-bottom: 1rem;
 }
 
-.donation-vision__content .donation-eyebrow::before,
-.donation-vision__content .donation-eyebrow::after {
+  .donation-eyebrowbl::before,
+  .donation-eyebrowbl::after {
   content: "";
   width: 28px;
   height: 2px;
-  background: #24499f;
+  background: rgba(255, 255, 255, 0.72);
 }
 
 
