@@ -52,7 +52,7 @@
 
 /* Heading */
 .env-hero-layout .hks-hero__headline {
-  font-family: var(--font-display, "Lora", serif);
+  font-family: "Lora", Georgia, serif;
   font-size: clamp(2rem, 4vw, 5rem);
   font-weight: 700;
   line-height: 1.06;
@@ -179,6 +179,7 @@
 
   .env-hero-layout .hks-hero__right img {
     min-height: 80vh;
+    object-position: center top;
   }
 
   .env-hero-layout .hks-hero__right::before {
@@ -214,29 +215,14 @@
     height: 100%;
     min-height: 320px;
     object-fit: cover;
-    object-position: center;
+    object-position: center 40%;
   }
 
   .env-hero-layout .hks-hero__right::before {
     display: none;
   }
 
-  .env-hero-layout .hks-hero__right::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 0 0;
-    height: 65%;
-    z-index: 2;
-    background: linear-gradient(
-      to top,
-      var(--hks-canopy-dark, #0b1f4d) 0%,
-      rgba(11, 31, 77, 0.9) 28%,
-      rgba(11, 31, 77, 0.55) 58%,
-      transparent 100%
-    );
-    pointer-events: none;
-  }
-
+  
   .env-hero-layout .hks-hero__left {
     width: 100%;
     min-height: auto;
