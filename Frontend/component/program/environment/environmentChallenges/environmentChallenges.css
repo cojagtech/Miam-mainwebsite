@@ -213,7 +213,7 @@
   top: 50%;
   right: -4.5rem;
   transform: translateY(-50%);
-  color: #2563eb;
+  color: #04831b;
   font-size: 2.6rem;
   font-weight: 900;
   line-height: 1;
@@ -226,7 +226,7 @@
   left: 50%;
   bottom: -3.8rem;
   transform: translateX(-50%) rotate(90deg);
-  color: #2563eb;
+  color: #04831b;
   font-size: 2.7rem;
   font-weight: 900;
   line-height: 1;
@@ -240,7 +240,7 @@
   top: 50%;
   left: -4.5rem;
   transform: translateY(-50%);
-  color: #2563eb;
+  color: #04831b;
   font-size: 2.6rem;
   font-weight: 900;
   line-height: 1;
@@ -319,7 +319,7 @@
     bottom: -3rem;
     top: auto;
     transform: translateX(-50%) rotate(90deg);
-    color: #2563eb;
+    color: #04831b;
     font-size: 2.2rem;
     font-weight: 900;
   }
