@@ -24,7 +24,7 @@
 
 .support-list .support-img {
   width: 100%;
-  height: 180px;         /* apni pasand se adjust karo */
+  height: 380px;         /* apni pasand se adjust karo */
   object-fit: cover;
   border-radius: 8px;
 }

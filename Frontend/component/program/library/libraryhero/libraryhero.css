@@ -71,6 +71,12 @@
   gap: 1rem;
 }
 
+.library-hero__actions .library-btn--ghost{
+  color: white;
+  border-color: white;
+}
+
+
 .library-hero__right {
   position: relative;
   width: 42%;

@@ -21,13 +21,28 @@
 ───────────────────────────── */
 
 .ca-cta-band__eyebrow {
-    display: inline-block;
-    font-size: .78rem;
-    font-weight: 700;
-    letter-spacing: .24em;
-    text-transform: uppercase;
-    color: #cf2b23;
-    margin-bottom: 1.2rem;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+
+    font-family:'DM Sans', Helvetica, sans-serif;
+    font-size:.78rem;
+    font-weight:700;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+
+    color:#cf2b23;
+    margin-bottom:1.75rem;
+}
+
+.ca-cta-band__eyebrow::before,
+.ca-cta-band__eyebrow::after {
+    content:"";
+    width:36px;
+    height:2px;
+    background:#cf2b23;
+    flex-shrink:0;
 }
 
 /* ─────────────────────────────
@@ -115,71 +130,47 @@
     font-size: 22px;
 }
 
-/* ─────────────────────────────
-   Trust Pills
-───────────────────────────── */
-
-.ca-trust-pills {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: .85rem;
-    margin-top: 3rem;
+.btn--primary {
+    background: #cf2b23 !important;
+    border: 2px solid #cf2b23 !important;
+    color: #fff !important;
 }
 
-.ca-trust-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-
-    padding: .55rem 1rem;
-
-    border-radius: 999px;
-    border: 1px solid rgba(0, 78, 143, .12);
-
-    background: #f8fbff;
-
-    font-size: .74rem;
-    font-weight: 700;
-    letter-spacing: .05em;
-    text-transform: uppercase;
-
-    color: #004E8F;
-}
-
-.ca-trust-pill .material-icons-outlined {
-    font-size: 14px;
-    color: #004E8F;
+.btn--primary:hover {
+    background: #a9221d !important;
+    border-color: #a9221d !important;
+    transform: translateY(-3px)!important;
+    box-shadow: 0 12px 28px rgba(207, 43, 35, .25)!important;
 }
 
 /* ─────────────────────────────
    Responsive
 ───────────────────────────── */
 
-@media (max-width:768px){
+@media (max-width:768px) {
 
-    .ca-cta-band{
-        padding:5rem 5%;
+    .ca-cta-band {
+        padding: 5rem 5%;
     }
 
-    .ca-cta-band__h{
-        font-size:clamp(2.2rem,8vw,3.4rem);
+    .ca-cta-band__h {
+        font-size: clamp(2.2rem, 8vw, 3.4rem);
     }
 
-    .ca-cta-band__sub{
-        font-size:.97rem;
+    .ca-cta-band__sub {
+        font-size: .97rem;
     }
 
-    .ca-cta-band__ctas{
-        flex-direction:column;
+    .ca-cta-band__ctas {
+        flex-direction: column;
     }
 
-    .ca-cta-band__ctas .btn{
-        width:100%;
-        max-width:360px;
+    .ca-cta-band__ctas .btn {
+        width: 100%;
+        max-width: 360px;
     }
 
-    .ca-trust-pills{
-        margin-top:2rem;
+    .ca-trust-pills {
+        margin-top: 2rem;
     }
 }

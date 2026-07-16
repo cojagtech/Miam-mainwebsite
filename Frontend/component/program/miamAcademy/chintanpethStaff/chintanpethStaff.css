@@ -14,6 +14,10 @@
     margin-bottom: 80px;
 }
 
+.library-women__title h3 span {
+    color: #cf2b23;
+}
+
 .library-women__grid {
     display: flex;
     flex-wrap: wrap;
