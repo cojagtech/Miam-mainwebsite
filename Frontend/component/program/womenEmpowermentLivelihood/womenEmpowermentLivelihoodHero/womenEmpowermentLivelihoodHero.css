@@ -47,7 +47,7 @@
   font-family: var(--font-head);
   font-weight: 700;
   font-size: clamp(1.9rem, 4.6vw, 5rem);
-  line-height: 1.22;
+  line-height: 1;
   color: #fff;
   margin: 0 0 1.2rem 0;
   font-style: italic;
