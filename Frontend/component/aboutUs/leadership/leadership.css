@@ -206,52 +206,178 @@
   width: 100%;
 }
 
-/* =======================
-      Responsive
-======================= */
+/* ═══════════════════════════════════════════════
+   RESPONSIVE FIX — Founder Message
+   Image floating issue fixed
+═══════════════════════════════════════════════ */
 
+/* Small laptop / tablet */
 @media (max-width: 992px) {
+  #founder,
+  .au-sec {
+    padding: 4.5rem 0;
+  }
+
+  .au-sec-header {
+    margin-bottom: 3rem;
+  }
 
   .founder-wrap {
     grid-template-columns: 1fr;
-    gap: 3rem;
+    gap: 2.8rem;
+    max-width: 760px;
+    margin: 0 auto;
   }
 
+  /* Fix floating/sticky image */
   .founder-photo-col {
+    position: static;
+    top: auto;
+    width: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
+    order: 1;
   }
 
   .founder-photo-frame {
-    max-width: 340px;
     width: 100%;
-    height: 440px;
+    max-width: 340px;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    border-radius: 22px;
+  }
+
+  .founder-photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 60% top;
+  }
+
+  .founder-meta {
+    margin-top: 1rem;
   }
 
   .founder-msg-col {
+    order: 2;
+    width: 100%;
     padding-top: 0;
   }
 
+  .founder-pull-quote {
+    font-size: clamp(1.2rem, 3vw, 1.55rem);
+  }
 }
 
-@media (max-width:768px){
-
-  #founder{
-    padding:4rem 0;
+/* Tablet / mobile */
+@media (max-width: 768px) {
+  #founder,
+  .au-sec {
+    padding: 3.8rem 0;
   }
 
-  .au-sec-header .section-heading{
-    font-size:2.7rem;
+  .au-inner {
+    padding: 0 6%;
   }
 
-  .founder-pull-quote{
-    font-size:1.6rem;
+  .au-sec-header {
+    margin-bottom: 2.5rem;
   }
 
-  .founder-body{
-    font-size:1rem;
-    line-height:1.8;
+  .au-sec-header .section-heading {
+    font-size: clamp(2rem, 8vw, 2.7rem);
   }
 
+  .au-sec-header .eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+  }
+
+  .founder-wrap {
+    gap: 2.2rem;
+  }
+
+  .founder-photo-frame {
+    max-width: 300px;
+    border-radius: 20px;
+  }
+
+  .founder-meta__name {
+    font-size: 1.2rem;
+  }
+
+  .founder-meta__role {
+    font-size: 0.85rem;
+  }
+
+  .founder-pull-quote {
+    font-size: 1.15rem;
+    line-height: 1.6;
+    padding-left: 1rem;
+    border-left-width: 4px;
+  }
+
+  .founder-body {
+    font-size: 0.96rem;
+    line-height: 1.75;
+  }
+
+  .founder-callout {
+    margin: 1.5rem 0;
+    padding: 1.2rem 1.2rem;
+    font-size: 0.96rem;
+    line-height: 1.6;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 480px) {
+  #founder,
+  .au-sec {
+    padding: 3.2rem 0;
+  }
+
+  .au-inner {
+    padding: 0 5%;
+  }
+
+  .au-sec-header {
+    margin-bottom: 2rem;
+  }
+
+  .au-sec-header .section-heading {
+    font-size: 2rem;
+  }
+
+  .au-sec-header .eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.16em;
+    gap: 8px;
+  }
+
+  .au-sec-header .eyebrow::before,
+  .au-sec-header .eyebrow::after {
+    width: 18px;
+  }
+
+  .founder-photo-frame {
+    max-width: 250px;
+    border-radius: 18px;
+  }
+
+  .founder-pull-quote {
+    font-size: 1rem;
+    padding-left: 0.9rem;
+  }
+
+  .founder-body {
+    font-size: 0.92rem;
+  }
+
+  .founder-callout {
+    font-size: 0.92rem;
+    border-left-width: 4px;
+    border-radius: 0 14px 14px 0;
+  }
 }
