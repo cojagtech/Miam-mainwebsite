@@ -43,8 +43,8 @@
 .ca-why-head .eyebrow {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    gap: 14px;
+    justify-content:center;
+    gap: 10px;
 
     font-size: 0.78rem;
     font-weight: 700;

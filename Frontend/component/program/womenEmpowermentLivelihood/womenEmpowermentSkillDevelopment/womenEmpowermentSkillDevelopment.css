@@ -9,12 +9,47 @@
   margin-bottom: 6vh;
 }
 
-.skills-heading {
-  font-family: var(--font-head);
+.skills-head .eyebrow-n {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-family: var(--font-body);
+  font-size: .78rem;
   font-weight: 700;
-  font-size: clamp(28px, 3.2vw, 40px);
-  color: #fff;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+
+  color: #ffffffb8;
+  margin-bottom: 1rem;
+}
+
+.skills-head .eyebrow-n::before,
+.skills-head .eyebrow-n::after {
+  content: "";
+  width: 36px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.skills-head .section-title {
+  font-family: var(--font-head);
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.15;
+  font-weight: 700;
   margin: 0;
+}
+
+.skills-head .section-title .title-white {
+  color: #ffffff;
+}
+
+.skills-head .section-title .title-red {
+  color: #cf2b23;
+}
+
+.skills-head .section-title .title-blue {
+  color: #004e8f;
 }
 
 .skills-grid {

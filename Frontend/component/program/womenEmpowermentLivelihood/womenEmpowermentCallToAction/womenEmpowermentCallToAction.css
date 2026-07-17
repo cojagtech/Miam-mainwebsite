@@ -1,7 +1,7 @@
 /* ═══════════════════════ CALL TO ACTION (blue) ═══════════════════════ */
 .section-cta {
   background: #ffffff;
-  padding: 12vh 0;
+  padding: 3vh 0 10vh 0;
   text-align: center;
 }
 
@@ -18,7 +18,7 @@
   line-height: 1.85;
   color: var(--font-head);
   max-width: 680px;
-  margin: 0 auto 5vh auto;
+  margin: 20px auto 5vh auto;
 }
 
 .cta-actions {

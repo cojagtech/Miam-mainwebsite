@@ -90,15 +90,16 @@
 @media (max-width: 900px) {
   .statement-split {
     grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
     gap: 2rem;
   }
 
   .statement-split__media {
-    order: 1;
+    order: 2; 
   }
 
   .statement-split__content {
-    order: 2;
+    order: 1;
     text-align: center;
   }
 
@@ -113,10 +114,15 @@
 
   /* on mobile, always image-top regardless of reverse modifier */
   .section-statement--reverse .statement-split__media {
-    order: 1;
+    order: 2;
   }
 
   .section-statement--reverse .statement-split__content {
-    order: 2;
+    order: 1;
   }
+
+  .section-statement--reverse .statement-split {
+  grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+}
 }

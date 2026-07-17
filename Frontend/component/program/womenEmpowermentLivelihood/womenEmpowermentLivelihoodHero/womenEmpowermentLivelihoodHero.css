@@ -193,28 +193,30 @@
   }
 
   .hero__content {
-    padding: 3rem 5% 3.5rem;
+    padding: 1rem 5% 3.5rem;
     order: 2;
   }
 
+
   .hero__media {
     order: 1;
-    height: 55vw;
+    height: 40vh;
     min-height: 240px;
-    max-height: 420px;
+    max-height: 40vh;
+  }
+
+  .hero__media img{
+    object-fit: cover;
+    height: 100%;
+    width: 100%;
   }
 
   .hero__media::before {
-    width: unset;
-    height: 80px;
-    top: unset;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(to top, var(--blue-deep), rgba(11, 31, 77, 0));
+    display: none;
   }
 
   .hero__title {
-    font-size: clamp(1.5rem, 5vw, 2rem);
+    font-size: clamp(2rem, 1vw, 3rem);
+    line-height: 1.2;
   }
 }
