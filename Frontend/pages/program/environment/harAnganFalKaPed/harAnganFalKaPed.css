@@ -55,7 +55,7 @@ body {
     --sp-6: 3rem;
 
     --max-w: 1200px;
-    --section-pad: 3rem 5%;
+    --section-pad: 2rem 5%;
 }
 
 /* ── COMMON ── */
@@ -216,7 +216,7 @@ a {
 
 @media (max-width: 900px) {
     :root {
-        --section-pad: 5rem 5%;
+        --section-pad: 3rem 5%;
     }
 
     .hks-hero {
@@ -239,21 +239,10 @@ a {
         display: none;
     }
 
-    .hks-hero__right::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: 1;
-        pointer-events: none;
-        background: linear-gradient(to top,
-                var(--env-hero-bg) 0%,
-                rgba(11, 31, 77, 0.82) 18%,
-                rgba(11, 31, 77, 0.35) 42%,
-                transparent 100%);
-    }
+  
 
     .hks-hero__content {
-        padding: 4rem 5% 4.5rem;
+        padding: 2rem 3% 3rem;
         max-width: 100%;
     }
 

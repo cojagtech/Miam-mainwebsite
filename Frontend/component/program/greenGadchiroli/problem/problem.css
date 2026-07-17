@@ -1,8 +1,8 @@
 :root {
-  --env-hero-bg: #0b1f4d;
+  --env-hero-bg: #004E8F;
   --env-green: #04831b;
-  --env-green-bg: rgba(4, 131, 27, 0.1);
-  --ink: #0b1f4d;
+  --env-green-bg: #004E8F;
+  --ink: #004E8F;
   --grey: #727271;
   --paper: #ffffff;
   --surface: #f8f6ef;
@@ -91,11 +91,11 @@ body {
 }
 
 .problem-heading {
-  font-family: var(--font-head);
+  font-family:  "Lora", Georgia, serif;
   font-weight: 700;
   font-size: clamp(2rem, 4vw, 3rem);
   line-height: 1.15;
-  color: var(--ink);
+  color: #004E8F;
   margin: 0 0 2.5rem 0;
 }
 
@@ -135,11 +135,11 @@ body {
 }
 
 .problem-statement {
-  font-family: var(--font-head);
+  font-family:  "Lora", Georgia, serif;
   font-weight: 600;
   font-style: italic;
   font-size: clamp(1.35rem, 2.6vw, 1.9rem);
-  color: var(--env-hero-bg);
+  color: #004E8F;
   margin: 2.5rem auto 0;
   padding-top: 1.6rem;
   border-top: 1px solid var(--line);

@@ -7,3 +7,5 @@ icon color : #24499f;
 white heading = rgba(255, 255, 255, 0.72)
 light green : #6ee7a8
 green normal : #04831b
+font-family:  "Lora", Georgia, serif;
+background: #0b1f4d;

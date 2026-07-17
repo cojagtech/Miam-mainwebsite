@@ -1,70 +1,42 @@
-/* ═══════════════════════ STORIES OF CHANGE (blue) ═══════════════════════ */
-.section-stories {
-  background: #24499f !important;
-  padding: 11vh 0 12vh 0;
-}
-
-.stories-head {
-  text-align: center;
-  margin-bottom: 8vh;
-}
-
-.stories-heading {
-  font-family: var(--font-head);
-  font-weight: 700;
-  font-size: clamp(28px, 3.2vw, 40px);
-  color: #fff;
-  margin: 0;
-}
-.story-card {
-  display: grid;
-  grid-template-columns: 0.75fr 1.25fr;
-  gap: 5vw;
-  align-items: center;   /* was: align-items: start */
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid var(--line-on-blue);
-  border-radius: 12px;
-  padding: 3.5vh 3vw;
-  margin-bottom: 4vh;
-}
-
-.story-card:last-child {
-  margin-bottom: 0;
-}
-
+/* ── Photo wrapper becomes a column: badge on top, image below ── */
 .story-photo {
-  aspect-ratio: 4/5;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  aspect-ratio: unset; /* let content define height instead of forcing aspect-ratio on the whole wrapper */
 }
 
-.story-mark {
-  font-family: var(--font-head);
-  font-weight: 700;
-  font-size: 52px;
-  line-height: 1;
-  color: var(--blue-light);
-  opacity: 0.4;
-  margin: 0 0 -6px 0;
-}
-
-.story-quote {
-  font-size: 16px;
-  line-height: 1.85;
-  color: rgba(255, 255, 255, 0.85);
-  margin: 0 0 16px 0;
-  text-align: justify;
-}
-
-.story-quote:last-of-type {
-  margin-bottom: 20px;
-}
-
-.story-name {
-  font-family: var(--font-head);
-  font-weight: 700;
-  font-style: italic;
-  font-size: 19px;
+/* ── Badge: no longer absolutely positioned, sits above the image ── */
+.story-badge {
+  position: static;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(255, 255, 255, 0.12);
   color: #fff;
-  margin: 0;
-  padding-top: 18px;
-  border-bottom: 1px solid var(--line-on-blue);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+}
+
+.story-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+  flex-shrink: 0;
+}
+
+/* ── The actual image keeps its aspect ratio ── */
+.story-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
 }

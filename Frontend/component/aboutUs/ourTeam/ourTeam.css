@@ -1,7 +1,7 @@
 /* ════════════════════════════════════════════════════
    BEHIND THE WORK (Our Team) — Component Styles
-   Depends on: assets/css/styles.css (tokens)
 ════════════════════════════════════════════════════ */
+
 /* ── Our Team Heading Only ── */
 #team .section-heading {
   font-family: "Helvetica Now Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -18,12 +18,12 @@
   font-weight: 600;
   color: #cf2b23;
 }
+
 .au-inner {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 5%;
 }
-
 
 .au-sec--surface {
   background: #ffffff;
@@ -34,8 +34,9 @@
   text-align: center;
   margin-bottom: 3rem;
 }
+
 .au-sec-header .section-heading {
-  color: #004E8F;
+  color: #004e8f;
   margin-bottom: 0.6rem;
 }
 
@@ -44,10 +45,10 @@
   overflow: hidden;
   margin-top: -1px;
 }
+
 .wave-au svg {
   display: block;
   width: 100%;
-  /* transform: scaleY(-1); */
 }
 
 /* ── Team Intro ── */
@@ -64,6 +65,7 @@
 .team-tier {
   margin-bottom: 3.5rem;
 }
+
 .team-tier__label {
   display: inline-flex;
   align-items: center;
@@ -74,9 +76,8 @@
   text-transform: uppercase;
   color: #2563eb;
   border-bottom: 2px solid #2563eb1a;
-  /* padding-bottom: 0.5rem; */
-  /* margin-bottom: 1.75rem; */
 }
+
 .team-tier__label .material-icons-outlined {
   font-size: 16px !important;
 }
@@ -93,20 +94,23 @@
   border-radius: 20px;
   overflow: hidden;
   border: 1px solid #1e3a8a1f;
-  box-shadow:  0 4px 20px rgba(0, 0, 0, 0.059);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.059);
   text-align: center;
   transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s;
 }
+
 .board-card:hover {
   transform: translateY(-6px);
   box-shadow: 0 12px 40px rgba(37, 99, 235, 0.16);
 }
+
 .board-card__photo {
   height: 220px;
   overflow: hidden;
   background: #f7f2ea;
   position: relative;
 }
+
 .board-card__photo img {
   width: 100%;
   height: 100%;
@@ -115,12 +119,15 @@
   display: block;
   transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
+
 .board-card:hover .board-card__photo img {
   transform: scale(1.06);
 }
+
 .board-card__body {
   padding: 1.5rem 1.25rem 1.75rem;
 }
+
 .board-card__name {
   font-family: "Lora", serif;
   font-size: 1.2rem;
@@ -128,6 +135,7 @@
   color: #cf2b23;
   margin-bottom: 0.3rem;
 }
+
 .board-card__role {
   font-size: 0.75rem;
   font-weight: 600;
@@ -142,12 +150,13 @@
   border-radius: 20px;
   padding: 2.5rem 2rem;
   border: 1px solid #1e3a8a1f;
-  border-left: 4px solid #2563eb;;
+  border-left: 4px solid #2563eb;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.059);
   display: flex;
   gap: 1.5rem;
   align-items: center;
 }
+
 .team-placeholder__icon {
   flex: 0 0 160px;
   width: 160px;
@@ -159,46 +168,109 @@
   border-radius: 12px;
   background: #f7f2ea;
 }
+
 .team-placeholder__img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   display: block;
 }
+
 .team-placeholder__icon--amber {
   background: rgb(178, 242, 160);
 }
+
 .team-placeholder__text h4 {
   font-family: "Lora", serif;
   font-size: 1.1rem;
   font-weight: 600;
-  color: #004E8F;
+  color: #004e8f;
   margin-bottom: 0.45rem;
 }
+
 .team-placeholder__text p {
   font-size: 0.92rem;
   color: #4a4a4a;
   line-height: 1.7;
 }
 
-/* ── Responsive ── */
+/* ════════════════════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════════════════════ */
+
 @media (max-width: 900px) {
   .board-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
-@media (max-width: 640px) {
-  .board-grid {
-    grid-template-columns: 1fr;
-  }
-  .team-placeholder__icon {
-    flex: 0 0 100px;
-    width: 100px;
-    height: 100px;
-  }
-}
 
+/* Tablet / Mobile: Team image top, content below */
 @media (max-width: 768px) {
+  .au-sec-header {
+    margin-bottom: 2.4rem;
+  }
+
+  #team .section-heading {
+    font-size: 32px;
+  }
+
+  .team-intro {
+    font-size: 0.96rem;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+  }
+
+  .team-tier {
+    margin-bottom: 2.5rem;
+  }
+
+  .team-tier__label {
+    display: flex;
+    justify-content: center;
+    margin: 0 auto 1.2rem;
+    text-align: center;
+  }
+
+  .team-placeholder {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 1.6rem 1.2rem;
+    gap: 1.2rem;
+    border-left: none;
+    border-top: 4px solid #2563eb;
+    border-radius: 18px;
+  }
+
+  .team-placeholder__icon {
+    flex: none;
+    width: 100%;
+    max-width: 280px;
+    height: 200px;
+    border-radius: 16px;
+  }
+
+  .team-placeholder__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .team-placeholder__text h4 {
+    font-size: 1.05rem;
+    line-height: 1.35;
+    margin-bottom: 0.5rem;
+  }
+
+  .team-placeholder__text p {
+    font-size: 0.9rem;
+    line-height: 1.65;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
   .reveal,
   .reveal.reveal-delay-1,
   .reveal.reveal-delay-2,
@@ -207,5 +279,83 @@
     transform: none !important;
     transition: none !important;
     visibility: visible !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .board-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .board-card__photo {
+    height: 240px;
+  }
+}
+
+@media (max-width: 480px) {
+  .au-inner {
+    padding: 0 6%;
+  }
+
+  #team .section-heading {
+    font-size: 28px;
+  }
+
+  .team-intro {
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+  }
+
+  .team-tier {
+    margin-bottom: 2rem;
+  }
+
+  .team-tier__label {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    gap: 0.4rem;
+  }
+
+  .team-placeholder {
+    padding: 1.2rem 1rem;
+    gap: 1rem;
+    border-radius: 16px;
+  }
+
+  .team-placeholder__icon {
+    max-width: 100%;
+    height: 170px;
+    border-radius: 14px;
+  }
+
+  .team-placeholder__text h4 {
+    font-size: 1rem;
+  }
+
+  .team-placeholder__text p {
+    font-size: 0.86rem;
+    line-height: 1.6;
+  }
+
+  .board-card__photo {
+    height: 210px;
+  }
+}
+
+@media (max-width: 360px) {
+  #team .section-heading {
+    font-size: 25px;
+  }
+
+  .team-placeholder__icon {
+    height: 150px;
+  }
+
+  .team-placeholder__text p {
+    font-size: 0.84rem;
+  }
+
+  .board-card__photo {
+    height: 190px;
   }
 }

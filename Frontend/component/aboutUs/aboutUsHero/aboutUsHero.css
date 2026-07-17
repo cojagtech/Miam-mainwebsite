@@ -33,20 +33,16 @@
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(126, 182, 232, 0.35);
   color: #7eb6e8;
-
   padding: 0.5rem 1rem;
   border-radius: 100px;
-
   font-family: "Lora", serif;
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-
   margin-bottom: 1.4rem;
 }
 

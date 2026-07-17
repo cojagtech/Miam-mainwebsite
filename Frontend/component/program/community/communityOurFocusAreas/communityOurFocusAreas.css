@@ -28,6 +28,7 @@
   color: #24499f;
   opacity: 0.85;
 }
+
 /* ════════════════════════════════════════════════════
    SECTION HEADER
    WHERE WE FOCUS
@@ -38,7 +39,6 @@
   text-align: center;
   margin-bottom: 3rem;
 }
-
 
 /* ────────────────────────────────────────────────
    EYEBROW — WHERE WE FOCUS
@@ -53,7 +53,7 @@
 
   margin-bottom: 0.9rem;
 
-  font-family: "DM Sans", system-ui, sans-serif !important;
+  font-family: "DM Sans", system-ui, sans-serif;
   font-size: 0.78rem;
   font-weight: 700;
   line-height: 1.4;
@@ -64,9 +64,7 @@
   color: #24499f;
 }
 
-
 /* Blue dash on both sides */
-
 .cwf-eyebrow::before,
 .cwf-eyebrow::after {
   content: "";
@@ -82,7 +80,6 @@
   opacity: 0.85;
 }
 
-
 /* ────────────────────────────────────────────────
    MAIN HEADING — OUR FOCUS AREAS
 ──────────────────────────────────────────────── */
@@ -90,7 +87,7 @@
 .cwf-heading {
   margin: 0;
 
-  font-family: "Lora", Georgia, serif !important;
+  font-family: "Lora", Georgia, serif;
   font-size: clamp(2rem, 3.5vw, 3rem);
   font-weight: 700;
   line-height: 1.2;
@@ -98,51 +95,24 @@
   letter-spacing: -0.02em;
 }
 
-
 /* Our Focus — RED */
-
 .cwf-heading-red {
   color: #cf2b23;
 }
 
-
 /* Areas — BLUE */
-
 .cwf-heading-blue {
   color: #24499f;
 }
 
-
-/* ════════════════════════════════════════════════════
-   RESPONSIVE
-════════════════════════════════════════════════════ */
-
-@media (max-width: 700px) {
-
-  .cwf-section-header {
-    margin-bottom: 2.5rem;
-  }
-
-  .cwf-eyebrow {
-    gap: 0.65rem;
-    font-size: 0.7rem;
-    letter-spacing: 0.12em;
-  }
-
-  .cwf-eyebrow::before,
-  .cwf-eyebrow::after {
-    width: 22px;
-  }
-
-  .cwf-heading {
-    font-size: clamp(1.8rem, 8vw, 2.4rem);
-  }
-}
 /* ─── grid: 3 wide cards instead of 5 icon cards ─── */
 .cw-focus-grid--detailed {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.75rem;
+
+  /* FIX: opened Read More card will not stretch other cards */
+  align-items: start;
 }
 
 .cw-focus-card--detailed {
@@ -152,8 +122,13 @@
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
   display: flex;
   flex-direction: column;
-  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+  transition:
+    transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
     box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* FIX: only clicked card expands */
+  align-self: start;
+  height: auto;
 }
 
 .cw-focus-card--detailed:hover {
@@ -209,7 +184,7 @@
 }
 
 .cw-focus-card--detailed .cw-focus-card__body h3 {
-  font-family: 'Lora', Georgia, serif;
+  font-family: "Lora", Georgia, serif;
   font-size: 1.2rem;
   line-height: 1.35;
   color: #0b1f4d;
@@ -223,9 +198,10 @@
   margin: 0;
 }
 
-/* ─── collapsible "more" panel (lead + sub-points), hidden until Read More is clicked ─── */
+/* ─── collapsible "more" panel ─── */
 .cw-focus-card__more {
   margin-top: 0.75rem;
+  width: 100%;
 }
 
 .cw-focus-card__more[hidden] {
@@ -317,7 +293,10 @@
   letter-spacing: 0.03em;
   cursor: pointer;
   box-shadow: 0 8px 18px rgba(226, 53, 44, 0.28);
-  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .cw-focus-card__readmore::after {
@@ -342,16 +321,55 @@
   transform: rotate(180deg);
 }
 
-/* ─── responsive ─── */
+/* ════════════════════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════════════════════ */
+
 @media (max-width: 1100px) {
   .cw-focus-grid--detailed {
     grid-template-columns: repeat(2, 1fr);
+    align-items: start;
+  }
+
+  .cw-focus-card--detailed {
+    align-self: start;
+    height: auto;
   }
 }
 
 @media (max-width: 700px) {
+  .cw-focus-section--detailed {
+    padding: 3.5rem 5%;
+  }
+
+  .cwf-section-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .cwf-eyebrow {
+    gap: 0.65rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+  }
+
+  .cwf-eyebrow::before,
+  .cwf-eyebrow::after {
+    width: 22px;
+  }
+
+  .cwf-heading {
+    font-size: clamp(1.8rem, 8vw, 2.4rem);
+  }
+
   .cw-focus-grid--detailed {
     grid-template-columns: 1fr;
+    align-items: stretch;
+    gap: 1.5rem;
+  }
+
+  .cw-focus-card--detailed {
+    width: 100%;
+    align-self: stretch;
   }
 
   .cw-focus-card__subpoints--detailed .cw-subpoint__thumb {
@@ -361,11 +379,112 @@
   }
 }
 
-    .cwf-eyebrow::before,
-    .cwf-eyebrow::after {
-      content: "";
-      width: 24px;
-      height: 2px;
-      background: currentColor;
-      opacity: 0.6;
-    }
+@media (max-width: 480px) {
+  .cw-focus-section--detailed {
+    padding: 3rem 5%;
+  }
+
+  .cw-focus-card--detailed {
+    border-radius: 0.9rem;
+  }
+
+  .cw-focus-card--detailed .cw-focus-card__body {
+    padding: 1.25rem 1.15rem 1.5rem;
+  }
+
+  .cw-focus-card--detailed .cw-focus-card__body h3 {
+    font-size: 1.08rem;
+  }
+
+  .cw-focus-card__lead {
+    font-size: 0.86rem;
+  }
+
+  .cw-focus-card__subpoints--detailed li {
+    gap: 0.75rem;
+  }
+
+  .cw-focus-card__subpoints--detailed .cw-subpoint__thumb {
+    flex-basis: 50px;
+    width: 50px;
+    height: 50px;
+  }
+
+  .cw-subpoint__text p {
+    font-size: 0.82rem;
+  }
+
+  .cw-focus-card__readmore {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+
+/* ═══════════════════════════════════════════════
+   READ MORE SCROLLER FIX
+   Prevent extra long card height
+═══════════════════════════════════════════════ */
+
+.cw-focus-grid--detailed {
+  align-items: start;
+}
+
+.cw-focus-card--detailed {
+  align-self: start;
+  height: auto;
+}
+
+/* When Read More opens, content becomes scrollable */
+.cw-focus-card__more:not([hidden]) {
+  max-height: 320px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 8px;
+}
+
+/* Custom scrollbar */
+.cw-focus-card__more::-webkit-scrollbar {
+  width: 5px;
+}
+
+.cw-focus-card__more::-webkit-scrollbar-track {
+  background: #eef3f8;
+  border-radius: 20px;
+}
+
+.cw-focus-card__more::-webkit-scrollbar-thumb {
+  background: #24499f;
+  border-radius: 20px;
+}
+
+.cw-focus-card__more::-webkit-scrollbar-thumb:hover {
+  background: #cf2b23;
+}
+
+/* Keep button fixed below scroll content */
+.cw-focus-card__readmore {
+  margin-top: 1rem;
+}
+
+/* Tablet */
+@media (max-width: 1100px) {
+  .cw-focus-card__more:not([hidden]) {
+    max-height: 300px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  .cw-focus-card__more:not([hidden]) {
+    max-height: 280px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .cw-focus-card__more:not([hidden]) {
+    max-height: 260px;
+    padding-right: 6px;
+  }
+}

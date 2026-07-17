@@ -4,7 +4,7 @@
   display: flex;
   align-items: stretch;
   overflow: hidden;
-  background: var(--env-hero-bg);
+  background: #0b1f4d;
 }
 
 .hks-hero__left {
@@ -13,7 +13,7 @@
   min-height: 88vh;
   display: flex;
   align-items: center;
-  background: var(--env-hero-bg);
+  background: #0b1f4d;
   order: 1; /* desktop: content first */
 }
 
@@ -103,7 +103,7 @@
   width: 36%;
   height: 250%;
   z-index: 2;
-  background: var(--env-hero-bg);
+  background: #0b1f4d;
   border-radius: 45% 55% 60% 40% / 30% 60% 40% 70%;
   filter: blur(25px);
 }
@@ -157,6 +157,9 @@
     padding: 7rem 3rem 5rem 6%;
     max-width: 640px;
   }
+   .hks-hero__right img {
+  object-position: center 40%;
+}
 }
 
 /* Tablets — narrow the split, tighten padding */
@@ -170,6 +173,9 @@
     min-height: 60vh;
   }
 
+  .hks-hero__right img {
+  object-position: center 40%;
+}
   .hks-hero__left {
     width: 55%;
   }
@@ -200,6 +206,15 @@
     order: 2; /* content below image */
     min-height: auto;
   }
+  .hks-hero__right img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+  border: none;
+  border-radius: 0;
+  display: block;
+}
 
   .hks-hero__right {
     width: 100%;

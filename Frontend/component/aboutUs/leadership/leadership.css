@@ -4,7 +4,7 @@
 
 #au-sec {
   background: #fbf7ef;
-  padding: 5.5rem 0;
+  padding: 1rem 0;
 }
 
 .au-inner {
@@ -14,7 +14,7 @@
 }
 
 .au-sec {
-  padding: 1.5rem 0;
+  padding: 1rem 0;
 }
 .au-sec-header .eyebrow {
   display: flex;
@@ -215,7 +215,7 @@
 @media (max-width: 992px) {
   #founder,
   .au-sec {
-    padding: 4.5rem 0;
+    padding: 2rem 0;
   }
 
   .au-sec-header {
@@ -274,7 +274,7 @@
 @media (max-width: 768px) {
   #founder,
   .au-sec {
-    padding: 3.8rem 0;
+    padding: 2rem 0;
   }
 
   .au-inner {

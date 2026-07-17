@@ -1,5 +1,5 @@
 .library-cta {
-  padding: 6rem 5% 7rem;
+  padding: 1rem 5% 7rem;
   background: #ffffff;
   text-align: center;
   color: #004E8F;
@@ -84,6 +84,6 @@
 
 @media (max-width:480px){
   .library-cta{
-    padding:4rem 5%;
-  }
+    padding:1rem 5% 4rem;
+  } 
 }

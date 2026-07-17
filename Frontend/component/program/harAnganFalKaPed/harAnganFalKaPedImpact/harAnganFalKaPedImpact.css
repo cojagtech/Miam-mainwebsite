@@ -102,16 +102,24 @@
     margin: 0;
 }
 
-/* ═══════════════════════════════════════════════════════════════════════
-   RESPONSIVE BREAKPOINTS
-   ═══════════════════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════
+   RESPONSIVE — HKS IMPACT
+═══════════════════════════════════════════════════════ */
 
-/* Large tablets / small laptops — 3 per row */
+/* Large tablets / small laptops */
 @media (max-width: 1024px) {
-    .hks-outcomes {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1.1rem;
-    }
+  .hks-impact {
+    padding: 4.5rem 5%;
+  }
+
+  .hks-outcomes {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.1rem;
+  }
+
+  .hks-outcome {
+    padding: 1.5rem 1.1rem;
+  }
 }
 
 /* Tablets — 2 per row */

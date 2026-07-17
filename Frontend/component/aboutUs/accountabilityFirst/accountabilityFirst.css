@@ -209,7 +209,7 @@ line-height:0;
 }
 
 @media(max-width:768px){
-.au-sec{padding:70px 0}
+.au-sec{padding:2rem 0}
 .au-inner{padding:0 20px}
 .section-heading{font-size:2.5rem}
 .doc-item{padding:16px}
