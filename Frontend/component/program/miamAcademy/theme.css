@@ -17,11 +17,11 @@
   --ink: #10222f;
   --grey: #5a6472;
   --paper: #ffffff;
-  --mist: #f5f6f6;
+  --mist: #f5f6f6;  
   --line: rgba(0, 0, 0, 0.08);
   --line-on-blue: rgba(255, 255, 255, 0.16);
 
-  --font-head: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-head: "Lora", Georgia, "Times New Roman", serif;
   --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
 }
 

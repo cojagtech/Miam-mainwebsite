@@ -41,7 +41,7 @@
   padding: 0.5rem 1rem;
   border-radius: 100px;
 
-  font-family: "Inter", system-ui, sans-serif;
+  font-family: "Lora", serif;
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.22em;
@@ -59,7 +59,7 @@
 
 /* Title — serif, matching reference: bold line + italic accent lines */
 .au-hero__title {
-  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-family: "Lora", serif;
   font-weight: 700;
   font-size: clamp(2rem, 4vw, 3.4rem);
   line-height: 1.16;
@@ -181,5 +181,134 @@
   fill: currentColor;
 }
 
-/* ── RESPONSIVE ── */
-@media (max-width:
+/* ── RESPONSIVE: Image Top, Content Below ── */
+
+@media (max-width: 900px) {
+  .au-hero {
+    display: flex;
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  .au-hero__media::before {
+  display: none;
+}
+  .au-hero__media {
+    order: 1;
+    width: 100%;
+    height: 52vh;
+    min-height: 340px;
+  }
+
+  .au-hero__bg {
+    width: 100%;
+    height: 100%;
+    min-height: 340px;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .au-hero__content {
+    order: 2;
+    width: 100%;
+    padding: 4rem 5% 4.5rem;
+    text-align: center;
+  }
+
+  .au-hero__content-inner {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .au-hero__eyebrow {
+    justify-content: center;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+  }
+
+  .au-hero__title {
+    font-size: clamp(2rem, 7vw, 3rem);
+  }
+
+  .au-hero__desc {
+    max-width: 620px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .au-hero__actions {
+    justify-content: center;
+  }
+
+   
+}
+
+@media (max-width: 520px) {
+  .au-hero__media {
+    height: 40vh;
+    min-height: 260px;
+  }
+  .au-hero__media::before {
+  display: none;
+}
+
+  .au-hero__bg {
+    min-height: 260px;
+  }
+
+  .au-hero__content {
+    padding: 3rem 5% 3.5rem;
+  }
+
+  .au-hero__eyebrow {
+    font-size: 0.64rem;
+    letter-spacing: 0.12em;
+    padding: 0.45rem 0.8rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .au-hero__title {
+    font-size: clamp(1.8rem, 9vw, 2.4rem);
+    line-height: 1.15;
+    margin-bottom: 1.2rem;
+  }
+
+  .au-hero__desc {
+    font-size: 0.94rem;
+    line-height: 1.7;
+    margin-bottom: 1.6rem;
+  }
+
+  .au-hero__actions {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .au-hero__actions .btn-primary,
+  .au-hero__actions .btn-outline {
+    width: 100%;
+    justify-content: center;
+    padding: 0.78rem 1.3rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .au-hero__media {
+    height: 34vh;
+    min-height: 230px;
+  }
+.au-hero__media::before {
+  display: none;
+}
+  .au-hero__bg {
+    min-height: 230px;
+  }
+
+  .au-hero__title {
+    font-size: 1.65rem;
+  }
+
+  .au-hero__desc {
+    font-size: 0.9rem;
+  }
+}

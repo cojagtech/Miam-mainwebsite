@@ -92,9 +92,13 @@
   font-family: var(--font-head);
   font-weight: 700;
   font-size: clamp(26px, 2.8vw, 34px);
-  color: var(--blue-deep);
+  color: var(--blue);
   margin: 0 0 8px 0;
   line-height: 1.2;
+}
+
+.ag-title span{
+  color: #cf2b23;
 }
 
 .ag-subtitle {

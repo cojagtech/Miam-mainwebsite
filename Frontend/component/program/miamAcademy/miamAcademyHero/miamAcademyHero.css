@@ -7,6 +7,7 @@
   display: grid;
   grid-template-columns: 45% 55%;
   align-items: stretch;
+  height: 100vh;
 }
 
 .hero__content {
@@ -21,29 +22,24 @@
 .hero__content-inner {
   max-width: 560px;
 }
+.hks-hero__launch-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(4, 131, 27, 0.16);
+    border: 1px solid rgba(4, 131, 27, 0.35);
+    color: #8fd8ff;
+    padding: 0.5rem 1.1rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+}
 
-.hero__eyebrow{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-
-    padding:0.95rem 2.4rem;
-    margin:0 0 1.8rem;
-
-    background:#8EC2F3;
-    color:#0B1F4D;
-
-    border-radius:999px;
-
-    font-family:"Inter",sans-serif;
-    font-size:0.82rem;
-    font-weight:700;
-    letter-spacing:0.32em;
-    text-transform:uppercase;
-
-    box-shadow:
-        0 10px 24px rgba(142,194,243,.22),
-        inset 0 1px 0 rgba(255,255,255,.35);
+.hks-hero__launch-tag .material-icons-outlined {
+    font-size: 16px;
 }
 
 /* Remove the dash */
@@ -53,10 +49,14 @@
 .hero__title {
   font-family: var(--font-head);
   font-weight: 700;
-  font-size: clamp(1.9rem, 3.4vw, 2.9rem);
+  font-size: clamp(1.9rem, 4vw, 5rem);
   line-height: 1.25;
   color: #fff;
   margin: 0 0 1.2rem 0;
+}
+
+.hero__title span{
+  color: #8fd8ff;
 }
 
 .hero__sub {
@@ -74,6 +74,11 @@
   height: 100%;
   align-self: stretch;
   z-index: 1;
+}
+
+.hero__media img{
+  height: 100%;
+  object-fit: cover;
 }
 
 .hero__bg {
@@ -94,26 +99,6 @@
   background: linear-gradient(to right, var(--blue-deep), rgba(11, 31, 77, 0));
 }
 
-.hero__placeholder {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  flex-direction: column;
-  background:
-    linear-gradient(160deg, rgba(255, 255, 255, 0.06) 0%, transparent 55%),
-    linear-gradient(-20deg, rgba(217, 74, 71, 0.12) 0%, transparent 50%), #12295c;
-  color: rgba(255, 255, 255, 0.4);
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.hero__placeholder svg {
-  opacity: 0.6;
-}
 
 @media (max-width:900px) {
   .hero {

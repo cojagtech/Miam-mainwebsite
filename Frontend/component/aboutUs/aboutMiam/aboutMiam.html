@@ -1,48 +1,56 @@
-<link rel="stylesheet" href="/Frontend\component\aboutUs\aboutMiam\aboutMiam.css">
+<link rel="stylesheet" href="/Frontend/component/aboutUs/aboutMiam/aboutMiam.css">
 
 <section class="miam-section">
   <div class="miam-row">
 
-  <div class="content">
-    <!-- <p class="eyebrow fade-in" style="animation-delay:0.05s">About MIAM</p> -->
-    <h1 class="headline fade-in" style="animation-delay:0.15s">
-      About <em>Miam</em><br>
-    </h1>
-    <p class="sub-line fade-in" style="animation-delay:0.28s">
-      MIAM Charitable Trust is a Community Development Institution dedicated to building self-reliant communities through balanced, integrated, and sustainable development.
-    </p>
-    <p class="body-text fade-in" id="aboutBodyText" style="animation-delay:0.4s">
-      
-At MIAM, we believe every challenge has a root cause, and every solution should create lasting impact. Guided by the principles of Humanity, Culture, and Values, we partner with communities, governments, and responsible businesses to design integrated solutions that strengthen education, livelihoods, environmental stewardship, health, and community leadership.
-
-We do not measure success by the number of projects we deliver. We measure success by the strength, resilience, and self-reliance of the communities we help build.
-
-    </p>
-    <button class="cta fade-in" id="bodyReadMoreBtn" style="animation-delay:0.46s" aria-expanded="false" aria-controls="aboutBodyText">
-      <span class="label">Read More</span> <span class="arrow">→</span>
-    </button>
-  </div>
-
-  <div class="image-space fade-in" style="animation-delay:0.05s">
-    <!-- Replace this block with: <img src="your-image.jpg" alt="Describe the photo"> -->
-    <img src="/Frontend/assets/image/aboutUs/aboutMiam.jpg" alt="">
+    <!-- LEFT — content -->
+    <div class="content">
+      <h1 class="headline fade-in" style="animation-delay:0.15s">
+        About <em>Miam</em>
+      </h1>
+      <p class="sub-line fade-in" style="animation-delay:0.28s">
+        MIAM Charitable Trust is a Community Development Institution dedicated to building self-reliant communities through balanced, integrated, and sustainable development.
+      </p>
+      <p class="body-text fade-in" style="animation-delay:0.4s">
+        At MIAM, we believe every challenge has a root cause, and every solution should create lasting impact. Guided by the principles of Humanity, Culture, and Values, we partner with communities, governments, and responsible businesses to design integrated solutions that strengthen education, livelihoods, environmental stewardship, health, and community leadership.
+      </p>
+      <p class="body-text fade-in" style="animation-delay:0.46s">
+        We do not measure success by the number of projects we deliver. We measure success by the strength, resilience, and self-reliance of the communities we help build.
+      </p>
     </div>
-  </div>
+
+    <!-- RIGHT — portrait video -->
+    <div class="video-space fade-in" style="animation-delay:0.05s">
+      <!--
+        OPTION A — self-hosted:
+        <video
+          src="/Frontend/assets/video/about-miam.mp4"
+          poster="/Frontend/assets/video/about-miam-poster.jpg"
+          controls
+          playsinline
+          preload="none"
+        ></video>
+
+        OPTION B — YouTube embed (replace VIDEO_ID):
+        <iframe
+          src="https://www.youtube.com/embed/VIDEO_ID?rel=0&modestbranding=1"
+          title="About MIAM Charitable Trust"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      -->
+
+      <!-- Placeholder — remove once real video is added -->
+      <div class="video-placeholder">
+        <span class="video-placeholder__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="28" height="28">
+            <circle cx="12" cy="12" r="10"/>
+            <polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
+        <p>Video coming soon</p>
+      </div>
+    </div>
 
   </div>
 </section>
-
-<script>
-  (function () {
-    var btn = document.getElementById('bodyReadMoreBtn');
-    var text = document.getElementById('aboutBodyText');
-    if (!btn || !text) return;
-
-    btn.addEventListener('click', function () {
-      var isExpanded = text.classList.toggle('expanded');
-      btn.setAttribute('aria-expanded', isExpanded);
-      btn.querySelector('.label').textContent = isExpanded ? 'Read Less' : 'Read More';
-      btn.querySelector('.arrow').textContent = isExpanded ? '↑' : '→';
-    });
-  })();
-</script>

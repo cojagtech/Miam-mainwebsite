@@ -15,6 +15,22 @@
     text-align: center;
 }
 
+.ca-belief .section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.15;
+  font-weight: 700;
+  margin-bottom: 3rem;
+}
+
+.ca-belief__inner .title-red {
+  color: #004e8f;
+}
+
+.ca-belief__inner .title-blue {
+  color: #cf2b23;
+}
+
 .ca-belief__eyebrow{
     display:inline-flex;
     align-items:center;

@@ -104,7 +104,15 @@ a {
   flex-shrink: 0;
 }
 .library-eyebrow--light {
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+.library-eyebrow--light::before,.library-eyebrow--light::after {
+  content: "";
+  width: 34px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.72) !important;
+  flex-shrink: 0;
 }
 
 .library-section-heading {
@@ -159,7 +167,7 @@ a {
 .library-btn--ghost {
   background: transparent;
   color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.45);
+  border-color: rgb(255, 255, 255);
 }
 
 .library-btn--ghost:hover {

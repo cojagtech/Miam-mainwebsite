@@ -7,7 +7,7 @@
   position: relative;
   min-height: 80vh;
   display: flex;
-  align-items: center;
+  align-items: stretch;
   overflow: hidden;
   background: var(--hks-canopy-dark, #0b1f4d);
   margin-top: -2.5%;
@@ -16,7 +16,7 @@
 /* Left content section */
 .env-hero-layout .hks-hero__left {
   position: relative;
-  width: 65%;
+  width: 58%;
   min-height: 80vh;
   display: flex;
   align-items: center;
@@ -52,7 +52,7 @@
 
 /* Heading */
 .env-hero-layout .hks-hero__headline {
-  font-family: var(--font-display, "Lora", serif);
+  font-family: "Lora", Georgia, serif;
   font-size: clamp(2rem, 4vw, 5rem);
   font-weight: 700;
   line-height: 1.06;
@@ -120,33 +120,27 @@
   gap: var(--sp-3, 1.5rem);
 }
 
-/* Scroll cue */
-/* .env-hero-layout .hks-hero__scroll-cue {
-  position: absolute;
-  bottom: var(--sp-5, 3rem);
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 4;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px; */
-
-
 /* Right image section */
 .env-hero-layout .hks-hero__right {
   position: relative;
-  width: 50vw;
-  height: 120vh;
+  width: 42%;
+  min-height: 80vh;
+  height: auto;
+  align-self: stretch;
   overflow: hidden;
-  margin-top: -10%;
+  margin-top: 0;
+  background: var(--hks-canopy-dark, #0b1f4d);
 }
 
 .env-hero-layout .hks-hero__right img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
+  min-height: 80vh;
   object-fit: cover;
   object-position: center;
+  display: block;
   border: none !important;
   border-radius: 0 !important;
 }
@@ -156,32 +150,41 @@
   content: "";
   position: absolute;
   top: -80%;
-  left: -25%;
-  width: 34%;
+  left: -28%;
+  width: 40%;
   height: 250%;
   z-index: 2;
   background: var(--hks-canopy-dark, #0b1f4d);
   border-radius: 45% 55% 60% 40% / 30% 60% 40% 70%;
   filter: blur(25px);
+  pointer-events: none;
 }
 
 /* Tablet */
 @media (max-width: 992px) {
   .env-hero-layout {
-    gap: 20px;
+    min-height: 80vh;
   }
 
   .env-hero-layout .hks-hero__left {
     width: 55%;
+    min-height: 80vh;
   }
 
   .env-hero-layout .hks-hero__right {
     width: 45%;
+    min-height: 80vh;
+    margin-top: 0;
+  }
+
+  .env-hero-layout .hks-hero__right img {
+    min-height: 80vh;
+    object-position: center top;
   }
 
   .env-hero-layout .hks-hero__right::before {
-    left: -30%;
-    width: 80%;
+    left: -32%;
+    width: 55%;
   }
 
   .env-hero-layout .hks-hero__content {
@@ -194,55 +197,36 @@
   .env-hero-layout {
     flex-direction: column-reverse;
     min-height: auto;
+    margin-top: 0;
   }
 
   .env-hero-layout .hks-hero__right {
-    position: relative;
     width: 100%;
-    height: 50vh;
+    height: 52vh;
     min-height: 320px;
-    overflow: hidden;
-    margin-top: 10px;
+    margin-top: 0;
+    align-self: auto;
   }
 
   .env-hero-layout .hks-hero__right img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
+    min-height: 320px;
     object-fit: cover;
+    object-position: center 40%;
   }
 
   .env-hero-layout .hks-hero__right::before {
-    content: "";
-    position: absolute;
-    left: -10%;
-    bottom: -15%;
-    width: 40%;
-    height: 55%;
-    z-index: 2;
-    background: var(--hks-canopy-dark, #0b1f4d);
-    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-    filter: blur(20px);
+    display: none;
   }
 
-  .env-hero-layout .hks-hero__right::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: linear-gradient(
-      to top,
-      var(--hks-canopy-dark, #0b1f4d) 0%,
-      rgba(11, 31, 77, 0.95) 5%,
-      rgba(11, 31, 77, 0.7) 15%,
-      rgba(11, 31, 77, 0.25) 30%,
-      transparent 100%
-    );
-  }
-
+  
   .env-hero-layout .hks-hero__left {
     width: 100%;
-    min-height: 60vh;
-    margin-top: -5px;
+    min-height: auto;
+    margin-top: -1px;
   }
 
   .env-hero-layout .hks-hero__content {
@@ -276,6 +260,11 @@
 /* Small mobile */
 @media (max-width: 480px) {
   .env-hero-layout .hks-hero__right {
+    height: 40vh;
+    min-height: 250px;
+  }
+
+  .env-hero-layout .hks-hero__right img {
     min-height: 250px;
   }
 
@@ -306,12 +295,7 @@
   }
 }
 
-/* ═══════════════════════════════════════════════════════
-   Fallback button + scroll-cue styles
-   Scoped to .env-hero-layout so they never clash with
-   global .btn styles used elsewhere on the site.
-   ═══════════════════════════════════════════════════════ */
-
+/* Buttons */
 .env-hero-layout .btn {
   display: inline-flex;
   align-items: center;
@@ -321,7 +305,11 @@
   font-weight: 700;
   border-radius: 999px;
   cursor: pointer;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease;
   white-space: nowrap;
 }
 
@@ -334,12 +322,12 @@
   font-size: 0.95rem;
 }
 
-/* Primary — solid theme green */
 .env-hero-layout .btn--primary {
   background: #04831b;
   border: 2px solid #04831b;
   color: #ffffff;
 }
+
 .env-hero-layout .btn--primary:hover {
   background: #036615;
   border-color: #036615;
@@ -347,21 +335,16 @@
   box-shadow: 0 10px 24px rgba(4, 131, 27, 0.35);
 }
 
-/* Ghost light — outline on dark bg, matches "Support This Mission" */
 .env-hero-layout .btn--ghost-light {
   background: transparent;
   border: 2px solid rgba(255, 255, 255, 0.6);
   color: #ffffff;
 }
+
 .env-hero-layout .btn--ghost-light:hover {
   background: rgba(255, 255, 255, 0.1);
   border-color: #ffffff;
   transform: translateY(-3px);
-}
-
-
-@media (prefers-reduced-motion: reduce) {
-  .env-hero-layout .scroll-mouse__dot { animation: none; }
 }
 
 /* Read More toggle content */
@@ -373,7 +356,7 @@
   display: block;
 }
 
-/* Read More button — red background, white text, pill shape */
+/* Read More button */
 .hks-hero__read-btn {
   display: inline-flex;
   align-items: center;
@@ -387,7 +370,10 @@
   padding: 0.55rem 1.3rem;
   border-radius: 999px;
   font-size: 14px;
-  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
 }
 
 .hks-hero__read-btn:hover {
@@ -395,4 +381,10 @@
   border-color: #a81f19;
   transform: translateY(-2px);
   text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .env-hero-layout .scroll-mouse__dot {
+    animation: none;
+  }
 }

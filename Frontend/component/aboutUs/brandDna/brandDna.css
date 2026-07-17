@@ -36,7 +36,7 @@
     position: relative;
     overflow: hidden;
     background: var(--bg);
-    padding: 50px 7vw;
+    padding: 50px 7vw 1px 7vw;
     text-align: center;
   }
 
@@ -92,6 +92,11 @@
     margin: 0 0 20px 0;
     opacity: 0;
     transform: translateY(14px);
+  }
+  .bdna-title em{
+    
+    color: #cf2b23;
+    
   }
 
   .bdna-text{

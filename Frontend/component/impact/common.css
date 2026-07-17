@@ -82,9 +82,6 @@ img {
         linear-gradient(-20deg, var(--red-10) 0%, transparent 50%),
         var(--mist);
     border: 1px solid var(--line);
-    display: flex;
-    align-items: center;
-    justify-content: center;
 }
 
 .img-box .placeholder-mark {
