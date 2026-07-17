@@ -7,7 +7,7 @@
 
 .section-areas {
   background: #ffffff;
-  padding: 11vh 0;
+  padding: 1rem 0 4rem;
 }
 
 /* ─────────────────────────────────────────────
@@ -117,7 +117,7 @@
 @media (max-width: 640px) {
 
   .section-areas {
-    padding: 4rem 0;
+    padding: 1rem 0 4rem;
   }
 
   #our-impact-areas .wrap {

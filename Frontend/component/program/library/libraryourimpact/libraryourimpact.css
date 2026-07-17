@@ -1,5 +1,6 @@
 .library-impact {
   padding: var(--section-pad);
+  padding-top: 3rem !important;
   background: var(--env-dark-gradient);
   color: #ffffff;
   position: relative;

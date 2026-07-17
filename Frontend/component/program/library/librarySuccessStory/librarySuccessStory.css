@@ -324,7 +324,7 @@ body.library-modal-open {
 /* Small tablet / large phone — launcher cards single column */
 @media (max-width: 640px) {
   .library-success {
-    padding: 4rem 4% 3.5rem;
+    padding: 0 4% 3.5rem;
   }
 
   .library-success__grid {
