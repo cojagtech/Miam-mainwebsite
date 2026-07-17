@@ -231,7 +231,7 @@
     height: 55%;
     background: linear-gradient(
       to top,
-      var(--blue-deep) 0%,
+      #0b1f4d 0%,
       rgba(11, 31, 77, 0.92) 28%,
       rgba(11, 31, 77, 0.55) 62%,
       rgba(11, 31, 77, 0) 100%
