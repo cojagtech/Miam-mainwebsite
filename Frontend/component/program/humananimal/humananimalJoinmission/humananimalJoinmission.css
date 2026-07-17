@@ -13,6 +13,11 @@
   color: var(--env-green);
 }
 
+.hks-cta .eyebrow {
+  display: inline-block;
+  margin-bottom: 1.2rem;
+}
+
 .hks-cta__sub {
   font-size: 1.08rem;
   color: var(--ink-secondary);

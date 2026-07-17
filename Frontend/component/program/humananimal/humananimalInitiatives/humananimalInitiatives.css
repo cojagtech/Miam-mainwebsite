@@ -70,7 +70,7 @@
 }
 
 .hks-initiative-card--snake .hks-slider__slide img {
-  object-position: center top;
+  object-position: center down ;
 }
 
 /* Prev/next — hidden by default, shown on hover or keyboard focus */
@@ -301,10 +301,19 @@
   .hks-initiative-card--snake {
     max-width: 620px;
     grid-template-columns: 1fr;
+    height: auto;
+    /* was fixed at 460px for the two-column desktop layout — once columns
+       stack into one, a fixed height clips the image + body content, which
+       is the cramped/overlapping look seen on mobile */
   }
 
   .hks-initiative-card--snake .hks-initiative-card__body {
     order: 2;
+    overflow-y: visible;
+    /* the inner scrollbar was only meant for the old fixed-height
+       two-column layout; on a stacked single column the page itself
+       should scroll, not a tiny box inside the card */
+    max-height: none;
   }
 
   .hks-initiative-card--snake .hks-initiative-card__image {
