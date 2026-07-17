@@ -29,7 +29,7 @@
   width: 100%;
   max-width: 720px;
   padding: 9rem var(--sp-5, 3rem) 6rem;
-  font-family: var(--font-body, "DM Sans", sans-serif);
+  font-family:'lora';
 }
 
 /* Eyebrow */
@@ -46,7 +46,7 @@
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.12em;
-  text-transform: uppercase;
+  /* text-transform: uppercase; */
   margin-bottom: var(--sp-4, 2rem);
 }
 
@@ -58,7 +58,7 @@
   line-height: 1.06;
   color: #ffffff;
   margin-bottom: var(--sp-2, 1rem);
-  text-transform: uppercase;
+  /* text-transform: uppercase; */
 }
 
 .env-hero-layout .hks-hero__headline em {

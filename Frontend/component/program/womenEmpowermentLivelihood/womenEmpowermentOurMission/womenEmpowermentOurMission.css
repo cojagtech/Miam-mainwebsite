@@ -53,6 +53,7 @@
 }
 
 .statement-split__img {
+  width: 100%;
   height: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
@@ -87,7 +88,39 @@
   order: 2;
 }
 
+/* ═══════════════════════════════════════════════════════════════════════
+   RESPONSIVE BREAKPOINTS
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* Small laptops / large tablets — gap aur padding thoda tight */
+@media (max-width: 1200px) {
+  .statement-split {
+    gap: 3vw;
+  }
+}
+
+/* Tablets — columns thoda balance karo */
+@media (max-width: 1024px) {
+  .section-statement--split {
+    padding: 7vh 0;
+  }
+
+  .statement-split {
+    grid-template-columns: 46% 54%;
+    gap: 2.5rem;
+  }
+
+  .section-statement--reverse .statement-split {
+    grid-template-columns: 54% 46%;
+  }
+}
+
+/* Stack layout — image upar, text niche */
 @media (max-width: 900px) {
+  .section-statement--split {
+    padding: 6vh 0;
+  }
+
   .statement-split {
     grid-template-columns: 1fr;
     gap: 2rem;
@@ -118,5 +151,38 @@
 
   .section-statement--reverse .statement-split__content {
     order: 2;
+  }
+}
+/* Mobile */
+@media (max-width: 768px) {
+
+  .statement-split,
+  .section-statement--reverse .statement-split {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .statement-split__media,
+  .section-statement--reverse .statement-split__media {
+    order: 1;
+    width: 100%;
+  }
+
+  .statement-split__content,
+  .section-statement--reverse .statement-split__content {
+    order: 2;
+    width: 100%;
+    text-align: center;
+  }
+
+  .section-statement--split .eyebrow.center {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .statement-split__img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
   }
 }

@@ -128,6 +128,7 @@
 .hero__media img{
   object-fit: cover;
   height: 100%;
+  width: 100%;
 }
 
 .hero__bg {
@@ -186,10 +187,38 @@
   fill: currentColor;
 }
 
-@media (max-width:900px) {
+/* ═══════════════════════════════════════════════════════════════════════
+   RESPONSIVE BREAKPOINTS
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* Small laptops / large tablets — content thoda tight */
+@media (max-width: 1200px) {
+  .hero__content {
+    padding: 4rem 2.5rem 4rem 5%;
+  }
+}
+
+/* Tablets — content padding kam, thoda balance */
+@media (max-width: 1024px) {
+  .hero {
+    grid-template-columns: 45% 55%;
+  }
+
+  .hero__content {
+    padding: 3.5rem 2rem 3.5rem 5%;
+  }
+
+  .hero__content-inner {
+    max-width: 100%;
+  }
+}
+
+/* Stack layout — media upar, content niche */
+@media (max-width: 900px) {
   .hero {
     grid-template-columns: 1fr;
     grid-template-rows: auto auto;
+    height: auto;
   }
 
   .hero__content {
@@ -216,5 +245,77 @@
 
   .hero__title {
     font-size: clamp(1.5rem, 5vw, 2rem);
+  }
+}
+
+/* Tablets/large phones — tag aur buttons thode chhote */
+@media (max-width: 768px) {
+  .hero__content {
+    padding: 2.75rem 6% 3rem;
+  }
+
+  .hks-hero__launch-tag {
+    font-size: 0.66rem;
+    padding: 0.45rem 0.9rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero__desc {
+    max-width: 100%;
+  }
+
+  .btn {
+    font-size: 13.5px;
+    padding: 12px 22px;
+  }
+}
+
+/* Small phones — sab kuch full width, spacing tight */
+@media (max-width: 480px) {
+  .hero__content {
+    padding: 2.25rem 6% 2.5rem;
+  }
+
+  .hero__media {
+    height: 65vw;
+    min-height: 200px;
+  }
+
+  .hks-hero__launch-tag {
+    font-size: 0.6rem;
+    padding: 0.4rem 0.8rem;
+    gap: 6px;
+    margin-bottom: 1.25rem;
+    text-align: center;
+  }
+
+  .hks-hero__launch-tag .material-icons-outlined {
+    font-size: 14px;
+  }
+
+  .hero__title {
+    font-size: clamp(1.3rem, 6vw, 1.7rem);
+    line-height: 1.15;
+  }
+
+  .hero__desc {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
+  }
+
+  .btn {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .wave svg {
+    height: 50px;
   }
 }
