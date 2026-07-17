@@ -78,7 +78,7 @@
 
 .hero__media img{
   height: 100%;
-  object-fit: cover;
+  width: 100%;
 }
 
 .hero__bg {
@@ -103,7 +103,8 @@
 @media (max-width:900px) {
   .hero {
     grid-template-columns: 1fr;
-    grid-template-rows: auto auto;
+    grid-template-rows: 30vh 50vh;
+    overflow: hidden;
   }
 
   .hero__content {
@@ -111,11 +112,24 @@
     order: 2;
   }
 
+  .hero__title{
+    font-size: 3rem;
+    width: 80%;
+  }
+
+  .hero__sub{
+    font-size: 1.5rem;
+  }
+
   .hero__media {
     order: 1;
     height: 55vw;
     min-height: 240px;
     max-height: 420px;
+  }
+
+  .hero__media img{
+    object-fit: cover;
   }
 
   .hero__media::before {
@@ -126,10 +140,6 @@
     right: 0;
     bottom: 0;
     background: linear-gradient(to top, var(--blue-deep), rgba(11, 31, 77, 0));
-  }
-
-  .hero__title {
-    font-size: clamp(1.5rem, 5vw, 2rem);
   }
 }
 

@@ -2,9 +2,25 @@
     padding: var(--section-pad);
 }
 
+.clibrary-women__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.clibrary-women__grid2 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
 .library-women__title {
     text-align: center;
-    margin-bottom: 2.4rem;
+    margin-bottom: 2rem;
 }
 
 .library-women__title h3 {
@@ -18,14 +34,6 @@
     color: #cf2b23;
 }
 
-.library-women__grid {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 2rem;
-    max-width: 1200px;
-    margin: 0 auto;
-}
 
 .library-women__grid + .library-women__grid {
     margin-top: 3rem;
@@ -132,8 +140,9 @@
    ═══════════════════════════════════════════════════════════════════════ */
 
 @media (max-width: 900px) {
-    .library-women__grid {
-        gap: 1.75rem;
+    .clibrary-women__grid2 {
+        grid-template-columns: repeat(3,1fr);
+        gap: 1rem;
     }
 
     .library-women__avatar {
@@ -150,9 +159,11 @@
 
 /* Tablet — single column, cards centered and capped so they don't stretch */
 @media (max-width: 700px) {
-    .library-women__grid {
+    .clibrary-women__grid2 {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(3,1fr);
         max-width: 340px;
-        gap: 2.75rem;
+        gap: 1rem;
     }
 
     .library-women__card {
