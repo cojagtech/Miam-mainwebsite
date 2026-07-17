@@ -3,7 +3,7 @@
    ═══════════════════════════════════════════════════════════════════════════ */
 
 .hks-approach-light {
-  padding: var(--section-pad);
+  padding: 0.4rem 5%;
   /* background: var(--bg-surface); */
 }
 
@@ -48,8 +48,8 @@
   font-size: 1.05rem;
   line-height: 1.8;
   text-align: center;
-  width: 60%;
-  margin: auto;
+  width: 100%;
+  /* margin: auto; */
 }
 
 .hks-approach-light__image {

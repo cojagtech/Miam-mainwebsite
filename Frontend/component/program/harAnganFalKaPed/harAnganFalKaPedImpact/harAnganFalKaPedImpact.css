@@ -97,16 +97,126 @@
     line-height: 1.5;
 }
 
-/* ═══════════════════════════════════════════════════════════════════════
-   RESPONSIVE BREAKPOINTS
-   ═══════════════════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════
+   RESPONSIVE — HKS IMPACT
+═══════════════════════════════════════════════════════ */
 
-/* Large tablets / small laptops — 3 per row */
+/* Large tablets / small laptops */
 @media (max-width: 1024px) {
-    .hks-outcomes {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1.1rem;
-    }
+  .hks-impact {
+    padding: 4.5rem 5%;
+  }
+
+  .hks-outcomes {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.1rem;
+  }
+
+  .hks-outcome {
+    padding: 1.5rem 1.1rem;
+  }
 }
 
-/* Tablets — keep 3 per row, tighten padding a
+/* Tablets */
+@media (max-width: 768px) {
+  .hks-impact {
+    padding: 4rem 5%;
+  }
+
+  .hks-impact__header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  .eyebrow--light {
+    justify-content: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hks-outcomes {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .hks-outcome {
+    border-radius: 16px;
+    padding: 1.4rem 1rem;
+  }
+
+  .hks-outcome .material-icons-outlined {
+    font-size: 30px;
+    margin-bottom: 0.75rem;
+  }
+
+  .hks-outcome strong {
+    font-size: 1.8rem;
+  }
+
+  .hks-outcome p {
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+  }
+}
+
+/* Mobile */
+@media (max-width: 560px) {
+  .hks-impact {
+    padding: 3.5rem 5%;
+  }
+
+  .hks-outcomes {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    max-width: 360px;
+    margin: 0 auto;
+  }
+
+  .hks-outcome {
+    padding: 1.5rem 1.2rem;
+  }
+
+  .hks-outcome strong {
+    font-size: 1.9rem;
+  }
+
+  .hks-outcome p {
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 420px) {
+  .hks-impact {
+    padding: 3rem 5%;
+  }
+
+  .eyebrow--light {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    gap: 0.5rem;
+  }
+
+  .eyebrow--light::before,
+  .eyebrow--light::after {
+    width: 20px;
+  }
+
+  .hks-outcome {
+    border-radius: 14px;
+    padding: 1.3rem 1rem;
+  }
+
+  .hks-outcome .material-icons-outlined {
+    font-size: 28px;
+  }
+
+  .hks-outcome strong {
+    font-size: 1.75rem;
+  }
+
+  .hks-outcome p {
+    font-size: 0.76rem;
+  }
+}
