@@ -58,16 +58,7 @@ html,body{ margin:0; padding:0; background:#0b1f4d; }
 }
 
 .pc-hero__title {
-  /* font-family: "Playfair Display", Georgia, "Times New Roman", serif;
-  font-weight: 700;
-  font-style: normal;
-  font-size: clamp(2rem, 3.6vw, 3rem);
-  line-height: 1.18;
-  color: #ffffff;
-  letter-spacing: -0.01em;
-  margin: 0 0 1.6rem 0; */
   font-family: 'Playfair Display', serif;
-  /* font-family: var(--font-display); */
   font-size: clamp(3rem, 5.8vw, 5.5rem);
   font-weight: 700;
   line-height: 1.05;
@@ -160,19 +151,38 @@ html,body{ margin:0; padding:0; background:#0b1f4d; }
   .pc-hero {
     grid-template-columns: 1fr;
     grid-template-rows: auto auto;
+    min-height: auto;
+    /* was 100vh — forced the content row to stretch across the full
+       viewport, pushing the vertically-centered text block down into
+       empty space. auto lets the section size to its actual content. */
   }
-  .pc-hero__content { padding: 2.25rem 5% 2.75rem; order: 2; }
-  .pc-hero__media { order: 1; height: 55vw; min-height: 240px; max-height: 420px; }
+  .pc-hero__content {
+    padding: 2.25rem 5% 2.75rem;
+    order: 2;
+    align-items: flex-start;
+    /* center was fine on desktop where the row is tall; on mobile the
+       row now hugs the content, so flex-start avoids extra centering gap */
+  }
+  .pc-hero__media {
+    order: 1;
+    height: 55vw;
+    min-height: 240px;
+    max-height: 420px;
+  }
   .pc-hero__media::before {
     width: unset; height: 80px; top: unset;
     left: 0; right: 0; bottom: 0;
     background: linear-gradient(to top, #0b1f4d, rgba(11, 31, 77, 0));
   }
   .pc-hero__title { font-size: clamp(1.6rem, 5vw, 2.1rem); }
+  .pc-hero__quote { font-size: clamp(0.95rem, 3.2vw, 1.1rem); margin-bottom: 1.4rem; }
+  .pc-hero__desc { font-size: clamp(0.88rem, 2.6vw, 0.98rem); }
 }
 @media (max-width: 640px) {
   .pc-hero__content { padding: 1.5rem 5% 2.25rem; }
-  .pc-hero__media { height: 60vw; }
+  .pc-hero__media { height: 60vw; min-height: 200px; }
+  .pc-hero__title { margin-bottom: 1rem; }
+  .pc-hero__quote { padding-left: 0.9rem; margin-bottom: 1.2rem; }
 }
 
 </style>

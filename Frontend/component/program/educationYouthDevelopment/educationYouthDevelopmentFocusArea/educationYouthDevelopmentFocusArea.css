@@ -3,7 +3,7 @@
    ═══════════════════════════════════════════════════════════════════════════ */
 
 .eyd-focus {
-  /* padding: var(--section-pad); */
+  padding: var(--section-pad, 4rem 1.5rem);
   background: var(--bg-white);
 }
 
@@ -12,6 +12,8 @@
   grid-template-columns: 1fr 1fr;
   gap: 3.5rem;
   align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 .eyd-focus__image {
@@ -19,10 +21,11 @@
   overflow: hidden;
   box-shadow: var(--shadow-hover);
   min-height: 420px;
-  background: var(--env-dark-gradient); /* placeholder tint while image space is empty */
+  background: var(--env-dark-gradient);
 }
 
 .eyd-focus__image img {
+  display: block;
   width: 100%;
   height: 100%;
   min-height: 420px;
@@ -34,12 +37,14 @@
   grid-template-columns: 1fr;
   gap: 0.85rem;
 }
+
 .eyd-focus .eyebrow--green {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 14px;
   color: #004E8F !important;
+  text-align: center;
 }
 
 .eyd-focus .eyebrow--green::before,
@@ -50,6 +55,12 @@
   background: #004E8F !important;
   flex-shrink: 0;
 }
+
+.hks-section-header {
+  text-align: center;
+  padding: 0 1rem;
+}
+
 .hks-list-card {
   display: flex;
   align-items: center;
@@ -64,6 +75,7 @@
   line-height: 1.4;
   box-shadow: var(--shadow-card);
   transition: transform 0.22s ease, box-shadow 0.22s ease;
+  word-break: break-word;
 }
 
 .hks-list-card:hover {
@@ -82,6 +94,10 @@
    ═══════════════════════════════════════════════════════════════════════ */
 
 @media (max-width: 1024px) {
+  .eyd-focus {
+    padding: 3.5rem 1.5rem;
+  }
+
   .eyd-focus__grid {
     gap: 2.5rem;
   }
@@ -94,6 +110,10 @@
 
 /* Tablet — image on top, list below */
 @media (max-width: 860px) {
+  .eyd-focus {
+    padding: 3rem 1.25rem;
+  }
+
   .eyd-focus__grid {
     grid-template-columns: 1fr;
     gap: 2rem;
@@ -106,19 +126,44 @@
 }
 
 @media (max-width: 600px) {
+  .eyd-focus {
+    padding: 2.5rem 1rem;
+  }
+
   .hks-section-header {
-    margin-bottom: 2.3rem;
+    margin-bottom: 2rem;
+    padding: 0 0.5rem;
+  }
+
+  .eyd-focus .eyebrow--green {
+    font-size: 0.8rem;
+    gap: 10px;
+  }
+
+  .eyd-focus .eyebrow--green::before,
+  .eyd-focus .eyebrow--green::after {
+    width: 22px;
+  }
+
+  .section-heading {
+    font-size: 1.7rem;
+    line-height: 1.3;
   }
 
   .eyd-focus__image,
   .eyd-focus__image img {
-    min-height: 260px;
+    min-height: 240px;
+  }
+
+  .eyd-focus__grid {
+    gap: 1.5rem;
   }
 
   .hks-list-card {
     padding: 0.85rem 1rem;
     font-size: 0.92rem;
     border-radius: 12px;
+    gap: 0.7rem;
   }
 
   .hks-list-card .material-icons-outlined {
@@ -127,12 +172,36 @@
 }
 
 @media (max-width: 420px) {
+  .eyd-focus {
+    padding: 2rem 0.85rem;
+  }
+
   .eyd-focus__image,
   .eyd-focus__image img {
-    min-height: 220px;
+    min-height: 200px;
   }
 
   .eyd-focus__list {
-    gap: 0.65rem;
+    gap: 0.6rem;
+  }
+
+  .hks-list-card {
+    padding: 0.75rem 0.85rem;
+    font-size: 0.88rem;
+  }
+
+  .section-heading {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .eyd-focus {
+    padding: 1.75rem 0.65rem;
+  }
+
+  .hks-list-card {
+    font-size: 0.84rem;
+    padding: 0.7rem 0.75rem;
   }
 }
