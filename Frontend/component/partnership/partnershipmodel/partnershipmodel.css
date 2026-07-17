@@ -76,8 +76,16 @@
 }
 
 @media (max-width: 600px) {
+  :root{
+     --section-pad: 2rem 5%;
+  }
+  .partner-model {
+  padding: var(--section-pad);
+  /* background: var(--bg-surface); */
+}
+
   .partner-model__step {
-    padding: 1.4rem;
+    padding: 1rem;
     border-radius: 18px;
   }
 }
