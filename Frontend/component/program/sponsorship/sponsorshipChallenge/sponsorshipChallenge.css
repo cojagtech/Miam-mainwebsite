@@ -32,3 +32,11 @@
   font-size: 1.08rem;
   line-height: 1.8;
 }
+
+@media (max-width: 720px) {
+  .hks-problem {
+    padding-top: 48px;
+    padding-bottom: 48px;
+
+  }
+}
