@@ -31,15 +31,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 12px;
 
   width: fit-content;
   margin: 0 auto 1rem;
 
-  font-family: "DM Sans", sans-serif;
-  font-size: 0.82rem;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #15803D;
 }
@@ -240,41 +240,147 @@
 }
 
 @media (max-width: 640px) {
-  .env-approach { padding: 3.5rem 1.25rem 4rem; }
 
+  .env-approach {
+    padding: 3.5rem 1.25rem 4rem;
+  }
+
+  /* Keep desktop flowchart layout */
   .env-approach-diagram {
-    width: 100%;
-    aspect-ratio: auto;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px 14px;
-    position: static;
-    margin: 2.5rem 0 2rem;
+    position: relative;
+    width: min(360px, 95vw);
+    aspect-ratio: 1 / 1;
+    margin: 2.5rem auto;
   }
 
   .env-approach-lines {
-    display: none;
+    display: block;
   }
 
   .env-approach-hub {
-    position: static;
-    transform: none;
-    grid-column: 1 / -1;
-    width: 132px;
-    margin: 0 auto 6px;
-    padding: 10px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 34%;
+    aspect-ratio: 1 / 1;
+    padding: 8px;
+  }
+
+  .env-approach-hub .material-icons-outlined {
+    font-size: 22px;
+  }
+
+  .env-approach-hub__label {
+    font-size: 11px;
+  }
+
+  .env-approach-hub__sub {
+    font-size: 8px;
   }
 
   .env-approach-node {
-    position: static;
-    transform: none;
-    width: auto;
-    margin: 0 auto;
+    position: absolute;
+    width: 78px;
+    transform: translate(-50%, -50%);
   }
 
-  .env-section-heading { font-size: 1.6rem; }
+  .env-approach-node__icon {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 6px;
+  }
+
+  .env-approach-node__icon .material-icons-outlined {
+    font-size: 18px;
+  }
+
+  .env-approach-node__label {
+    font-size: 10px;
+    line-height: 1.25;
+  }
+
+  .env-section-heading {
+    font-size: 1.6rem;
+  }
+
+  .env-section-sub {
+    font-size: 0.95rem;
+  }
+
+  .env-approach-closing__text {
+    font-size: 1.1rem;
+  }
+
+  /* ===========================
+   Center Flowchart on Mobile
+=========================== */
+
+.env-approach-diagram{
+    width: 360px;
+    max-width: 95vw;
+    height: 360px;
+    margin: 2.5rem auto;
+    position: relative;
 }
 
+/* Center Hub */
+.env-approach-hub{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+}
+
+/* Nodes */
+.env-approach-node{
+    position:absolute;
+    transform:translate(-50%,-50%);
+    width:80px;
+}
+
+/* Top */
+.env-approach-node:nth-of-type(2){
+    top:8%;
+    left:50%;
+}
+
+/* Top Right */
+.env-approach-node:nth-of-type(3){
+    top:28%;
+    left:82%;
+}
+
+/* Bottom Right */
+.env-approach-node:nth-of-type(4){
+    top:72%;
+    left:82%;
+}
+
+/* Bottom */
+.env-approach-node:nth-of-type(5){
+    top:92%;
+    left:50%;
+}
+
+/* Bottom Left */
+.env-approach-node:nth-of-type(6){
+    top:72%;
+    left:18%;
+}
+
+/* Top Left */
+.env-approach-node:nth-of-type(7){
+    top:28%;
+    left:18%;
+}
+
+.env-approach-lines{
+    display:block;
+    width:100%;
+    height:100%;
+}
+}
 
 
 /* ═══════════════════════════════════════════════════════
@@ -368,17 +474,6 @@
 
 /* Mobile */
 @media (max-width: 480px) {
-    .env-eyebrow--green {
-      font-size: 0.66rem;
-      letter-spacing: 0.1em;
-      gap: 8px;
-    }
-  
-    .env-eyebrow--green::before,
-    .env-eyebrow--green::after {
-      width: 18px;
-    }
-  
   .env-approach-video {
     margin-top: 2.5rem;
   }
