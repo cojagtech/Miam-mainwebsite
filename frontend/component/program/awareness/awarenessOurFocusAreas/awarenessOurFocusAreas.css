@@ -1,0 +1,456 @@
+/* ═══════════════ AWARENESS PROGRAMS SECTION ═══════════════ */
+
+.awp-section {
+  padding: 4rem 5%;
+  background: #ffffff;
+}
+
+.awp-section__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.awp-section-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}/* ═══════════════════════════════════════════════
+   AWARENESS PROGRAMS — SECTION HEADER
+═══════════════════════════════════════════════ */
+
+.awp-section-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+
+/* ── Eyebrow: — INFORMING MINDS, INSPIRING ACTION — ── */
+
+.awp-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+
+  margin: 0 0 1rem;
+
+  font-family: "Inter", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+
+  color: #004E8F;
+  opacity: 1;
+}
+
+.awp-eyebrow::before,
+.awp-eyebrow::after {
+  content: "";
+  width: 32px;
+  height: 2px;
+  background: #004E8F;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+
+/* ── Main Heading: Awareness Programs ── */
+
+.awp-main-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.22em;
+
+  margin: 0;
+
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 3.2vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+
+/* Awareness = Red */
+
+.awp-main-heading__red {
+  color: #cf2b23;
+}
+
+
+/* Programs = Regular Blue */
+
+.awp-main-heading__blue {
+  color: #004E8F;
+}
+
+
+/* ═══════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════ */
+
+@media (max-width: 600px) {
+
+  .awp-section-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .awp-eyebrow {
+    gap: 0.6rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+  }
+
+  .awp-eyebrow::before,
+  .awp-eyebrow::after {
+    width: 20px;
+  }
+
+  .awp-main-heading {
+    font-size: 2rem;
+  }
+}
+
+.awp-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #0b1f4d;
+  opacity: 0.85;
+}
+.awp-eyebrow::before,
+.awp-eyebrow::after {
+  content: "";
+  width: 32px;
+  height: 2px;
+  background: #163784;
+  display: inline-block;
+}
+/* ─── row list ─── */
+.awp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4.5rem;
+}
+
+/* ─── row: image + content, alternating direction ─── */
+.awp-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.25rem;
+  align-items: center;
+}
+
+.awp-row--reverse .awp-row__media {
+  order: 2;
+}
+
+.awp-row--reverse .awp-row__content {
+  order: 1;
+}
+
+/* ─── media ─── */
+.awp-row__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 1.1rem;
+  overflow: hidden;
+  background: #eef1f6;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.awp-row__icon-fallback {
+  font-size: 3rem;
+  color: #0b1f4d;
+  opacity: 0.25;
+}
+
+.awp-row__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ─── content ─── */
+.awp-row__content h3 {
+  font-family: 'Lora', Georgia, serif;
+  font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+  line-height: 1.28;
+  color: #24499f;;
+  margin: 0 0 0.5rem;
+}
+
+.awp-row__subheading {
+  font-size: 0.95rem;
+  font-style: italic;
+  line-height: 1.6;
+  color: #0b1f4d;
+  opacity: 0.78;
+  margin: 0 0 1.25rem;
+}
+
+/* ─── Read More button ─── */
+.awp-more-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #336df2;
+  cursor: pointer;
+  transition: gap 0.2s ease, opacity 0.2s ease;
+}
+
+.awp-more-btn:hover {
+  gap: 0.55rem;
+  opacity: 0.75;
+}
+
+.awp-more-btn__icon {
+  font-size: 19px;
+  transition: transform 0.3s ease;
+}
+
+.awp-row.is-expanded .awp-more-btn__icon {
+  transform: rotate(180deg);
+}
+
+/* ─── expandable content ───
+   grid-template-rows: 0fr → 1fr on the outer wrapper animates the height
+   of its single child (.awp-row__more-inner), which clips via overflow. */
+.awp-row__more {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-top: 0;
+  transition: grid-template-rows 0.4s ease, margin-top 0.4s ease;
+}
+
+.awp-row__more-inner {
+  overflow: hidden;
+  opacity: 0;
+  min-height: 0;
+  transition: opacity 0.3s ease;
+}
+
+.awp-row.is-expanded .awp-row__more {
+  grid-template-rows: 1fr;
+  margin-top: 1.25rem;
+}
+
+.awp-row.is-expanded .awp-row__more-inner {
+  opacity: 1;
+}
+
+.awp-row__content p {
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: #0b1f4d;
+  margin: 0 0 1rem;
+}
+
+.awp-row__content p:last-child {
+  margin-bottom: 0;
+}
+
+/* ─── quotes ─── */
+.awp-quote {
+  margin: 0 0 1rem;
+  padding: 0.9rem 1.1rem;
+  border-left: 3px solid #0b1f4d;
+  background: rgba(11, 31, 77, 0.05);
+  border-radius: 0 8px 8px 0;
+  font-family: 'Lora', Georgia, serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #0b1f4d;
+}
+
+.awp-quote span {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.84rem;
+  opacity: 0.75;
+}
+
+.awp-quote--tagline {
+  text-align: left;
+  font-size: 1.05rem;
+}
+
+/* ─── block titles ─── */
+.awp-row__block-title {
+  font-family: 'Lora', Georgia, serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0b1f4d;
+  opacity: 0.85;
+  margin: 1.25rem 0 0.65rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(11, 31, 77, 0.12);
+}
+
+.awp-row__more-inner > .awp-row__block-title:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+/* ─── key messages / focus areas ─── */
+.awp-points {
+  list-style: none;
+  margin: 0 0 0.4rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.awp-points li {
+  position: relative;
+  padding-left: 1.15rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #0b1f4d;
+}
+
+.awp-points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #0b1f4d;
+  opacity: 0.55;
+}
+
+.awp-points li strong {
+  font-weight: 700;
+}
+
+/* ─── impact stats ─── */
+.awp-stats {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.awp-stats li {
+  background: rgba(11, 31, 77, 0.06);
+  border: 1px solid rgba(11, 31, 77, 0.14);
+  border-radius: 999px;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: #0b1f4d;
+}
+
+.awp-stats li strong {
+  font-weight: 700;
+}
+
+/* ═══════════════ RESPONSIVE ═══════════════ */
+
+@media (max-width: 1024px) {
+  .awp-row {
+    gap: 2.5rem;
+  }
+
+  .awp-list {
+    gap: 3.75rem;
+  }
+}
+
+/* Tablet — stack image above content, drop the alternating direction */
+@media (max-width: 800px) {
+  .awp-row,
+  .awp-row--reverse {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .awp-row__media,
+  .awp-row--reverse .awp-row__media {
+    order: 1;
+    aspect-ratio: 16 / 10;
+  }
+
+  .awp-row__content,
+  .awp-row--reverse .awp-row__content {
+    order: 2;
+  }
+
+  .awp-list {
+    gap: 3rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .awp-section {
+    padding: 3rem 5.5%;
+  }
+
+  .awp-section-header {
+    margin-bottom: 2.25rem;
+  }
+
+  .awp-row__content h3 {
+    font-size: 1.2rem;
+  }
+
+  .awp-row__subheading {
+    font-size: 0.88rem;
+  }
+
+  .awp-row__content p {
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+
+  .awp-points li {
+    font-size: 0.84rem;
+  }
+
+  .awp-stats li {
+    font-size: 0.74rem;
+    padding: 0.4rem 0.75rem;
+  }
+
+  .awp-list {
+    gap: 2.5rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .awp-row__media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .awp-row__content h3 {
+    font-size: 1.1rem;
+  }
+}

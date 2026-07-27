@@ -1,0 +1,1161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About • MIAM Charitable Trust</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --blue: #004e8f;
+        --blue-deep: #012a4d;
+        --blue-mid: #033764;
+        --blue-15: rgba(0, 78, 143, 0.15);
+        --red: #cf2b23;
+        --red-10: rgba(207, 43, 35, 0.1);
+        --gold: #e3a94b;
+        --ink: #10222f;
+        --grey: #626b70;
+        --paper: #ffffff;
+        --mist: #f5f6f6;
+        --line: rgba(0, 0, 0, 0.08);
+        --line-on-blue: rgba(255, 255, 255, 0.16);
+
+        --font-head:
+          "Helvetica Now Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+        --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--paper);
+        font-family: var(--font-body);
+        color: var(--ink);
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      .wrap {
+        max-width: 1140px;
+        margin: 0 auto;
+        padding: 0 6vw;
+      }
+
+      .eyebrow {
+        font-family: var(--font-body);
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: #004e8f !important;
+
+        /* Important */
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+
+        margin: 0 0 18px 0;
+      }
+
+      /* Left and right lines */
+      .eyebrow::before,
+      .eyebrow::after {
+        content: "";
+        display: inline-block;
+        width: 26px;
+        height: 2px;
+        background-color: #004e8f;
+        flex: 0 0 26px;
+      }
+
+      .eyebrowblue {
+        font-family: var(--font-body);
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.72) !important;
+
+        /* Important */
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+
+        margin: 0 0 18px 0;
+      }
+
+      /* Left and right lines */
+      .eyebrowblue::before,
+      .eyebrowblue::after {
+        content: "";
+        display: inline-block;
+        width: 26px;
+        height: 2px;
+        background-color: rgba(255, 255, 255, 0.72);
+        flex: 0 0 26px;
+      }
+
+      .eyebrow .num {
+        font-family: var(--font-head);
+        font-weight: 700;
+        color: var(--blue);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        width: 26px;
+        height: 26px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        letter-spacing: 0;
+      }
+
+      .on-blue .eyebrow {
+        color: #004e8f;
+      }
+
+      .on-blue .eyebrow .num {
+        color: #fff;
+        border-color: var(--line-on-blue);
+      }
+
+      .img-box {
+        position: relative;
+        border-radius: 6px;
+        overflow: hidden;
+        background:
+          linear-gradient(160deg, var(--blue-15) 0%, transparent 55%),
+          linear-gradient(-20deg, var(--red-10) 0%, transparent 50%),
+          var(--mist);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* Ye naya rule add karo — image ko box fit karwane ke liye */
+      .img-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .img-box .placeholder-mark {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        color: rgba(0, 0, 0, 0.35);
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .img-box .placeholder-mark svg {
+        opacity: 0.6;
+      }
+
+      /* ============ SECTION 2 — ABOUT MIAM ============ */
+      .section-about {
+        background: var(--paper);
+        padding: 11vh 0 9vh 0;
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: 0.85fr 1.15fr;
+        gap: 6vw;
+        align-items: center;
+      }
+
+      .about-image {
+        aspect-ratio: 4/4;
+      }
+
+      .about-heading {
+        font-family: var(--font-head);
+        font-weight: 700;
+        font-size: clamp(32px, 3.6vw, 46px);
+        color: var(--blue);
+        margin: 0 0 22px 0;
+        line-height: 1.08;
+      }
+
+      .about-copy p {
+        font-size: 17px;
+        line-height: 1.75;
+        color: var(--grey);
+        margin: 0 0 18px 0;
+        max-width: 46ch;
+      }
+
+      .btn-read-more {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: #d94a47;
+        color: #fff;
+        font-family: var(--font-body);
+        font-weight: 600;
+        font-size: 14.5px;
+        padding: 13px 26px;
+        border-radius: 30px;
+        text-decoration: none;
+        margin-top: 8px;
+        transition:
+          transform 0.2s ease,
+          background 0.2s ease;
+      }
+
+      .btn-read-more:hover {
+        background: #a8221c;
+        transform: translateX(2px);
+      }
+
+      /* ============ ABOUT MIAM RESPONSIVE ============ */
+
+@media (max-width: 900px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .about-image {
+    order: -1;
+    width: 100%;
+    height: 450px;
+  }
+
+  .about-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .about-copy p {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  .about-grid {
+    gap: 24px;
+  }
+
+  .about-image {
+    width: 100%;
+    height: 300px; /* Increase to 450px or 500px if you want a taller image */
+  }
+
+  .about-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .about-heading {
+    font-size: clamp(28px, 7vw, 36px);
+  }
+
+  .about-copy p {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .btn-read-more {
+    width: fit-content;
+  }
+}
+
+      /* ============ SECTION 3 — CORE BELIEF ============ */
+      .section-belief {
+        background: var(--mist);
+        padding: 10vh 0;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        text-align: center;
+      }
+
+      .belief-heading {
+        font-family: var(--font-head);
+        font-weight: 700;
+        font-size: 14px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--blue);
+        margin: 0 0 28px 0;
+      }
+
+      .belief-statement {
+        font-family: var(--font-head);
+        font-weight: 500;
+        font-size: clamp(26px, 3.4vw, 42px);
+        line-height: 1.3;
+        color: #004e8f;
+        max-width: 820px;
+        margin: 0 auto;
+      }
+
+      .root-mark {
+        margin: 38px auto 0 auto;
+        width: 120px;
+        opacity: 0.55;
+      }
+
+      /* ============ SECTION 4 — THE MIAM WAY (blue, horizontal) ============ */
+      .section-way {
+        background: #fff;
+        padding: 11vh 0 10vh 0;
+        color: #fff;
+        position: relative;
+      }
+
+      .way-head {
+        text-align: center;
+        margin-bottom: 7vh;
+      }
+
+      .way-heading {
+        font-family: var(--font-head);
+        font-weight: 700;
+        font-size: clamp(30px, 3.4vw, 42px);
+        color: var(--blue);
+        margin: 0 0 10px 0;
+      }
+
+      .way-sub {
+        font-family: var(--font-body);
+        font-size: 14px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #004e8f;
+        margin: 0;
+      }
+
+      .way-flow {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 0 10px;
+      }
+
+      .way-flow::before {
+        content: "";
+        position: absolute;
+        left: 10%;
+        right: 10%;
+        top: 25px;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.05),
+          var(--gold) 10%,
+          var(--gold) 90%,
+          rgba(255, 255, 255, 0.05)
+        );
+        z-index: 0;
+      }
+
+      .way-step {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 18px;
+        padding: 0 8px;
+      }
+
+      .way-step .node {
+        flex: 0 0 auto;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: var(--blue-deep);
+        border: 2px solid #004e8f;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-head);
+        font-weight: 700;
+        font-size: 16px;
+        color: #004e8f;
+        z-index: 1;
+      }
+
+      .way-step .label {
+        font-family: var(--font-head);
+        font-weight: 600;
+        font-size: 16.5px;
+        line-height: 1.35;
+        color: var(--blue-mid);
+        max-width: 150px;
+      }
+
+      .partner-process {
+        padding: var(--section-pad);
+        background: var(--bg-white);
+      }
+
+      .partner-process .partner-section-header {
+        text-align: center;
+        max-width: 850px;
+        margin: 0 auto 3.5rem;
+      }
+
+      .partner-process__timeline {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 5rem 3.5rem;
+        max-width: 1150px;
+        margin: 0 auto;
+        justify-items: center;
+      }
+
+      .partner-process__item {
+        position: relative;
+        width: clamp(150px, 15vw, 170px);
+        aspect-ratio: 1 / 1;
+        border-radius: 50%;
+        background: #004e8f;
+        border: 3px solid #cf2b23;
+        padding: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease,
+          background 0.3s ease;
+      }
+
+      .partner-process__item:hover {
+        transform: translateY(-8px);
+        background: #003b6b;
+      }
+
+      .partner-process__item p {
+        margin: 0;
+        color: #ffffff;
+        font-weight: 700;
+        font-size: 0.9rem;
+        line-height: 1.35;
+        max-width: 120px;
+      }
+
+      .partner-process__item:nth-child(1) {
+        grid-column: 1;
+        grid-row: 1;
+      }
+
+      .partner-process__item:nth-child(2) {
+        grid-column: 2;
+        grid-row: 1;
+      }
+
+      .partner-process__item:nth-child(3) {
+        grid-column: 3;
+        grid-row: 1;
+      }
+
+      .partner-process__item:nth-child(4) {
+        grid-column: 4;
+        grid-row: 1;
+      }
+
+      .partner-process__item:nth-child(5) {
+        grid-column: 5;
+        grid-row: 1;
+      }
+
+      .partner-process__item:nth-child(1)::after,
+      .partner-process__item:nth-child(2)::after,
+      .partner-process__item:nth-child(3)::after,
+      .partner-process__item:nth-child(4)::after {
+        content: "❯ ❯";
+        position: absolute;
+        top: 50%;
+        right: -3.2rem;
+        transform: translateY(-50%);
+        color: #cf2b23;
+        font-size: 2rem;
+        font-weight: 900;
+      }
+      /* Responsive: vertical flow with downward arrows */
+      @media (max-width: 900px) {
+        .partner-process__timeline {
+          grid-template-columns: 1fr;
+          max-width: 100%;
+          gap: 3.8rem;
+        }
+
+        .partner-process__item {
+          width: 165px;
+          margin: 0 auto;
+        }
+
+        .partner-process__item:nth-child(n) {
+          grid-column: auto;
+          grid-row: auto;
+        }
+
+        .partner-process__item:not(:last-child)::after {
+          content: "❯ ❯";
+          display: block;
+          position: absolute;
+          left: 50%;
+          top: auto;
+          right: auto;
+          bottom: -2.9rem;
+          transform: translateX(-50%) rotate(90deg);
+          color: #cf2b23;
+          font-size: 2rem;
+          font-weight: 900;
+          line-height: 1;
+        }
+
+        .partner-process__item:last-child::after {
+          display: none;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .partner-process__timeline {
+          gap: 3.5rem;
+        }
+
+        .partner-process__item {
+          width: 155px;
+        }
+
+        .partner-process__item p {
+          font-size: 0.82rem;
+        }
+
+        .partner-process__item:not(:last-child)::after {
+          bottom: -2.7rem;
+          font-size: 1.8rem;
+        }
+      }
+
+      /* ============ SECTION 5 — FOCUS AREAS ============ */
+
+      .section-focus {
+        background: radial-gradient(
+          ellipse at top,
+          var(--blue) 0%,
+          var(--blue-deep) 75%
+        );
+        padding: 11vh 0;
+        border-top: 1px solid var(--line-on-blue);
+      }
+
+      .focus-head {
+        text-align: center;
+        margin-bottom: 6vh;
+      }
+
+      .focus-heading {
+        font-family: var(--font-head);
+        font-weight: 700;
+        font-size: clamp(28px, 3.2vw, 40px);
+        color: #ffffff;
+        margin: 0;
+      }
+
+      .focus-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 34px 3vw;
+      }
+
+      .focus-card {
+        display: flex;
+        flex-direction: column;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--line-on-blue);
+        border-radius: 8px;
+        padding: 22px;
+        backdrop-filter: blur(2px);
+        overflow: hidden;
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease,
+          border-color 0.3s ease,
+          background 0.3s ease;
+      }
+
+      .focus-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.09);
+        border-color: rgba(255, 255, 255, 0.28);
+        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.18);
+      }
+
+      /* Image Fit Fix */
+      .focus-image {
+        width: 100%;
+        height: 220px;
+        aspect-ratio: auto;
+        margin-bottom: 18px;
+        border-radius: 8px;
+        overflow: hidden;
+        background:
+          linear-gradient(160deg, var(--blue-15) 0%, transparent 55%),
+          linear-gradient(-20deg, var(--red-10) 0%, transparent 50%),
+          var(--mist);
+      }
+
+      .focus-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+        transition:
+          transform 0.4s ease,
+          filter 0.4s ease;
+      }
+
+      .focus-card:hover .focus-image img {
+        transform: scale(1.06);
+        filter: brightness(0.92);
+      }
+
+      .focus-card h3 {
+        font-family: var(--font-head);
+        font-weight: 700;
+        font-size: 20px;
+        color: #ffffff;
+        margin: 0 0 8px 0;
+      }
+
+      .focus-card p {
+        font-family: var(--font-body);
+        font-size: 14.5px;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.72);
+        margin: 0 0 20px 0;
+        flex-grow: 1;
+      }
+
+      .btn-know-more {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: var(--red);
+        color: #ffffff;
+        font-family: var(--font-body);
+        font-weight: 600;
+        font-size: 13.5px;
+        padding: 10px 20px;
+        border-radius: 30px;
+        text-decoration: none;
+        width: fit-content;
+        margin-top: auto;
+        transition:
+          background 0.2s ease,
+          transform 0.2s ease;
+      }
+
+      .btn-know-more:hover {
+        background: #d94a47;
+        transform: translateX(2px);
+      }
+
+      /* Tablet */
+      @media (max-width: 900px) {
+        .focus-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .focus-image {
+          height: 210px;
+        }
+      }
+
+      /* Mobile */
+      @media (max-width: 560px) {
+        .focus-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .focus-image {
+          height: 200px;
+        }
+      }
+
+      /* Small Mobile */
+      @media (max-width: 420px) {
+        .focus-image {
+          height: 180px;
+        }
+      }
+
+      /* ============ SECTION 6 — IMPACT (white) ============ */
+      .section-impact {
+        background: var(--paper);
+        padding: 11vh 0 12vh 0;
+      }
+
+      .impact-head {
+        text-align: center;
+        margin-bottom: 7vh;
+      }
+
+      .impact-heading {
+        font-family: var(--font-head);
+        font-weight: 700;
+        font-size: clamp(30px, 3.4vw, 44px);
+        color: var(--blue);
+        margin: 0;
+      }
+
+      .impact-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 0;
+      }
+
+      .impact-stat {
+  position: relative;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.impact-stat::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2px;
+  height: 90px; /* Adjust if needed */
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.impact-stat:first-child::before {
+  display: none;
+}
+      .impact-num {
+        font-family: var(--font-head);
+        font-weight: 800;
+        font-size: clamp(32px, 3.4vw, 46px);
+        color: var(--red);
+        line-height: 1;
+        margin: 0 0 10px 0;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .impact-label {
+        font-family: var(--font-body);
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--grey);
+        line-height: 1.4;
+      }
+
+      /* ============ RESPONSIVE ============ */
+      @media (max-width: 900px) {
+        .about-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .about-image {
+          aspect-ratio: 16/10;
+          order: -1;
+        }
+
+        .focus-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .impact-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .impact-stat {
+  border: none;
+  padding-top: 24px;
+}
+
+.impact-stat::before {
+  display: none;
+}
+
+.impact-stat:nth-child(odd) {
+  border-left: none;
+}
+
+        /* MIAM Way collapses back to vertical on tablets/mobile — horizontal needs width */
+        .way-flow {
+          grid-template-columns: 1fr;
+          gap: 34px 0;
+        }
+
+        .way-flow::before {
+          left: 24px;
+          right: auto;
+          top: 14px;
+          bottom: 14px;
+          height: auto;
+          width: 2px;
+          background: linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.05),
+            var(--gold) 15%,
+            var(--gold) 85%,
+            rgba(255, 255, 255, 0.05)
+          );
+        }
+
+        .way-step {
+          flex-direction: row;
+          text-align: left;
+        }
+
+        .way-step .label {
+          max-width: none;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .focus-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .impact-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .impact-stat:last-child {
+          grid-column: 1 / -1;
+          justify-self: center;
+          max-width: 220px;
+        }
+
+        .way-step .node {
+          width: 42px;
+          height: 42px;
+          font-size: 14px;
+        }
+
+        .impact-grid {
+          grid-template-columns: repeat(2, 1fr);
+          position: relative;
+        }
+
+        /* Center vertical line */
+        .impact-grid::before {
+          content: "";
+          position: absolute;
+          left: 50%;
+          top: 0.5rem;
+          bottom: 5.5rem;
+          transform: translateX(-50%);
+          width: 2px;
+          height: calc(100% - 80px); /* adjust this value */
+          background: rgba(0, 0, 0, 0.35);
+        }
+
+        /* Remove all borders */
+        .impact-stat {
+          border: none;
+          padding-top: 0.5rem;
+          position: relative;
+          z-index: 1;
+        }
+
+        /* Center the last card */
+        .impact-stat:last-child {
+          grid-column: 1 / 3;
+          justify-self: center;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ============ SECTION 2. ABOUT MIAM ============ -->
+    <section class="section-about" id="about">
+      <div class="wrap">
+        <div class="about-grid">
+          <div class="img-box about-image">
+            <div class="placeholder-mark">
+              <img
+                src="/Frontend/assets/image/index/About%20Us/GYP_5791.jpg"
+                alt=""
+              />
+            </div>
+          </div>
+
+          <div>
+            <h2 class="about-heading">About MIAM</h2>
+            <div class="about-copy">
+              <p>
+                MIAM Charitable Trust is a Community Development Institution
+                dedicated to building self-reliant communities through balanced,
+                integrated, and sustainable development.
+              </p>
+              <p>
+                At MIAM, we believe every challenge has a root cause, and every
+                solution should create lasting impact.
+              </p>
+            </div>
+            <a href="/Frontend/pages/aboutUs/aboutUs.html" class="btn-read-more"
+              >Read More →</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 3. CORE BELIEF ============ -->
+    <section class="section-belief" id="core-belief">
+      <div class="wrap">
+        <p class="eyebrow">Core Belief</p>
+        <h2 class="belief-heading" style="position: absolute; left: -9999px">
+          Core Belief
+        </h2>
+        <p class="belief-statement">
+          Every challenge has a root cause. Every solution should create lasting
+          impact.
+        </p>
+        <svg
+          class="root-mark"
+          viewBox="0 0 120 40"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path d="M60 0V14" stroke="#004e8f" stroke-width="2" />
+          <path
+            d="M60 14C60 14 40 18 34 32"
+            stroke="#004e8f"
+            stroke-width="1.6"
+            stroke-linecap="round"
+          />
+          <path
+            d="M60 14C60 14 80 18 86 32"
+            stroke="#004e8f"
+            stroke-width="1.6"
+            stroke-linecap="round"
+          />
+          <path
+            d="M60 14C60 14 60 24 60 36"
+            stroke="#004e8f"
+            stroke-width="1.6"
+            stroke-linecap="round"
+          />
+          <path
+            d="M60 14C60 14 48 20 44 36"
+            stroke="#004e8f"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+          <path
+            d="M60 14C60 14 72 20 76 36"
+            stroke="#004e8f"
+            stroke-width="1.2"
+            stroke-linecap="round"
+          />
+        </svg>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 4. THE MIAM WAY (horizontal) ============ -->
+    <section class="section-way" id="miam-way">
+      <div class="wrap">
+        <div class="way-head">
+          <p class="eyebrow">How We Think</p>
+          <h2 class="way-heading">The MIAM Way</h2>
+        </div>
+        <div class="partner-process__timeline">
+          <div class="partner-process__item">
+            <p>Solve Root Causes</p>
+          </div>
+          <div class="partner-process__item">
+            <p>Create Balanced Solutions</p>
+          </div>
+          <div class="partner-process__item">
+            <p>Build Self-Reliance</p>
+          </div>
+          <div class="partner-process__item">
+            <p>Measure Impact</p>
+          </div>
+          <div class="partner-process__item">
+            <p>Think Long-Term</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 5. OUR FOCUS AREAS ============ -->
+    <section class="section-focus" id="focus-areas">
+      <div class="wrap">
+        <div class="focus-head">
+          <p class="eyebrowblue">Our Focus Areas</p>
+        </div>
+
+        <div class="focus-grid">
+          <!-- Environment -->
+          <div class="focus-card">
+            <div class="img-box focus-image">
+              <img
+                src="/Frontend/assets/image/index/Our%20focus%20area/Environment.jpeg"
+                alt="Environment"
+              />
+            </div>
+
+            <h3>Environment</h3>
+            <p>Restoring nature and building a green future.</p>
+            <a
+              href="/Frontend/pages/program/environment/environment.html"
+              class="btn-know-more"
+              >Know More →</a
+            >
+          </div>
+
+          <!-- Women -->
+          <div class="focus-card">
+            <div class="img-box focus-image">
+              <img
+                src="/Frontend/assets/image/index/Our%20focus%20area/Women%20Empowermen.jpeg"
+                alt="Women Empowerment"
+              />
+            </div>
+
+            <h3>Women</h3>
+            <p>Empowering women with skills and opportunities.</p>
+            <a
+              href="/Frontend/pages/program/womenEmpowermentAndLivelihood/womenEmpowermentAndLivelihood.html"
+              class="btn-know-more"
+              >Know More →</a
+            >
+          </div>
+
+          <!-- Education -->
+          <div class="focus-card">
+            <div class="img-box focus-image">
+              <img
+                src="/Frontend/assets/image/index/Our%20focus%20area/Education%20&%20Youth%20Development.jpeg"
+                alt="Education and Youth Development"
+              />
+            </div>
+
+            <h3>Education</h3>
+            <p>Quality education for every child, every village.</p>
+            <a
+              href="/Frontend/pages/program/educationYouthDevelopment/educationYouthDevelopment.html"
+              class="btn-know-more"
+              >Know More →</a
+            >
+          </div>
+
+          <!-- Animal Welfare -->
+          <div class="focus-card">
+            <div class="img-box focus-image">
+              <img
+                src="/Frontend/assets/image/index/Our%20focus%20area/HumanΓÇôAnimal%20Coexistence.jpeg"
+                alt="Animal Welfare"
+              />
+            </div>
+
+            <h3>Animal Welfare</h3>
+            <p>Protecting wildlife and preserving biodiversity.</p>
+            <a
+              href="/Frontend/pages/program/animalWelfare/animalWelfare.html"
+              class="btn-know-more"
+              >Know More →</a
+            >
+          </div>
+
+          <!-- Community -->
+          <div class="focus-card">
+            <div class="img-box focus-image">
+              <img
+                src="/Frontend/assets/image/index/Our%20focus%20area/Community%20Wellbeing%20&%20Culture.jpeg"
+                alt="Community Wellbeing and Culture"
+              />
+            </div>
+
+            <h3>Community</h3>
+            <p>Stronger communities, sustainable futures.</p>
+            <a
+              href="/Frontend/pages/program/community/community.html"
+              class="btn-know-more"
+              >Know More →</a
+            >
+          </div>
+
+          <!-- Awareness -->
+          <div class="focus-card">
+            <div class="img-box focus-image">
+              <img
+                src="/Frontend/assets/image/index/Our%20focus%20area/Awareness.jpg"
+                alt="Awareness"
+              />
+            </div>
+
+            <h3>Awareness</h3>
+            <p>Empowering communities with knowledge.</p>
+            <a
+              href="/Frontend/pages/program/awareness/awareness.html"
+              class="btn-know-more"
+              >Know More →</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 6. IMPACT ============ -->
+    <section class="section-impact" id="impact">
+      <div class="wrap">
+        <div class="impact-head">
+          <p class="eyebrow">Our Impact</p>
+        </div>
+        <div class="impact-grid">
+          <div class="impact-stat">
+            <p class="impact-num">5L+</p>
+            <p class="impact-label">Trees Planted</p>
+          </div>
+          <div class="impact-stat">
+            <p class="impact-num">300+</p>
+            <p class="impact-label">Women Empowered</p>
+          </div>
+          <div class="impact-stat">
+            <p class="impact-num">500+</p>
+            <p class="impact-label">Students Supported</p>
+          </div>
+          <div class="impact-stat">
+            <p class="impact-num">40+</p>
+            <p class="impact-label">Villages Reached</p>
+          </div>
+          <div class="impact-stat">
+            <p class="impact-num">1000+</p>
+            <p class="impact-label">Lives Touched</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

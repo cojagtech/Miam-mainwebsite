@@ -1,0 +1,60 @@
+
+/* ═══════════════════════ CALL TO ACTION ═══════════════════════ */
+.section-cta{
+  background: var(--paper);
+  padding: 12vh 0;
+  text-align:center;
+}
+.cta-heading{
+  font-family: var(--font-head);
+  font-weight:700;
+  font-size:clamp(28px, 3.4vw, 42px);
+  color: #004E8F;
+  margin:0 0 40px 0;
+}
+.cta-actions{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:1rem;
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-family: var(--font-body);
+  font-weight:700;
+  font-size:15px;
+  padding:14px 30px;
+  border-radius:30px;
+  text-decoration:none;
+  letter-spacing:0.02em;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.btn-primary {
+  background: #cf2b23;
+  /* Red */
+  color: #fff;
+  border: 2px solid #cf2b23;
+}
+
+.btn-primary:hover {
+  background: #a8221c;
+  border-color: #a8221c;
+  color: #fff;
+}
+.btn-outline{
+  background:transparent;
+  color:var(--blue-deep);
+  border:2px solid var(--line);
+}
+.btn-outline:hover{ border-color:var(--blue-deep); 
+  background:var(--blue-10); 
+  transform:translateY(-1px); }
+ 
+@media (max-width:900px){
+  .approach-grid,
+  .impact-grid{ grid-template-columns:1fr; }
+  .impact-grid .img-box{ order:-1; aspect-ratio:16/10; }
+  .approach-grid .img-box{ order:-1; aspect-ratio:16/10; }
+}

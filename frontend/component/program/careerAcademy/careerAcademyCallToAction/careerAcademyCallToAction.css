@@ -1,0 +1,176 @@
+/* ════════════════════════════════════════════════════
+   CTA BAND — White Premium Theme
+════════════════════════════════════════════════════ */
+
+.ca-cta-band {
+    /* padding-bottom: 6.5rem 5%; */
+    padding-bottom: 5rem;
+    background: #ffffff;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.ca-cta-band__inner {
+    max-width: 1080px;
+    margin: 0 auto;
+}
+
+/* ─────────────────────────────
+   Eyebrow
+───────────────────────────── */
+
+.ca-cta-band__eyebrow {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+
+    font-family:'DM Sans', Helvetica, sans-serif;
+    font-size:.78rem;
+    font-weight:700;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+
+    color:#cf2b23;
+    margin-bottom:1.75rem;
+}
+
+.ca-cta-band__eyebrow::before,
+.ca-cta-band__eyebrow::after {
+    content:"";
+    width:36px;
+    height:2px;
+    background:#cf2b23;
+    flex-shrink:0;
+}
+
+/* ─────────────────────────────
+   Heading
+───────────────────────────── */
+
+.ca-cta-band__h {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 5vw, 4.9rem);
+    line-height: 1.08;
+    font-weight: 700;
+    color: #004E8F;
+    margin: 0 0 1.3rem;
+}
+
+.ca-cta-band__h em {
+    display: block;
+    margin-top: .15rem;
+    color: #cf2b23;
+    font-style: italic;
+}
+
+/* ─────────────────────────────
+   Description
+───────────────────────────── */
+
+.ca-cta-band__sub {
+    max-width: 700px;
+    margin: 0 auto 2.8rem;
+
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #727271;
+}
+
+/* ─────────────────────────────
+   Buttons
+───────────────────────────── */
+
+.ca-cta-band__ctas {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+}
+
+.ca-cta-band__ctas .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .65rem;
+
+    min-width: 260px;
+    height: 62px;
+
+    padding: 0 2rem;
+
+    border-radius: 999px;
+    border: 2px solid rgba(0, 78, 143, .35);
+
+    background: #ffffff;
+    color: #004E8F;
+
+    font-size: 1.05rem;
+    font-weight: 700;
+
+    transition:
+        transform .3s ease,
+        background .3s ease,
+        color .3s ease,
+        box-shadow .3s ease,
+        border-color .3s ease;
+}
+
+.ca-cta-band__ctas .btn:hover {
+    background: #004E8F;
+    color: #ffffff;
+    border-color: #004E8F;
+    transform: translateY(-4px);
+    box-shadow: 0 18px 42px rgba(0, 78, 143, .18);
+}
+
+.ca-cta-band__ctas .btn .material-icons-outlined {
+    font-size: 22px;
+}
+
+.btn--primary {
+    background: #cf2b23 !important;
+    border: 2px solid #cf2b23 !important;
+    color: #fff !important;
+}
+
+.btn--primary:hover {
+    background: #a9221d !important;
+    border-color: #a9221d !important;
+    transform: translateY(-3px)!important;
+    box-shadow: 0 12px 28px rgba(207, 43, 35, .25)!important;
+}
+
+/* ─────────────────────────────
+   Responsive
+───────────────────────────── */
+
+@media (max-width:768px) {
+
+    .ca-cta-band {
+        padding: 5rem 5%;
+    }
+
+    .ca-cta-band__h {
+        font-size: clamp(2.2rem, 8vw, 3.4rem);
+    }
+
+    .ca-cta-band__sub {
+        font-size: .97rem;
+    }
+
+    .ca-cta-band__ctas {
+        flex-direction: column;
+    }
+
+    .ca-cta-band__ctas .btn {
+        width: 100%;
+        max-width: 360px;
+    }
+
+    .ca-trust-pills {
+        margin-top: 2rem;
+    }
+}

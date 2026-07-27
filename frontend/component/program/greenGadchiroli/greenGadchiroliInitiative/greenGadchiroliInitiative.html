@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Initiatives • Mission Green Gadchiroli</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --env-hero-bg: #0b1f4d;
+      --env-blue-mid: #0f2a5e;
+      --env-green: #04831b;
+      --env-green-light: #6ee7a8;
+      --line-on-blue: rgba(255, 255, 255, 0.16);
+
+      --font-head: "Lora", Georgia, serif;
+      --font-body: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+      font-family: var(--font-body);
+    }
+
+    .wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 6vw;
+    }
+
+    /* ── REVEAL, matching site scroll-in animation ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      animation: revealUp 0.65s ease forwards;
+    }
+
+    .reveal-delay-1 {
+      animation-delay: 0.1s;
+    }
+
+    .reveal-delay-2 {
+      animation-delay: 0.2s;
+    }
+
+    @keyframes revealUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        animation: none;
+      }
+    }
+
+
+
+    .initiatives-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      text-align: center;
+      padding-bottom: 5rem;
+      gap: 0.45rem;
+      font-size: 2.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--env-green-light);
+      margin: auto;
+    }
+
+    /* ============ BAND — full-bleed color per initiative ============ */
+    .band {
+      padding: 3rem 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Blue band */
+    .band.band-blue {
+      background: linear-gradient(180deg, var(--env-hero-bg) 0%, var(--env-blue-mid) 100%);
+      --text-title: #ffffff;
+      --text-body: rgba(255, 255, 255, 0.78);
+      --accent: var(--env-green-light);
+      --accent2: #00ce30;
+      --hairline: rgba(255, 255, 255, 0.16);
+      --pill-bg: rgba(255, 255, 255, 0.07);
+      --pill-text: #ffffff;
+      --img-bg: #12295c;
+      --img-overlay: rgba(255, 255, 255, 0.07);
+    }
+
+    /* White band */
+    .band.band-white {
+      background: #ffffff;
+      --text-title: #0b1f4d;
+      --text-body: #5a6472;
+      --accent: #0f8a2b;
+      --hairline: rgba(0, 0, 0, 0.09);
+      --pill-bg: #f2f6f3;
+      --pill-text: #0b1f4d;
+      --img-bg: #eef2ee;
+      --img-overlay: rgba(11, 31, 77, 0.05);
+    }
+
+    /* image space */
+    .img-box {
+      position: relative;
+      aspect-ratio: 4/3;
+      border-radius: 18px;
+      overflow: hidden;
+      background:
+        linear-gradient(160deg, var(--img-overlay) 0%, transparent 55%),
+        linear-gradient(-20deg, rgba(4, 131, 27, 0.14) 0%, transparent 50%),
+        var(--img-bg);
+      border: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .img-box .placeholder-mark {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .img-box .placeholder-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ============ INITIATIVE BLOCK ============ */
+    .initiative {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 6vw;
+      align-items: center;
+    }
+
+    .initiative.reverse .initiative-image {
+      order: 2;
+    }
+
+    .initiative.reverse .initiative-content {
+      order: 1;
+    }
+
+    .initiatives-section-eyebrow {
+      font-family: "Lora", Georgia, serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--accent2);
+      line-height: 1.15;
+      margin-bottom: 3rem;
+      text-align: center;
+    }
+
+    .initiative-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 10px 0;
+    }
+
+    .initiative-title {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: clamp(24px, 3vw, 30px);
+      color: #004E8F;
+      margin: 0 0 20px 0;
+      line-height: 1.2;
+    }
+
+    .initiative-content p {
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--text-body);
+      margin: 0 0 16px 0;
+    }
+
+    .initiative-content p:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .initiative-closing {
+      font-family: var(--font-head);
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(17px, 1.7vw, 20px);
+      color: var(--text-title);
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--hairline);
+      line-height: 1.55;
+    }
+
+    /* stat pills */
+    .impact-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 24px 0 14px 0;
+    }
+
+    .impact-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 0 0 4px 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .impact-stats li {
+      background: var(--pill-bg);
+      border: 1px solid var(--hairline);
+      border-radius: 30px;
+      padding: 9px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--pill-text);
+    }
+
+    .impact-stats li strong {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    /* key areas checklist */
+    .key-areas {
+      margin: 24px 0 4px 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 20px;
+    }
+
+    .key-areas li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14.5px;
+      color: var(--text-body);
+      line-height: 1.5;
+    }
+
+    .key-areas li::before {
+      content: "";
+      flex: 0 0 auto;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-top: 7px;
+    }
+
+    @media (max-width: 900px) {
+
+      .initiative,
+      .initiative.reverse {
+        grid-template-columns: 1fr;
+      }
+
+      .initiative.reverse .initiative-image {
+        order: -1;
+      }
+
+      .initiative.reverse .initiative-content {
+        order: 2;
+      }
+
+      .key-areas {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============ SECTION HEAD ============ -->
+
+
+  <!-- ============ SECTION: INITIATIVES (zigzag bands) ============ -->
+  <section id="initiatives">
+    <!-- <div class="initiatives-head reveal"> -->
+    <!-- </div> -->
+    <!-- ===== Band 1 (blue): 5 Lakhs Native Tree Nursery ===== -->
+    <div class="band band-blue">
+      <p class="initiatives-section-eyebrow"><em style="color: white;">Our</em> Initiatives</p>
+      <div>
+
+      </div style="display: flex; flex-flow: row nowrap">
+      <div class="wrap">
+        <div class="initiative">
+          <div class="img-box initiative-image reveal">
+            <div class="placeholder-mark">
+              <img src="/frontend/assets/image/environment/5Lakhn.jpg" alt="">
+            </div>
+          </div>
+
+          <div class="initiative-content reveal reveal-delay-1">
+            <p class="initiative-label">Overview</p>
+            <h3 class="initiative-title" style="color: white;">5 Lakhs Native Tree Nursery</h3>
+            <p>Our nursery is the foundation of large-scale landscape restoration, producing healthy native and
+              fruit-bearing saplings that support long-term environmental and community development.</p>
+            <p>Designed to meet the needs of restoration projects, it ensures a continuous supply of quality planting
+              material for forests, biodiversity, wildlife habitats, and community plantations.</p>
+            <p class="initiative-closing">A greener Gadchiroli is not built by plantations alone — it is built through
+              collective action and community ownership.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <!-- ===== Band 2 (white): Women Green Livelihoods ===== -->
+    <div class="band band-white">
+      <div class="wrap">
+        <div class="initiative reverse">
+          <div class="img-box initiative-image reveal">
+            <div class="placeholder-mark">
+              <img src="/frontend/assets/image/greenGadchiroli.jpg.jpg" alt="">
+            </div>
+          </div>
+
+          <div class="initiative-content reveal reveal-delay-1">
+            <h3 class="initiative-title">Women Green Livelihoods</h3>
+            <p>For many women in rural Gadchiroli, employment opportunities were often seasonal and located far from
+              home.</p>
+            <p>Through nursery-based livelihood opportunities and skill development initiatives, women gained access to
+              local employment, practical skills, and a stronger sense of confidence.</p>
+            <p>Today, they contribute to household income while remaining closely connected to their families and
+              communities.</p>
+
+            <p class="impact-title">Impact Highlights</p>
+            <ul class="impact-stats">
+              <li><strong>200+</strong> Women Livelihoods Supported</li>
+              <li><strong>500+</strong> Families Impacted</li>
+              <li><strong>20+</strong> Villages Connected</li>
+            </ul>
+
+            <p class="initiative-closing">Every sapling nurtured creates income, confidence, skills, and a greener
+              future.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Band 3 (blue): Community Entrepreneurs ===== -->
+    <div class="band band-blue">
+      <div class="wrap">
+        <div class="initiative">
+          <div class="img-box initiative-image reveal">
+            <div class="placeholder-mark">
+              <img src="/frontend/assets/image/environment/communityEnterepreneurs.jpg" alt="">
+            </div>
+          </div>
+
+          <div class="initiative-content reveal reveal-delay-1">
+            <h3 class="initiative-title" style="color: white;">Community Entrepreneurs</h3>
+            <p>The Community Nursery Initiative supports environmental restoration while creating opportunities for
+              local entrepreneurs, workers, and service providers.</p>
+            <p>By sourcing materials and services locally, MIAM strengthens village economies and promotes community-led
+              green livelihoods.</p>
+
+            <p class="impact-title">Key Areas of Impact</p>
+            <ul class="key-areas">
+              <li>Local Employment Generation</li>
+              <li>Transportation &amp; Logistics Support</li>
+              <li>Organic Manure &amp; Compost Supply</li>
+              <li>Village Plantation Activities</li>
+              <li>Community Participation Events</li>
+              <li>Green Landscape Development</li>
+            </ul>
+
+            <p class="initiative-closing">Every environmental investment should also create local economic
+              opportunities.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+</body>
+
+</html>

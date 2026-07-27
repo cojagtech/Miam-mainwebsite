@@ -1,0 +1,382 @@
+/* ═══════════════════════════════════════════════
+   FOUNDER'S MESSAGE
+═══════════════════════════════════════════════ */
+
+#au-sec {
+  background: #fbf7ef;
+  padding: 1rem 0;
+}
+
+.au-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 5%;
+}
+
+.au-sec {
+  padding: 1rem 0;
+}
+.au-sec-header .eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #004E8F;
+}
+
+.au-sec-header .eyebrow::before,
+.au-sec-header .eyebrow::after {
+  content: "";
+  display: block;
+  width: 26px;
+  height: 2px;
+  background: #004E8F;
+  flex-shrink: 0;
+}
+
+/* =======================
+      Heading
+======================= */
+
+.au-sec-header {
+  text-align: center;
+  margin-bottom: 4.5rem;
+}
+
+/* .au-sec-header .eyebrow {
+  display: inline-block;
+  margin-bottom: .8rem;
+  text-transform: uppercase;
+  letter-spacing: .28em;
+  font-size: .82rem;
+  font-weight: 700;
+  color: #d94a47;
+}
+
+.au-sec-header .section-heading {
+  font-family: "Lora", serif;
+  font-size: clamp(3.2rem, 5vw, 4.8rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #171717;
+  margin: 0;
+}
+
+.au-sec-header .section-heading em {
+  font-style: italic;
+  color: #2f63f6;
+} */
+
+/* =======================
+      Layout
+======================= */
+
+.founder-wrap {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 4.5rem;
+  align-items: start;
+}
+
+/* =======================
+      Left Side
+======================= */
+
+.founder-photo-col {
+  position: sticky;
+  top: 100px;
+}
+
+.founder-photo-frame {
+  overflow: hidden;
+  border-radius: 24px;
+  aspect-ratio: 3/4;
+  box-shadow: 0 24px 60px rgba(11,31,77,0.22),;
+}
+
+.founder-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% top;
+  display: block;
+}
+
+.founder-meta {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.founder-meta__name {
+  font-family: "Lora", serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #cf2b23;
+}
+
+.founder-meta__role {
+  margin-top: .3rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #004E8f;
+}
+
+.founder-award-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: .75rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 100px;
+  background: #d94a471a;
+  border: 1px solid rgba(217, 74, 71, 0.2);
+  color: #b83230;
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+.founder-award-chip .material-icons-outlined {
+  font-size: 14px !important;
+}
+
+/* =======================
+      Right Side
+======================= */
+
+/* .founder-msg-col {
+  padding-top: .2rem;
+} */
+
+.founder-pull-quote {
+
+  font-family: "Lora", serif;
+  font-size: clamp(1.2rem, 1.2vw, 1.65rem);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.55;
+  color: #0b1f4d;
+  border-left: 5px solid #d94a47;
+  padding: 0.75rem 0 0.75rem 1.5rem;
+  /* margin-bottom: 2rem; */
+}
+
+.founder-body {
+  font-size: 1.02rem;
+  color: #4a4a4a;
+  line-height: 1.85;
+}
+
+
+
+.founder-body p:last-child {
+  margin-bottom: 0;
+}
+
+.founder-callout {
+  margin: 2rem 0;
+  padding: 1.5rem 1.75rem; 
+  border-left: 5px solid #2563eb;
+  background: linear-gradient( 135deg, #2563eb1a, rgba(37, 99, 235, 0.04));
+  border-radius: 0px 16px 16px 0px; 
+  font-family: "Lora", serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: #0b1f4d;
+  line-height: 1.6;
+}
+
+/* =======================
+      Wave
+======================= */
+
+.wave-au {
+  line-height: 0;
+  overflow: hidden;
+}
+
+.wave-au svg {
+  display: block;
+  width: 100%;
+}
+
+/* ═══════════════════════════════════════════════
+   RESPONSIVE FIX — Founder Message
+   Image floating issue fixed
+═══════════════════════════════════════════════ */
+
+/* Small laptop / tablet */
+@media (max-width: 992px) {
+  #founder,
+  .au-sec {
+    padding: 2rem 0;
+  }
+
+  .au-sec-header {
+    margin-bottom: 3rem;
+  }
+
+  .founder-wrap {
+    grid-template-columns: 1fr;
+    gap: 2.8rem;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  /* Fix floating/sticky image */
+  .founder-photo-col {
+    position: static;
+    top: auto;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    order: 1;
+  }
+
+  .founder-photo-frame {
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    border-radius: 22px;
+  }
+
+  .founder-photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 60% top;
+  }
+
+  .founder-meta {
+    margin-top: 1rem;
+  }
+
+  .founder-msg-col {
+    order: 2;
+    width: 100%;
+    padding-top: 0;
+  }
+
+  .founder-pull-quote {
+    font-size: clamp(1.2rem, 3vw, 1.55rem);
+  }
+}
+
+/* Tablet / mobile */
+@media (max-width: 768px) {
+  #founder,
+  .au-sec {
+    padding: 2rem 0;
+  }
+
+  .au-inner {
+    padding: 0 6%;
+  }
+
+  .au-sec-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .au-sec-header .section-heading {
+    font-size: clamp(2rem, 8vw, 2.7rem);
+  }
+
+  .au-sec-header .eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+  }
+
+  .founder-wrap {
+    gap: 2.2rem;
+  }
+
+  .founder-photo-frame {
+    max-width: 300px;
+    border-radius: 20px;
+  }
+
+  .founder-meta__name {
+    font-size: 1.2rem;
+  }
+
+  .founder-meta__role {
+    font-size: 0.85rem;
+  }
+
+  .founder-pull-quote {
+    font-size: 1.15rem;
+    line-height: 1.6;
+    padding-left: 1rem;
+    border-left-width: 4px;
+  }
+
+  .founder-body {
+    font-size: 0.96rem;
+    line-height: 1.75;
+  }
+
+  .founder-callout {
+    margin: 1.5rem 0;
+    padding: 1.2rem 1.2rem;
+    font-size: 0.96rem;
+    line-height: 1.6;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 480px) {
+  #founder,
+  .au-sec {
+    padding: 3.2rem 0;
+  }
+
+  .au-inner {
+    padding: 0 5%;
+  }
+
+  .au-sec-header {
+    margin-bottom: 2rem;
+  }
+
+  .au-sec-header .section-heading {
+    font-size: 2rem;
+  }
+
+  .au-sec-header .eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.16em;
+    gap: 8px;
+  }
+
+  .au-sec-header .eyebrow::before,
+  .au-sec-header .eyebrow::after {
+    width: 18px;
+  }
+
+  .founder-photo-frame {
+    max-width: 250px;
+    border-radius: 18px;
+  }
+
+  .founder-pull-quote {
+    font-size: 1rem;
+    padding-left: 0.9rem;
+  }
+
+  .founder-body {
+    font-size: 0.92rem;
+  }
+
+  .founder-callout {
+    font-size: 0.92rem;
+    border-left-width: 4px;
+    border-radius: 0 14px 14px 0;
+  }
+}

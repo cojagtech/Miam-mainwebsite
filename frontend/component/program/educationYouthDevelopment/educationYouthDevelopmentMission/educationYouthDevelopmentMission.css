@@ -1,0 +1,162 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   EDUCATION & YOUTH DEVELOPMENT — MISSION
+═══════════════════════════════════════════════════════════════════════════ */
+
+.eyd-mission {
+  padding: 5.5rem 5%;
+  background: var(--bg-ivory);
+  text-align: center;
+}
+
+.eyd-mission__inner {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+
+/* ── Eyebrow ── */
+
+.eyd-mission__eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+
+  width: fit-content;
+  margin: 0 auto 1.25rem;
+
+  font-family: var(--font-body, "DM Sans", sans-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+
+  color: #cf2b23;
+}
+
+.eyd-mission__eyebrow::before,
+.eyd-mission__eyebrow::after {
+  content: "";
+  display: block;
+
+  width: 36px;
+  height: 2px;
+
+  background: #cf2b23;
+
+  flex-shrink: 0;
+}
+
+
+/* ── Main Heading ── */
+
+.eyd-mission__heading {
+  font-family: var(--font-display, "Lora", Georgia, serif);
+  font-size: clamp(2.4rem, 4vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+
+  color: #004E8F;
+
+  margin: 0 0 1.5rem;
+}
+.eyd-mission__heading {
+  font-family: var(--font-display, "Lora", Georgia, serif);
+  font-size: clamp(2.4rem, 4vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 1.5rem;
+}
+
+/* Our = Red */
+.eyd-mission__heading .eyd-mission__our {
+  color: #cf2b23;
+  font-style: normal;
+}
+
+/* Mission = Dark Blue */
+.eyd-mission__heading em {
+  color: #004E8F;
+  font-style: italic;
+}
+.eyd-mission__eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+
+  width: fit-content;
+  margin: 0 auto 1.25rem;
+
+  font-family: var(--font-body, "DM Sans", sans-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+
+  color: #004E8F;
+}
+
+.eyd-mission__eyebrow::before,
+.eyd-mission__eyebrow::after {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 2px;
+  background: #004E8F;
+  flex-shrink: 0;
+}
+
+.eyd-mission__heading em {
+  color: #004E8F;
+  font-style: italic;
+}
+
+
+/* ── Statement ── */
+
+.eyd-mission__statement {
+  font-family: var(--font-display);
+  font-weight: 500;
+
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  line-height: 1.6;
+
+  color: #004E8F;
+
+  margin: 0;
+}
+
+
+/* ── Responsive ── */
+
+@media (max-width: 768px) {
+  .eyd-mission {
+    padding: 4.2rem 6%;
+  }
+
+  .eyd-mission__statement {
+    font-size: clamp(1.2rem, 5vw, 1.5rem);
+  }
+}
+
+@media (max-width: 420px) {
+  .eyd-mission {
+    padding: 3.4rem 6%;
+  }
+
+  .eyd-mission__eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    gap: 9px;
+  }
+
+  .eyd-mission__eyebrow::before,
+  .eyd-mission__eyebrow::after {
+    width: 22px;
+  }
+
+  .eyd-mission__heading {
+    font-size: 2rem;
+  }
+}

@@ -1,0 +1,42 @@
+/* Top standalone image - full width */
+.container > .support-item {
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.container > .support-item .support-img {
+  width: 100%;
+  height: 300px;        /* apni pasand se adjust karo */
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* 2x2 grid for the remaining 4 */
+.support-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.support-list .support-item {
+  width: 100%;
+}
+
+.support-list .support-img {
+  width: 100%;
+  height: 380px;         /* apni pasand se adjust karo */
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* Optional: label styling */
+.support-item .label {
+  text-align: center;
+  margin-top: 8px;
+  font-weight: 600;
+}
+@media (max-width: 600px) {
+  .support-list {
+    grid-template-columns: 1fr;
+  }
+}

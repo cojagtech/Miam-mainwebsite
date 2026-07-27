@@ -1,0 +1,206 @@
+/* ═══════════════════════
+   OUR IMPACT AREAS
+═══════════════════════ */
+
+.section-areas {
+  background: var(--paper, #ffffff);
+  padding: 11vh 0;
+}
+
+/* ── Header ── */
+
+.areas-head {
+  text-align: center;
+  margin-bottom: 7vh;
+}
+
+/* ── Eyebrow with lines ── */
+
+.areas-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+
+  margin-bottom: 1.2rem;
+
+  font-family: var(--font-body, "Inter", sans-serif);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+
+  color: #004E8F;
+}
+
+.areas-eyebrow::before,
+.areas-eyebrow::after {
+  content: "";
+  width: 36px;
+  height: 2px;
+  background: #004E8F;
+  flex-shrink: 0;
+}
+
+/* ── Main Heading ── */
+
+.areas-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.25em;
+
+  margin: 0;
+
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(28px, 3.2vw, 40px);
+  line-height: 1.2;
+}
+
+.areas-heading-red {
+  color: #cf2b23;
+}
+
+.areas-heading-blue {
+  color: #004E8F;
+}
+
+/* ── Grid ── */
+
+.areas-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3vw 2.5vw;
+}
+
+/* ── Cards ── */
+
+.area-card {
+  flex: 0 1 calc(33.333% - 2.5vw);
+  min-width: 260px;
+
+  display: flex;
+  flex-direction: column;
+
+  background: var(--paper, #ffffff);
+  border: 1px solid var(--line, #e3e8f0);
+  border-radius: 12px;
+
+  overflow: hidden;
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.area-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -22px rgba(11, 31, 77, 0.28);
+}
+
+/* ── Image ── */
+
+.area-image {
+  aspect-ratio: 16 / 10;
+  border-radius: 0;
+  flex: 0 0 auto;
+}
+
+.area-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── Body ── */
+
+.area-body {
+  padding: 24px 22px 26px;
+  flex: 1 1 auto;
+}
+
+.area-icon {
+  display: block;
+  font-size: 28px;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.area-card h3 {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 19px;
+  color: #004E8F;
+
+  margin: 0 0 10px;
+}
+
+.area-card p {
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--grey, #5a6472);
+
+  margin: 0;
+}
+
+/* ── Explore Link ── */
+
+.library-success__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+
+  margin: 0 0 20px 20px;
+
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #24499f;
+
+  transition:
+    gap 0.2s ease,
+    color 0.2s ease;
+}
+
+.library-success__link .material-icons-outlined {
+  font-size: 18px;
+  transition: transform 0.25s ease;
+}
+
+.area-card:hover .library-success__link {
+  color: #193169;
+  gap: 0.6rem;
+}
+
+.area-card:hover .library-success__link .material-icons-outlined {
+  transform: translateX(3px);
+}
+
+/* ── Responsive ── */
+
+@media (max-width: 900px) {
+  .area-card {
+    flex-basis: calc(50% - 2.5vw);
+  }
+}
+
+@media (max-width: 560px) {
+  .area-card {
+    flex-basis: 100%;
+  }
+
+  .areas-eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    gap: 10px;
+  }
+
+  .areas-eyebrow::before,
+  .areas-eyebrow::after {
+    width: 24px;
+  }
+}

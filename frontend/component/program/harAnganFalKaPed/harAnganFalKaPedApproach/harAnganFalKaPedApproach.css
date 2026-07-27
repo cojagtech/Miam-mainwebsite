@@ -1,0 +1,67 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   HAR AANGAN — OUR APPROACH
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.hks-approach-light {
+  padding: 0.4rem 5%;
+  /* background: var(--bg-surface); */
+}
+
+.hks-approach-light__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.eyebrow--green {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+
+  color: #04831b;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+
+  margin: 0 0 1rem 0;
+}
+
+.eyebrow--green::before,
+.eyebrow--green::after {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: #04831b;
+  display: inline-block;
+}
+
+.hks-approach-light__text .section-heading {
+  /* text-align: left; */
+  text-align: center;
+}
+
+.hks-approach-light__text p {
+  color: var(--ink-secondary);
+  font-size: 1.05rem;
+  line-height: 1.8;
+  text-align: center;
+  width: 100%;
+  /* margin: auto; */
+}
+
+.hks-approach-light__image {
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-hover);
+  min-height: 380px;
+}
+
+.hks-approach-light__image img {
+  width: 100%;
+  height: 100%;
+  min-height: 380px;
+  object-fit: cover;
+}

@@ -1,0 +1,339 @@
+/* ═══════════════════════════════════════════════════════
+   LATESTUPDATES.CSS — Latest Updates Section
+═══════════════════════════════════════════════════════ */
+
+:root {
+  --clr-navy: #0a1a3a;
+  --clr-navy-deep: #0b1f4d;
+  --clr-amber: white;
+  --clr-amber-deep: #004e8f;
+  --clr-amber-bg: rgba(245, 158, 11, 0.1);
+
+  --bg-white: #ffffff;
+  --bg-surface: #f5f5f5;
+
+  --ink-primary: #000;
+  --ink-secondary: #4a4a4a;
+  --ink-tertiary: #7a7a7a;
+
+  --font-display: "Lora", Georgia, serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+
+  --border-soft: #e5e5e5;
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.06);
+  --shadow-hover: 0 16px 36px rgba(10, 26, 58, 0.14);
+
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --t-fast: 0.25s;
+  --t-normal: 0.5s;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-white);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.85rem 2rem;
+  border-radius: 100px;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all var(--t-fast) var(--ease-smooth);
+  text-decoration: none;
+}
+
+.btn .material-icons-outlined {
+  font-size: 18px;
+}
+
+/* ══════════════════════════════════════════════════
+   SECTION COMMON HELPERS
+══════════════════════════════════════════════════ */
+
+.s-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 5%;
+}
+
+.s-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.eyebrow {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-tertiary);
+  margin-bottom: 0.75rem;
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--clr-navy);
+  margin-bottom: 1.75rem;
+  line-height: 1.2;
+}
+
+.section-heading em {
+  font-style: italic;
+  color: var(--clr-amber-deep);
+}
+
+.section-sub {
+  font-size: 1.02rem;
+  color: var(--ink-secondary);
+  line-height: 1.6;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ══════════════════════════════════════════════════
+   SECTION — LATEST UPDATES
+══════════════════════════════════════════════════ */
+
+.updates-section {
+  padding: 6rem 0 6.5rem;
+  background: var(--bg-surface);
+}
+
+.updates-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.update-card {
+  background: var(--bg-white);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--border-soft);
+  transition:
+    transform var(--t-normal) var(--ease-smooth),
+    box-shadow var(--t-normal) var(--ease-smooth);
+  display: flex;
+  flex-direction: column;
+}
+
+.update-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Updated Image Fit */
+.update-card__cover {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    var(--clr-navy) 0%,
+    var(--clr-navy-deep) 60%,
+    #16326b 100%
+  );
+}
+
+.update-card__cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition:
+    transform 0.45s ease,
+    filter 0.45s ease;
+}
+
+.update-card:hover .update-card__cover img {
+  transform: scale(1.06);
+  filter: brightness(0.92);
+}
+
+.update-card__cover .material-icons-outlined {
+  font-size: 46px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.update-card__tag {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  background: var(--clr-amber);
+  color: var(--clr-navy);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 0.35rem 0.75rem;
+  border-radius: 100px;
+}
+
+.update-card__body {
+  padding: 1.75rem 1.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.update-card__date {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.85rem;
+}
+
+.update-card__date .material-icons-outlined {
+  font-size: 15px;
+  color: var(--clr-amber-deep);
+}
+
+.update-card__title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #004E8F;
+  line-height: 1.35;
+  margin-bottom: 0.75rem;
+}
+
+.update-card__desc {
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+  line-height: 1.65;
+  flex: 1;
+  margin-bottom: 1.25rem;
+}
+
+.update-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--clr-navy);
+  transition:
+    gap var(--t-fast) var(--ease-smooth),
+    color var(--t-fast) var(--ease-smooth);
+}
+
+.update-card__cta .material-icons-outlined {
+  font-size: 17px;
+}
+
+.update-card__cta:hover {
+  gap: 10px;
+  color: var(--clr-amber-deep);
+}
+
+.updates-cta {
+  text-align: center;
+  margin-top: 3.5rem;
+}
+
+.btn--updates {
+  background: var(--clr-navy);
+  color: #fff !important;
+}
+
+.btn--updates:hover {
+  background: var(--clr-navy-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(10, 26, 58, 0.25);
+}
+
+/* Animations */
+.reveal {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+}
+
+.reveal-delay-1 {
+  animation-delay: 0.1s;
+}
+
+.reveal-delay-2 {
+  animation-delay: 0.2s;
+}
+
+/* ══════════════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════════════ */
+
+@media (max-width: 900px) {
+  .updates-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .update-card__cover {
+    height: 210px;
+  }
+}
+
+@media (max-width: 640px) {
+  .section-heading {
+    font-size: 2rem;
+  }
+
+  .updates-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .updates-section {
+    padding: 4.5rem 0 5rem;
+  }
+
+  .update-card__cover {
+    height: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .update-card__cover {
+    height: 180px;
+  }
+
+  .update-card__body {
+    padding: 1.35rem 1.15rem 1.6rem;
+  }
+
+  .update-card__title {
+    font-size: 1.08rem;
+  }
+}

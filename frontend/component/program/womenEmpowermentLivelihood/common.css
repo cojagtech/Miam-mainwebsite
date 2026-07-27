@@ -1,0 +1,221 @@
+:root {
+  --blue: #004e8f;
+  --blue-deep: #0b1f4d;
+  --blue-mid: #0f2a5e;
+  --blue-light: #6fa8dc;
+  --blue-15: rgba(0, 78, 143, 0.15);
+  --blue-10: rgba(0, 78, 143, 0.07);
+  --ink: #10222f;
+  --grey: #5a6472;
+  --paper: #ffffff;
+  --mist: #f5f6f6;
+  --line: var(--blue);
+  --line-on-blue: rgba(255, 255, 255, 0.16);
+
+  --font-head: "Lora", Georgia, "Times New Roman", serif;
+  --font-body: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  font-family: var(--font-body);
+  color: var(--ink);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 6vw;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin: 0 0 20px 0;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 26px;
+  height: 2px;
+  background: var(--blue);
+}
+.eyebrow::after {
+  content: "";
+  width: 26px;
+  height: 2px;
+  background: var(--blue);
+}
+
+.eyebrow-white {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  margin: 0 0 20px 0;
+}
+
+.eyebrow-white::before {
+  content: "";
+  width: 26px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.72);
+}
+.eyebrow-white::after {
+  content: "";
+  width: 26px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+
+
+.eyebrow.center {
+  justify-content: center;
+}
+
+.on-blue .eyebrow {
+  color: #ffffffb8;
+}
+
+.on-blue .eyebrow::before {
+  background: #ffffffb8;
+}
+.on-blue .eyebrow::after {
+  background: #ffffffb8;
+}
+
+/* ============ Eyebrow New Start ============ */
+
+.eyebrow-b {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--font-body);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+
+  color: #004e8f;
+  margin-bottom: 1rem;
+}
+
+.eyebrow-b::before,
+.eyebrow-b::after {
+  content: "";
+  width: 36px;
+  height: 2px;
+  background: #004e8f;
+}
+
+.eyebrow-w {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--font-body);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+
+  color: #ffffffb8;
+  margin-bottom: 1rem;
+}
+
+.eyebrow-w::before,
+.eyebrow-w::after {
+  content: "";
+  width: 36px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.section-title {
+  font-family: var(--font-head);
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.15;
+  font-weight: 700;
+  margin: 0;
+}
+
+.section-title .title-white {
+  color: #ffffff;
+}
+
+.section-title .title-red {
+  color: #cf2b23;
+}
+
+.section-title .title-blue {
+  color: #004e8f;
+}
+
+/* ============ Eyebrow New End ============ */
+
+/* image space — light theme */
+.img-box {
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+  background:
+    linear-gradient(160deg, var(--blue-15) 0%, transparent 55%),
+    linear-gradient(-20deg, rgba(0, 78, 143, 0.06) 0%, transparent 50%),
+    var(--mist);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.img-box .placeholder-mark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: rgba(0, 0, 0, 0.35);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.img-box .placeholder-mark svg {
+  opacity: 0.6;
+}
+
+/* image space — dark theme */
+.img-box.on-dark {
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.07) 0%, transparent 55%),
+    linear-gradient(-20deg, rgba(255, 255, 255, 0.04) 0%, transparent 50%),
+    #12295c;
+  border: 1px solid var(--line-on-blue);
+}
+
+.img-box.on-dark .placeholder-mark {
+  color: rgba(255, 255, 255, 0.35);
+}

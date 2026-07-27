@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mïam Charitable Trust — Home</title>
+
+
+  <script>
+  (function() {
+    var m = location.pathname.match(/^(.*?\/frontend\/)/i);
+    var root = m ? m[1] : '/';
+    document.write('<link rel="stylesheet" href="' + root + 'common/newLoader/pageLoader.css">');
+    document.write('<script src="' + root + 'common/newLoader/pageLoader.js"><\/script>');
+  })();
+</script>
+
+
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet">
+
+  <!-- Material Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+  <!-- <link rel="stylesheet" href="../../common/loader/pageLoader.css"> -->
+
+  <!-- <link rel="stylesheet" href="../../../../../../style.css"> -->
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Lora", Georgia, serif;
+      background: #fdf8f0;
+      font-weight: 700;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- <div id="top-loader"></div> -->
+  <!-- ═══════════════ HEADER ═══════════════ -->
+  <div id="header-placeholder"></div>
+
+  <main>
+    <div id="impactHero-placeholder"></div>
+    <div id="impactImpactinNumbers-placeholder"></div>
+    <div id="impactOurBelief-placeholder"></div>
+    <!-- <div id="impactOurImpact-placeholder"></div> -->
+  </main>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <div id="footer-placeholder"></div>
+  <script src="../../js/componentLoader.js"></script>
+  <script src="../../common/loader/pageLoader.js"></script>
+  <script>
+    // Layout
+    loadComponent('/frontend/layout/header/header.html', 'header-placeholder');
+    loadComponent('/frontend/layout/footer/footer.html', 'footer-placeholder');
+
+    // Page Components
+    loadComponent('/frontend/component/impact/impactHero/impactHero.html', 'impactHero-placeholder')
+    loadComponent('/frontend/component/impact/impactImpactinNumbers/impactImpactinNumbers.html', 'impactImpactinNumbers-placeholder');
+    loadComponent('/frontend/component/impact/impactOurBelief/impactOurBelief.html', 'impactOurBelief-placeholder');
+    // loadComponent('/frontend/component/impact/impactOurImpact/impactOurImpact.html', 'impactOurImpact-placeholder');
+  </script>
+
+  <!-- Header JS -->
+  <script src="../../layout/header/header.js" defer></script>
+
+  <!-- Footer JS -->
+  <script src="../../layout/footer/footer.html" defer></script>
+
+</body>
+
+</html>

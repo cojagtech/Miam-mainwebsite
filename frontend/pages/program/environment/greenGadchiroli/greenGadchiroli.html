@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mïam Charitable Trust — Home</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../../../../common/loader/pageLoader.css">
+
+  <!-- Material Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+  <!-- <link rel="stylesheet" href="../../../../../../../../style.css"> -->
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "DM Sans", system-ui, sans-serif;
+      background: #fdf8f0;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="top-loader"></div>
+  <!-- ═══════════════ HEADER ═══════════════ -->
+  <div id="header-placeholder"></div>
+
+
+  <main>
+    <div id="greenGadchiroliHero-placeholder"></div>
+    <div id="problem-placeholder"></div>
+    <div id="ourApproach-placeholder"></div>
+    <div id="greenGadchiroliInitiative-placeholder"></div>
+    <div id="ourImpact-placeholder"></div>
+    <div id="makeDifferenceToday-placeholder"></div>
+
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <div id="footer-placeholder"></div>
+  <script src="../../../../js/componentLoader.js"></script>
+  <script src="../../../../common/loader/pageLoader.js"></script>
+  <script>
+
+
+    // Layout
+    loadComponent('/frontend/layout/header/header.html', 'header-placeholder');
+    loadComponent('/frontend/layout/footer/footer.html', 'footer-placeholder');
+
+    // Page Components
+    loadComponent('/frontend/component/program/greenGadchiroli/greenGadchiroliHero/greenGadchiroliHero.html', 'greenGadchiroliHero-placeholder')
+    loadComponent('/frontend/component/program/greenGadchiroli/problem/problem.html', 'problem-placeholder')
+    // loadComponent('/frontend/component/program/greenGadchiroli/ourApproach/ourApproach.html', 'ourApproach-placeholder')
+    loadComponent('/frontend/component/program/greenGadchiroli/greenGadchiroliInitiative/greenGadchiroliInitiative.html', 'greenGadchiroliInitiative-placeholder')
+    loadComponent('/frontend/component/program/greenGadchiroli/ourImpact/ourImpact.html', 'ourImpact-placeholder');
+    loadComponent('/frontend/common/makeDifferenceToday/makeDifferenceToday.html', 'makeDifferenceToday-placeholder');
+  </script>
+  <!-- <script src="../../../../js/componentLoader.js"></script> -->
+  <!-- Header JS -->
+  <script src="../../../../layout/header/header.js" defer></script>
+
+  <!-- Footer JS -->
+  <script src="../../../../layout/footer/footer.html" defer></script>
+
+</body>
+
+</html>

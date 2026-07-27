@@ -1,0 +1,21 @@
+.donation-cta {
+  padding: 7rem 5%;
+  background: #ffffff;
+  text-align: center;
+}
+
+.donation-cta .wrap {
+  max-width: 920px;
+}
+
+.donation-cta__actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 560px) {
+  .donation-cta {
+    padding: 4.5rem 5%;
+  }
+}

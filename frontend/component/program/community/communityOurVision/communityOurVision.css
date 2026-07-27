@@ -1,0 +1,134 @@
+/* ═══════════════════════════════════════════════════════
+   OUR VISION — COMMUNITY
+═══════════════════════════════════════════════════════ */
+
+.cw-vision-section {
+    padding: 3rem;
+    background: #ffffff;
+    text-align: center;
+}
+
+
+/* ── Inner Container ── */
+
+.cw-vision-section__inner {
+    max-width: 820px;
+    margin: 0 auto;
+}
+
+
+/* ═══════════════════════════════════════════════════════
+   EYEBROW
+   — THE FUTURE WE ENVISION —
+═══════════════════════════════════════════════════════ */
+
+.cw-vision-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9rem;
+
+    margin: 0 0 1rem;
+
+    font-family: "Inter", Arial, sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+
+    color: #004E8F;
+}
+
+
+.cw-vision-eyebrow::before,
+.cw-vision-eyebrow::after {
+    content: "";
+    width: 32px;
+    height: 2px;
+    background: #004E8F;
+    flex-shrink: 0;
+}
+
+
+/* ═══════════════════════════════════════════════════════
+   MAIN HEADING — OUR VISION
+═══════════════════════════════════════════════════════ */
+
+.cw-vision-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.22em;
+
+    margin: 0 0 1.25rem;
+
+    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+    font-size: clamp(2rem, 3.2vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+
+/* Our = Red */
+
+.cw-vision-heading__red {
+    color: #cf2b23;
+}
+
+
+/* Vision = Blue */
+
+.cw-vision-heading__blue {
+    color: #004E8F;
+}
+
+
+/* ═══════════════════════════════════════════════════════
+   VISION TEXT
+═══════════════════════════════════════════════════════ */
+
+.cw-vision-text {
+    max-width: 720px;
+    margin: 0 auto;
+
+    font-family: "Inter", Arial, sans-serif;
+    font-size: 1.05rem;
+    font-weight: 400;
+    line-height: 1.75;
+
+    color: #5a6472;
+}
+
+
+/* ═══════════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════════ */
+
+@media (max-width: 600px) {
+
+    .cw-vision-section {
+        padding: 1.3rem 5%;
+    }
+
+    .cw-vision-eyebrow {
+        gap: 0.6rem;
+        font-size: 0.68rem;
+        letter-spacing: 0.1em;
+    }
+
+    .cw-vision-eyebrow::before,
+    .cw-vision-eyebrow::after {
+        width: 20px;
+    }
+
+    .cw-vision-heading {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+    }
+
+    .cw-vision-text {
+        font-size: 0.95rem;
+        line-height: 1.7;
+    }
+}

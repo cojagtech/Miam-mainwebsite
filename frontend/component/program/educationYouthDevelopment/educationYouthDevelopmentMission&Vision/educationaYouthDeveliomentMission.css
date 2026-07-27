@@ -1,0 +1,242 @@
+/* ═══════════════════════════════════════════════════════
+   EDUCATION & YOUTH DEVELOPMENT — VISION & MISSION
+   Left Content + Right Vertical Video Card
+═══════════════════════════════════════════════════════ */
+
+.eyd-vision-mission {
+  padding: 3rem 5%;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.eyd-vision-mission *,
+.eyd-vision-mission *::before,
+.eyd-vision-mission *::after {
+  box-sizing: border-box;
+}
+
+.eyd-vision-mission__inner {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 4rem;
+  align-items: center;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+/* Left Content */
+.eyd-vm-content {
+  display: flex;
+  flex-direction: column;
+  gap: 3.2rem;
+}
+
+.eyd-vm-block {
+  text-align: left;
+  max-width: 680px;
+}
+
+/* Eyebrow */
+.eyd-vm-block__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  margin: 0 0 1.1rem;
+
+  font-family: var(--font-body, "DM Sans", sans-serif);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+
+  color: #004e8f;
+}
+
+.eyd-vm-block__eyebrow::before {
+  content: "";
+  width: 34px;
+  height: 2px;
+  background: #004e8f;
+  flex-shrink: 0;
+}
+
+/* Heading */
+.eyd-vm-block__heading {
+  font-family: var(--font-display, "Lora", Georgia, serif);
+  font-size: clamp(2.4rem, 3.9vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 1.3rem;
+}
+
+.eyd-vm-block__heading span {
+  color: #cf2b23;
+  font-style: normal;
+}
+
+.eyd-vm-block__heading em {
+  color: #004e8f;
+  font-style: italic;
+}
+
+/* Statement */
+.eyd-vm-block__statement {
+  margin: 0;
+  max-width: 640px;
+  font-family: var(--font-display, "Lora", Georgia, serif);
+  font-size: clamp(1.25rem, 2vw, 1rem);
+  font-weight: 500;
+  line-height: 1.55;
+  color: #727271;
+}
+
+/* Right Vertical Video Card */
+.eyd-vm-media {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.eyd-vm-media__card {
+  position: relative;
+  width: min(100%, 390px);
+  aspect-ratio: 9 / 14;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #0b1f4d;
+  box-shadow: 0 24px 60px rgba(11, 31, 77, 0.18);
+}
+
+.eyd-vm-media__card video,
+.eyd-vm-media__card img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+
+ 
+
+
+/* Hover */
+.eyd-vm-media__card {
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.eyd-vm-media__card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 30px 70px rgba(11, 31, 77, 0.24);
+}
+
+/* ═══════════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════════ */
+
+@media (max-width: 992px) {
+  .eyd-vision-mission {
+    padding: 4.5rem 5%;
+  }
+
+  .eyd-vision-mission__inner {
+    grid-template-columns: 1fr;
+    gap: 3.2rem;
+    max-width: 760px;
+  }
+
+  .eyd-vm-content {
+    gap: 3rem;
+  }
+
+  .eyd-vm-block {
+    text-align: center;
+    margin: 0 auto;
+  }
+
+  .eyd-vm-block__eyebrow {
+    margin-left: auto;
+    margin-right: auto;
+    justify-content: center;
+  }
+
+  .eyd-vm-block__eyebrow::after {
+    content: "";
+    width: 34px;
+    height: 2px;
+    background: #004e8f;
+    flex-shrink: 0;
+  }
+
+  .eyd-vm-block__statement {
+    margin: 0 auto;
+  }
+
+  .eyd-vm-media {
+    justify-content: center;
+  }
+
+  .eyd-vm-media__card {
+    width: min(100%, 360px);
+    aspect-ratio: 9 / 13;
+  }
+}
+
+@media (max-width: 600px) {
+  .eyd-vision-mission {
+    padding: 3.6rem 5%;
+  }
+
+  .eyd-vision-mission__inner {
+    gap: 2.6rem;
+  }
+
+  .eyd-vm-content {
+    gap: 2.6rem;
+  }
+
+  .eyd-vm-block__eyebrow {
+    font-size: 0.66rem;
+    letter-spacing: 0.13em;
+    gap: 8px;
+  }
+
+  .eyd-vm-block__eyebrow::before,
+  .eyd-vm-block__eyebrow::after {
+    width: 22px;
+  }
+
+  .eyd-vm-block__heading {
+    font-size: clamp(2rem, 10vw, 2.7rem);
+    margin-bottom: 1rem;
+  }
+
+  .eyd-vm-block__statement {
+    font-size: clamp(1.12rem, 5vw, 1.45rem);
+    line-height: 1.55;
+  }
+
+  .eyd-vm-media__card {
+    width: min(100%, 310px);
+    border-radius: 22px;
+  }
+}
+
+@media (max-width: 380px) {
+  .eyd-vision-mission {
+    padding: 3rem 5%;
+  }
+
+  .eyd-vm-block__eyebrow {
+    font-size: 0.58rem;
+  }
+
+  .eyd-vm-block__heading {
+    font-size: 1.9rem;
+  }
+
+  .eyd-vm-media__card {
+    width: min(100%, 280px);
+    border-radius: 18px;
+  }
+}

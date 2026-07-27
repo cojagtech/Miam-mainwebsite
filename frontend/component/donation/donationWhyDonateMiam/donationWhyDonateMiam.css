@@ -1,0 +1,90 @@
+.donation-info-section {
+  padding: var(--section-pad);
+}
+
+.donation-info-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+  .donation-eyebrowblue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 1rem;
+}
+
+  .donation-eyebrowblue::before,
+  .donation-eyebrowblue::after {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.donation-info-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--r-xl);
+  padding: 1.7rem 1.3rem;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: 0.3s ease;
+}
+
+.donation-info-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-hover);
+  border-color: rgba(20, 184, 166, 0.45);
+}
+
+.donation-info-card__num {
+  width: 52px;
+  height: 52px;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  background: var(--clr-teal-bg);
+  color: var(--clr-teal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+}
+
+.donation-info-card:hover .donation-info-card__num {
+  background: var(--clr-teal);
+  color: #ffffff;
+}
+
+.donation-info-card h3 {
+  font-family: var(--font-display);
+  color: #ffffff;
+  font-size: 1.2rem;
+  margin-bottom: 0.7rem;
+}
+
+.donation-info-card p {
+  color: rgba(255, 255, 255, 0.74);
+  font-size: 0.93rem;
+  line-height: 1.65;
+}
+
+@media (max-width: 1000px) {
+  .donation-info-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 580px) {
+  .donation-info-grid {
+    grid-template-columns: 1fr;
+  }
+}

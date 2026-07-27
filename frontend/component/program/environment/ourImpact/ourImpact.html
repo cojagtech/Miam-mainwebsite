@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impact • Mission Green Gadchiroli</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined">
+    <style>
+        :root {
+            --blue: #004e8f;
+            --blue-deep: #0b1f4d;
+            --red: #cf2b23;
+            --gold: #d9a24b;
+            --ink: #10222f;
+            --grey: #626b70;
+            --paper: #ffffff;
+            --line: rgba(0, 0, 0, 0.08);
+            --blue-tint: rgba(0, 78, 143, 0.05);
+
+            --font-head: "Playfair Display", Georgia, "Times New Roman", serif;
+            --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--paper);
+            font-family: var(--font-body);
+            color: var(--ink);
+        }
+
+        .wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 6vw;
+        }
+
+        /* ============ SHARED HEADER (eyebrow + heading + sub) ============ */
+        .section-header {
+            text-align: center;
+            max-width: 760px;
+            margin: 0 auto 7vh auto;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--red);
+            margin: 0 0 26px 0;
+        }
+
+        .eyebrow::before,
+        .eyebrow::after {
+            content: "";
+            width: 26px;
+            height: 2px;
+            background: var(--red);
+        }
+
+        .section-heading {
+            font-family: var(--font-head);
+            font-weight: 700;
+            font-size: clamp(28px, 3.4vw, 42px);
+            line-height: 1.28;
+            color: var(--blue-deep);
+            margin: 0 0 18px 0;
+        }
+
+        .section-heading em {
+            font-style: italic;
+            color: var(--blue);
+        }
+
+        .section-sub {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--grey);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* ============ IMPACT SECTION ============ */
+        .section-impact {
+            background: var(--paper);
+            padding: 12vh 0 10vh 0;
+        }
+
+        .impact-highlights-tag {
+            text-align: center;
+            font-size: 12.5px;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: #004E8F;
+            margin: 0 0 3.5vh 0;
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 3vh 1.5vw;
+        }
+
+        .impact-stat {
+            text-align: center;
+            padding: 0 10px;
+            border-left: 1px solid var(--line);
+        }
+
+        .impact-stat:nth-child(1) {
+            border-left: none;
+        }
+
+        .impact-num {
+            font-family: var(--font-head);
+            font-weight: 800;
+            font-style: italic;
+            font-size: clamp(28px, 2.6vw, 42px);
+            color: var(--blue);
+            line-height: 1;
+            margin: 0 0 14px 0;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .impact-label {
+            font-size: 13.5px;
+            font-weight: 500;
+            color: var(--grey);
+            line-height: 1.5;
+            max-width: 16ch;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 900px) {
+            .impact-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 6vh 4vw;
+            }
+
+            .impact-stat {
+                border-left: none;
+            }
+
+            .impact-stat:nth-child(3n+1) {
+                border-left: none;
+            }
+
+            .impact-stat:nth-child(-n+3) {
+                border-left: 1px solid var(--line);
+            }
+
+            .impact-stat:nth-child(1) {
+                border-left: none;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .impact-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 6vh 4vw;
+            }
+
+            .impact-stat {
+                border-left: none;
+            }
+
+            .impact-stat:nth-child(odd) {
+                border-right: 1px solid var(--line);
+            }
+        }
+
+        @media (max-width: 440px) {
+            .impact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .impact-stat {
+                border-left: none !important;
+                border-right: none !important;
+                padding: 0;
+            }
+
+            .impact-stat+.impact-stat {
+                border-top: 1px solid var(--line);
+                padding-top: 5vh;
+                margin-top: 5vh;
+            }
+        }
+
+        /* ============ TOGETHER WE CAN SECTION ============ */
+        .section-together {
+            background: var(--blue-tint);
+            padding: 10vh 0 11vh 0;
+        }
+
+        .together-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1.5vw;
+        }
+
+        .together-item {
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 34px 18px 26px;
+            text-align: center;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .together-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 30px rgba(0, 78, 143, 0.1);
+            border-color: rgba(0, 78, 143, 0.25);
+        }
+
+        .together-icon {
+            width: 52px;
+            height: 52px;
+            margin: 0 auto 16px auto;
+            border-radius: 50%;
+            background: var(--blue-tint);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .together-icon .material-icons-outlined {
+            font-size: 26px;
+            color: var(--blue);
+        }
+
+        .together-label {
+            font-size: 14.5px;
+            font-weight: 600;
+            color: var(--ink);
+            line-height: 1.4;
+            margin: 0;
+        }
+
+        @media (max-width: 900px) {
+            .together-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 2.5vh 2.5vw;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .together-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* ============ CLOSING CTA LINE ============ */
+        .section-cta-line {
+            background: var(--paper);
+            padding: 8vh 0 10vh 0;
+            text-align: center;
+        }
+
+        .cta-line-rule {
+            width: 56px;
+            height: 2px;
+            background: #004E8F;
+            margin: 0 auto 28px auto;
+        }
+
+        .cta-line-text {
+            font-family: var(--font-head);
+            font-style: italic;
+            font-weight: 600;
+            font-size: clamp(19px, 2.1vw, 24px);
+            color: var(--blue-deep);
+            max-width: 620px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ============ SECTION: IMPACT ============ -->
+    <section class="section-impact" id="impact">
+        <div class="wrap">
+
+            <div class="section-header">
+                <p class="eyebrow">Impact</p>
+                <h2 class="section-heading">
+                    Partnering for a <em>Greener, Healthier</em> &amp; Self-Reliant Gadchiroli
+                </h2>
+                <p class="section-sub">Creating Measurable Environmental &amp; Community Impact</p>
+            </div>
+
+            <p class="impact-highlights-tag">Impact Highlights</p>
+
+            <div class="impact-grid">
+                <div class="impact-stat">
+                    <p class="impact-num">5,00,000+</p>
+                    <p class="impact-label">Saplings Raised &amp; Planted</p>
+                </div>
+                <div class="impact-stat">
+                    <p class="impact-num">5+</p>
+                    <p class="impact-label">Villages Connected</p>
+                </div>
+                <div class="impact-stat">
+                    <p class="impact-num">200+</p>
+                    <p class="impact-label">Women Supported Through Livelihoods</p>
+                </div>
+                <div class="impact-stat">
+                    <p class="impact-num">5+</p>
+                    <p class="impact-label">Schools Impacted</p>
+                </div>
+                <div class="impact-stat">
+                    <p class="impact-num">500+</p>
+                    <p class="impact-label">Families Benefited</p>
+                </div>
+                <div class="impact-stat">
+                    <p class="impact-num">160+</p>
+                    <p class="impact-label">Fruit Trees Planted</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ SECTION: TOGETHER, WE CAN ============ -->
+    <section class="section-together" id="together">
+        <div class="wrap">
+
+            <div class="section-header" style="margin-bottom: 6vh;">
+                <p class="eyebrow">Together, We Can</p>
+                <!-- <h2 class="section-heading">Building an Integrated Ecosystem of Change</h2> -->
+            </div>
+
+            <div class="together-grid">
+                <div class="together-item">
+                    <div class="together-icon"><span class="material-icons-outlined">pets</span></div>
+                    <p class="together-label">Wildlife Food Corridors</p>
+                </div>
+                <div class="together-item">
+                    <div class="together-icon"><span class="material-icons-outlined">local_florist</span></div>
+                    <p class="together-label">Nutrition Gardens</p>
+                </div>
+                <div class="together-item">
+                    <div class="together-icon"><span class="material-icons-outlined">forest</span></div>
+                    <p class="together-label">Forest Restoration</p>
+                </div>
+                <div class="together-item">
+                    <div class="together-icon"><span class="material-icons-outlined">eco</span></div>
+                    <p class="together-label">Green Livelihoods</p>
+                </div>
+                <div class="together-item">
+                    <div class="together-icon"><span class="material-icons-outlined">groups</span></div>
+                    <p class="together-label">Community Entrepreneur</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ CLOSING CTA LINE ============ -->
+    <section class="section-cta-line">
+        <div class="wrap">
+            <div class="cta-line-rule"></div>
+            <p class="cta-line-text">Join us in scaling measurable and sustainable impact across Gadchiroli.</p>
+        </div>
+    </section>
+
+</body>
+
+</html>

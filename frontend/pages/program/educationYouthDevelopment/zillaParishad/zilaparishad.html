@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zilla Parishad School Support — Mïam Charitable Trust</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet" />
+
+  <!-- Material Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet" />
+
+  <!-- Global CSS -->
+  <link rel="stylesheet" href="zilaparishad.css" />
+  <link rel="stylesheet" href="../../../../common/loader/pageLoader.css">
+
+
+  <!-- Component CSS -->
+  <link rel="stylesheet" href="../../../../component/program/ZilaParishad/zilahero/zilahero.css" />
+
+  <link rel="stylesheet" href="../../../../component/program/ZilaParishad/zilaprogramme/zilaprogramme.html" />
+
+  <link rel="stylesheet" href="../../../../component/program/ZilaParishad/zilainitiatives/zilainitiatives.css" />
+
+  <link rel="stylesheet" href="../../../../component/program/ZilaParishad/zilacta/zilacta.css" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "DM Sans", system-ui, sans-serif;
+      background: #ffffff;
+      line-height: 1.6;
+      color: #0b1f4d;
+      overflow-x: hidden;
+    }
+  </style>
+</head>
+
+<body class="page-zilaparishad">
+  <!-- HEADER -->
+  <div id="header-placeholder"></div>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <div id="zilahero-placeholder"></div>
+    <div id="zilaprogramme-placeholder"></div>
+    <div id="zilainitiatives-placeholder"></div>
+    <div id="zilaOurGoals-placeholder"></div>
+    <div id="zilacta-placeholder"></div>
+  </main>
+
+  <!-- FOOTER -->
+  <div id="footer-placeholder"></div>
+
+  <!-- Component Loader -->
+  <script src="../../../../js/componentLoader.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      // Layout Components
+      loadComponent("/frontend/layout/header/header.html",
+        "header-placeholder"
+      );
+
+      loadComponent("/frontend/layout/footer/footer.html",
+        "footer-placeholder"
+      );
+
+      // Page Components
+      loadComponent("/frontend/component/program/ZilaParishad/zilahero/zilahero.html",
+        "zilahero-placeholder"
+      );
+
+      loadComponent("/frontend/component/program/ZilaParishad/zilaprogramme/zilaprogramme.html",
+        "zilaprogramme-placeholder"
+      );
+
+      loadComponent("/frontend/component/program/ZilaParishad/zilainitiatives/zilainitiatives.html",
+        "zilainitiatives-placeholder"
+      );
+
+      loadComponent("/frontend/component/program/ZilaParishad/zilacta/zilacta.html",
+        "zilacta-placeholder"
+      );
+      loadComponent("/frontend/component/program/ZilaParishad/zillaOurGoals/zillaOurGoals.html",
+        "zilaOurGoals-placeholder"
+      );
+    });
+  </script>
+
+  <!-- Header JS -->
+  <script src="../../../../layout/header/header.js" defer></script>
+  <script src="../../../../common/loader/pageLoader.js"></script>
+</body>
+
+</html>

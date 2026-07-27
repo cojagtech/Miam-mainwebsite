@@ -1,0 +1,102 @@
+<link rel="stylesheet" href="/frontend/component/program/animalWelfare/common.css">
+<link rel="stylesheet"
+  href="/frontend/component/program/animalWelfare/animalWelfareOurFocusArea/animalWelfareOurFocusArea.css">
+
+<!-- ═══════════════════════ OUR FOCUS AREAS (blue) ═══════════════════════ -->
+<section class="section-focus" id="our-focus-areas">
+  <div class="wrap">
+    <div class="focus-head">
+      <!-- <p class="eyebrow center on-blue">Our Focus Areas</p> -->
+      <div class="focus-head">
+
+        <span class="focus-eyebrow">
+          Where We Focus
+        </span>
+
+        <h2 class="focus-heading">
+          <span class="focus-heading-red">Our</span>
+          <span class="focus-heading-blue">Focus Areas</span>
+        </h2>
+
+      </div>
+    </div>
+
+    <div class="focus-grid">
+
+      <div class="focus-card">
+        <div class="img-box on-dark focus-image"><img src="/frontend/assets/image/animalWelfare/animalRescue.jpg"
+            alt="Animal Rescue and Emergency Care"></div>
+        <h3>Animal Rescue &amp; Emergency Care</h3>
+        <p class="focus-text">We provide timely rescue and emergency medical assistance to injured, abandoned, and
+          distressed animals. Our team works to ensure they receive immediate treatment, rehabilitation, and
+          compassionate care until they are safe.</p>
+        <button type="button" class="read-more-btn" aria-expanded="false">Read More</button>
+      </div>
+
+      <div class="focus-card">
+        <div class="img-box on-dark focus-image"><img src="/frontend/assets/image/animalWelfare/birthControl.jpg"
+            alt="Animal Birth Control ABC"></div>
+        <h3>Animal Birth Control (ABC)</h3>
+        <p class="focus-text">Our Animal Birth Control (ABC) program promotes the humane management of stray animal
+          populations through sterilization. This initiative helps reduce uncontrolled breeding while improving the
+          health and welfare of community animals.</p>
+        <button type="button" class="read-more-btn" aria-expanded="false">Read More</button>
+      </div>
+
+      <div class="focus-card">
+        <div class="img-box on-dark focus-image"><img src="/frontend/assets/image/animalWelfare/rabiesVac.jpg"
+            alt="Rabies Vaccination"></div>
+        <h3>Rabies Vaccination</h3>
+        <p class="focus-text">We conduct rabies vaccination drives to protect both animals and communities from the
+          spread of rabies. Regular immunization helps create a safer and healthier environment for people and animals
+          alike.</p>
+        <button type="button" class="read-more-btn" aria-expanded="false">Read More</button>
+      </div>
+
+      <div class="focus-card">
+        <div class="img-box on-dark focus-image"><img src="/frontend/assets/image/animalWelfare/animalShelter.jpg"
+            alt="Animal Shelter"></div>
+        <h3>Animal Shelter</h3>
+        <p class="focus-text">Our shelter provides rescued animals with a safe, secure, and caring environment where
+          they receive food, medical attention, and rehabilitation before being adopted or released when appropriate.
+        </p>
+        <button type="button" class="read-more-btn" aria-expanded="false">Read More</button>
+      </div>
+
+      <div class="focus-card">
+        <div class="img-box on-dark focus-image"><img src="/frontend/assets/image/animalWelfare/surgicalCare.jpg"
+            alt="Surgical Care"></div>
+        <h3>Surgical Care</h3>
+        <p class="focus-text">We facilitate essential surgical procedures for injured and sick animals, including
+          emergency treatments and post-operative care. Our goal is to help every rescued animal recover with dignity
+          and comfort.</p>
+        <button type="button" class="read-more-btn" aria-expanded="false">Read More</button>
+      </div>
+
+      <div class="focus-card">
+        <div class="img-box on-dark focus-image"><img src="/frontend/assets/image/animalWelfare/reflectBelt.jpg"
+            alt="Reflective Belts"></div>
+        <h3>Reflective Belts</h3>
+        <p class="focus-text">To improve the safety of stray animals, especially during nighttime, we distribute
+          reflective collars and belts that increase their visibility on roads. This simple initiative helps reduce road
+          accidents and promotes safer coexistence between people and animals.</p>
+        <button type="button" class="read-more-btn" aria-expanded="false">Read More</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var buttons = document.querySelectorAll('#our-focus-areas .read-more-btn');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var card = btn.closest('.focus-card');
+        var expanded = card.classList.toggle('is-expanded');
+        btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+        btn.textContent = expanded ? 'Read Less' : 'Read More';
+      });
+    });
+  })();
+</script>

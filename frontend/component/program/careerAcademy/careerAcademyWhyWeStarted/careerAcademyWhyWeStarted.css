@@ -1,0 +1,200 @@
+/* ════════════════════════════════════════════════════
+   WHY WE STARTED — Component CSS
+   careerAcademy/careerAcademyWhyWeStarted/careerAcademyWhyWeStarted.css
+════════════════════════════════════════════════════ */
+
+.ca-why {
+    --navy: #004E8F;
+    --primary: var(--ink-primary, #16213e);
+    --secondary: var(--ink-secondary, #5a6478);
+    background: #ffffff;
+    padding: 4.5rem 0;
+}
+
+.ca-why-head .section-title{
+    font-family:var(--font-display);
+    font-size:clamp(2rem,4vw,3rem);
+    line-height:1.15;
+    font-weight:700;
+    margin:0;
+}
+
+.ca-why-head .title-red{
+    color:#cf2b23;
+}
+
+.ca-why-head .title-blue{
+    color:#004E8F;
+}
+
+.ca-container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 5%;
+}
+
+/* ── Heading ── */
+.ca-why-head {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 3.5rem;
+}
+
+.ca-why-head .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content:center;
+    gap: 10px;
+
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+
+    color: #004E8F;
+    margin-bottom: 1rem;
+}
+
+.ca-why-head .eyebrow::before,
+.ca-why-head .eyebrow::after {
+    content: "";
+    width: 36px;
+    height: 2px;
+    background: #004E8F;
+    flex-shrink: 0;
+}
+
+/* ── Grid ── */
+.ca-why-grid {
+    display: grid;
+    grid-template-columns: .85fr 1.15fr;
+    gap: 3.5rem;
+    align-items: stretch;
+}
+
+/* ── Vision panel (photo) ── */
+.ca-why-vision {
+    position: relative;
+    background: linear-gradient(155deg, #004E8F 0%, #142a5e 100%);
+    border-radius: 24px;
+    min-height: 340px;
+    box-shadow: 0 20px 60px rgba(11, 31, 77, .18);
+    overflow: hidden;
+}
+
+.ca-why-vision img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+.ca-why-vision::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 85% 15%, rgba(255, 255, 255, .10) 0%, transparent 55%),
+        radial-gradient(circle at 10% 90%, rgba(255, 255, 255, .06) 0%, transparent 45%);
+    pointer-events: none;
+}
+
+.ca-why-vision__mark {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 4.5rem;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.72);
+    opacity: .85;
+    margin-bottom: .25rem;
+}
+
+.ca-why-vision__tagline {
+    position: relative;
+    font-size: 1.55rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #ffffff;
+    margin: 0 0 1.5rem;
+}
+
+.ca-why-vision__rule {
+    display: block;
+    width: 46px;
+    height: 3px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.72);
+    margin-bottom: 1.5rem;
+}
+
+.ca-why-vision__badge {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    align-self: flex-start;
+    background: rgba(255, 255, 255, .1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, .18);
+    color: #fff;
+    padding: .55rem 1.1rem;
+    border-radius: 100px;
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+}
+
+.ca-why-vision__badge .material-icons-outlined {
+    font-size: 14px !important;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+/* ── Text ── */
+.ca-why-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.ca-why-text p {
+    font-size: 1.04rem;
+    color: var(--secondary);
+    line-height: 1.85;
+    margin-bottom: 1.25rem;
+}
+
+.ca-why-text p:last-child {
+    margin-bottom: 0;
+}
+
+.ca-why-text p strong {
+    color: #004E8F;
+    font-weight: 600;
+}
+
+.ca-why-text p em {
+    font-style: italic;
+    color: #004E8F;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+    .ca-why {
+        padding: 3rem 0;
+    }
+
+    .ca-why-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .ca-why-vision {
+        min-height: 260px;
+    }
+
+    .ca-why-head {
+        margin-bottom: 2.5rem;
+    }
+}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sponsorship</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+
+    <link rel="stylesheet" href="sponsorship.css">
+    <link rel="stylesheet" href="../../../../common/loader/pageLoader.css">
+</head>
+
+<body>
+    <div id="top-loader"></div>
+    <!-- ═══════════════ HEADER ═══════════════ -->
+    <div id="header-placeholder"></div>
+
+    <!-- ═══════════════ MAIN CONTENT ═══════════════ -->
+    <main>
+        <div id="hero-placeholder"></div>
+        <div id="challenge-placeholder"></div>
+        <div id="solution-placeholder"></div>
+        <div id="impact-story-placeholder"></div>
+        <div id="impact-placeholder"></div>
+        <div id="belief-placeholder"></div>
+        <div id="cta-placeholder"></div>
+    </main>
+
+    <!-- ═══════════════ FOOTER ═══════════════ -->
+    <div id="footer-placeholder"></div>
+
+    <script src="../../../../js/componentLoader.js"></script>
+    <script>
+        // Layout
+        loadComponent('/frontend/layout/header/header.html', 'header-placeholder');
+        loadComponent('/frontend/layout/footer/footer.html', 'footer-placeholder');
+
+        // Page Components
+        loadComponent('/frontend/component/program/sponsorship/sponsorshipHero/sponsorshipHero.html', 'hero-placeholder')
+        loadComponent('/frontend/component/program/sponsorship/sponsorshipChallenge/sponsorshipChallenge.html', 'challenge-placeholder');
+        loadComponent('/frontend/component/program/sponsorship/sponsorshipSolution/sponsorshipSolution.html', 'solution-placeholder');
+        loadComponent('/frontend/component/program/sponsorship/sponsorshipImpactStory/sponsorshipImpactStory.html', 'impact-story-placeholder');
+        loadComponent('/frontend/component/program/sponsorship/sponsorshipImpact/sponsorshipImpact.html', 'impact-placeholder');
+        loadComponent('/frontend/component/program/sponsorship/sponsorshipBelief/sponsorshipBelief.html', 'belief-placeholder');
+        loadComponent('/frontend/component/program/sponsorship/sponsorshipCTA/sponsorshipCTA.html', 'cta-placeholder');
+    </script>
+    <script src="../../../../common/loader/pageLoader.js"></script>
+</body>
+
+</html>

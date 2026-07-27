@@ -1,0 +1,401 @@
+/* ═══════════════════════════════════════════════════════════════
+   OUR MISSION — AWARENESS
+   Left Content + Right Auto-Sliding Image Card
+═══════════════════════════════════════════════════════════════ */
+
+.com-mission-section {
+  padding: 5rem 5%;
+  background: #0b1f4d;
+  overflow: hidden;
+}
+
+
+/* ─────────────────────────────────────────────
+   INNER LAYOUT
+───────────────────────────────────────────── */
+
+.com-mission-section__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+
+  gap: 4rem;
+}
+
+
+/* ═══════════════════════════════════════════════
+   LEFT SIDE — CONTENT
+═══════════════════════════════════════════════ */
+
+.com-mission-content {
+  text-align: left;
+}
+
+
+/* ── Eyebrow ── */
+
+.com-mission-eyebrow {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 0.9rem;
+
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+
+  color: #8fd8ff;
+
+  margin: 0 0 1.25rem;
+}
+
+
+/* Dash before and after eyebrow */
+
+.com-mission-eyebrow::before,
+.com-mission-eyebrow::after {
+  content: "";
+
+  width: 32px;
+  height: 2px;
+
+  background: #8fd8ff;
+
+  display: inline-block;
+  flex-shrink: 0;
+
+  opacity: 0.9;
+}
+
+
+/* ── Mission Statement ── */
+
+.com-mission-text {
+  font-family: "Lora", Georgia, serif;
+
+  font-weight: 700;
+
+  font-size: clamp(1.7rem, 3vw, 2.6rem);
+
+  line-height: 1.45;
+
+  color: #ffffff;
+
+  margin: 0;
+
+  max-width: 600px;
+}
+
+
+/* ═══════════════════════════════════════════════
+   RIGHT SIDE — SLIDER CARD
+═══════════════════════════════════════════════ */
+
+.com-mission-slider {
+  position: relative;
+
+  width: 100%;
+  height: 420px;
+
+  overflow: hidden;
+
+  border-radius: 24px;
+
+  background: #12295c;
+
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+}
+
+
+/* ── Slider Track ── */
+
+.com-mission-slider__track {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+}
+
+
+/* ── Individual Slide ── */
+
+.com-mission-slide {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  opacity: 0;
+
+  visibility: hidden;
+
+  transition:
+    opacity 0.8s ease,
+    visibility 0.8s ease;
+}
+
+
+/* Active Slide */
+
+.com-mission-slide.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+
+/* ── Image ── */
+
+.com-mission-slide img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  transition: transform 5s ease;
+}
+
+
+/* Subtle zoom effect */
+
+.com-mission-slide.active img {
+  transform: scale(1.05);
+}
+
+
+/* Optional dark gradient over image */
+
+.com-mission-slider::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      to top,
+      rgba(11, 31, 77, 0.22) 0%,
+      transparent 40%
+    );
+
+  pointer-events: none;
+
+  z-index: 2;
+}
+
+
+/* ═══════════════════════════════════════════════
+   SLIDER DOTS
+═══════════════════════════════════════════════ */
+
+.com-mission-slider__dots {
+  position: absolute;
+
+  left: 50%;
+  bottom: 18px;
+
+  transform: translateX(-50%);
+
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  z-index: 5;
+}
+
+
+.com-mission-dot {
+  width: 8px;
+  height: 8px;
+
+  padding: 0;
+
+  border: none;
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.55);
+
+  cursor: pointer;
+
+  transition:
+    width 0.3s ease,
+    border-radius 0.3s ease,
+    background 0.3s ease;
+}
+
+
+/* Active Dot */
+
+.com-mission-dot.active {
+  width: 26px;
+
+  border-radius: 100px;
+
+  background: #ffffff;
+}
+
+
+/* ═══════════════════════════════════════════════
+   TABLET
+═══════════════════════════════════════════════ */
+
+@media (max-width: 900px) {
+
+  .com-mission-section {
+    padding: 4rem 5%;
+  }
+
+  .com-mission-section__inner {
+    grid-template-columns: 1fr;
+
+    gap: 2.5rem;
+  }
+
+  .com-mission-content {
+    text-align: center;
+  }
+
+  .com-mission-text {
+    margin: 0 auto;
+  }
+
+  .com-mission-slider {
+    max-width: 700px;
+    height: 400px;
+
+    margin: 0 auto;
+  }
+
+}
+/* ── Eyebrow with dashes ── */
+.com-mission-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+
+  font-family: "Inter", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+
+  color: rgba(255, 255, 255, 0.72);
+  margin: 0 0 1rem;
+}
+
+.com-mission-eyebrow::before,
+.com-mission-eyebrow::after {
+  content: "";
+  width: 32px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.72);
+  flex-shrink: 0;
+}
+
+
+/* ── Main Heading ── */
+.com-mission-heading {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 3.2vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.2;
+
+  margin: 0 0 1.25rem;
+}
+
+.com-mission-heading__red {
+  color: #cf2b23;
+}
+
+.com-mission-heading__blue {
+  color: rgb(255, 255, 255);
+}
+
+
+/* ── Description ── */
+.com-mission-text {
+  font-family: "Inter", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.75;
+
+  color: rgb(255, 255, 255);
+  max-width: 560px;
+  margin: 0;
+}
+
+
+/* ── Mobile ── */
+@media (max-width: 600px) {
+  .com-mission-eyebrow {
+    font-size: 0.68rem;
+    gap: 0.6rem;
+    letter-spacing: 0.12em;
+  }
+
+  .com-mission-eyebrow::before,
+  .com-mission-eyebrow::after {
+    width: 22px;
+  }
+
+  .com-mission-heading {
+    font-size: 2rem;
+  }
+
+  .com-mission-text {
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   MOBILE
+═══════════════════════════════════════════════ */
+
+@media (max-width: 600px) {
+
+  .com-mission-section {
+    padding: 3.5rem 5%;
+  }
+
+  .com-mission-section__inner {
+    gap: 2rem;
+  }
+
+  .com-mission-eyebrow {
+    font-size: 0.7rem;
+    gap: 0.6rem;
+  }
+
+  .com-mission-eyebrow::before,
+  .com-mission-eyebrow::after {
+    width: 20px;
+
+    
+  }
+
+  .com-mission-text {
+    font-size: clamp(1.4rem, 7vw, 1.8rem);
+  }
+
+  .com-mission-slider {
+    height: 280px;
+    border-radius: 16px;
+  }
+
+  .com-mission-slider__dots {
+    bottom: 14px;
+  }
+
+}

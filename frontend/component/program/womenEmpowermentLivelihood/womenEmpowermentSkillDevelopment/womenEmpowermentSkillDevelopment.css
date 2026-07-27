@@ -1,0 +1,116 @@
+/* ═══════════════════════ SKILL DEVELOPMENT PROGRAMMES (blue) ═══════════════════════ */
+.section-skills {
+  background: linear-gradient(180deg, var(--blue-deep) 0%, var(--blue-mid) 100%);
+  padding: 11vh 0;
+}
+
+.skills-head {
+  text-align: center;
+  margin-bottom: 6vh;
+}
+
+.skills-head .eyebrow-n {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-family: var(--font-body);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+
+  color: #ffffffb8;
+  margin-bottom: 1rem;
+}
+
+.skills-head .eyebrow-n::before,
+.skills-head .eyebrow-n::after {
+  content: "";
+  width: 36px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.skills-head .section-title {
+  font-family: var(--font-head);
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.15;
+  font-weight: 700;
+  margin: 0;
+}
+
+.skills-head .section-title .title-white {
+  color: #ffffff;
+}
+
+.skills-head .section-title .title-red {
+  color: #cf2b23;
+}
+
+.skills-head .section-title .title-blue {
+  color: #004e8f;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 26px 2vw;
+}
+
+.skill-card {
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line-on-blue);
+  border-radius: 8px;
+  padding: 18px;
+}
+
+.skill-image {
+  aspect-ratio: 4/3;
+  margin-bottom: 16px;
+}
+
+.skill-image .placeholder-mark img{
+  object-fit: cover;
+}
+
+.skill-num {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--blue-light);
+  margin: 0 0 4px 0;
+}
+
+.skill-card h3 {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 16.5px;
+  color: #fff;
+  margin: 0 0 14px 0;
+  line-height: 1.3;
+  flex-grow: 1;
+}
+
+.btn-know-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgb(196, 4, 4);
+  color: #fff;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 13px;
+  padding: 9px 16px;
+  border-radius: 30px;
+  text-decoration: none;
+  width: fit-content;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.btn-know-more:hover {
+  background: #a40202;
+  transform: translateX(2px);
+}

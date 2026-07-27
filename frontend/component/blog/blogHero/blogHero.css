@@ -1,0 +1,17 @@
+/* ════════════════════════════════════════════════════
+   BLOG — Hero / Page Header
+   blog/blogHero/blogHero.css
+════════════════════════════════════════════════════ */
+
+.blog-header {
+  padding: 180px 5% 100px;
+  background: #0b1f4d;
+  text-align: center;
+}
+
+.blog-header__desc {
+  max-width: 720px;
+  margin: 1rem auto;
+  font-size: 1.125rem;
+  color: #ffff;
+}

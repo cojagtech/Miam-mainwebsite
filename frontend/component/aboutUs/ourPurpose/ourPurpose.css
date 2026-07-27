@@ -1,0 +1,90 @@
+/* ===========================
+   VISION & MISSION
+=========================== */
+
+#au-sec {
+  background: #fbf7ef;
+  padding: 5.5rem 0;
+}
+
+.vm-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+.vm-card {
+  border-radius: 24px;
+  padding: 2.5rem 2rem;
+  border: 1px solid #1e3a8a1f;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.059);
+  background: #fff;
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.3s;
+}
+.vm-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 40px rgba(37, 99, 235, 0.16);
+}
+.vm-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  border-radius: 24px 24px 0 0;
+}
+.vm-card--vision::before {
+  background: #2563eb;
+}
+.vm-card--mission::before {
+  background: #d94a47;
+}
+.vm-card__icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+}
+.vm-card__icon .material-icons-outlined {
+  font-size: 28px !important;
+}
+.vm-card--vision .vm-card__icon {
+  background: #2563eb1a;
+  color: #2563eb;
+}
+.vm-card--mission .vm-card__icon {
+  background: #d94a471a;
+  color: #d94a47;
+}
+.vm-card__label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 0.65rem;
+}
+.vm-card--vision .vm-card__label {
+  color: #2563eb;
+}
+.vm-card--mission .vm-card__label {
+  color: #d94a47;
+}
+.vm-card h3 {
+  font-family: "Lora", serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 0.85rem;
+}
+.vm-card p {
+  font-size: 0.97rem;
+  color: #4a4a4a;
+  line-height: 1.75;
+}

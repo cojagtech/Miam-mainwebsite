@@ -1,0 +1,168 @@
+/* ═══════════════════════════════════════════════════════════════
+   OUR IMPACT AREAS — WHITE THEME
+   Equal Cards + Equal Image Heights + Blue Icons
+   (Fixed: selectors scoped to #our-impact-areas so common.css
+   can never override the fixed image height)
+═══════════════════════════════════════════════════════════════ */
+
+.section-areas {
+  background: #ffffff;
+  padding: 1rem 0 4rem;
+}
+
+/* ─────────────────────────────────────────────
+   SECTION WRAPPER
+───────────────────────────────────────────── */
+
+#our-impact-areas .wrap {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 5%;
+}
+
+/* ─────────────────────────────────────────────
+   SECTION HEADER
+───────────────────────────────────────────── */
+
+.areas-head {
+  text-align: center;
+  margin-bottom: 7vh;
+}
+
+/* Small eyebrow */
+.areas-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+
+  color: #004E8F;
+  margin-bottom: 0.8rem;
+}
+
+.areas-eyebrow::before,
+.areas-eyebrow::after {
+  content: "";
+  width: 35px;
+  height: 2px;
+  background: #004E8F;
+  flex-shrink: 0;
+}
+
+/* Main heading */
+.areas-heading {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  font-size: clamp(2rem, 3.2vw, 2.8rem);
+  line-height: 1.2;
+  color: #004E8F;
+  margin: 0;
+}
+
+.areas-heading-red {
+  color: #cf2b23;
+}
+
+.areas-heading-blue {
+  color: #004E8F;
+}
+
+.ca-belief__line {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: clamp(1.1rem, 1.8vw, 2rem);
+    color: #5a6472;
+    text-align: center;
+    font-weight: 600;
+    line-height: 1.6;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   TABLET
+═══════════════════════════════════════════════════════════════ */
+
+@media (max-width: 1024px) {
+
+  #our-impact-areas .areas-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  /* Reset desktop last-row positioning */
+  #our-impact-areas .area-card:nth-last-child(2):nth-child(3n + 1),
+  #our-impact-areas .area-card:last-child:nth-child(3n + 2) {
+    grid-column: auto;
+    transform: none;
+  }
+
+  #our-impact-areas .area-card .area-image {
+    height: 250px !important;
+    min-height: 250px !important;
+    max-height: 250px !important;
+    flex-basis: 250px !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MOBILE
+═══════════════════════════════════════════════════════════════ */
+
+@media (max-width: 640px) {
+
+  .section-areas {
+    padding: 1rem 0 4rem;
+  }
+
+  #our-impact-areas .wrap {
+    padding: 0 5%;
+  }
+
+  .areas-head {
+    margin-bottom: 2.5rem;
+  }
+
+  #our-impact-areas .areas-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  #our-impact-areas .area-card {
+    border-radius: 14px;
+  }
+
+  #our-impact-areas .area-card .area-image {
+    height: 230px !important;
+    min-height: 230px !important;
+    max-height: 230px !important;
+    flex-basis: 230px !important;
+  }
+
+  .area-body {
+    padding: 24px 22px 16px;
+  }
+
+  .area-card h3 {
+    font-size: 1.45rem;
+  }
+
+  .area-card p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .library-success__link {
+    margin: auto 22px 24px;
+  }
+
+  .areas-eyebrow::before,
+  .areas-eyebrow::after {
+    width: 24px;
+  }
+}

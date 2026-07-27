@@ -1,0 +1,262 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   PAGE LOADER
+   — YouTube-style thin progress bar at top of viewport
+   — Hero skeleton below (matches your standard two-col hero layout)
+   — Both fade out once page is fully loaded
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Prevent scroll while loading ── */
+body.is-loading {
+    overflow: hidden;
+}
+
+/* ── Overlay: covers the page content while loading ── */
+#page-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: var(--bg-white, #ffffff);
+    display: flex;
+    flex-direction: column;
+    pointer-events: all;
+
+    /* fade out on done */
+    transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+#page-loader.loader-done {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* ════════════════════════════════════════════════════════
+   TOP PROGRESS BAR  (YouTube-style)
+   ════════════════════════════════════════════════════════ */
+.loader-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 10px;
+    background: var(--hks-earth, #d94a47);
+    border-radius: 0 2px 2px 0;
+    z-index: 100000;
+    /* the bar animates via JS-driven width changes */
+    transition: width 0.25s ease;
+    box-shadow: 0 0 8px rgba(217, 74, 71, 0.6);
+}
+
+/* Subtle shimmer on the bar tip */
+.loader-bar::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: -2px;
+    width: 80px;
+    height: 7px;
+    background: rgba(255, 255, 255, 0.45);
+    filter: blur(4px);
+    border-radius: 50%;
+}
+
+/* ════════════════════════════════════════════════════════
+   HERO SKELETON
+   ════════════════════════════════════════════════════════ */
+.loader-hero {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: stretch;
+    overflow: hidden;
+    background: var(--hks-canopy-dark, #0b1f4d);
+}
+
+/* Left content panel */
+.loader-hero__left {
+    flex: 0 0 52%;
+    padding: 9rem 3rem 6rem 5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+/* Right image panel */
+.loader-hero__right {
+    flex: 0 0 48%;
+    background: rgba(255, 255, 255, 0.04);
+    position: relative;
+    overflow: hidden;
+}
+
+/* ── Skeleton shimmer base ── */
+.skel {
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 6px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Animated shimmer sweep */
+.skel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg,
+            transparent 0%,
+            rgba(255, 255, 255, 0.10) 40%,
+            rgba(255, 255, 255, 0.18) 50%,
+            rgba(255, 255, 255, 0.10) 60%,
+            transparent 100%);
+    background-size: 200% 100%;
+    animation: skel-shimmer 1.6s ease-in-out infinite;
+}
+
+@keyframes skel-shimmer {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* Tag pill */
+.skel-tag {
+    width: 160px;
+    height: 28px;
+    border-radius: 999px;
+}
+
+/* Headline lines */
+.skel-h1-a {
+    width: 85%;
+    height: 52px;
+    border-radius: 8px;
+}
+
+.skel-h1-b {
+    width: 65%;
+    height: 52px;
+    border-radius: 8px;
+}
+
+/* Sub-italic line */
+.skel-sub {
+    width: 72%;
+    height: 22px;
+    border-radius: 4px;
+    margin-top: 0.25rem;
+}
+
+/* Body paragraph lines */
+.skel-p-a {
+    width: 100%;
+    height: 14px;
+    border-radius: 4px;
+}
+
+.skel-p-b {
+    width: 95%;
+    height: 14px;
+    border-radius: 4px;
+}
+
+.skel-p-c {
+    width: 88%;
+    height: 14px;
+    border-radius: 4px;
+}
+
+.skel-p-d {
+    width: 78%;
+    height: 14px;
+    border-radius: 4px;
+}
+
+/* Meta pills row */
+.skel-pills {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.skel-pill {
+    width: 130px;
+    height: 30px;
+    border-radius: 999px;
+}
+
+/* CTA buttons */
+.skel-ctas {
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.skel-btn-a {
+    width: 180px;
+    height: 48px;
+    border-radius: 12px;
+}
+
+.skel-btn-b {
+    width: 160px;
+    height: 48px;
+    border-radius: 12px;
+}
+
+/* Right image shimmer fill */
+.loader-hero__right .skel {
+    position: absolute;
+    inset: 0;
+    border-radius: 0;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+    .loader-hero {
+        flex-direction: column-reverse;
+    }
+
+    .loader-hero__left {
+        flex: none;
+        width: 100%;
+        padding: 3rem 1.5rem 4rem;
+        gap: 1rem;
+    }
+
+    .loader-hero__right {
+        flex: none;
+        width: 100%;
+        height: 44vw;
+        min-height: 240px;
+    }
+
+    .skel-h1-a {
+        height: 38px;
+    }
+
+    .skel-h1-b {
+        height: 38px;
+    }
+
+    .skel-pills {
+        flex-wrap: wrap;
+    }
+
+    .skel-pill {
+        width: 110px;
+    }
+
+    .skel-ctas {
+        flex-direction: column;
+    }
+
+    .skel-btn-a,
+    .skel-btn-b {
+        width: 100%;
+    }
+}

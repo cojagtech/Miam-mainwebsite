@@ -1,0 +1,143 @@
+/* ════════════════════════════════════════════════════
+   WOMEN EMPOWERMENT — OUR IMPACT SECTION
+   Part of: program/womenEmpowermentLivelihood/ourImpact/
+   ════════════════════════════════════════════════════ */
+
+/* ══════════════════════════════════════════
+   SECTION BASE
+══════════════════════════════════════════ */
+.we-sec--dark { background: #0b1f4d; }
+
+.we-sec-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.we-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(11,31,77,.07);
+  color: #0b1f4d;
+  padding: .35rem 1.1rem;
+  border-radius: 100px;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.we-section-heading {
+  font-family: 'Lora', serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #0b1f4d;
+  margin-bottom: 1rem;
+}
+.we-section-heading em {
+  font-style: italic;
+  color: #d94a47;
+}
+
+/* ══════════════════════════════════════════
+   IMPACT GRID
+══════════════════════════════════════════ */
+.we-impact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 1rem;
+}
+
+.we-impact-card {
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 20px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  transition: background .3s, transform .3s;
+}
+.we-impact-card:hover {
+  background: rgba(255,255,255,.12);
+  transform: translateY(-4px);
+}
+
+.we-impact-card__icon {
+  width: 56px;
+  height: 56px;
+  background: rgba(252,211,77,.15);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.25rem;
+}
+.we-impact-card__icon .material-icons-outlined {
+  font-size: 28px !important;
+  color: #fcd34d;
+}
+
+.we-impact-card__num {
+  font-family: 'Lora', serif;
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  font-weight: 700;
+  color: #fcd34d;
+  line-height: 1;
+  margin-bottom: .5rem;
+}
+
+.we-impact-card__label {
+  font-size: .82rem;
+  font-weight: 600;
+  color: rgba(255,255,255,.7);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  line-height: 1.5;
+}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE — TABLET (≤ 900px)
+══════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .we-impact-grid { gap: 1.25rem; }
+}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE — MOBILE (≤ 640px)
+══════════════════════════════════════════ */
+@media (max-width: 640px) {
+  .we-sec-header { margin-bottom: 2rem; }
+  .we-impact-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    max-width: 340px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .we-impact-card { padding: 1.75rem 1.5rem; }
+  .we-impact-card__num { font-size: 2.4rem; }
+}
+
+/* ══════════════════════════════════════════
+   REVEAL OVERRIDE — mobile
+══════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .reveal,
+  .reveal.reveal-delay-1,
+  .reveal.reveal-delay-2,
+  .reveal.reveal-delay-3 {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    visibility: visible !important;
+  }
+}
+
+/* ══════════════════════════════════════════
+   REDUCED MOTION
+══════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  .we-impact-card { transition: none !important; }
+}

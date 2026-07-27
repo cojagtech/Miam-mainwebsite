@@ -1,0 +1,177 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   WHY WE STARTED — Women Empowerment & Livelihood
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.section-why {
+  background: var(--paper);
+  padding: 11vh 0;
+}
+
+/* ── Centered heading block ── */
+.why-header {
+  text-align: center;
+  margin-bottom: 6vh;
+}
+
+.section-why .eyebrow {
+  justify-content: center;
+}
+
+.why-heading {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(26px, 3vw, 36px);
+  color: var(--blue-deep);
+  margin: 0;
+}
+
+/* ── Two-column body ── */
+.why-body {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 5vw;
+  align-items: start;
+}
+
+/* ── LEFT — copy ── */
+.why-copy {
+  max-width: 68ch;
+}
+
+.why-copy p {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: var(--grey);
+  margin: 0 0 20px 0;
+  text-align: justify;
+}
+
+.why-copy p:last-child {
+  margin-bottom: 0;
+}
+
+/* ── RIGHT — portrait video column ── */
+.why-video-col {
+  flex-shrink: 0;
+  width: 260px; /* portrait width — adjust as needed */
+}
+
+.why-video-frame {
+  position: relative;
+  width: 100%;
+  /* Portrait 9:16 ratio */
+  aspect-ratio: 9 / 16;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--blue-deep, #0b1f3a);
+  box-shadow: 0 8px 32px rgba(11, 31, 58, 0.18);
+}
+
+/* Self-hosted <video> */
+.why-video-frame video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* YouTube / iframe embed */
+.why-video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+/* ── Placeholder (shown before real video is added) ── */
+.why-video-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: linear-gradient(160deg, #0f2a4a 0%, #1a3f6e 100%);
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.why-video-placeholder__icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.why-video-placeholder__icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.why-video-placeholder p {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* ═══════════════════════ RESPONSIVE ═══════════════════════════════════════ */
+
+/* Tablet: narrow the video slightly */
+@media (max-width: 1024px) {
+  .why-video-col {
+    width: 220px;
+  }
+
+  .why-body {
+    gap: 4vw;
+  }
+}
+
+/* Mobile: stack — content first, then video below */
+@media (max-width: 700px) {
+  .why-body {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  /* Video goes below content on mobile */
+  .why-video-col {
+    width: 100%;
+    /* Constrain portrait video so it doesn't take full screen width */
+    max-width: 280px;
+    margin: 0 auto;
+    order: 2;
+  }
+
+  .why-copy {
+    order: 1;
+    max-width: 100%;
+  }
+
+  .why-header {
+    margin-bottom: 4vh;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 420px) {
+  .why-video-col {
+    max-width: 240px;
+  }
+
+  .why-copy p {
+    font-size: 15.5px;
+  }
+}

@@ -1,0 +1,21 @@
+.hks-cta {
+  padding: 6rem 5% 7rem;
+  background: var(--bg-ivory);
+  text-align: center;
+}
+
+.hks-cta__inner {
+  max-width: 850px;
+}
+
+.hks-cta .section-heading em {
+  color: var(--env-green);
+}
+
+.hks-cta__sub {
+  font-size: 1.08rem;
+  color: var(--ink-secondary);
+  line-height: 1.8;
+  margin: 1.3rem auto 0;
+  max-width: 780px;
+}

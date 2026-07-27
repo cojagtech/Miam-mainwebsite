@@ -1,0 +1,73 @@
+/* ═══════════════════════ CALL TO ACTION (white) ═══════════════════════ */
+.section-cta {
+  background: var(--paper);
+  padding: 8vh 0 8vh;
+  text-align: center;
+}
+
+.cta-heading {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(28px, 3.4vw, 42px);
+  color: var(--blue-deep);
+  margin: 0 0 22px 0;
+}
+
+.cta-copy {
+  font-size: 17px;
+  line-height: 1.85;
+  color: var(--grey);
+  max-width: 680px;
+  margin: 0 auto 5vh auto;
+}
+
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.cta-actions .btn-primary {
+  background: #cf2b23;
+  border-color: #cf2b23;
+}
+
+.cta-actions .btn-outline {
+  color: var(--blue-deep);
+  border-color: var(--line);
+}
+
+.cta-actions .btn-outline:hover {
+  border-color: var(--blue-deep);
+  background: var(--blue-10);
+}
+
+@media (max-width:900px) {
+
+  .programme,
+  .programme.reverse {
+    grid-template-columns: 1fr;
+  }
+
+  .programme.reverse .programme-image {
+    order: -1;
+  }
+
+  .programme.reverse .programme-content {
+    order: 2;
+  }
+
+  .programme-image {
+    aspect-ratio: 16/10;
+    order: -1;
+  }
+
+  .story-card {
+    grid-template-columns: 1fr;
+  }
+
+  .story-photo {
+    aspect-ratio: 16/10;
+  }
+}

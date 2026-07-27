@@ -1,0 +1,196 @@
+<!-- ══════════════════════════════════════════
+     COMPONENT: Environment / Initiatives
+     Mount point: #env-initiatives-placeholder (environment.html)
+     ══════════════════════════════════════════ -->
+<section class="env-initiatives" id="initiatives" aria-label="Our environment initiatives">
+  <link rel="stylesheet"
+    href="/frontend/component/program/environment/environmentInitiatives/environmentInitiatives.css">
+  <div class="env-initiatives__inner">
+
+    <div class="env-initiatives__header reveal">
+      <span class="env-eyebrow env-eyebrow--green">
+
+        Our Initiatives
+      </span>
+
+      <p class="env-section-sub">
+        Creating Sustainable Impact Through Environment and Community Empowerment
+      </p>
+    </div>
+
+    <div class="env-initiatives__grid">
+
+      <!-- ══════════════════════════════════════════
+           OLD CARDS (commented out — kept for reference)
+
+      <a href="hariyali.html" class="initiative-card reveal reveal-delay-1" aria-label="Explore Hariyali Ka Sankalp initiative">
+        <div class="initiative-card__image-wrap">
+          <img
+            src="/frontend/assets/image/environment/Hariyali%20Ka%20Sankalp/Environment%20Day%202025/IMG_9447.jpeg"
+            alt="Hariyali Ka Sankalp — plantation drive Gadchiroli"
+            class="initiative-card__img"
+            loading="lazy"
+            onerror="this.parentElement.classList.add('initiative-card__image-wrap--fallback')"
+          >
+          <div class="initiative-card__overlay" aria-hidden="true"></div>
+          <span class="initiative-card__badge">
+            <span class="material-icons-outlined">eco</span> Plantation
+          </span>
+        </div>
+        <div class="initiative-card__body">
+          <h3 class="initiative-card__name">Hariyali Ka Sankalp</h3>
+          <p class="initiative-card__tagline">A pledge for a greener tomorrow — mass plantation drives across Gadchiroli's forests and villages.</p>
+          <span class="initiative-card__cta btn-env-cta">
+            Explore Now
+            <span class="material-icons-outlined">arrow_forward</span>
+          </span>
+        </div>
+      </a>
+
+      <a href="community-nutrition-support.html" class="initiative-card reveal reveal-delay-2" aria-label="Explore Community Nutrition Support initiative">
+        <div class="initiative-card__image-wrap">
+          <img
+            src="/frontend/assets/image/environment/community-nutrition/Communities%20Nutrition.jpeg"
+            alt="Community nutrition support — kitchen gardens and nutritious produce"
+            class="initiative-card__img"
+            loading="lazy"
+            onerror="this.parentElement.classList.add('initiative-card__image-wrap--fallback')"
+          >
+          <div class="initiative-card__overlay" aria-hidden="true"></div>
+          <span class="initiative-card__badge">
+            <span class="material-icons-outlined">local_dining</span> Nutrition
+          </span>
+        </div>
+        <div class="initiative-card__body">
+          <h3 class="initiative-card__name">Community Nutrition Support</h3>
+          <p class="initiative-card__tagline">Cultivating kitchen gardens and fruit orchards to combat anaemia and food insecurity in tribal households.</p>
+          <span class="initiative-card__cta btn-env-cta">
+            Explore Now
+            <span class="material-icons-outlined">arrow_forward</span>
+          </span>
+        </div>
+      </a>
+
+      <a href="forestfoodcorridor.html" class="initiative-card reveal reveal-delay-3" aria-label="Explore Wildlife Forest Food Corridor initiative">
+        <div class="initiative-card__image-wrap">
+          <img
+            src="/frontend/assets/image/environment/Our%20Initiative/Wild%20Life.jpeg"
+            alt="Wildlife Forest Food Corridor — restoring natural food sources in Gadchiroli forests"
+            class="initiative-card__img"
+            loading="lazy"
+            onerror="this.parentElement.classList.add('initiative-card__image-wrap--fallback')"
+          >
+          <div class="initiative-card__overlay" aria-hidden="true"></div>
+          <span class="initiative-card__badge">
+            <span class="material-icons-outlined">forest</span> Wildlife
+          </span>
+        </div>
+        <div class="initiative-card__body">
+          <h3 class="initiative-card__name">Wildlife Forest Food Corridor</h3>
+          <p class="initiative-card__tagline">Restoring natural food sources within forest ecosystems to reduce human–wildlife conflict and ecosystem imbalance.</p>
+          <span class="initiative-card__cta btn-env-cta">
+            Explore Now
+            <span class="material-icons-outlined">arrow_forward</span>
+          </span>
+        </div>
+      </a>
+
+      <a href="/frontend/pages/program/environment/greenGadchiroli/greenGadchiroli.html" class="initiative-card reveal reveal-delay-4" aria-label="Explore Green Gadchiroli initiative">
+        <div class="initiative-card__image-wrap">
+          <img
+            src="/frontend/assets/image/environment/Our%20Initiative/Green%20Gadchiroli.jpeg"
+            alt="Green Gadchiroli — 5 Lakh sapling nursery initiative"
+            class="initiative-card__img"
+            loading="lazy"
+            onerror="this.parentElement.classList.add('initiative-card__image-wrap--fallback')"
+          >
+          <div class="initiative-card__overlay" aria-hidden="true"></div>
+          <span class="initiative-card__badge ">
+            <span class="material-icons-outlined">workspace_premium</span> Nursery
+          </span>
+        </div>
+        <div class="initiative-card__body">
+          <h3 class="initiative-card__name">Green Gadchiroli</h3>
+          <p class="initiative-card__tagline">Our flagship nursery via 5 Lakh saplings donated to the Government of Maharashtra for large-scale afforestation.</p>
+          <span class="initiative-card__cta btn-env-cta">
+            Explore Now
+            <span class="material-icons-outlined">arrow_forward</span>
+          </span>
+        </div>
+      </a>
+
+      ══════════════════════════════════════════ -->
+
+      <!-- Card 1: Mission Green Gadchiroli -->
+      <a href="/frontend/pages/program/environment/greenGadchiroli/greenGadchiroli.html"
+        class="initiative-card reveal reveal-delay-1" aria-label="Explore Mission Green Gadchiroli initiative">
+        <div class="initiative-card__image-wrap">
+          <img src="/frontend/assets/image/environment/greenGadchiroli.jpg"
+            alt="Mission Green Gadchiroli — large-scale plantation and nursery initiative" class="initiative-card__img"
+            loading="lazy" onerror="this.parentElement.classList.add('initiative-card__image-wrap--fallback')">
+          <div class="initiative-card__overlay" aria-hidden="true"></div>
+          <span class="initiative-card__badge">
+            <span class="material-icons-outlined">workspace_premium</span> Nursery
+          </span>
+        </div>
+        <div class="initiative-card__body">
+          <h3 class="initiative-card__name">Mission Green Gadchiroli</h3>
+          <p class="initiative-card__tagline">Our flagship nursery and plantation drive — 5 Lakh saplings donated to the
+            Government of Maharashtra for large-scale afforestation.</p>
+          <span class="initiative-card__cta btn-env-cta">
+            Explore Now
+            <span class="material-icons-outlined">arrow_forward</span>
+          </span>
+        </div>
+      </a>
+
+      <!-- Card 2: Har Aangan Ek Fal ka Ped -->
+      <a href="/frontend/pages/program/environment/harAnganFalKaPed/harAnganFalKaPed.html"
+        class="initiative-card reveal reveal-delay-2" aria-label="Explore Har Aangan Ek Fal ka Ped initiative">
+        <div class="initiative-card__image-wrap">
+          <img src="/frontend/assets/image/environment/harAnganFalKaPed.jpeg"
+            alt="Har Aangan Ek Fal ka Ped — a fruit tree in every courtyard" class="initiative-card__img" loading="lazy"
+            onerror="this.parentElement.classList.add('initiative-card__image-wrap--fallback')">
+          <div class="initiative-card__overlay" aria-hidden="true"></div>
+          <span class="initiative-card__badge">
+            <span class="material-icons-outlined">local_dining</span> Nutrition
+          </span>
+        </div>
+        <div class="initiative-card__body">
+          <h3 class="initiative-card__name">Har Aangan Ek Fal ka Ped</h3>
+          <p class="initiative-card__tagline">A fruit tree in every courtyard — kitchen gardens and fruit saplings to
+            fight anaemia and food insecurity in tribal households.</p>
+          <span class="initiative-card__cta btn-env-cta">
+            Explore Now
+            <span class="material-icons-outlined">arrow_forward</span>
+          </span>
+        </div>
+      </a>
+
+      <!-- Card 3: Human - Animal Co Existence -->
+      <a href="/frontend/pages/program/environment/HumanAnimal/humananimal.html"
+        class="initiative-card reveal reveal-delay-3" aria-label="Explore Human - Animal Co Existence initiative">
+        <div class="initiative-card__image-wrap">
+          <img src="/frontend/assets/image/environment/Wild%20Life.jpeg"
+            alt="Human - Animal Co Existence — restoring natural food sources in Gadchiroli forests"
+            class="initiative-card__img" loading="lazy"
+            onerror="this.parentElement.classList.add('initiative-card__image-wrap--fallback')">
+          <div class="initiative-card__overlay" aria-hidden="true"></div>
+          <span class="initiative-card__badge">
+            <span class="material-icons-outlined">forest</span> Wildlife
+          </span>
+        </div>
+        <div class="initiative-card__body">
+          <h3 class="initiative-card__name">Human - Animal Co Existence</h3>
+          <p class="initiative-card__tagline">Restoring natural food sources within forest ecosystems to reduce
+            human–wildlife conflict and ecosystem imbalance.</p>
+          <span class="initiative-card__cta btn-env-cta">
+            Explore Now
+            <span class="material-icons-outlined">arrow_forward</span>
+          </span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>

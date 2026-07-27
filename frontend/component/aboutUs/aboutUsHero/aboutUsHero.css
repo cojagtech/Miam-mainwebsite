@@ -1,0 +1,310 @@
+/* ════════════════════════════════════════════════════
+   ABOUT US HERO — Component Styles
+   Depends on: assets/css/styles.css (tokens)
+   Fonts: Playfair Display (headline serif) + Inter (body)
+════════════════════════════════════════════════════ */
+
+/* ── HERO ── */
+.au-hero {
+  position: relative;
+  min-height: 72vh;
+  /* height: 100vh; */
+  overflow: hidden;
+  background: #0b1f4d;
+  display: grid;
+  grid-template-columns: 45% 55%;
+}
+
+.au-hero__content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  padding: 5rem 4rem 5rem 5%;
+  display: flex;
+  align-items: center;
+  background: #0b1f4d;
+}
+
+.au-hero__content-inner {
+  max-width: 560px;
+}
+
+.au-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(126, 182, 232, 0.35);
+  color: #7eb6e8;
+  padding: 0.5rem 1rem;
+  border-radius: 100px;
+  font-family: "Lora", serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-bottom: 1.4rem;
+}
+
+.au-hero__eyebrow svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: #7eb6e8;
+}
+
+/* Title — serif, matching reference: bold line + italic accent lines */
+.au-hero__title {
+  font-family: "Lora", serif;
+  font-weight: 700;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  line-height: 1.16;
+  color: #fff;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  margin-bottom: 1.5rem;
+}
+
+.au-hero__title .line-solid {
+  display: block;
+  color: #ffffff;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.au-hero__title .line-accent {
+  display: block;
+  color: #7ec0f0;
+  font-weight: 600;
+  font-style: italic;
+}
+
+.au-hero__desc {
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: clamp(0.95rem, 1.4vw, 1.08rem);
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.75;
+  max-width: 480px;
+  margin-bottom: 2rem;
+}
+
+.au-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  align-items: center;
+}
+
+.au-hero__actions .btn-primary {
+  background: #d94a47;
+  color: #fff;
+  border: 2px solid #d94a47;
+  padding: 0.7rem 1.6rem;
+  border-radius: 22px;
+  font-family: "Inter", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  letter-spacing: 0.03em;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.au-hero__actions .btn-primary:hover {
+  background: #c33e3b;
+  border-color: #fff;
+  transform: translateY(-1px);
+}
+
+.au-hero__actions .btn-outline {
+  background: transparent;
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  padding: 0.7rem 1.6rem;
+  border-radius: 22px;
+  font-family: "Inter", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  letter-spacing: 0.03em;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+.au-hero__actions .btn-outline:hover {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-1px);
+}
+
+.au-hero__media {
+  position: relative;
+  height: 100%;
+  z-index: 1;
+}
+
+.au-hero__bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+
+/* Left-edge fade from dark bg into image */
+.au-hero__media::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 140px;
+  z-index: 2;
+  background: linear-gradient(to right, #0b1f4d, rgba(11, 31, 77, 0));
+}
+
+/* ── WAVE ── */
+.wave-au {
+  width: 100%;
+  line-height: 0;
+  overflow: hidden;
+  background: #0b1f4d;
+}
+
+.wave-au svg {
+  display: block;
+  width: 100%;
+  height: 80px;
+}
+
+.wave-au path {
+  fill: currentColor;
+}
+
+/* ── RESPONSIVE: Image Top, Content Below ── */
+
+@media (max-width: 900px) {
+  .au-hero {
+    display: flex;
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  .au-hero__media::before {
+  display: none;
+}
+  .au-hero__media {
+    order: 1;
+    width: 100%;
+    height: 52vh;
+    min-height: 340px;
+  }
+
+  .au-hero__bg {
+    width: 100%;
+    height: 100%;
+    min-height: 340px;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .au-hero__content {
+    order: 2;
+    width: 100%;
+    padding: 4rem 5% 4.5rem;
+    text-align: center;
+  }
+
+  .au-hero__content-inner {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .au-hero__eyebrow {
+    justify-content: center;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+  }
+
+  .au-hero__title {
+    font-size: clamp(2rem, 7vw, 3rem);
+  }
+
+  .au-hero__desc {
+    max-width: 620px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .au-hero__actions {
+    justify-content: center;
+  }
+
+   
+}
+
+@media (max-width: 520px) {
+  .au-hero__media {
+    height: 40vh;
+    min-height: 260px;
+  }
+  .au-hero__media::before {
+  display: none;
+}
+
+  .au-hero__bg {
+    min-height: 260px;
+  }
+
+  .au-hero__content {
+    padding: 3rem 5% 3.5rem;
+  }
+
+  .au-hero__eyebrow {
+    font-size: 0.64rem;
+    letter-spacing: 0.12em;
+    padding: 0.45rem 0.8rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .au-hero__title {
+    font-size: clamp(1.8rem, 9vw, 2.4rem);
+    line-height: 1.15;
+    margin-bottom: 1.2rem;
+  }
+
+  .au-hero__desc {
+    font-size: 0.94rem;
+    line-height: 1.7;
+    margin-bottom: 1.6rem;
+  }
+
+  .au-hero__actions {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .au-hero__actions .btn-primary,
+  .au-hero__actions .btn-outline {
+    width: 100%;
+    justify-content: center;
+    padding: 0.78rem 1.3rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .au-hero__media {
+    height: 34vh;
+    min-height: 230px;
+  }
+.au-hero__media::before {
+  display: none;
+}
+  .au-hero__bg {
+    min-height: 230px;
+  }
+
+  .au-hero__title {
+    font-size: 1.65rem;
+  }
+
+  .au-hero__desc {
+    font-size: 0.9rem;
+  }
+}

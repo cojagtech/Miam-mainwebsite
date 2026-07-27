@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Awareness | Mïam Charitable Trust — Driving Sustainable Change</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet" />
+    <link rel="canonical" href="https://miamcharitabletrust.com/about.html" />
+    <!-- CSS -->
+    <link rel="stylesheet" href="../../../../../../../assets/Css/common.css">
+    <link rel="stylesheet" href="../../aboutUs/aboutUs.css">
+    <link rel="stylesheet" href="../../../common/loader/pageLoader.css">
+
+    <!-- SCRIPTS -->
+    <script type="module" src="../../../component/aboutUs/achievement/achievement.js"></script>
+    <script src="../../../common/loader/pageLoader.js"></script>
+
+</head>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: "DM Sans", system-ui, sans-serif;
+        background: #ffffff;
+        line-height: 1.6;
+        color: #333;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+</style>
+
+<body>
+    <div id="top-loader"></div>
+    <!-- ═══════════════ HEADER ═══════════════ -->
+    <div id="header-placeholder"></div>
+
+    <!-- ═══════════════ MAIN CONTENT ═══════════════ -->
+    <main>
+
+        <div id="awarenessHero-placeholder"></div>
+        <div id="awarenessWhyWeStarted-placeholder"></div>
+        <div id="awarenessOurVision-placeholder"></div>
+        <div id="awarenessOurMission-placeholder"></div>
+        <div id="awarenessOurFocusAreas-placeholder"></div>
+        <div id="awarenessCallToAction-placeholder"></div>
+    </main>
+
+    <!-- ═══════════════ FOOTER ═══════════════ -->
+    <div id="footer-placeholder"></div>
+
+    <script src="../../../js/componentLoader.js"></script>
+    <script>
+
+        // Layout
+        loadComponent('/frontend/layout/header/header.html', 'header-placeholder');
+        loadComponent('/frontend/layout/footer/footer.html', 'footer-placeholder');
+
+        // Page Components
+        loadComponent('/frontend/component/program/awareness/awarenessHero/awarenessHero.html', 'awarenessHero-placeholder');
+        loadComponent('/frontend/component/program/awareness/awarenessWhyWeStarted/awarenessWhyWeStarted.html', 'awarenessWhyWeStarted-placeholder');
+        loadComponent('/frontend/component/program/awareness/awarenessOurVision/awarenessOurVision.html', 'awarenessOurVision-placeholder');
+        loadComponent('/frontend/component/program/awareness/awarenessOurMission/awarenessOurMission.html', 'awarenessOurMission-placeholder');
+        loadComponent('/frontend/component/program/awareness/awarenessOurFocusAreas/awarenessOurFocusAreas.html', 'awarenessOurFocusAreas-placeholder');
+        loadComponent('/frontend/component/program/awareness/awarenessCallToAction/awarenessCallToAction.html', 'awarenessCallToAction-placeholder');
+    </script>
+    <script type="module" src="../../../component/aboutUs/achievement/achievement.js"></script>
+
+</body>
+
+</html>
