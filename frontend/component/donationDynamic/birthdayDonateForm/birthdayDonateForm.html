@@ -1,0 +1,129 @@
+<!-- ═══════════════════════════════════════════════════════════════════════
+     DONATION — BIRTHDAY DONATE FORM
+     White section: donation form for "Birthday / Special Occasion" giving
+     Hidden by default — shown via JS when its Choose card is clicked
+     ═══════════════════════════════════════════════════════════════════════ -->
+<link rel="stylesheet" href="/frontend/component/donationDynamic/birthdayDonateForm/birthdayDonateForm.css" />
+
+<section class="dn-form-section" id="birthday-donate-form" aria-label="Birthday or special occasion donation form" hidden>
+  <div class="dn-form__inner">
+
+    <!-- Header -->
+    <div class="dn-form__header reveal">
+      <span class="dn-eyebrow">Birthday / Special Occasion</span>
+      <h2 class="dn-form__heading">
+        Celebrate <em>With Purpose</em>
+      </h2>
+      <p class="dn-form__subtext">
+        Turn your birthday or special occasion into a moment of lasting
+        change — invite friends and family to celebrate by giving back.
+      </p>
+    </div>
+
+    <!-- Form card -->
+    <form class="dn-form__card reveal reveal-delay-1" id="birthday-donate-form-el" novalidate onsubmit="event.preventDefault();">
+
+      <!-- Amount -->
+      <div class="dn-form__group">
+        <label class="dn-form__label" for="bday-amount">Amount</label>
+        <div class="dn-form__amount-wrap">
+          <span class="dn-form__currency">₹</span>
+          <input
+            type="number"
+            id="bday-amount"
+            name="amount"
+            class="dn-form__input dn-form__input--amount"
+            placeholder="Enter amount"
+            min="1"
+            required
+          />
+        </div>
+        <p class="dn-form__hint">Custom amount you wish to donate</p>
+      </div>
+
+      <!-- Donation Type -->
+      <div class="dn-form__group">
+        <span class="dn-form__label">Donation Type</span>
+        <div class="dn-form__radio-row">
+          <label class="dn-radio-card">
+            <input type="radio" name="bday-donation-type" value="one-time" checked />
+            <span class="dn-radio-card__dot"></span>
+            <span class="dn-radio-card__text">One-Time</span>
+          </label>
+          <label class="dn-radio-card">
+            <input type="radio" name="bday-donation-type" value="monthly" />
+            <span class="dn-radio-card__dot"></span>
+            <span class="dn-radio-card__text">Monthly</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Donor Details -->
+      <div class="dn-form__section-title">Donor Details</div>
+
+      <div class="dn-form__grid">
+        <div class="dn-form__group">
+          <label class="dn-form__label" for="bday-name">Full Name</label>
+          <input type="text" id="bday-name" name="fullName" class="dn-form__input" placeholder="Your full name" required />
+        </div>
+
+        <div class="dn-form__group">
+          <label class="dn-form__label" for="bday-email">Email</label>
+          <input type="email" id="bday-email" name="email" class="dn-form__input" placeholder="you@example.com" required />
+        </div>
+
+        <div class="dn-form__group">
+          <label class="dn-form__label" for="bday-phone">Phone</label>
+          <input type="tel" id="bday-phone" name="phone" class="dn-form__input" placeholder="+91 00000 00000" required />
+        </div>
+
+        <div class="dn-form__group">
+          <label class="dn-form__label" for="bday-pan">PAN</label>
+          <input type="text" id="bday-pan" name="pan" class="dn-form__input" placeholder="ABCDE1234F" maxlength="10" />
+        </div>
+
+        <div class="dn-form__group dn-form__group--full">
+          <label class="dn-form__label" for="bday-address">Address</label>
+          <input type="text" id="bday-address" name="address" class="dn-form__input" placeholder="Street, city, state, PIN code" />
+        </div>
+
+        <div class="dn-form__group dn-form__group--full">
+          <label class="dn-form__label" for="bday-message">Message / Dedication</label>
+          <textarea id="bday-message" name="message" class="dn-form__input dn-form__textarea" rows="3" placeholder="e.g. Celebrating my birthday by giving back!"></textarea>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="dn-form__actions">
+        <button type="button" class="dn-btn dn-btn--outline-blue dn-btn--md dn-form__cancel" data-close-form="birthday-donate-form">
+          Cancel
+        </button>
+        <button type="submit" class="dn-btn dn-btn--red dn-btn--lg dn-form__submit">
+          <span class="material-icons-outlined">lock</span>
+          Proceed to Secure Payment
+        </button>
+      </div>
+
+      <!-- Trust pills -->
+      <div class="dn-form__trust">
+        <div class="dn-icon-pill">
+          <span class="dn-icon-pill__icon"><span class="material-icons-outlined">lock</span></span>
+          <span class="dn-icon-pill__label">Secure Donation</span>
+        </div>
+        <div class="dn-icon-pill">
+          <span class="dn-icon-pill__icon"><span class="material-icons-outlined">verified_user</span></span>
+          <span class="dn-icon-pill__label">80G Tax Receipt</span>
+        </div>
+        <div class="dn-icon-pill">
+          <span class="dn-icon-pill__icon"><span class="material-icons-outlined">visibility</span></span>
+          <span class="dn-icon-pill__label">Transparent Utilisation</span>
+        </div>
+        <div class="dn-icon-pill">
+          <span class="dn-icon-pill__icon"><span class="material-icons-outlined">groups</span></span>
+          <span class="dn-icon-pill__label">Community-led Impact</span>
+        </div>
+      </div>
+
+    </form><!-- /.dn-form__card -->
+  </div><!-- /.dn-form__inner -->
+</section>
