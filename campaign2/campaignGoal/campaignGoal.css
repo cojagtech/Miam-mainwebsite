@@ -1,0 +1,95 @@
+:root{
+  --navy:#0B1F4D;
+  --coral:#D94A47;
+  --sky:#8FD8FF;
+  --gray:#9CA3AF;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+
+body{font-family:'Poppins',sans-serif;}
+
+h2{
+  font-family:'Playfair Display',serif;
+  font-weight:700;
+  line-height:1.15;
+}
+
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px;}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+}
+.eyebrow::before{
+  content:"";width:22px;height:2px;display:inline-block;
+}
+
+.head{text-align:center;max-width:680px;margin:0 auto 56px;}
+.head h2{font-size:clamp(28px,3.2vw,38px);margin-top:14px;}
+
+/* ===== GOAL / STATS ===== */
+.goal{
+  background:var(--navy);
+  color:#fff;
+  position:relative;
+  overflow:hidden;
+  padding:96px 0;
+}
+.goal::after{
+  content:"";
+  position:absolute;right:-120px;top:-120px;width:360px;height:360px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(143,216,255,.14),transparent 70%);
+}
+.goal .head h2{color:#fff;}
+.goal .head h2 .title-blue{color:var(--sky);}
+.goal .head h2 .title-red{color:var(--coral);}
+.goal .head p{color:rgba(255,255,255,.68);margin-top:14px;font-size:15.5px;}
+.goal .eyebrow{color:var(--gray);}
+.goal .eyebrow::before,
+.goal .eyebrow::after{background:var(--gray);}
+
+.stat-row{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-bottom:52px;
+  position:relative;z-index:1;
+}
+@media(max-width:760px){.stat-row{grid-template-columns:repeat(2,1fr);}}
+
+.stat{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:16px;
+  padding:28px 20px;text-align:center;
+}
+.stat b{
+  display:block;font-family:'Playfair Display',serif;
+  font-size:clamp(26px,3vw,36px);color:var(--sky);
+}
+.stat span{display:block;margin-top:8px;font-size:13px;color:rgba(255,255,255,.72);letter-spacing:.03em;}
+
+.progress-wrap{max-width:760px;margin:0 auto;position:relative;z-index:1;}
+.progress-labels{
+  display:flex;justify-content:space-between;font-size:14px;margin-bottom:10px;
+  color:rgba(255,255,255,.85);
+}
+.progress-labels b{color:var(--sky);font-weight:700;}
+
+.progress-track{
+  height:14px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;
+  border:1px solid rgba(255,255,255,.15);
+}
+.progress-fill{
+  height:100%;border-radius:999px;width:24.8%;
+  background:var(--coral);
+}
+
+.progress-foot{
+  display:flex;justify-content:space-between;margin-top:10px;
+  font-size:12.5px;color:rgba(255,255,255,.55);
+}
+
+@media(max-width:768px){
+  .goal{padding:64px 0;}
+  .wrap{padding:0 20px;}
+}
