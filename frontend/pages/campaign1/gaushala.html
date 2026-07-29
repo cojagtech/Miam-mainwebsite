@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build a Gaushala in Aheri — Mïam Charitable Trust</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Material Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet" />
+
+  <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+  <!-- Global / shared theme CSS -->
+  <link rel="stylesheet" href="/frontend\pages\campaign1\gaushala.css" />
+  <link rel="stylesheet" href="../../../../common/loader/pageLoader.css" />
+
+  <!-- Component CSS -->
+  <link rel="stylesheet" href="/frontend\component\Gaushala\gaushalahero\gaushalahero.css" />
+  <link rel="stylesheet" href="/frontend\component\Gaushala\gaushalawhy\gaushalawhy.css" />
+  <link rel="stylesheet" href="/frontend\component\Gaushala\gaushalavision\gaushalavision.css" />
+  <link rel="stylesheet" href="/frontend\component\Gaushala\gaushalaprogress\gaushalaprogress.css" />
+  <link rel="stylesheet" href="/frontend\component\Gaushala\gaushalacontribution\gaushalacontribution.css" />
+  <link rel="stylesheet" href="/frontend\component\Gaushala\gaushalaotherways\gaushalaotherways.css" />
+  <link rel="stylesheet" href="/frontend\component\Gaushala\gaushalatimeline\gaushalatimeline.css" />
+  <link rel="stylesheet" href="/frontend\component\Gaushala\gaushalaimpact\gaushalaimpact.css" />
+  <link rel="stylesheet" href="/frontend\component\Gaushala\gaushalaupdates\gaushalaupdates.css" />
+  <link rel="stylesheet" href="/frontend\component\Gaushala\gaushalagallery\gaushalagallery.css" />
+  <link rel="stylesheet" href="/frontend\component\Gaushala\gaushalatrust\gaushalatrust.css" />
+  <link rel="stylesheet" href="/frontend\component\Gaushala\gaushalafaq\gaushalafaq.css" />
+  <link rel="stylesheet" href="/frontend\component\Gaushala\gaushalacta\gaushalacta.css" />
+</head>
+<body class="page-gaushala">
+
+  <!-- HEADER -->
+  <div id="header-placeholder"></div>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <div id="gaushalahero-placeholder"></div>
+    <div id="gaushalawhy-placeholder"></div>
+    <div id="gaushalavision-placeholder"></div>
+    <div id="gaushalaprogress-placeholder"></div>
+    <div id="gaushalacontribution-placeholder"></div>
+    <div id="gaushalaotherways-placeholder"></div>
+    <div id="gaushalatimeline-placeholder"></div>
+    <div id="gaushalaimpact-placeholder"></div>
+    <div id="gaushalaupdates-placeholder"></div>
+    <div id="gaushalagallery-placeholder"></div>
+    <div id="gaushalatrust-placeholder"></div>
+    <div id="gaushalafaq-placeholder"></div>
+    <div id="gaushalacta-placeholder"></div>
+  </main>
+
+  <!-- FOOTER -->
+  <div id="footer-placeholder"></div>
+
+  <!-- Component Loader -->
+  <script src="../../js/componentLoader.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      // Layout Components
+      loadComponent('/frontend/layout/header/header.html', 'header-placeholder');
+      loadComponent('/frontend/layout/footer/footer.html', 'footer-placeholder');
+
+      // Page Components
+      loadComponent("/frontend/component/Gaushala/gaushalahero/gaushalahero.html", "gaushalahero-placeholder");
+      loadComponent("/frontend/component/Gaushala/gaushalawhy/gaushalawhy.html", "gaushalawhy-placeholder");
+      loadComponent("/frontend/component/Gaushala/gaushalavision/gaushalavision.html", "gaushalavision-placeholder");
+      loadComponent("/frontend/component/Gaushala/gaushalaprogress/gaushalaprogress.html", "gaushalaprogress-placeholder");
+      loadComponent("/frontend/component/Gaushala/gaushalacontribution/gaushalacontribution.html", "gaushalacontribution-placeholder");
+      loadComponent("/frontend/component/Gaushala/gaushalaotherways/gaushalaotherways.html", "gaushalaotherways-placeholder");
+      loadComponent("/frontend/component/Gaushala/gaushalatimeline/gaushalatimeline.html", "gaushalatimeline-placeholder");
+      loadComponent("/frontend/component/Gaushala/gaushalaimpact/gaushalaimpact.html", "gaushalaimpact-placeholder");
+      loadComponent("/frontend/component/Gaushala/gaushalaupdates/gaushalaupdates.html", "gaushalaupdates-placeholder");
+      loadComponent("/frontend/component/Gaushala/gaushalagallery/gaushalagallery.html", "gaushalagallery-placeholder");
+      loadComponent("/frontend/component/Gaushala/gaushalatrust/gaushalatrust.html", "gaushalatrust-placeholder");
+      loadComponent("/frontend/component/Gaushala/gaushalafaq/gaushalafaq.html", "gaushalafaq-placeholder");
+      loadComponent("/frontend/component/Gaushala/gaushalacta/gaushalacta.html", "gaushalacta-placeholder");
+    });
+  </script>
+
+  <!-- Header JS -->
+  <script src="../../layout/header/header.js" ></script>
+  <script src="../../common/loader/pageLoader.js"></script>
+
+  <!-- Component behaviour scripts (event-delegated, safe to load once at page level
+       since components are injected asynchronously after this file is parsed) -->
+  <script src="/frontend\component\Gaushala\gaushalaprogress\gaushalaprogress.js" ></script>
+  <script src="/frontend\component\Gaushala\gaushalagallery\gaushalagallery.js"></script>
+  <script src="/frontend\component\Gaushala\gaushalaupdates\gaushalaupdates.js" ></script>
+  <script src="/frontend\component\Gaushala\gaushalafaq\gaushalafaq.js" ></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+.gaushala-why {
+  padding: var(--section-pad);
+  background: var(--bg-white);
+}
+.gaushala-why__card {
+  max-width: 780px;
+  margin: 0 auto;
+  text-align: center;
+}
+.gaushala-why__heading-blue {
+  color: #004e8f;
+}
+.gaushala-why .school-section-heading em {
+  display: block;
+  color: var(--env-red);
+  font-style: italic;
+  margin-top: 0.15rem;
+}
+
+@media (max-width: 480px) {
+  .gaushala-why__card {
+    padding: 0 0.25rem;
+  }
+}

@@ -1,0 +1,91 @@
+.gaushala-gallery {
+  padding: var(--section-pad);
+  background: var(--bg-white);
+}
+.gaushala-gallery__filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+}
+.gaushala-gallery__filter {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.6rem 1.3rem;
+  border-radius: var(--r-pill);
+  border: 2px solid rgba(0, 78, 143, 0.25);
+  background: transparent;
+  color: #004e8f;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+.gaushala-gallery__filter:hover {
+  border-color: var(--clr-teal);
+}
+.gaushala-gallery__filter.is-active {
+  background: var(--clr-teal);
+  border-color: var(--clr-teal);
+  color: #ffffff;
+}
+.gaushala-gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.gaushala-gallery__item {
+  position: relative;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.gaushala-gallery__item:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+}
+.gaushala-gallery__item img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+.gaushala-gallery__item figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.9rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(to top, rgba(11, 31, 77, 0.85), transparent);
+}
+.gaushala-gallery__item[hidden] {
+  display: none;
+}
+.gaushala-gallery__empty {
+  text-align: center;
+  margin-top: 2rem;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 900px) {
+  .gaushala-gallery__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .gaushala-gallery__grid {
+    grid-template-columns: 1fr;
+  }
+  .gaushala-gallery__filters {
+    gap: 0.5rem;
+  }
+  .gaushala-gallery__filter {
+    padding: 0.5rem 1rem;
+    font-size: 0.78rem;
+  }
+}

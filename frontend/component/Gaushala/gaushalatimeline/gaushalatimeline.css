@@ -1,0 +1,126 @@
+.gaushala-timeline {
+  padding: var(--section-pad);
+  background: var(--bg-ivory);
+}
+.gaushala-timeline__list {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+.gaushala-timeline__list::before {
+  content: "";
+  position: absolute;
+  left: 27px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 78, 143, 0.25) 0,
+    rgba(0, 78, 143, 0.25) 8px,
+    transparent 8px,
+    transparent 16px
+  );
+}
+.gaushala-timeline__item {
+  position: relative;
+  display: flex;
+  gap: 1.75rem;
+  align-items: flex-start;
+}
+.gaushala-timeline__marker {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid var(--clr-teal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-card);
+}
+.gaushala-timeline__marker .material-icons-outlined {
+  color: #004e8f;
+  font-size: 26px;
+}
+.gaushala-timeline__body {
+  flex-grow: 1;
+  background: #ffffff;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-lg);
+  padding: 1.75rem 2rem;
+  box-shadow: var(--shadow-card);
+}
+.gaushala-timeline__phase {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--env-red);
+  margin-bottom: 0.5rem;
+}
+.gaushala-timeline__body h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #004e8f;
+  margin-bottom: 0.5rem;
+}
+.gaushala-timeline__body p {
+  font-size: 0.94rem;
+  color: var(--ink-secondary);
+  line-height: 1.65;
+  margin-bottom: 1rem;
+}
+.gaushala-timeline__status {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--r-pill);
+  margin-bottom: 1.1rem;
+}
+.gaushala-timeline__status--progress {
+  background: rgba(20, 184, 166, 0.14);
+  color: #0f9f91;
+}
+.gaushala-timeline__status--active {
+  background: rgba(252, 211, 77, 0.25);
+  color: #9a6b00;
+}
+.gaushala-timeline__status--future {
+  background: rgba(114, 114, 113, 0.14);
+  color: var(--ink-secondary);
+}
+.gaushala-timeline__body .school-btn {
+  display: flex;
+  width: fit-content;
+}
+
+@media (max-width: 600px) {
+  .gaushala-timeline__list::before {
+    left: 23px;
+  }
+  .gaushala-timeline__item {
+    gap: 1.1rem;
+  }
+  .gaushala-timeline__marker {
+    width: 48px;
+    height: 48px;
+  }
+  .gaushala-timeline__body {
+    padding: 1.4rem 1.25rem;
+  }
+  .gaushala-timeline__body .school-btn {
+    width: 100%;
+  }
+}
