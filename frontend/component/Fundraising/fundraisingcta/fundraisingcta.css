@@ -1,0 +1,107 @@
+.fundraising-cta {
+  position: relative;
+  overflow: hidden;
+  padding: 6.5rem 5% 7rem;
+  background: #ffffff;
+  text-align: center;
+  border-bottom: 10px solid #0b1f4d;
+}
+.fundraising-cta__heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 0 1.5rem;
+  font-family: var(--font-display, "Playfair Display", Georgia, serif);
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+}
+.fundraising-cta__heading span {
+  display: block;
+  color: #004e8f;
+  font-style: normal;
+}
+.fundraising-cta__heading em {
+  display: block;
+  margin-top: 0.15rem;
+  color: #cf2b23;
+  font-family: var(--font-display, "Playfair Display", Georgia, serif);
+  font-style: italic;
+  font-weight: 600;
+}
+.fundraising-cta__desc {
+  max-width: 700px;
+  margin: 0 auto 1rem;
+  font-size: 1.02rem;
+  color: var(--ink-secondary);
+  line-height: 1.75;
+}
+.fundraising-cta__prompt {
+  display: inline-block;
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--env-red);
+}
+.fundraising-cta__actions {
+  display: flex;
+  justify-content: center;
+}
+.fundraising-cta__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 240px;
+  padding: 0.95rem 2.2rem;
+  background: #b83230;
+  border: 2px solid #b83230;
+  border-radius: 999px;
+  font-family: var(--font-body, "DM Sans", sans-serif);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  text-decoration: none;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease,
+    transform 0.25s ease, box-shadow 0.25s ease;
+}
+.fundraising-cta__btn .material-icons-outlined {
+  font-size: 18px;
+  color: #ffffff;
+}
+.fundraising-cta__btn:hover {
+  background: #b83230;
+  border-color: #b83230;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(184, 50, 48, 0.25);
+}
+
+@media (max-width: 768px) {
+  .fundraising-cta {
+    padding: 5rem 5% 5.5rem;
+    border-bottom-width: 7px;
+  }
+  .fundraising-cta__desc {
+    font-size: 0.95rem;
+  }
+  .fundraising-cta__btn {
+    width: 100%;
+    max-width: 320px;
+  }
+}
+@media (max-width: 480px) {
+  .fundraising-cta {
+    padding: 4rem 5%;
+  }
+  .fundraising-cta__heading {
+    font-size: clamp(1.8rem, 9vw, 2.4rem);
+  }
+  .fundraising-cta__prompt {
+    font-size: 0.7rem;
+  }
+}

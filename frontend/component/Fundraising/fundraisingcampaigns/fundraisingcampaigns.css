@@ -1,0 +1,165 @@
+.fundraising-campaigns {
+  padding: var(--section-pad);
+  background: var(--bg-ivory);
+}
+.fundraising-campaigns__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.fundraising-card {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-xl);
+  padding: 2.5rem 2.25rem;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.fundraising-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-hover);
+  border-color: rgba(20, 184, 166, 0.35);
+}
+
+/* Image bleeds to the card edges via negative margin equal to the card padding,
+   and gets clipped to the card's rounded top corners by the card's own overflow:hidden */
+.fundraising-card__image {
+  margin: -2.5rem -2.25rem 1.75rem;
+  height: 310px;
+  overflow: hidden;
+  background: var(--clr-teal-bg);
+}
+.fundraising-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.fundraising-card:hover .fundraising-card__image img {
+  transform: scale(1.05);
+}
+
+.fundraising-card__title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #004e8f;
+  margin-bottom: 0.5rem;
+}
+.fundraising-card__tagline {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--env-red);
+  margin-bottom: 0.9rem;
+}
+.fundraising-card__desc {
+  font-size: 0.94rem;
+  color: var(--ink-secondary);
+  line-height: 1.7;
+  margin-bottom: 1.75rem;
+  flex-grow: 1;
+}
+
+.fundraising-card__stats {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1.1rem;
+}
+.fundraising-card__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.fundraising-card__label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+.fundraising-card__value {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #004e8f;
+}
+.fundraising-card__stat--accent .fundraising-card__value {
+  color: var(--env-red);
+}
+
+.fundraising-card__bar-track {
+  width: 100%;
+  height: 12px;
+  border-radius: var(--r-pill);
+  background: rgba(11, 31, 77, 0.08);
+  overflow: hidden;
+  margin-bottom: 0.6rem;
+}
+.fundraising-card__bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: var(--r-pill);
+  background: #b83230;
+  transition: width 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.fundraising-card__percent {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  margin-bottom: 1.75rem;
+}
+
+.fundraising-card__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.fundraising-card__actions .school-btn {
+  width: 100%;
+}
+.fundraising-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--clr-teal);
+  transition: gap 0.25s ease, color 0.25s ease;
+}
+.fundraising-card__link .material-icons-outlined {
+  font-size: 18px;
+  transition: transform 0.25s ease;
+}
+.fundraising-card__link:hover {
+  gap: 10px;
+  color: var(--env-red-btn);
+}
+.fundraising-card__link:hover .material-icons-outlined {
+  transform: translateX(3px);
+}
+
+@media (max-width: 900px) {
+  .fundraising-campaigns__grid {
+    grid-template-columns: 1fr;
+    max-width: 620px;
+  }
+}
+@media (max-width: 480px) {
+  .fundraising-card {
+    padding: 2rem 1.5rem;
+  }
+  .fundraising-card__image {
+    margin: -2rem -1.5rem 1.5rem;
+    height: 180px;
+  }
+  .fundraising-card__stats {
+    gap: 1rem;
+  }
+}
