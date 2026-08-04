@@ -10,7 +10,13 @@
     const navBackdrop = document.getElementById("nav-backdrop");
     const dropdowns = document.querySelectorAll(".nav__dropdown");
 
-    if (!nav || !navDrawer || !navLinks || !hamburgerBtn || nav.dataset.initialized === "true") {
+    if (
+      !nav ||
+      !navDrawer ||
+      !navLinks ||
+      !hamburgerBtn ||
+      nav.dataset.initialized === "true"
+    ) {
       return false;
     }
 
@@ -128,6 +134,48 @@
 
     return true;
   }
+
+  /*====================================
+Support Entrepreneurship Popup
+====================================*/
+
+  const popup = document.getElementById("comingSoonModal");
+
+  const popupBtn = document.getElementById("supportEntrepreneurshipBtn");
+
+  const popupClose = document.getElementById("comingSoonClose");
+
+  const popupOkay = document.getElementById("comingSoonOkay");
+
+  popupBtn?.addEventListener("click", function (e) {
+    e.preventDefault();
+
+    popup.classList.add("show");
+
+    if (isMobile()) {
+      closeMenu();
+    }
+  });
+
+  popupClose?.addEventListener("click", () => {
+    popup.classList.remove("show");
+  });
+
+  popupOkay?.addEventListener("click", () => {
+    popup.classList.remove("show");
+  });
+
+  popup?.addEventListener("click", function (e) {
+    if (e.target === popup) {
+      popup.classList.remove("show");
+    }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      popup.classList.remove("show");
+    }
+  });
 
   // Try immediately
   if (initHeader()) return;
