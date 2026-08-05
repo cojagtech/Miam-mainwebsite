@@ -57,6 +57,7 @@
         <div id="communityOurVision-placeholder"></div>
         <div id="communityOurMission-placeholder"></div>
         <div id="communityOurFocusAreas-placeholder"></div>
+        <div id="communityFestival-placeholder"></div>
         <div id="communityCallToAction-placeholder"></div>
     </main>
 
@@ -76,9 +77,19 @@
         loadComponent('/frontend/component/program/community/communityOurVision/communityOurVision.html', 'communityOurVision-placeholder');
         loadComponent('/frontend/component/program/community/communityOurMission/communityOurMission.html', 'communityOurMission-placeholder');
         loadComponent('/frontend/component/program/community/communityOurFocusAreas/communityOurFocusAreas.html', 'communityOurFocusAreas-placeholder');
+        // loadComponent('/frontend/component/program/community/communityFestival/communityFestival.html', 'communityFestival-placeholder');
+        loadComponent('/frontend/component/program/community/communityFestival/communityFestival.html','communityFestival-placeholder');
+         // Wait until the component is loaded
+        const waitFestival = setInterval(() => {
+            if (document.querySelector(".festival-carousel")) {
+                clearInterval(waitFestival);
+                initFestivalCarousel();
+            }
+        }, 100);
         loadComponent('/frontend/component/program/community/communityCallToAction/communityCallToAction.html', 'communityCallToAction-placeholder');
 
     </script>
+    <script src="../../../component/program/community/communityFestival/communityFestival.js"></script>
     <script type="module" src="../../../component/aboutUs/achievement/achievement.js"></script>
 
 </body>

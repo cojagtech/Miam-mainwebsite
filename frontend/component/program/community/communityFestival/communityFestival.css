@@ -1,0 +1,539 @@
+/* ==========================================================
+   FESTIVAL CELEBRATION
+   MIAM Charitable Trust
+========================================================== */
+
+.festival-section {
+  padding: 4.5rem 5%;
+  background: #fff;
+}
+
+.festival-container {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+/* ==========================================================
+   SECTION HEADER
+========================================================== */
+
+.festival-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.festival-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+
+  color: #24499f;
+
+  margin-bottom: 1rem;
+}
+
+.festival-eyebrow::before,
+.festival-eyebrow::after {
+  content: "";
+  width: 32px;
+  height: 2px;
+  background: #24499f;
+}
+
+.festival-title {
+  margin: 0;
+
+  font-family: "Lora", serif;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.festival-title .red {
+  color: #cf2b23;
+}
+
+.festival-title .blue {
+  color: #24499f;
+}
+
+.festival-intro {
+  max-width: 900px;
+
+  margin: 1.3rem auto 0;
+
+  font-family: "DM Sans", sans-serif;
+  font-size: 1rem;
+  line-height: 1.8;
+
+  color: #5d6778;
+}
+
+/* ==========================================================
+   CONTENT
+========================================================== */
+
+.festival-content {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+/* ==========================================================
+   LEFT CONTENT
+========================================================== */
+
+.festival-left {
+  background: #fff;
+  border-radius: 22px;
+  padding: 2rem;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+}
+
+.festival-left h3 {
+  margin: 0 0 1.5rem;
+
+  font-family: "Lora", serif;
+  font-size: 1.6rem;
+
+  color: #24499f;
+}
+
+.festival-list {
+  list-style: none;
+
+  margin: 0;
+  padding: 0;
+
+  display: grid;
+  gap: 1rem;
+}
+
+.festival-list li {
+  display: flex;
+  align-items: center;
+
+  gap: 0.8rem;
+
+  padding: 0.9rem 1rem;
+
+  background: #f6f9fd;
+
+  border-radius: 14px;
+
+  font-family: "DM Sans", sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+
+  color: #39465e;
+
+  transition: 0.3s;
+}
+
+.festival-list li:hover {
+  background: #24499f;
+  color: #fff;
+
+  transform: translateX(6px);
+}
+
+.festival-left blockquote {
+  margin: 2rem 0 0;
+
+  padding-left: 1.2rem;
+
+  border-left: 4px solid #cf2b23;
+
+  font-family: "Lora", serif;
+  font-size: 1.2rem;
+  line-height: 1.7;
+  font-style: italic;
+
+  color: #24499f;
+}
+
+/* Active Festival */
+
+.festival-item{
+    cursor:pointer;
+    transition:.35s ease;
+}
+
+.festival-item.active{
+    background:#24499f;
+    color:#fff;
+    transform:translateX(10px);
+    box-shadow:0 12px 28px rgba(36,73,159,.25);
+}
+
+.festival-item:hover{
+    background:#24499f;
+    color:#fff;
+    transform:translateX(10px);
+}
+
+/* ==========================================================
+   RIGHT SIDE
+========================================================== */
+
+.festival-right {
+  position: relative;
+}
+
+.festival-carousel {
+  position: relative;
+
+  overflow: hidden;
+
+  border-radius: 24px;
+
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.16);
+
+  background: #eef4fb;
+}
+
+.festival-slide {
+  display: none;
+
+  position: relative;
+
+  width: 100%;
+}
+
+.festival-slide.active {
+  display: block;
+
+  animation: fadeSlide 0.6s ease;
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ==========================================================
+   IMAGE
+========================================================== */
+
+.festival-slide img {
+  width: 100%;
+  height: 560px;
+
+  object-fit: cover;
+
+  display: block;
+}
+
+/* ==========================================================
+   FESTIVAL NAME OVERLAY
+========================================================== */
+
+.festival-name {
+  position: absolute;
+
+  top: 22px;
+  left: 22px;
+
+  z-index: 5;
+
+  padding: 0.65rem 1.25rem;
+
+  border-radius: 999px;
+
+  background: rgba(11, 31, 77, 0.88);
+
+  backdrop-filter: blur(10px);
+
+  color: #fff;
+
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
+}
+
+/* Dark overlay */
+
+.festival-slide::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.18),
+    rgba(0, 0, 0, 0.08),
+    rgba(0, 0, 0, 0.22)
+  );
+}
+
+/* ==========================================================
+   NAVIGATION BUTTONS
+========================================================== */
+
+.festival-prev,
+.festival-next {
+  position: absolute;
+
+  top: 50%;
+  transform: translateY(-50%);
+
+  width: 54px;
+  height: 54px;
+
+  border: none;
+
+  border-radius: 50%;
+
+  background: #ffffff;
+
+  color: #24499f;
+
+  font-size: 1.4rem;
+
+  cursor: pointer;
+
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+
+  transition: 0.3s;
+
+  z-index: 20;
+}
+
+.festival-prev {
+  left: -24px;
+}
+
+.festival-next {
+  right: -24px;
+}
+
+.festival-prev:hover,
+.festival-next:hover {
+  background: #cf2b23;
+
+  color: #fff;
+
+  transform: translateY(-50%) scale(1.08);
+}
+
+/* ==========================================================
+   DOTS
+========================================================== */
+
+.festival-dots {
+  display: flex;
+
+  justify-content: center;
+
+  gap: 12px;
+
+  margin-top: 24px;
+}
+
+.festival-dot {
+  width: 12px;
+  height: 12px;
+
+  border-radius: 50%;
+
+  background: #ccd6ea;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.festival-dot.active {
+  width: 34px;
+
+  border-radius: 30px;
+
+  background: #cf2b23;
+}
+
+/* ==========================================================
+   TABLET
+========================================================== */
+
+@media (max-width: 1100px) {
+  .festival-content {
+    grid-template-columns: 1fr;
+
+    gap: 2.5rem;
+  }
+
+  .festival-left {
+    order: 2;
+  }
+
+  .festival-right {
+    order: 1;
+  }
+
+  .festival-slide img {
+    height: 470px;
+  }
+
+  .festival-prev {
+    left: 12px;
+  }
+
+  .festival-next {
+    right: 12px;
+  }
+}
+
+/* ==========================================================
+   MOBILE
+========================================================== */
+
+@media (max-width: 768px) {
+  .festival-section {
+    padding: 4rem 5%;
+  }
+
+  .festival-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .festival-intro {
+    font-size: 0.95rem;
+
+    line-height: 1.7;
+  }
+
+  .festival-left {
+    padding: 1.5rem;
+  }
+
+  .festival-left h3 {
+    font-size: 1.35rem;
+  }
+
+  .festival-list {
+    gap: 0.8rem;
+  }
+
+  .festival-list li {
+    font-size: 0.92rem;
+  }
+
+  .festival-left blockquote {
+    font-size: 1.05rem;
+  }
+
+  .festival-slide img {
+    height: 360px;
+  }
+
+  .festival-name {
+    left: 16px;
+    top: 16px;
+
+    padding: 0.55rem 1rem;
+
+    font-size: 0.82rem;
+  }
+
+  .festival-prev,
+  .festival-next {
+    width: 44px;
+    height: 44px;
+
+    font-size: 1.1rem;
+  }
+}
+
+/* ==========================================================
+   SMALL MOBILE
+========================================================== */
+
+@media (max-width: 480px) {
+  .festival-section {
+    padding: 3.5rem 5%;
+  }
+
+  .festival-title {
+    font-size: 2rem;
+  }
+
+  .festival-intro {
+    font-size: 0.9rem;
+  }
+
+  .festival-left {
+    border-radius: 18px;
+
+    padding: 1.25rem;
+  }
+
+  .festival-left h3 {
+    font-size: 1.2rem;
+  }
+
+  .festival-list li {
+    padding: 0.8rem;
+
+    font-size: 0.88rem;
+  }
+
+  .festival-left blockquote {
+    margin-top: 1.5rem;
+
+    font-size: 0.95rem;
+  }
+
+  .festival-slide img {
+    height: 260px;
+  }
+
+  .festival-name {
+    font-size: 0.75rem;
+
+    padding: 0.45rem 0.9rem;
+  }
+
+  .festival-prev,
+  .festival-next {
+    width: 40px;
+    height: 40px;
+
+    font-size: 1rem;
+  }
+
+  .festival-prev {
+    left: 8px;
+  }
+
+  .festival-next {
+    right: 8px;
+  }
+
+  .festival-dot {
+    width: 10px;
+    height: 10px;
+  }
+
+  .festival-dot.active {
+    width: 28px;
+  }
+}
