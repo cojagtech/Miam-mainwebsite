@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>Gallery | MIAM Charitable Trust</title>
+
+
+  <!-- =====================================================
+       GOOGLE FONTS
+  ====================================================== -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+
+  <!-- =====================================================
+       MATERIAL ICONS
+  ====================================================== -->
+
+  <link
+    href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined"
+    rel="stylesheet"
+  />
+
+
+  <!-- =====================================================
+       GLOBAL CSS
+  ====================================================== -->
+
+  <link
+    rel="stylesheet"
+    href="../../common/loader/loader.css"
+  />
+
+
+  <!-- =====================================================
+       GALLERY COMPONENT CSS
+  ====================================================== -->
+
+  <link
+    rel="stylesheet"
+    href="/frontend/component/gallery/galleryhero/galleryhero.css"
+  />
+
+  <link
+    rel="stylesheet"
+    href="/frontend/component/gallery/galleryimage/galleryimage.css"
+  />
+
+</head>
+
+
+<body class="page-gallery">
+
+
+  <!-- =====================================================
+       HEADER
+  ====================================================== -->
+
+  <div id="header-placeholder"></div>
+
+
+  <!-- =====================================================
+       MAIN CONTENT
+  ====================================================== -->
+
+  <main>
+
+    <!-- Gallery Hero -->
+    <div id="galleryhero-placeholder"></div>
+
+
+    <!-- Gallery Images -->
+    <div id="galleryimages-placeholder"></div>
+
+  </main>
+
+
+  <!-- =====================================================
+       FOOTER
+  ====================================================== -->
+
+  <div id="footer-placeholder"></div>
+
+
+  <!-- =====================================================
+       COMPONENT LOADER
+  ====================================================== -->
+
+  <script src="../../js/componentLoader.js"></script>
+
+
+  <script>
+
+    document.addEventListener(
+      "DOMContentLoaded",
+      function () {
+
+
+        /* ================================================
+           LAYOUT COMPONENTS
+        ================================================= */
+
+        loadComponent(
+          "/frontend/layout/header/header.html",
+          "header-placeholder"
+        );
+
+
+        loadComponent(
+          "/frontend/layout/footer/footer.html",
+          "footer-placeholder"
+        );
+
+
+        /* ================================================
+           GALLERY COMPONENTS
+        ================================================= */
+
+        loadComponent(
+          "frontend/component/gallery/galleryhero/galleryhero.html",
+          "galleryhero-placeholder"
+        );
+
+
+        loadComponent(
+          "/frontend/component/gallery/galleryimage/galleryimage.html",
+          "galleryimages-placeholder"
+        );
+
+      }
+    );
+
+  </script>
+
+
+  <!-- =====================================================
+       HEADER JS
+  ====================================================== -->
+
+  <script
+    src="/frontend/layout/header/header.js"
+    defer
+  ></script>
+
+
+  <!-- =====================================================
+       PAGE LOADER
+  ====================================================== -->
+
+  <script
+    src="../../common/loader/pageLoader.js"
+  ></script>
+
+
+  <!-- =====================================================
+       GALLERY JS
+  ====================================================== -->
+
+  <script
+    src="/frontend/component/gallery/galleryimage/galleryimage.js"
+    defer
+  ></script>
+
+
+</body>
+
+</html>
