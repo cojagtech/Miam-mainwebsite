@@ -1,0 +1,392 @@
+<!-- ═══════════════════════════════════════════════════════════════════════
+     DONATION — SECURE PAYMENT MODAL
+     Manual payment method: Bank Transfer + UPI.
+     Opened via JS when a donation form is submitted.
+     ═══════════════════════════════════════════════════════════════════════ -->
+<link rel="stylesheet" href="/frontend/component/donationDynamic/securePayment/securePayment.css" />
+
+<div class="dn-pay-overlay" id="secure-payment-modal" hidden>
+  <div class="dn-pay-modal" role="dialog" aria-modal="true" aria-labelledby="dn-pay-title">
+
+    <button type="button" class="dn-pay-close" id="dn-pay-close" aria-label="Close payment window">
+      <span class="material-icons-outlined">close</span>
+    </button>
+
+    <div class="dn-pay-header">
+      <span class="dn-pay-icon"><span class="material-icons-outlined">lock</span></span>
+      <h3 id="dn-pay-title">Complete Your Donation</h3>
+      <p class="dn-pay-summary">
+        Donating <strong id="dn-pay-amount">₹0</strong> as <span id="dn-pay-name">—</span>
+      </p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="dn-pay-tabs" role="tablist">
+      <button type="button" class="dn-pay-tab is-active" data-pay-tab="upi" role="tab" aria-selected="true">
+        <span class="material-icons-outlined">qr_code_2</span> UPI
+      </button>
+      <button type="button" class="dn-pay-tab" data-pay-tab="bank" role="tab" aria-selected="false">
+        <span class="material-icons-outlined">account_balance</span> Bank Transfer
+      </button>
+    </div>
+
+    <!-- UPI panel -->
+    <div class="dn-pay-panel is-active" data-pay-panel="upi">
+      <div class="dn-pay-row">
+        <div class="dn-pay-field">
+          <span class="dn-pay-field__label">UPI ID</span>
+          <span class="dn-pay-field__value" id="dn-pay-upi-id">miamcharitabletrust.68021792@hdfcbank</span>
+        </div>
+        <button type="button" class="dn-pay-copy" data-copy-target="dn-pay-upi-id" aria-label="Copy UPI ID">
+          <span class="material-icons-outlined">content_copy</span>
+        </button>
+      </div>
+      <a class="dn-btn dn-btn--red dn-btn--lg dn-pay-upi-btn" id="dn-pay-upi-link" href="#">
+        <span class="material-icons-outlined">smartphone</span>
+        Pay via UPI App
+      </a>
+
+      <div class="dn-pay-qr-wrap">
+        <img class="dn-pay-qr" id="dn-pay-qr" alt="Scan this QR code with any UPI app to pay" width="180" height="180" />
+        <span class="dn-pay-qr-caption">Scan with any UPI app</span>
+      </div>
+
+      <p class="dn-pay-hint">
+        On mobile, tap "Pay via UPI App" to open GPay, PhonePe, Paytm, etc. with the
+        amount pre-filled. On desktop, scan the QR code above or copy the UPI ID below.
+      </p>
+    </div>
+
+    <!-- Bank panel -->
+    <div class="dn-pay-panel" data-pay-panel="bank">
+      <div class="dn-pay-row">
+        <div class="dn-pay-field">
+          <span class="dn-pay-field__label">Account Holder Name</span>
+          <span class="dn-pay-field__value" id="dn-pay-acc-name">MIAM Charitable Trust</span>
+        </div>
+        <button type="button" class="dn-pay-copy" data-copy-target="dn-pay-acc-name" aria-label="Copy account holder name">
+          <span class="material-icons-outlined">content_copy</span>
+        </button>
+      </div>
+      <div class="dn-pay-row">
+        <div class="dn-pay-field">
+          <span class="dn-pay-field__label">Account Number</span>
+          <span class="dn-pay-field__value" id="dn-pay-acc-number">50200074761100</span>
+        </div>
+        <button type="button" class="dn-pay-copy" data-copy-target="dn-pay-acc-number" aria-label="Copy account number">
+          <span class="material-icons-outlined">content_copy</span>
+        </button>
+      </div>
+      <div class="dn-pay-row">
+        <div class="dn-pay-field">
+          <span class="dn-pay-field__label">IFSC Code</span>
+          <span class="dn-pay-field__value" id="dn-pay-ifsc">HDFC0000159</span>
+        </div>
+        <button type="button" class="dn-pay-copy" data-copy-target="dn-pay-ifsc" aria-label="Copy IFSC code">
+          <span class="material-icons-outlined">content_copy</span>
+        </button>
+      </div>
+      <div class="dn-pay-row">
+        <div class="dn-pay-field">
+          <span class="dn-pay-field__label">Bank &amp; Branch</span>
+          <span class="dn-pay-field__value" id="dn-pay-bank-name">HDFC Bank</span>
+        </div>
+        <button type="button" class="dn-pay-copy" data-copy-target="dn-pay-bank-name" aria-label="Copy bank and branch">
+          <span class="material-icons-outlined">content_copy</span>
+        </button>
+      </div>
+      <p class="dn-pay-hint">
+        Transfer via NEFT / IMPS / RTGS from your bank app, then confirm below.
+        Please use your name as the transfer reference so we can match your receipt.
+      </p>
+    </div>
+
+    <!-- Confirmation -->
+    <div class="dn-pay-confirm">
+      <button type="button" class="dn-btn dn-btn--outline-blue dn-btn--lg dn-pay-done" id="dn-pay-done">
+        <span class="material-icons-outlined">check_circle</span>
+        I've Completed the Payment
+      </button>
+      <p class="dn-pay-hint">
+        We'll email your 80G tax receipt once the transfer is confirmed
+        (usually within 1–2 business days).
+      </p>
+    </div>
+
+    <div class="dn-pay-trust">
+      <span class="material-icons-outlined">verified_user</span>
+      Your donation directly supports MIAM's programmes. No card or payment details are
+      collected on this site.
+    </div>
+
+  </div><!-- /.dn-pay-modal -->
+</div><!-- /.dn-pay-overlay -->
+
+<script>
+  (function () {
+    // ═══ Config: replace these placeholders with real payment details ═══
+    var PAY_CONFIG = {
+      // upiId: "miamcharitabletrust.68021792@hdfcbank",
+      upiId: "miamcharitabletrust.68021792@hdfcbank",
+      payeeName: "MIAM Charitable Trust",
+      accountHolder: "MIAM Charitable Trust",
+      accountNumber: "50200074761100",
+      ifsc: "HDFC0000159",
+      bankBranch: "HDFC Andheri Lokhandwala"
+    };
+
+    // ═══ Config: paste your deployed Google Apps Script Web App URL here ═══
+    // See frontend/component/donationDynamic/securePayment/aadhar-upload-setup.md
+    // for the Apps Script code + deployment steps.
+    var AADHAR_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbwitkkFmLRnXeluIrscaRiEDTkz0MLN_OXoU74NRrLhTuqL_bTMdegMTwhG-wwgOTLy/exec";
+    var MAX_AADHAR_FILE_MB = 5;
+
+    var modal = document.getElementById("secure-payment-modal");
+    if (!modal) return;
+
+    // Populate static fields from config
+    document.getElementById("dn-pay-upi-id").textContent = PAY_CONFIG.upiId;
+    document.getElementById("dn-pay-acc-name").textContent = PAY_CONFIG.accountHolder;
+    document.getElementById("dn-pay-acc-number").textContent = PAY_CONFIG.accountNumber;
+    document.getElementById("dn-pay-ifsc").textContent = PAY_CONFIG.ifsc;
+    document.getElementById("dn-pay-bank-name").textContent = PAY_CONFIG.bankBranch;
+
+    var amountEl = document.getElementById("dn-pay-amount");
+    var nameEl = document.getElementById("dn-pay-name");
+    var upiLink = document.getElementById("dn-pay-upi-link");
+    var qrImg = document.getElementById("dn-pay-qr");
+
+    function openModal(amount, donorName, donationId) {
+      currentDonationId = donationId || null;
+      var amt = Number(amount) || 0;
+      amountEl.textContent = "₹" + amt.toLocaleString("en-IN");
+      nameEl.textContent = donorName ? donorName : "Guest Donor";
+
+      var params = new URLSearchParams({
+        pa: PAY_CONFIG.upiId,
+        pn: PAY_CONFIG.payeeName,
+        am: amt > 0 ? amt.toFixed(2) : "",
+        cu: "INR",
+        tn: "Donation - MIAM Charitable Trust"
+      });
+      var upiUri = "upi://pay?" + params.toString();
+      upiLink.setAttribute("href", upiUri);
+
+      // Render the UPI URI as a scannable QR code via a QR image service
+      qrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=0&data=" + encodeURIComponent(upiUri);
+
+      modal.hidden = false;
+      document.body.style.overflow = "hidden";
+      requestAnimationFrame(function () {
+        modal.classList.add("is-open");
+      });
+    }
+
+    function closeModal() {
+      modal.classList.remove("is-open");
+      document.body.style.overflow = "";
+      setTimeout(function () { modal.hidden = true; }, 200);
+    }
+
+    // Expose a global opener so donation forms can trigger this modal
+    window.openSecurePayment = openModal;
+
+    // Close interactions
+    document.getElementById("dn-pay-close").addEventListener("click", closeModal);
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !modal.hidden) closeModal();
+    });
+
+    // "I've completed the payment" — flips the row's status column to
+    // "Payment Complete" in the Excel/Sheet backing the donation.
+    document.getElementById("dn-pay-done").addEventListener("click", function () {
+      var doneBtn = this;
+      var originalHTML = doneBtn.innerHTML;
+      doneBtn.disabled = true;
+      doneBtn.innerHTML = '<span class="material-icons-outlined">hourglass_top</span> Updating…';
+
+      markPaymentComplete(currentDonationId).finally(function () {
+        doneBtn.disabled = false;
+        doneBtn.innerHTML = originalHTML;
+        alert("Thank you! We'll verify your payment and email your 80G receipt shortly.");
+        closeModal();
+      });
+    });
+
+    // Tabs
+    modal.querySelectorAll("[data-pay-tab]").forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        var target = tab.getAttribute("data-pay-tab");
+        modal.querySelectorAll("[data-pay-tab]").forEach(function (t) {
+          t.classList.toggle("is-active", t === tab);
+          t.setAttribute("aria-selected", t === tab ? "true" : "false");
+        });
+        modal.querySelectorAll("[data-pay-panel]").forEach(function (p) {
+          p.classList.toggle("is-active", p.getAttribute("data-pay-panel") === target);
+        });
+      });
+    });
+
+    // Copy-to-clipboard
+    modal.querySelectorAll("[data-copy-target]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var targetEl = document.getElementById(btn.getAttribute("data-copy-target"));
+        if (!targetEl) return;
+        var text = targetEl.textContent.trim();
+        navigator.clipboard.writeText(text).then(function () {
+          var icon = btn.querySelector(".material-icons-outlined");
+          var original = icon.textContent;
+          icon.textContent = "check";
+          btn.classList.add("is-copied");
+          setTimeout(function () {
+            icon.textContent = original;
+            btn.classList.remove("is-copied");
+          }, 1200);
+        });
+      });
+    });
+
+    // Tracks the row (by donationId) currently open in the payment modal,
+    // so the "I've completed the payment" button knows which row to update.
+    var currentDonationId = null;
+
+    function fileToBase64(file) {
+      return new Promise(function (resolve, reject) {
+        var reader = new FileReader();
+        reader.onload = function () {
+          // result looks like "data:<mime>;base64,<data>" — strip the prefix
+          var result = reader.result;
+          var comma = result.indexOf(",");
+          resolve(comma >= 0 ? result.slice(comma + 1) : result);
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Submits the full form (uploads Aadhaar to Drive + logs a row in the
+    // donations Excel/Sheet with status "Payment Incomplete"). Returns the
+    // Apps Script response, which includes a donationId used later to flip
+    // the status to "Payment Complete".
+    function submitDonation(fields, file) {
+      return fileToBase64(file).then(function (base64Data) {
+        return fetch(AADHAR_UPLOAD_URL, {
+          method: "POST",
+          // application/x-www-form-urlencoded keeps this a "simple request"
+          // so the browser doesn't send a CORS preflight OPTIONS request,
+          // which Apps Script web apps don't handle.
+          body: new URLSearchParams({
+            action: "submit",
+            donationType: fields.donationType || "",
+            fullName: fields.fullName || "",
+            email: fields.email || "",
+            phone: fields.phone || "",
+            pan: fields.pan || "",
+            address: fields.address || "",
+            message: fields.message || "",
+            amount: fields.amount || "",
+            fileName: (fields.fullName || "donor").replace(/[^a-z0-9]+/gi, "_") + "_" + Date.now() + "_" + file.name,
+            mimeType: file.type || "application/octet-stream",
+            data: base64Data
+          })
+        });
+      }).then(function (resp) {
+        if (!resp.ok) throw new Error("Upload failed with status " + resp.status);
+        return resp.json().catch(function () { return {}; });
+      }).then(function (result) {
+        if (result && result.status === "error") throw new Error(result.message || "Upload failed");
+        return result;
+      });
+    }
+
+    // Tells the Apps Script backend to flip a row's status column to
+    // "Payment Complete" once the donor confirms they've paid.
+    function markPaymentComplete(donationId) {
+      if (!donationId) return Promise.resolve();
+      return fetch(AADHAR_UPLOAD_URL, {
+        method: "POST",
+        body: new URLSearchParams({
+          action: "markPaid",
+          donationId: donationId
+        })
+      }).then(function (resp) {
+        return resp.json().catch(function () { return {}; });
+      }).catch(function (err) {
+        console.error("Failed to update payment status:", err);
+      });
+    }
+
+    // Wire up both donation forms: on submit, upload the Aadhaar proof to
+    // Drive, then open this modal (no payment gateway is wired yet, so
+    // payment itself stays manual UPI/bank transfer).
+    document.addEventListener("submit", function (e) {
+      var form = e.target;
+      if (form.id === "need-donate-form-el" || form.id === "birthday-donate-form-el") {
+        e.preventDefault();
+
+        // Block "Proceed to Secure Payment" until all required fields
+        // (including Aadhaar upload) are filled in validly — surfaces the
+        // browser's native error bubbles.
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+
+        function fieldVal(name) {
+          var el = form.querySelector('[name="' + name + '"]');
+          return el ? el.value : "";
+        }
+
+        var fields = {
+          donationType: fieldVal("need-donation-type") || fieldVal("bday-donation-type"),
+          fullName: fieldVal("fullName"),
+          email: fieldVal("email"),
+          phone: fieldVal("phone"),
+          pan: fieldVal("pan"),
+          address: fieldVal("address"),
+          message: fieldVal("message"),
+          amount: fieldVal("amount")
+        };
+
+        var aadharInput = form.querySelector('[name="aadharProof"]');
+        var aadharFile = aadharInput && aadharInput.files && aadharInput.files[0];
+        var submitBtn = form.querySelector('.dn-form__submit');
+
+        if (aadharFile && aadharFile.size > MAX_AADHAR_FILE_MB * 1024 * 1024) {
+          alert("Aadhaar file is too large. Please upload a file under " + MAX_AADHAR_FILE_MB + " MB.");
+          return;
+        }
+
+        if (!aadharFile) {
+          // Required attribute should already catch this, but guard anyway.
+          alert("Please upload your PAN card to continue.");
+          return;
+        }
+
+        var originalBtnHTML = submitBtn ? submitBtn.innerHTML : "";
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = '<span class="material-icons-outlined">hourglass_top</span> Uploading Aadhaar…';
+        }
+
+        submitDonation(fields, aadharFile)
+          .then(function (result) {
+            openModal(fields.amount, fields.fullName, result && result.donationId);
+          })
+          .catch(function (err) {
+            console.error("Donation submission failed:", err);
+            alert("We couldn't submit your donation. Please check your connection and try again.");
+          })
+          .finally(function () {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.innerHTML = originalBtnHTML;
+            }
+          });
+      }
+    });
+  })();
+</script>

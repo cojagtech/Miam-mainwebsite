@@ -41,22 +41,8 @@
         <p class="dn-form__hint">Custom amount you wish to donate</p>
       </div>
 
-      <!-- Donation Type -->
-      <div class="dn-form__group">
-        <span class="dn-form__label">Donation Type</span>
-        <div class="dn-form__radio-row">
-          <label class="dn-radio-card">
-            <input type="radio" name="bday-donation-type" value="one-time" checked />
-            <span class="dn-radio-card__dot"></span>
-            <span class="dn-radio-card__text">One-Time</span>
-          </label>
-          <label class="dn-radio-card">
-            <input type="radio" name="bday-donation-type" value="monthly" />
-            <span class="dn-radio-card__dot"></span>
-            <span class="dn-radio-card__text">Monthly</span>
-          </label>
-        </div>
-      </div>
+      <!-- Donation Type (one-time only for now; monthly/Autopay removed until a payment gateway is integrated) -->
+      <input type="hidden" name="bday-donation-type" value="one-time" />
 
       <!-- Donor Details -->
       <div class="dn-form__section-title">Donor Details</div>
@@ -90,6 +76,19 @@
         <div class="dn-form__group dn-form__group--full">
           <label class="dn-form__label" for="bday-message">Message / Dedication</label>
           <textarea id="bday-message" name="message" class="dn-form__input dn-form__textarea" rows="3" placeholder="e.g. Celebrating my birthday by giving back!"></textarea>
+        </div>
+
+        <div class="dn-form__group dn-form__group--full">
+          <label class="dn-form__label" for="bday-aadhar">PAN card</label>
+          <input
+            type="file"
+            id="bday-aadhar"
+            name="aadharProof"
+            class="dn-form__input"
+            accept="image/*,.pdf"
+            required
+          />
+          <p class="dn-form__hint">Upload a photo or PDF of your Aadhaar card (front side is enough). Max 5 MB. Used only for identity verification of your donation.</p>
         </div>
       </div>
 
