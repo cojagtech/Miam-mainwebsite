@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="mm-preload">
 <head>
-  <meta charset="UTF-8" />
+    <style id="mm-anti-fouc">html.mm-preload{visibility:hidden;animation:mm-force-reveal 0s 1.4s forwards}@keyframes mm-force-reveal{to{visibility:visible}}</style>
+<meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Build a Gaushala in Aheri — Mïam Charitable Trust</title>
 
@@ -36,6 +37,9 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
   <link rel="stylesheet" href="/frontend\component\Gaushala\gaushalatrust\gaushalatrust.css" />
   <link rel="stylesheet" href="/frontend\component\Gaushala\gaushalafaq\gaushalafaq.css" />
   <link rel="stylesheet" href="/frontend\component\Gaushala\gaushalacta\gaushalacta.css" />
+  <link rel="stylesheet" href="../../layout/header/header.css" />
+  <link rel="stylesheet" href="../../layout/footer/footer.css" />
+  <link rel="stylesheet" href="../../common/pageTransition/pageTransition.css" />
 </head>
 <body class="page-gaushala">
 
@@ -97,5 +101,6 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
   <script src="/frontend\component\Gaushala\gaushalagallery\gaushalagallery.js"></script>
   <script src="/frontend\component\Gaushala\gaushalaupdates\gaushalaupdates.js" ></script>
   <script src="/frontend\component\Gaushala\gaushalafaq\gaushalafaq.js" ></script>
+  <script src="../../common/pageTransition/pageTransition.js" defer></script>
 </body>
 </html>

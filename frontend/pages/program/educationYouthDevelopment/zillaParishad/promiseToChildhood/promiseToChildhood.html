@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="mm-preload">
 
 <head>
-  <meta charset="UTF-8">
+    <style id="mm-anti-fouc">html.mm-preload{visibility:hidden;animation:mm-force-reveal 0s 1.4s forwards}@keyframes mm-force-reveal{to{visibility:visible}}</style>
+<meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mïam Charitable Trust — Home</title>
 
@@ -20,6 +21,9 @@
   <link rel="stylesheet" href="../../../../../../../../../educationYouth/educationYouth.css">
   <link rel="stylesheet" href="../../../../../common/loader/pageLoader.css">
 
+  <link rel="stylesheet" href="../../../../../layout/header/header.css" />
+  <link rel="stylesheet" href="../../../../../layout/footer/footer.css" />
+  <link rel="stylesheet" href="../../../../../common/pageTransition/pageTransition.css" />
 </head>
 
 <body>
@@ -63,6 +67,7 @@
     loadComponent('/frontend/component/program/promiseToChildhood/childHoodBelieve/childHoodBelieve.html', 'childHoodBelieve-placeholder');
   </script>
   <script src="../../../../../common/loader/pageLoader.js"></script>
+  <script src="../../../../../common/pageTransition/pageTransition.js" defer></script>
 </body>
 
 </html>

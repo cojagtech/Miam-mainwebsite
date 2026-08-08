@@ -1,0 +1,43 @@
+/* ============================================================
+   Mïam — global page-load & navigation transitions
+   Keeps first paint hidden until critical UI is ready (no FOUC),
+   then fades content in, and fades out smoothly on navigation.
+   Pure opacity transitions — layout, colors, typography untouched.
+   ============================================================ */
+
+/* Reveal fade-in once JS marks the page ready */
+html.mm-loaded body {
+  animation: mm-fade-in 0.32s ease both;
+}
+
+@keyframes mm-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Outgoing-navigation fade (internal link clicked) */
+html.mm-fade-out body {
+  opacity: 0 !important;
+  transition: opacity 0.16s ease;
+}
+
+body {
+  transition: opacity 0.2s ease;
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html.mm-loaded body {
+    animation: none;
+  }
+
+  html.mm-fade-out body,
+  body {
+    transition: none;
+  }
+}
