@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" class="mm-preload">
+
+<head>
+    <style id="mm-anti-fouc">html.mm-preload{visibility:hidden;animation:mm-force-reveal 0s 1.4s forwards}@keyframes mm-force-reveal{to{visibility:visible}}</style>
+<meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Donations — Mïam Charitable Trust</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet" />
+
+  <!-- Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet" />
+
+  <!-- Loader -->
+  <link rel="stylesheet" href="../../common/loader/loader.css" />
+
+  <!-- Component CSS -->
+  <link rel="stylesheet" href="../../component/donation/donationHero/donationHero.css" />
+  <link rel="stylesheet" href="../../component/donation/donationWhyWeStarted/donationWhyWeStarted.css" />
+  <link rel="stylesheet" href="../../component/donation/donationOurVision/donationOurVision.css" />
+  <link rel="stylesheet" href="../../component/donation/donationOurMission/donationOurMission.css" />
+  <link rel="stylesheet" href="../../component/donation/donationWhyDonateMiam/donationWhyDonateMiam.css" />
+  <link rel="stylesheet" href="../../component/donation/donationWhereYourDonationGo/donationWhereYourDonationGo.css" />
+  <link rel="stylesheet" href="../../component/donation/donationCategories/donationCategories.css" />
+  <link rel="stylesheet"
+    href="../../component/donation/donationHowDonationCreateImpact/donationHowDonationCreateImpact.css" />
+  <link rel="stylesheet" href="../../component/donation/donationImpactGlance/donationImpactGlance.css" />
+  <link rel="stylesheet" href="../../component/donation/donationBecomeADoner/donationBecomeADoner.css" />
+
+  <!-- Common Donation CSS -->
+  <link rel="stylesheet" href="donation.css" />
+  <link rel="stylesheet" href="../../layout/header/header.css" />
+  <link rel="stylesheet" href="../../layout/footer/footer.css" />
+  <link rel="stylesheet" href="../../common/pageTransition/pageTransition.css" />
+</head>
+
+<body class="page-donation">
+  <div id="header-placeholder"></div>
+
+  <main>
+    <div id="donation-hero-placeholder"></div>
+    <div id="donation-why-we-started-placeholder"></div>
+    <div id="donation-our-vision-placeholder"></div>
+    <div id="donation-our-mission-placeholder"></div>
+    <div id="donation-why-donate-miam-placeholder"></div>
+    <div id="donation-where-your-donation-go-placeholder"></div>
+    <div id="donation-categories-placeholder"></div>
+    <div id="donation-how-donation-create-impact-placeholder"></div>
+    <div id="donation-impact-glance-placeholder"></div>
+    <div id="donation-become-a-doner-placeholder"></div>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="../../js/componentLoader.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      loadComponent("/frontend/layout/header/header.html", "header-placeholder");
+      loadComponent("/frontend/layout/footer/footer.html", "footer-placeholder");
+
+      loadComponent("/frontend/component/donation/donationHero/donationHero.html", "donation-hero-placeholder");
+      loadComponent("/frontend/component/donation/donationWhyWeStarted/donationWhyWeStarted.html", "donation-why-we-started-placeholder");
+      loadComponent("/frontend/component/donation/donationOurVision/donationOurVision.html", "donation-our-vision-placeholder");
+      loadComponent("/frontend/component/donation/donationOurMission/donationOurMission.html", "donation-our-mission-placeholder");
+      loadComponent("/frontend/component/donation/donationWhyDonateMiam/donationWhyDonateMiam.html", "donation-why-donate-miam-placeholder");
+      loadComponent("/frontend/component/donation/donationWhereYourDonationGo/donationWhereYourDonationGo.html", "donation-where-your-donation-go-placeholder");
+      loadComponent("/frontend/component/donation/donationCategories/donationCategories.html", "donation-categories-placeholder");
+      loadComponent("/frontend/component/donation/donationHowDonationCreateImpact/donationHowDonationCreateImpact.html", "donation-how-donation-create-impact-placeholder");
+      loadComponent("/frontend/component/donation/donationImpactGlance/donationImpactGlance.html", "donation-impact-glance-placeholder");
+      loadComponent("/frontend/component/donation/donationBecomeADoner/donationBecomeADoner.html", "donation-become-a-doner-placeholder");
+    });
+  </script>
+
+  <script src="../../layout/header/header.js" defer></script>
+  <script src="../../common/loader/pageLoader.js"></script>
+  <script src="../../common/pageTransition/pageTransition.js" defer></script>
+</body>
+
+</html>
