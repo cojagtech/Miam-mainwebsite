@@ -26,7 +26,7 @@
    │   └── vision-6.jpeg
    */
 
-  const IMAGE_PATH = "../frontend/assets/image/gallery/";
+  const IMAGE_PATH = "/frontend/assets/image/gallery/";
 
 
   /*
