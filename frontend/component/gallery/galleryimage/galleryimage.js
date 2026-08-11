@@ -26,7 +26,7 @@
    │   └── vision-6.jpeg
    */
 
-  const IMAGE_PATH = "/frontend/assets/image/gallery/";
+  const IMAGE_PATH = "../frontend/assets/image/gallery/";
 
 
   /*
@@ -46,21 +46,21 @@
     "Animal Welfare": {
 
       "Vision": [
-        "animal-welfare/vision-1.jpeg",
-        "animal-welfare/vision-2.jpeg",
-        "animal-welfare/vision-3.jpeg",
-        "animal-welfare/vision-4.jpeg",
-        "animal-welfare/vision-5.jpeg",
-        "animal-welfare/vision-6.jpeg"
+        "About Us/Vision/Vision.jpg",
+        // "animal-welfare/vision-2.jpeg",
+        // "animal-welfare/vision-3.jpeg",
+        // "animal-welfare/vision-4.jpeg",
+        // "animal-welfare/vision-5.jpeg",
+        // "animal-welfare/vision-6.jpeg"
       ],
 
       "Mission": [
-        "animal-welfare/mission-1.jpeg",
-        "animal-welfare/mission-2.jpeg",
-        "animal-welfare/mission-3.jpeg",
-        "animal-welfare/mission-4.jpeg",
-        "animal-welfare/mission-5.jpeg",
-        "animal-welfare/mission-6.jpeg"
+        "About Us/Mission/Mission.jpg",
+        // "animal-welfare/mission-2.jpeg",
+        // "animal-welfare/mission-3.jpeg",
+        // "animal-welfare/mission-4.jpeg",
+        // "animal-welfare/mission-5.jpeg",
+        // "animal-welfare/mission-6.jpeg"
       ],
 
       "Our Focus Areas": [
@@ -78,12 +78,12 @@
     "Awareness": {
 
       "Fire Safety Awareness": [
-        "awareness/fire-safety-1.jpeg",
-        "awareness/fire-safety-2.jpeg",
-        "awareness/fire-safety-3.jpeg",
-        "awareness/fire-safety-4.jpeg",
-        "awareness/fire-safety-5.jpeg",
-        "awareness/fire-safety-6.jpeg"
+        "/frontend/assets/image/gallery/Awareness/Fire Safety Awareness/Cam-A1998T01.jpg",
+        "/frontend/assets/image/gallery/Awareness/Fire Safety Awareness/Cam-A2003T01.jpg",
+        "/frontend/assets/image/gallery/Awareness/Fire Safety Awareness/DSC00272.jpg",
+        // "awareness/fire-safety-4.jpeg",
+        // "awareness/fire-safety-5.jpeg",
+        // "awareness/fire-safety-6.jpeg"
       ],
 
       "Nasha Mukti Awareness": [
