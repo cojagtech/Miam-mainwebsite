@@ -3,7 +3,7 @@
 ═══════════════════════════════════════════════════════════════════════════ */
 
 .eyd-mission {
-  padding: 5.5rem 5%;
+  padding: 5.5rem 5% 0rem;
   background: var(--bg-ivory);
   text-align: center;
 }
