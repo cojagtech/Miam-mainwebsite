@@ -11,17 +11,18 @@
 
 .miam-gallery__container {
   width: 100%;
-  max-width: 1500px;
+  max-width: 1300px;
   margin: 0 auto;
 }
 
 
 /* =========================================================
-   TOPIC SECTION
+   TOPIC
 ========================================================= */
 
 .gallery-topic {
-  margin-bottom: 75px;
+  width: 100%;
+  margin-bottom: 80px;
 }
 
 .gallery-topic:last-child {
@@ -36,7 +37,7 @@
 .gallery-topic__header {
   text-align: center;
   max-width: 850px;
-  margin: 0 auto 35px;
+  margin: 0 auto 40px;
 }
 
 .gallery-topic__eyebrow {
@@ -45,7 +46,7 @@
   justify-content: center;
   gap: 10px;
 
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 
   color: #24499f;
 
@@ -79,7 +80,7 @@
 
   font-family: "Lora", Georgia, serif;
 
-  font-size: clamp(1.8rem, 3vw, 2.7rem);
+  font-size: clamp(2rem, 4vw, 3rem);
 
   font-weight: 700;
 
@@ -92,7 +93,36 @@
 
 
 /* =========================================================
-   IMAGE GRID
+   SUB TOPIC
+========================================================= */
+
+.gallery-subtopic {
+  width: 100%;
+  margin-bottom: 55px;
+}
+
+.gallery-subtopic:last-child {
+  margin-bottom: 0;
+}
+
+.gallery-subtopic__title {
+  margin: 0 0 22px;
+
+  color: #24499f;
+
+  font-family: "Lora", Georgia, serif;
+
+  font-size: 1.5rem;
+
+  font-weight: 600;
+
+  line-height: 1.3;
+}
+
+
+/* =========================================================
+   GRID
+   DESKTOP = 3
 ========================================================= */
 
 .gallery-topic__grid {
@@ -125,38 +155,11 @@
 
   cursor: pointer;
 
-  box-shadow:
-    0 6px 18px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
 
   transition:
     transform 0.3s ease,
     box-shadow 0.3s ease;
-}
-
-
-/* =========================================================
-   CARD OVERLAY
-========================================================= */
-
-.gallery-card::after {
-  content: "";
-
-  position: absolute;
-
-  inset: 0;
-
-  background:
-    linear-gradient(
-      to top,
-      rgba(11, 31, 77, 0.35),
-      transparent 65%
-    );
-
-  opacity: 0;
-
-  transition: opacity 0.3s ease;
-
-  pointer-events: none;
 }
 
 
@@ -172,9 +175,32 @@
 
   object-fit: cover;
 
-  transition:
-    transform 0.5s ease,
-    filter 0.3s ease;
+  transition: transform 0.5s ease;
+}
+
+
+/* =========================================================
+   OVERLAY
+========================================================= */
+
+.gallery-card::after {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background: linear-gradient(
+    to top,
+    rgba(11, 31, 77, 0.4),
+    transparent 65%
+  );
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  transition: opacity 0.3s ease;
 }
 
 
@@ -185,8 +211,7 @@
 .gallery-card:hover {
   transform: translateY(-7px);
 
-  box-shadow:
-    0 16px 35px rgba(0, 0, 0, 0.16);
+  box-shadow: 0 16px 35px rgba(0, 0, 0, 0.16);
 }
 
 .gallery-card:hover img {
@@ -199,7 +224,7 @@
 
 
 /* =========================================================
-   HIDDEN CARDS
+   HIDDEN
 ========================================================= */
 
 .gallery-card.is-hidden {
@@ -208,7 +233,7 @@
 
 
 /* =========================================================
-   VIEW MORE AREA
+   VIEW MORE
 ========================================================= */
 
 .gallery-topic__actions {
@@ -216,13 +241,8 @@
 
   justify-content: center;
 
-  margin-top: 30px;
+  margin-top: 28px;
 }
-
-
-/* =========================================================
-   VIEW MORE BUTTON
-========================================================= */
 
 .gallery-view-more {
   display: inline-flex;
@@ -230,8 +250,6 @@
   align-items: center;
 
   justify-content: center;
-
-  gap: 8px;
 
   min-width: 145px;
 
@@ -269,8 +287,142 @@
 
 
 /* =========================================================
+   LIGHTBOX
+========================================================= */
+
+.gallery-lightbox {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 99999;
+
+  display: none;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding: 40px;
+
+  background: rgba(5, 16, 40, 0.95);
+}
+
+.gallery-lightbox.active {
+  display: flex;
+}
+
+.lightbox-image {
+  max-width: 90vw;
+
+  max-height: 85vh;
+
+  width: auto;
+
+  height: auto;
+
+  object-fit: contain;
+
+  border-radius: 10px;
+
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+
+/* =========================================================
+   LIGHTBOX BUTTONS
+========================================================= */
+
+.lightbox-close,
+.lightbox-prev,
+.lightbox-next {
+  position: absolute;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border: none;
+
+  cursor: pointer;
+
+  background: #ffffff;
+
+  color: #24499f;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.lightbox-close:hover,
+.lightbox-prev:hover,
+.lightbox-next:hover {
+  background: #cf2b23;
+
+  color: #ffffff;
+}
+
+
+/* =========================================================
+   CLOSE
+========================================================= */
+
+.lightbox-close {
+  top: 25px;
+
+  right: 30px;
+
+  width: 46px;
+
+  height: 46px;
+
+  border-radius: 50%;
+
+  font-size: 2rem;
+}
+
+
+/* =========================================================
+   PREVIOUS / NEXT
+========================================================= */
+
+.lightbox-prev,
+.lightbox-next {
+  top: 50%;
+
+  width: 50px;
+
+  height: 50px;
+
+  border-radius: 50%;
+
+  font-size: 1.4rem;
+}
+
+.lightbox-prev {
+  left: 30px;
+
+  transform: translateY(-50%);
+}
+
+.lightbox-next {
+  right: 30px;
+
+  transform: translateY(-50%);
+}
+
+.lightbox-prev:hover,
+.lightbox-next:hover {
+  transform: translateY(-50%) scale(1.08);
+}
+
+
+/* =========================================================
    TABLET
-   2 CARDS PER ROW
 ========================================================= */
 
 @media (max-width: 991px) {
@@ -294,7 +446,6 @@
 
 /* =========================================================
    MOBILE
-   1 CARD PER ROW
 ========================================================= */
 
 @media (max-width: 600px) {
@@ -308,7 +459,7 @@
   }
 
   .gallery-topic__header {
-    margin-bottom: 25px;
+    margin-bottom: 30px;
   }
 
   .gallery-topic__eyebrow {
@@ -323,7 +474,17 @@
   }
 
   .gallery-topic__title {
-    font-size: 1.8rem;
+    font-size: 2rem;
+  }
+
+  .gallery-subtopic {
+    margin-bottom: 40px;
+  }
+
+  .gallery-subtopic__title {
+    font-size: 1.3rem;
+
+    margin-bottom: 18px;
   }
 
   .gallery-topic__grid {
@@ -367,30 +528,4 @@
     border-radius: 8px;
   }
 
-}
-
-/* =========================================================
-   SUB TOPIC
-========================================================= */
-
-.gallery-subtopic {
-  margin-bottom: 45px;
-}
-
-.gallery-subtopic__title {
-  margin: 0 0 20px;
-
-  color: #24499f;
-
-  font-family: "Lora", Georgia, serif;
-
-  font-size: 1.5rem;
-
-  font-weight: 600;
-
-  text-align: left;
-}
-
-.gallery-subtopic:last-child {
-  margin-bottom: 0;
 }
