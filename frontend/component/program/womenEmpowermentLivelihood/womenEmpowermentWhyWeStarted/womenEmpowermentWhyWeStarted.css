@@ -26,17 +26,17 @@
 }
 
 /* ── Two-column body ── turn off comment for video */
-/* .why-body {
+.why-body {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 5vw;
   align-items: start;
-} */
+}
 
 /* ── LEFT — copy ── */
 .why-copy {
   max-width: 68ch;
-  margin: auto;    /* Remove margin for video */
+  /* margin: auto;    Remove margin for video */
 }
 
 .why-copy p {
@@ -44,7 +44,7 @@
   line-height: 1.6;
   color: var(--grey);
   margin: 0 0 20px 0;
-  text-align: center; /* text-align - justify for video */
+  text-align: justify; /* text-align - justify for video */
 }
 
 .why-copy p:last-child {
