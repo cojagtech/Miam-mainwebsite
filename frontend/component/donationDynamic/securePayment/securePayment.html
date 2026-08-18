@@ -319,74 +319,107 @@
       });
     }
 
-    // Wire up both donation forms: on submit, upload the Aadhaar proof to
-    // Drive, then open this modal (no payment gateway is wired yet, so
-    // payment itself stays manual UPI/bank transfer).
+    // Wire up every donation form on the page — needDonateForm,
+    // birthdayDonateForm, and all 5 causeDonationForm variants. Every one of
+    // these forms shares the same "dn-form__card" class (see donationDynamic
+    // component conventions), so this listener needs no hardcoded form IDs
+    // and will automatically pick up any future form built the same way.
+    //
+    // On submit: upload the PAN proof to Drive, then open this modal
+    // (no payment gateway is wired yet, so payment itself stays manual
+    // UPI/bank transfer).
     document.addEventListener("submit", function (e) {
       var form = e.target;
-      if (form.id === "need-donate-form-el" || form.id === "birthday-donate-form-el") {
-        e.preventDefault();
+      if (!form.classList.contains("dn-form__card")) return;
+      e.preventDefault();
 
-        // Block "Proceed to Secure Payment" until all required fields
-        // (including Aadhaar upload) are filled in validly — surfaces the
-        // browser's native error bubbles.
-        if (!form.checkValidity()) {
-          form.reportValidity();
-          return;
-        }
-
-        function fieldVal(name) {
-          var el = form.querySelector('[name="' + name + '"]');
-          return el ? el.value : "";
-        }
-
-        var fields = {
-          donationType: fieldVal("need-donation-type") || fieldVal("bday-donation-type"),
-          fullName: fieldVal("fullName"),
-          email: fieldVal("email"),
-          phone: fieldVal("phone"),
-          pan: fieldVal("pan"),
-          address: fieldVal("address"),
-          message: fieldVal("message"),
-          amount: fieldVal("amount")
-        };
-
-        var aadharInput = form.querySelector('[name="aadharProof"]');
-        var aadharFile = aadharInput && aadharInput.files && aadharInput.files[0];
-        var submitBtn = form.querySelector('.dn-form__submit');
-
-        if (aadharFile && aadharFile.size > MAX_AADHAR_FILE_MB * 1024 * 1024) {
-          alert("Aadhaar file is too large. Please upload a file under " + MAX_AADHAR_FILE_MB + " MB.");
-          return;
-        }
-
-        if (!aadharFile) {
-          // Required attribute should already catch this, but guard anyway.
-          alert("Please upload your PAN card to continue.");
-          return;
-        }
-
-        var originalBtnHTML = submitBtn ? submitBtn.innerHTML : "";
-        if (submitBtn) {
-          submitBtn.disabled = true;
-          submitBtn.innerHTML = '<span class="material-icons-outlined">hourglass_top</span> Uploading Aadhaar…';
-        }
-
-        submitDonation(fields, aadharFile)
-          .then(function (result) {
-            openModal(fields.amount, fields.fullName, result && result.donationId);
-          })
-          .catch(function (err) {
-            console.error("Donation submission failed:", err);
-            alert("We couldn't submit your donation. Please check your connection and try again.");
-          })
-          .finally(function () {
-            if (submitBtn) {
-              submitBtn.disabled = false;
-              submitBtn.innerHTML = originalBtnHTML;
-            }
-          });
+      // Block "Proceed to Secure Payment" until all required fields
+      // (including PAN proof upload) are filled in validly — surfaces the
+      // browser's native error bubbles.
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
       }
+
+      function fieldVal(name) {
+        var el = form.querySelector('[name="' + name + '"]');
+        return el ? el.value : "";
+      }
+
+      // Amount can come from either UI pattern in use across the forms:
+      //  1. A chip row of preset radios (name="{prefix}-amount"), where
+      //     selecting "Custom" reveals a nearby text input to type into.
+      //  2. A single plain amount input (name="amount") — older/simpler forms.
+      function readAmount() {
+        var checkedChip = form.querySelector('input[type="radio"][name$="-amount"]:checked');
+        if (checkedChip) {
+          if (checkedChip.value === "custom") {
+            var customInput = form.querySelector(
+              ".dn-chip-row__custom-input input, .dn-form__custom-amount-wrap input"
+            );
+            return customInput ? customInput.value : "";
+          }
+          return checkedChip.value;
+        }
+        return fieldVal("amount") || fieldVal("customAmount");
+      }
+
+      // Donation type similarly comes from a radio group named
+      // "{prefix}-donation-type" (or a hidden input of the same pattern
+      // on forms where Monthly has been disabled).
+      function readDonationType() {
+        var checked = form.querySelector('input[name$="-donation-type"]:checked');
+        if (checked) return checked.value;
+        var hidden = form.querySelector('input[type="hidden"][name$="-donation-type"]');
+        return hidden ? hidden.value : "";
+      }
+
+      var fields = {
+        donationType: readDonationType(),
+        fullName: fieldVal("fullName"),
+        email: fieldVal("email"),
+        phone: fieldVal("phone"),
+        pan: fieldVal("pan"),
+        address: fieldVal("address"),
+        message: fieldVal("message"),
+        amount: readAmount()
+      };
+
+      var aadharInput = form.querySelector('[name="aadharProof"]');
+      var aadharFile = aadharInput && aadharInput.files && aadharInput.files[0];
+      var submitBtn = form.querySelector(".dn-form__submit");
+
+      if (aadharFile && aadharFile.size > MAX_AADHAR_FILE_MB * 1024 * 1024) {
+        alert("PAN proof file is too large. Please upload a file under " + MAX_AADHAR_FILE_MB + " MB.");
+        return;
+      }
+
+      if (!aadharFile) {
+        // Required attribute should already catch this, but guard anyway.
+        alert("Please upload your PAN card to continue.");
+        return;
+      }
+
+      var originalBtnHTML = submitBtn ? submitBtn.innerHTML : "";
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span class="material-icons-outlined">hourglass_top</span> Uploading PAN Proof…';
+      }
+
+      submitDonation(fields, aadharFile)
+        .then(function (result) {
+          openModal(fields.amount, fields.fullName, result && result.donationId);
+        })
+        .catch(function (err) {
+          console.error("Donation submission failed:", err);
+          alert("We couldn't submit your donation. Please check your connection and try again.");
+        })
+        .finally(function () {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalBtnHTML;
+          }
+        });
     });
   })();
 </script>

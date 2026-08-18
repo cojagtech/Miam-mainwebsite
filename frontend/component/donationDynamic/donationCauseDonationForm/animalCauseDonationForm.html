@@ -1,0 +1,194 @@
+<!-- ═══════════════════════════════════════════════════════════════════════
+     DONATION — CAUSE FORM: ANIMAL WELFARE
+     White section: donation form for the "Animal Welfare" cause
+     Hidden by default — shown via JS when its cause card is clicked
+     ═══════════════════════════════════════════════════════════════════════ -->
+<link rel="stylesheet" href="/frontend/component/donationDynamic/donationCauseDonationForm/donationCauseDonationForm.css" />
+
+<section class="dn-form-section dn-toggle-section" id="cause-form-animal" aria-label="Animal Welfare donation form" hidden>
+  <div class="dn-form__inner">
+
+    <!-- Back link -->
+    <button type="button" class="dn-form__back" data-close-form="cause-form-animal" data-return-to="cause-select">
+      <span class="material-icons-outlined">arrow_back</span>
+      Back to Causes
+    </button>
+
+    <!-- Header -->
+    <div class="dn-form__header reveal">
+      <span class="dn-eyebrow">Animal Welfare</span>
+      <h2 class="dn-form__heading">
+        Protect & Care <em>for Animals.</em>
+      </h2>
+      <p class="dn-form__subtext">
+        Support rescue, treatment, ABC, vaccination, rehabilitation and awareness.
+      </p>
+    </div>
+
+    <!-- Form card -->
+    <form class="dn-form__card reveal reveal-delay-1" id="cause-form-animal-el" novalidate onsubmit="event.preventDefault();">
+
+      <!-- Amount -->
+      <div class="dn-form__group">
+        <label class="dn-form__label">Amount</label>
+        <div class="dn-amount-chips">
+          <label class="dn-amount-chip">
+            <input type="radio" name="animal-amount" class="dn-amount-chip__radio" value="500" checked />
+            <span class="dn-amount-chip__top">
+              <span class="dn-amount-chip__value">₹500</span>
+              <span class="dn-amount-chip__label">Care</span>
+            </span>
+          </label>
+          <label class="dn-amount-chip">
+            <input type="radio" name="animal-amount" class="dn-amount-chip__radio" value="1000" />
+            <span class="dn-amount-chip__top">
+              <span class="dn-amount-chip__value">₹1,000</span>
+              <span class="dn-amount-chip__label">Rescue & Treatment</span>
+            </span>
+          </label>
+          <label class="dn-amount-chip">
+            <input type="radio" name="animal-amount" class="dn-amount-chip__radio" value="2500" />
+            <span class="dn-amount-chip__top">
+              <span class="dn-amount-chip__value">₹2,500</span>
+              <span class="dn-amount-chip__label">Vaccination</span>
+            </span>
+          </label>
+          <label class="dn-amount-chip">
+            <input type="radio" name="animal-amount" class="dn-amount-chip__radio" value="5000" />
+            <span class="dn-amount-chip__top">
+              <span class="dn-amount-chip__value">₹5,000</span>
+              <span class="dn-amount-chip__label">ABC</span>
+            </span>
+          </label>
+          <label class="dn-amount-chip">
+            <input type="radio" name="animal-amount" class="dn-amount-chip__radio" value="10000" />
+            <span class="dn-amount-chip__top">
+              <span class="dn-amount-chip__value">₹10,000</span>
+              <span class="dn-amount-chip__label">Rehabilitation</span>
+            </span>
+          </label>
+          <label class="dn-amount-chip dn-amount-chip--custom">
+            <input type="radio" name="animal-amount" class="dn-amount-chip__radio dn-amount-chip__radio--custom" value="custom" />
+            <span class="dn-amount-chip__top">
+              <span class="dn-amount-chip__value">Custom</span>
+              <span class="dn-amount-chip__label">Enter Your Own Amount</span>
+            </span>
+          </label>
+        </div>
+        <div class="dn-form__custom-amount-wrap">
+          <span class="dn-form__currency">₹</span>
+          <input
+            type="number"
+            class="dn-form__input dn-form__input--amount"
+            placeholder="Enter custom amount"
+            min="1"
+            name="animal-custom-amount"
+          />
+        </div>
+      </div>
+
+      <!-- Donation Type -->
+      <div class="dn-form__group">
+        <span class="dn-form__label">Donation Type</span>
+        <div class="dn-form__radio-row">
+          <label class="dn-radio-card">
+            <input type="radio" name="animal-donation-type" value="one-time" checked />
+            <span class="dn-radio-card__dot"></span>
+            <span class="dn-radio-card__text">One-Time</span>
+          </label>
+          <label class="dn-radio-card">
+            <input type="radio" name="animal-donation-type" value="monthly" />
+            <span class="dn-radio-card__dot"></span>
+            <span class="dn-radio-card__text">Monthly</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Donor Details -->
+      <div class="dn-form__section-title">Donor Details</div>
+
+      <div class="dn-form__grid">
+        <div class="dn-form__group">
+          <label class="dn-form__label" for="animal-name">Full Name</label>
+          <input type="text" id="animal-name" name="fullName" class="dn-form__input" placeholder="Your full name" required />
+        </div>
+
+        <div class="dn-form__group">
+          <label class="dn-form__label" for="animal-email">Email</label>
+          <input type="email" id="animal-email" name="email" class="dn-form__input" placeholder="you@example.com" required />
+        </div>
+
+        <div class="dn-form__group">
+          <label class="dn-form__label" for="animal-phone">Phone</label>
+          <input type="tel" id="animal-phone" name="phone" class="dn-form__input" placeholder="+91 00000 00000" required />
+        </div>
+
+        <div class="dn-form__group">
+          <label class="dn-form__label" for="animal-pan">PAN</label>
+          <input type="text" id="animal-pan" name="pan" class="dn-form__input" placeholder="ABCDE1234F" maxlength="10" />
+        </div>
+
+        <div class="dn-form__group dn-form__group--full">
+          <label class="dn-form__label" for="animal-address">Address</label>
+          <input type="text" id="animal-address" name="address" class="dn-form__input" placeholder="Street, city, state, PIN code" />
+        </div>
+
+        <div class="dn-form__group dn-form__group--full">
+          <label class="dn-form__label" for="animal-message">Message / Dedication</label>
+          <textarea id="animal-message" name="message" class="dn-form__input dn-form__textarea" rows="3" placeholder="Optional message or dedication"></textarea>
+        </div>
+
+        <div class="dn-form__group dn-form__group--full">
+          <label class="dn-form__label" for="animal-aadhar">PAN Card Proof</label>
+          <input
+            type="file"
+            id="animal-aadhar"
+            name="aadharProof"
+            class="dn-form__input"
+            accept="image/*,.pdf"
+            required
+          />
+          <p class="dn-form__hint">Upload a photo or PDF of your PAN card (front side is enough). Max 5 MB. Used only for identity verification of your donation.</p>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="dn-form__actions">
+        <button type="button" class="dn-btn dn-btn--outline-blue dn-btn--md dn-form__cancel" data-close-form="cause-form-animal" data-return-to="cause-select">
+          Cancel
+        </button>
+        <button type="submit" class="dn-btn dn-btn--red dn-btn--lg dn-form__submit">
+          <span class="material-icons-outlined">lock</span>
+          Proceed to Secure Payment
+        </button>
+      </div>
+
+      <!-- Emphasized one-line CTA -->
+      <p class="dn-form__tagline">
+        <span class="material-icons-outlined">pets</span>
+        DONATE TO PROTECT ANIMALS
+      </p>
+
+      <!-- Trust pills -->
+      <div class="dn-form__trust">
+        <div class="dn-icon-pill">
+          <span class="dn-icon-pill__icon"><span class="material-icons-outlined">lock</span></span>
+          <span class="dn-icon-pill__label">Secure Donation</span>
+        </div>
+        <div class="dn-icon-pill">
+          <span class="dn-icon-pill__icon"><span class="material-icons-outlined">verified_user</span></span>
+          <span class="dn-icon-pill__label">80G Tax Receipt</span>
+        </div>
+        <div class="dn-icon-pill">
+          <span class="dn-icon-pill__icon"><span class="material-icons-outlined">visibility</span></span>
+          <span class="dn-icon-pill__label">Transparent Utilisation</span>
+        </div>
+        <div class="dn-icon-pill">
+          <span class="dn-icon-pill__icon"><span class="material-icons-outlined">groups</span></span>
+          <span class="dn-icon-pill__label">Community-led Impact</span>
+        </div>
+      </div>
+
+    </form><!-- /.dn-form__card -->
+  </div><!-- /.dn-form__inner -->
+</section>

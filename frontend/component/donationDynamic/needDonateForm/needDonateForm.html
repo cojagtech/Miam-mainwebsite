@@ -5,7 +5,8 @@
      ═══════════════════════════════════════════════════════════════════════ -->
 <link rel="stylesheet" href="/frontend/component/donationDynamic/needDonateForm/needDonateForm.css" />
 
-<section class="dn-form-section" id="need-donate-form" aria-label="Donate where needed most form" hidden>
+<section class="dn-form-section dn-toggle-section" id="need-donate-form" aria-label="Donate where needed most form"
+  hidden>
   <div class="dn-form__inner">
 
     <!-- Header -->
@@ -21,28 +22,61 @@
     </div>
 
     <!-- Form card -->
-    <form class="dn-form__card reveal reveal-delay-1" id="need-donate-form-el" novalidate onsubmit="event.preventDefault();">
+    <form class="dn-form__card reveal reveal-delay-1" id="need-donate-form-el" novalidate
+      onsubmit="event.preventDefault();">
 
       <!-- Amount -->
       <div class="dn-form__group">
-        <label class="dn-form__label" for="need-amount">Amount</label>
-        <div class="dn-form__amount-wrap">
-          <span class="dn-form__currency">₹</span>
-          <input
-            type="number"
-            id="need-amount"
-            name="amount"
-            class="dn-form__input dn-form__input--amount"
-            placeholder="Enter amount"
-            min="1"
-            required
-          />
+        <label class="dn-form__label">Amount</label>
+        <div class="dn-chip-row">
+          <label class="dn-chip">
+            <input type="radio" name="need-amount" class="dn-chip__radio" value="500" checked />
+            <span>₹500</span>
+          </label>
+          <label class="dn-chip">
+            <input type="radio" name="need-amount" class="dn-chip__radio" value="1000" />
+            <span>₹1,000</span>
+          </label>
+          <label class="dn-chip">
+            <input type="radio" name="need-amount" class="dn-chip__radio" value="2500" />
+            <span>₹2,500</span>
+          </label>
+          <label class="dn-chip">
+            <input type="radio" name="need-amount" class="dn-chip__radio" value="5000" />
+            <span>₹5,000</span>
+          </label>
+          <label class="dn-chip">
+            <input type="radio" name="need-amount" class="dn-chip__radio" value="10000" />
+            <span>₹10,000</span>
+          </label>
+          <label class="dn-chip dn-chip--custom">
+            <input type="radio" name="need-amount" class="dn-chip__radio dn-chip__radio--custom" value="custom" />
+            <span>Custom</span>
+          </label>
+          <div class="dn-chip-row__custom-input">
+            <span class="dn-form__currency">₹</span>
+            <input type="number" id="need-amount" name="customAmount"
+              class="dn-form__input dn-form__input--amount-inline" placeholder="Amount" min="1" />
+          </div>
         </div>
-        <p class="dn-form__hint">Custom amount you wish to donate</p>
       </div>
 
-      <!-- Donation Type (one-time only for now; monthly/Autopay removed until a payment gateway is integrated) -->
-      <input type="hidden" name="need-donation-type" value="one-time" />
+      <!-- Donation Type -->
+      <div class="dn-form__group">
+        <span class="dn-form__label">Donation Type</span>
+        <div class="dn-form__radio-row">
+          <label class="dn-radio-card">
+            <input type="radio" name="need-donation-type" value="one-time" checked />
+            <span class="dn-radio-card__dot"></span>
+            <span class="dn-radio-card__text">One-Time</span>
+          </label>
+          <label class="dn-radio-card">
+            <input type="radio" name="need-donation-type" value="monthly" />
+            <span class="dn-radio-card__dot"></span>
+            <span class="dn-radio-card__text">Monthly</span>
+          </label>
+        </div>
+      </div>
 
       <!-- Donor Details -->
       <div class="dn-form__section-title">Donor Details</div>
@@ -50,17 +84,20 @@
       <div class="dn-form__grid">
         <div class="dn-form__group">
           <label class="dn-form__label" for="need-name">Full Name</label>
-          <input type="text" id="need-name" name="fullName" class="dn-form__input" placeholder="Your full name" required />
+          <input type="text" id="need-name" name="fullName" class="dn-form__input" placeholder="Your full name"
+            required />
         </div>
 
         <div class="dn-form__group">
           <label class="dn-form__label" for="need-email">Email</label>
-          <input type="email" id="need-email" name="email" class="dn-form__input" placeholder="you@example.com" required />
+          <input type="email" id="need-email" name="email" class="dn-form__input" placeholder="you@example.com"
+            required />
         </div>
 
         <div class="dn-form__group">
           <label class="dn-form__label" for="need-phone">Phone</label>
-          <input type="tel" id="need-phone" name="phone" class="dn-form__input" placeholder="+91 00000 00000" required />
+          <input type="tel" id="need-phone" name="phone" class="dn-form__input" placeholder="+91 00000 00000"
+            required />
         </div>
 
         <div class="dn-form__group">
@@ -70,16 +107,18 @@
 
         <div class="dn-form__group dn-form__group--full">
           <label class="dn-form__label" for="need-address">Address</label>
-          <input type="text" id="need-address" name="address" class="dn-form__input" placeholder="Street, city, state, PIN code" />
+          <input type="text" id="need-address" name="address" class="dn-form__input"
+            placeholder="Street, city, state, PIN code" />
         </div>
 
         <div class="dn-form__group dn-form__group--full">
           <label class="dn-form__label" for="need-message">Message / Dedication</label>
-          <textarea id="need-message" name="message" class="dn-form__input dn-form__textarea" rows="3" placeholder="Optional message or dedication"></textarea>
+          <textarea id="need-message" name="message" class="dn-form__input dn-form__textarea" rows="3"
+            placeholder="Optional message or dedication"></textarea>
         </div>
 
         <div class="dn-form__group dn-form__group--full">
-          <label class="dn-form__label" for="need-aadhar">PAN card Proof</label>
+          <label class="dn-form__label" for="need-aadhar">PAN Card Proof</label>
           <input
             type="file"
             id="need-aadhar"
@@ -94,7 +133,8 @@
 
       <!-- Actions -->
       <div class="dn-form__actions">
-        <button type="button" class="dn-btn dn-btn--outline-blue dn-btn--md dn-form__cancel" data-close-form="need-donate-form">
+        <button type="button" class="dn-btn dn-btn--outline-blue dn-btn--md dn-form__cancel"
+          data-close-form="need-donate-form" data-return-to="donation-options">
           Cancel
         </button>
         <button type="submit" class="dn-btn dn-btn--red dn-btn--lg dn-form__submit">

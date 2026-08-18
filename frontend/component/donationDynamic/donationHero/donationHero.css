@@ -26,13 +26,13 @@
 /* ── Section ── */
 .dn-hero {
   position: relative;
-  min-height: 100vh;
+  min-height: 80vh;
   background: var(--dn-navy);
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding: 2rem 5% 2rem;
+  padding: 4rem 5% 2rem;
 }
 
 /* Subtle radial glows */
@@ -65,9 +65,9 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(217, 74, 71, 0.18);
-  border: 1px solid rgba(217, 74, 71, 0.4);
-  color: #ff9b98;
+  background: rgba(0, 138, 192, 0.18);
+  border: 1px solid rgba(0, 156, 204, 0.4);
+  color: #00a3c0;
   padding: 0.45rem 1.1rem;
   border-radius: var(--dn-r-pill);
   font-family: var(--dn-font-body);
@@ -255,86 +255,6 @@
     max-width: 800px;
   }
 }
-
-/* ── Trust pills ── */
-/* .dn-hero__trust {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem;
-}
-
-.dn-trust-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--dn-white-12);
-  border: 1px solid var(--dn-white-20);
-  color: var(--dn-white-72);
-  padding: 0.45rem 1rem;
-  border-radius: var(--dn-r-pill);
-  font-family: var(--dn-font-body);
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-
-.dn-trust-pill .material-icons-outlined {
-  font-size: 16px;
-  color: var(--dn-green-light);
-} */
-
-/* ── Scroll cue ── */
-/* .dn-hero__scroll {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  margin-top: 1rem;
-}
-
-.dn-scroll-mouse {
-  width: 24px;
-  height: 36px;
-  border: 2px solid var(--dn-white-45);
-  border-radius: 12px;
-  position: relative;
-  animation: dn-bounce 2s infinite;
-}
-
-.dn-scroll-dot {
-  width: 4px;
-  height: 6px;
-  background: var(--dn-white-72);
-  border-radius: 2px;
-  position: absolute;
-  left: 50%;
-  top: 6px;
-  transform: translateX(-50%);
-  animation: dn-scroll 1.5s infinite;
-}
-
-.dn-scroll-label {
-  font-family: var(--dn-font-body);
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--dn-white-45);
-} 
-
-@keyframes dn-bounce {
-  0%, 100% { transform: translateY(0); }
-  50%       { transform: translateY(-5px); }
-}
-
-@keyframes dn-scroll {
-  0%, 100% { transform: translateX(-50%) translateY(0); opacity: 1; }
-  50%       { transform: translateX(-50%) translateY(8px); opacity: 0; }
-}*/
-
-/* ── Wave divider ── */
-/* .dn-wave { display: block; line-height: 0; overflow: hidden; }
-.dn-wave svg { display: block; width: 100%; height: auto; }
-.dn-wave--hero-to-white { background: var(--dn-navy); color: #ffffff; } */
 
 /* ── Reveal animation ── */
 .reveal { opacity: 0; transform: translateY(20px); animation: dn-rise 0.65s ease-out forwards; }
