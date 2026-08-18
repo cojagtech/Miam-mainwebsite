@@ -113,62 +113,50 @@
       padding: 3.5vh 3vw;
     }
 
-    /* ── photo wrapper — needs position:relative for the label ── */
+    /* ── photo wrapper — badge sits above the image now ── */
     .story-photo {
-      position: relative;
-      aspect-ratio: 4/5;
-      border-radius: 8px;
-      overflow: hidden;
-      background: linear-gradient(150deg, var(--blue-light) 0%, var(--blue-mid) 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
     }
 
     .story-photo img {
-      display: block;
       width: 100%;
-      height: 120%;
+      aspect-ratio: 4 / 5;
       object-fit: cover;
       object-position: center top;
+      border-radius: 8px;
+      display: block;
+      background: linear-gradient(150deg, var(--blue-light) 0%, var(--blue-mid) 100%);
     }
 
-    /* ── "Stories of Change" label overlay on image ── */
-    .story-photo__label {
-      position: absolute;
-      top: 14px;
-      left: 0;
-      right: 0;
-      display: flex;
-      justify-content: center;
-      z-index: 2;
-      pointer-events: none;
-    }
-
-    .story-photo__label span {
+    /* ── "Stories of Change" badge above image ── */
+    .story-badge {
+      position: static;
+      align-self: flex-start;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(11, 31, 58, 0.72);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(111, 168, 220, 0.35);
-      border-radius: 999px;
-      padding: 5px 14px 5px 10px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
       font-family: var(--font-body);
       font-size: 10.5px;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 0.13em;
       text-transform: uppercase;
-      color: #fff;
+      padding: 5px 14px 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(111, 168, 220, 0.35);
       white-space: nowrap;
     }
 
-    /* small dot accent before text */
-    .story-photo__label span::before {
+    .story-badge::before {
       content: "";
       display: inline-block;
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: #f5efef;
+      background: #fff;
       flex-shrink: 0;
     }
 
@@ -193,6 +181,31 @@
 
     .story-quote:last-of-type {
       margin-bottom: 0;
+    }
+
+    /* ── address line, shown after the quote, framed with rules above & below ── */
+    .story-address {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      color: #fff;
+      margin: 4px 0 20px 0;
+      padding: 14px 0 0 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-top: 1px solid var(--line-on-blue);
+    }
+
+    .story-address::before {
+      content: "";
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--blue-light);
+      flex-shrink: 0;
     }
 
     .story-name {
@@ -321,16 +334,6 @@
         gap: 20px;
       }
 
-      .story-photo {
-        aspect-ratio: 16/10;
-        max-width: 100%;
-      }
-
-      /* on mobile the label sits at top of the (now landscape) image */
-      .story-photo__label {
-        top: 12px;
-      }
-
       .stories-arrow {
         top: auto;
         bottom: 0;
@@ -373,10 +376,7 @@
           <!-- ── Card 1: Parvin Sadmek ── -->
           <article class="story-card">
             <div class="story-photo">
-              <!-- "Stories of Change" label overlay -->
-              <div class="story-photo__label">
-                <span>Stories of Change</span>
-              </div>
+              <span class="story-badge">Stories of Change</span>
               <img src="/frontend/assets/image/womenEmpowerment/skillDevelopment/storiesOfChange/pravinSadmek.png"
                 alt="Portrait of Parvin Sadmek" />
             </div>
@@ -393,15 +393,14 @@
                 Today, I support my family with a stable income while helping shape the future of young students. This
                 journey has given me confidence, dignity, and a sense of purpose that I never thought possible.
               </p>
+              <p class="story-address">Allapalli Village, Gadchiroli, Maharashtra</p>
             </div>
           </article>
 
           <!-- ── Card 2: Savina Pagade ── -->
           <article class="story-card">
             <div class="story-photo">
-              <div class="story-photo__label">
-                <span>Stories of Change</span>
-              </div>
+              <span class="story-badge">Stories of Change</span>
               <img style="object-position: center 20%;"
                 src="/frontend/assets/image/womenEmpowerment/skillDevelopment/storiesOfChange/savinaPagade.jpg"
                 alt="Portrait of Savina Pagade" />
@@ -419,15 +418,14 @@
                 could achieve. The training has given me financial stability, self-confidence, and a brighter future for
                 my children.
               </p>
+              <p class="story-address">Chintalpeth Village, Gadchiroli, Maharashtra</p>
             </div>
           </article>
 
           <!-- ── Card 3: Laxmi Naitam ── -->
           <article class="story-card">
             <div class="story-photo">
-              <div class="story-photo__label">
-                <span>Stories of Change</span>
-              </div>
+              <span class="story-badge">Stories of Change</span>
               <img src="/frontend/assets/image/womenEmpowerment/skillDevelopment/storiesOfChange/laxmiNaitam.jpg"
                 alt="Portrait of Laxmi Naitam" style="object-position: 50% 10%;" />
             </div>
@@ -443,6 +441,7 @@
                 Today, I confidently teach village students and have even represented my community by speaking in
                 English on stage at the Collector's Office. MIAM helped me discover my potential and believe in myself.
               </p>
+              <p class="story-address">Wadlapeth Village, Gadchiroli, Maharashtra</p>
             </div>
           </article>
 
