@@ -13,6 +13,15 @@
 
   <title>Gallery | MIAM Charitable Trust</title>
 
+   <script>
+  (function() {
+    var m = location.pathname.match(/^(.*?\/frontend\/)/i);
+    var root = m ? m[1] : '/';
+    document.write('<link rel="stylesheet" href="' + root + 'common/newLoader/pageLoader.css">');
+    document.write('<script src="' + root + 'common/newLoader/pageLoader.js"><\/script>');
+  })();
+</script>
+
 
   <!-- =====================================================
        GOOGLE FONTS

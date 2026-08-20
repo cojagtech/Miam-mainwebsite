@@ -10,6 +10,15 @@
   <title>Blog | Mïam Charitable Trust</title>
   <!-- Title, canonical, OG, Twitter & JSON-LD tags below are updated dynamically per post by blog.js -->
 
+   <script>
+  (function() {
+    var m = location.pathname.match(/^(.*?\/frontend\/)/i);
+    var root = m ? m[1] : '/';
+    document.write('<link rel="stylesheet" href="' + root + 'common/newLoader/pageLoader.css">');
+    document.write('<script src="' + root + 'common/newLoader/pageLoader.js"><\/script>');
+  })();
+</script>
+
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
