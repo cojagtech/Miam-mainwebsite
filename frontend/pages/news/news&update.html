@@ -3,56 +3,54 @@
 
 <head>
 
-      <style id="mm-anti-fouc">html.mm-preload{visibility:hidden;animation:mm-force-reveal 0s 1.4s forwards}@keyframes mm-force-reveal{to{visibility:visible}}</style>
-<meta charset="UTF-8" />
+    <style id="mm-anti-fouc">
+        html.mm-preload {
+            visibility: hidden;
+            animation: mm-force-reveal 0s 1.4s forwards
+        }
+
+        @keyframes mm-force-reveal {
+            to {
+                visibility: visible
+            }
+        }
+    </style>
+    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Media Coverage | MIAM Charitable Trust</title>
 
-     <script>
-  (function() {
-    var m = location.pathname.match(/^(.*?\/frontend\/)/i);
-    var root = m ? m[1] : '/';
-    document.write('<link rel="stylesheet" href="' + root + 'common/newLoader/pageLoader.css">');
-    document.write('<script src="' + root + 'common/newLoader/pageLoader.js"><\/script>');
-  })();
-</script>
+    <script>
+        (function () {
+            var m = location.pathname.match(/^(.*?\/frontend\/)/i);
+            var root = m ? m[1] : '/';
+            document.write('<link rel="stylesheet" href="' + root + 'common/newLoader/pageLoader.css">');
+            document.write('<script src="' + root + 'common/newLoader/pageLoader.js"><\/script>');
+        })();
+    </script>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap"
         rel="stylesheet" />
 
     <!-- Material Icons -->
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined"
-        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet" />
 
     <!-- Loader -->
-    <link rel="stylesheet"
-        href="../../common/loader/loader.css" />
-
+    <link rel="stylesheet" href="../../common/loader/loader.css" />
     <!-- Page CSS -->
-    <link rel="stylesheet"
-        href="/frontend\component\news\news.css" />
+    <link rel="stylesheet" href="../../component/news/news.css" />
 
-    <!-- Components CSS -->
-    <!-- <link rel="stylesheet"
-        href="../../component/news/newshero/newshero.css" />
-
-    <link rel="stylesheet"
-        href="../../component/news/newscards/newscards.css" /> -->
-
-  <link rel="stylesheet" href="../../layout/header/header.css" />
-  <link rel="stylesheet" href="../../layout/footer/footer.css" />
-  <link rel="stylesheet" href="../../common/pageTransition/pageTransition.css" />
+    <link rel="stylesheet" href="../../layout/header/header.css" />
+    <link rel="stylesheet" href="../../layout/footer/footer.css" />
+    <link rel="stylesheet" href="../../common/pageTransition/pageTransition.css" />
 </head>
 
 <body class="page-news">
-
-    <!-- Loader -->
-    <div id="page-loader"></div>
 
     <!-- Header -->
     <div id="header-placeholder"></div>
@@ -103,13 +101,10 @@
     <!-- Header JS -->
     <script src="../../layout/header/header.js" defer></script>
 
-    <!-- Page Loader -->
-    <script src="../../common/loader/pageLoader.js"></script>
-
     <!-- Page JS -->
-    <script src="../../pages/news/news.js"></script>
+    <script src="../../component/news/news.js"></script>
 
-  <script src="../../common/pageTransition/pageTransition.js" defer></script>
+    <script src="../../common/pageTransition/pageTransition.js" defer></script>
 </body>
 
 </html>
