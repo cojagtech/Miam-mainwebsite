@@ -4,12 +4,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Initiatives • Mission Green Gadchiroli</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link
     href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"
     rel="stylesheet">
+
   <style>
     :root {
       --env-hero-bg: #0b1f4d;
@@ -34,13 +38,27 @@
       font-family: var(--font-body);
     }
 
-    .wrap {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 0 6vw;
+    body {
+      overflow-x: hidden;
     }
 
-    /* ── REVEAL, matching site scroll-in animation ── */
+    img {
+      max-width: 100%;
+    }
+
+    /* =========================================================
+       WRAPPER
+    ========================================================= */
+
+    .wrap {
+      width: min(1140px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    /* =========================================================
+       REVEAL ANIMATION
+    ========================================================= */
+
     .reveal {
       opacity: 0;
       transform: translateY(22px);
@@ -70,32 +88,27 @@
       }
     }
 
+    /* =========================================================
+       BANDS
+    ========================================================= */
 
-
-    .initiatives-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      text-align: center;
-      padding-bottom: 5rem;
-      gap: 0.45rem;
-      font-size: 2.75rem;
-      font-weight: 700;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--env-green-light);
-      margin: auto;
-    }
-
-    /* ============ BAND — full-bleed color per initiative ============ */
     .band {
-      padding: 3rem 0;
-      display: flex;
-      flex-direction: column;
+      width: 100%;
+      padding: 4.5rem 0;
     }
 
-    /* Blue band */
-    .band.band-blue {
-      background: linear-gradient(180deg, var(--env-hero-bg) 0%, var(--env-blue-mid) 100%);
+    /* =========================================================
+       BLUE BAND
+    ========================================================= */
+
+    .band-blue {
+      background:
+        linear-gradient(
+          180deg,
+          var(--env-hero-bg) 0%,
+          var(--env-blue-mid) 100%
+        );
+
       --text-title: #ffffff;
       --text-body: rgba(255, 255, 255, 0.78);
       --accent: var(--env-green-light);
@@ -107,9 +120,13 @@
       --img-overlay: rgba(255, 255, 255, 0.07);
     }
 
-    /* White band */
-    .band.band-white {
+    /* =========================================================
+       WHITE BAND
+    ========================================================= */
+
+    .band-white {
       background: #ffffff;
+
       --text-title: #0b1f4d;
       --text-body: #5a6472;
       --accent: #0f8a2b;
@@ -120,292 +137,956 @@
       --img-overlay: rgba(11, 31, 77, 0.05);
     }
 
-    /* image space */
+    /* =========================================================
+       SECTION HEADING
+    ========================================================= */
+
+    .initiatives-section-eyebrow {
+      width: fit-content;
+
+      margin: 0 auto 4rem;
+
+      font-family: var(--font-head);
+      font-size: clamp(2rem, 4vw, 3rem);
+
+      font-weight: 700;
+      line-height: 1.15;
+
+      text-align: center;
+
+      color: var(--accent2);
+    }
+
+    /* =========================================================
+       MAIN INITIATIVE STRUCTURE
+
+       .initiative
+       ├── .initiative-top
+       │   ├── image
+       │   └── content
+       │
+       └── .initiative-bottom
+           ├── title
+           ├── cards
+           └── closing
+    ========================================================= */
+
+    .initiative {
+      width: 100%;
+    }
+
+    /* =========================================================
+       TOP ROW
+
+       ONLY IMAGE + CONTENT ARE GRID ITEMS
+    ========================================================= */
+
+    .initiative-top {
+      display: grid;
+
+      grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+      gap: clamp(40px, 6vw, 80px);
+
+      align-items: center;
+    }
+
+    /* =========================================================
+       BAND 2
+
+       CONTENT LEFT
+       IMAGE RIGHT
+    ========================================================= */
+
+    .band-2 .initiative-top {
+      grid-template-areas:
+        "content image";
+    }
+
+    .band-2 .initiative-content {
+      grid-area: content;
+    }
+
+    .band-2 .initiative-image {
+      grid-area: image;
+    }
+
+    /* =========================================================
+       BAND 3
+
+       IMAGE LEFT
+       CONTENT RIGHT
+    ========================================================= */
+
+    .band-3 .initiative-top {
+      grid-template-areas:
+        "image content";
+    }
+
+    .band-3 .initiative-image {
+      grid-area: image;
+    }
+
+    .band-3 .initiative-content {
+      grid-area: content;
+    }
+
+    /* =========================================================
+       IMAGE
+    ========================================================= */
+
+    .initiative-image {
+      width: 100%;
+    }
+
     .img-box {
       position: relative;
-      aspect-ratio: 4/3;
+
+      width: 100%;
+
+      aspect-ratio: 4 / 3;
+
       border-radius: 18px;
+
       overflow: hidden;
+
       background:
-        linear-gradient(160deg, var(--img-overlay) 0%, transparent 55%),
-        linear-gradient(-20deg, rgba(4, 131, 27, 0.14) 0%, transparent 50%),
+        linear-gradient(
+          160deg,
+          var(--img-overlay) 0%,
+          transparent 55%
+        ),
+        linear-gradient(
+          -20deg,
+          rgba(4, 131, 27, 0.14) 0%,
+          transparent 50%
+        ),
         var(--img-bg);
+
       border: 1px solid var(--hairline);
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
     .img-box .placeholder-mark {
       width: 100%;
       height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
     .img-box .placeholder-mark img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+
       display: block;
+
+      object-fit: cover;
+
+      transition: transform 0.5s ease;
     }
 
-    /* ============ INITIATIVE BLOCK ============ */
-    .initiative {
-      display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 6vw;
-      align-items: center;
+    .img-box:hover .placeholder-mark img {
+      transform: scale(1.04);
     }
 
-    .initiative.reverse .initiative-image {
-      order: 2;
-    }
+    /* =========================================================
+       CONTENT
+    ========================================================= */
 
-    .initiative.reverse .initiative-content {
-      order: 1;
-    }
-
-    .initiatives-section-eyebrow {
-      font-family: "Lora", Georgia, serif;
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 700;
-      color: var(--accent2);
-      line-height: 1.15;
-      margin-bottom: 3rem;
-      text-align: center;
+    .initiative-content {
+      min-width: 0;
     }
 
     .initiative-label {
       font-size: 0.72rem;
+
       font-weight: 800;
+
       letter-spacing: 0.13em;
+
       text-transform: uppercase;
+
       color: var(--accent);
-      margin: 0 0 10px 0;
+
+      margin: 0 0 10px;
     }
 
     .initiative-title {
       font-family: var(--font-head);
+
       font-weight: 700;
-      font-size: clamp(24px, 3vw, 30px);
-      color: #004E8F;
-      margin: 0 0 20px 0;
+
+      font-size: clamp(20px, 2.5vw, 33px);
+
+      color: #004e8f;
+
+      margin: 0 0 20px;
+
       line-height: 1.2;
     }
 
     .initiative-content p {
       font-size: 16px;
+
       line-height: 1.8;
+
       color: var(--text-body);
-      margin: 0 0 16px 0;
+
+      margin: 0 0 16px;
     }
 
-    .initiative-content p:last-of-type {
-      margin-bottom: 0;
+    /* =========================================================
+       BOTTOM SECTION
+
+       FULL WIDTH BELOW IMAGE + CONTENT
+    ========================================================= */
+
+    .initiative-bottom {
+      width: 100%;
+
+      margin-top: 45px;
     }
 
-    .initiative-closing {
-      font-family: var(--font-head);
-      font-style: italic;
-      font-weight: 600;
-      font-size: clamp(17px, 1.7vw, 20px);
-      color: var(--text-title);
-      margin-top: 24px;
-      padding-top: 20px;
-      border-top: 1px solid var(--hairline);
-      line-height: 1.55;
-    }
+    /* =========================================================
+       IMPACT / KEY AREA TITLE
+    ========================================================= */
 
-    /* stat pills */
     .impact-title {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
+      font-size: 0.76rem;
+
+      font-weight: 800;
+
+      letter-spacing: 0.12em;
+
       text-transform: uppercase;
+
       color: var(--accent);
-      margin: 24px 0 14px 0;
+
+      text-align: center;
+
+      margin: 0 0 18px;
     }
+
+    /* =========================================================
+       BAND 2 — IMPACT CARDS
+
+       3 COLUMNS
+    ========================================================= */
 
     .impact-stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin: 0 0 4px 0;
-      padding: 0;
+      display: grid;
+
+      grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+      gap: 18px;
+
       list-style: none;
+
+      margin: 0;
+      padding: 0;
     }
 
     .impact-stats li {
+      min-height: 105px;
+
+      display: flex;
+
+      flex-direction: column;
+
+      align-items: center;
+
+      justify-content: center;
+
+      text-align: center;
+
+      padding: 18px 15px;
+
       background: var(--pill-bg);
+
       border: 1px solid var(--hairline);
-      border-radius: 30px;
-      padding: 9px 18px;
+
+      border-radius: 14px;
+
       font-size: 14px;
+
+      line-height: 1.45;
+
       font-weight: 600;
+
       color: var(--pill-text);
+
+      transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+    }
+
+    .impact-stats li:hover {
+      transform: translateY(-4px);
+
+      box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.08);
+
+      border-color: var(--accent);
     }
 
     .impact-stats li strong {
+      display: block;
+
       color: var(--accent);
+
+      font-size: 28px;
+
       font-weight: 800;
+
+      line-height: 1;
+
+      margin-bottom: 8px;
     }
 
-    /* key areas checklist */
+    /* =========================================================
+       BAND 3 — KEY AREAS
+
+       3 COLUMNS × 2 ROWS
+    ========================================================= */
+
     .key-areas {
-      margin: 24px 0 4px 0;
-      padding: 0;
-      list-style: none;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px 20px;
+      grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
     }
 
     .key-areas li {
+      min-height: 80px;
       display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-size: 14.5px;
-      color: var(--text-body);
-      line-height: 1.5;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px 15px;
+      background: var(--pill-bg);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--pill-text);
+      position: relative;
+      transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
     }
 
     .key-areas li::before {
       content: "";
-      flex: 0 0 auto;
-      width: 8px;
-      height: 8px;
+      position: absolute;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: var(--accent);
-      margin-top: 7px;
+      top: 36px;
+      left: 13px;
     }
+
+    .key-areas li:hover {
+      transform: translateY(-4px);
+
+      border-color: var(--accent);
+
+      box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    /* =========================================================
+       CLOSING TEXT
+
+       FULL WIDTH BELOW CARDS
+    ========================================================= */
+
+    .initiative-closing {
+      font-family: var(--font-head);
+
+      font-style: italic;
+
+      font-weight: 600;
+
+      font-size: clamp(17px, 1.7vw, 20px);
+
+      color: var(--text-title);
+
+      margin: 25px 0 0;
+
+      padding-top: 20px;
+
+      border-top: 1px solid var(--hairline);
+
+      line-height: 1.55;
+
+      text-align: center;
+    }
+
+    /* =========================================================
+       TABLET
+    ========================================================= */
 
     @media (max-width: 900px) {
 
-      .initiative,
-      .initiative.reverse {
-        grid-template-columns: 1fr;
+      .band {
+        padding: 4rem 0;
       }
 
-      .initiative.reverse .initiative-image {
-        order: -1;
+      .initiative-top {
+        gap: 35px;
       }
 
-      .initiative.reverse .initiative-content {
-        order: 2;
+      .img-box {
+        aspect-ratio: 4 / 3;
+      }
+
+      .impact-stats {
+        gap: 12px;
+      }
+
+      .impact-stats li {
+        padding: 15px 10px;
+
+        font-size: 13px;
+      }
+
+      .impact-stats li strong {
+        font-size: 25px;
       }
 
       .key-areas {
+        gap: 12px;
+      }
+
+      .key-areas li {
+        min-height: 75px;
+
+        padding: 13px 10px;
+
+        font-size: 13px;
+      }
+    }
+
+    /* =========================================================
+       MOBILE
+    ========================================================= */
+
+    @media (max-width: 700px) {
+
+      .wrap {
+        width: min(100% - 32px, 1140px);
+      }
+
+      .band {
+        padding: 3.5rem 0;
+      }
+
+      /*
+        Mobile:
+        image + content become one column.
+      */
+
+      .initiative-top,
+      .band-2 .initiative-top,
+      .band-3 .initiative-top {
+        display: grid;
+
         grid-template-columns: 1fr;
+
+        gap: 28px;
+
+        grid-template-areas:
+          "image"
+          "content";
+      }
+
+      .band-2 .initiative-image,
+      .band-3 .initiative-image {
+        grid-area: image;
+      }
+
+      .band-2 .initiative-content,
+      .band-3 .initiative-content {
+        grid-area: content;
+      }
+
+      .img-box {
+        aspect-ratio: 16 / 10;
+
+        border-radius: 15px;
+      }
+
+      .initiative-title {
+        font-size: 27px;
+
+        margin-bottom: 16px;
+      }
+
+      .initiative-content p {
+        font-size: 15px;
+
+        line-height: 1.7;
+      }
+
+      .initiative-bottom {
+        margin-top: 32px;
+      }
+
+      /* Impact cards still 3 columns */
+      .impact-stats {
+        grid-template-columns:
+          repeat(3, minmax(0, 1fr));
+
+        gap: 8px;
+      }
+
+      .impact-stats li {
+        min-height: 90px;
+
+        padding: 12px 6px;
+
+        font-size: 11px;
+      }
+
+      .impact-stats li strong {
+        font-size: 21px;
+
+        margin-bottom: 6px;
+      }
+
+      /* Key Areas still 3 columns */
+      .key-areas {
+        grid-template-columns:
+          repeat(3, minmax(0, 1fr));
+
+        gap: 8px;
+      }
+
+      .key-areas li {
+        min-height: 72px;
+
+        padding: 12px 6px;
+
+        font-size: 11px;
+      }
+    }
+
+    /* =========================================================
+       SMALL MOBILE
+    ========================================================= */
+
+    @media (max-width: 480px) {
+
+      .wrap {
+        width: calc(100% - 24px);
+      }
+
+      .band {
+        padding: 3rem 0;
+      }
+
+      .initiatives-section-eyebrow {
+        margin-bottom: 2.5rem;
+      }
+
+      .initiative-title {
+        font-size: 25px;
+      }
+
+      .initiative-content p {
+        font-size: 14px;
+      }
+
+      /*
+        Very small screen:
+        Impact cards become one column.
+      */
+
+      .impact-stats {
+        grid-template-columns: 1fr;
+
+        gap: 9px;
+      }
+
+      .impact-stats li {
+        min-height: 64px;
+
+        display: grid;
+
+        grid-template-columns: 75px 1fr;
+
+        align-items: center;
+
+        text-align: left;
+
+        padding: 12px 14px;
+      }
+
+      .impact-stats li strong {
+        font-size: 22px;
+
+        margin: 0;
+      }
+
+      /*
+        Very small screen:
+        Key areas become one column.
+      */
+
+      .key-areas {
+        grid-template-columns: 1fr;
+
+        gap: 9px;
+      }
+
+      .key-areas li {
+        min-height: 58px;
+
+        justify-content: flex-start;
+
+        text-align: left;
+
+        padding: 14px 18px 14px 30px;
+
+        font-size: 13px;
+      }
+
+      .key-areas li::before {
+        top: 50%;
+
+        left: 14px;
+
+        transform: translateY(-50%);
+      }
+
+      .initiative-closing {
+        font-size: 17px;
+
+        margin-top: 22px;
+
+        padding-top: 18px;
       }
     }
   </style>
 </head>
 
+
 <body>
 
-  <!-- ============ SECTION HEAD ============ -->
+  <!-- =========================================================
+       INITIATIVES SECTION
+  ========================================================== -->
 
-
-  <!-- ============ SECTION: INITIATIVES (zigzag bands) ============ -->
   <section id="initiatives">
-    <!-- <div class="initiatives-head reveal"> -->
-    <!-- </div> -->
-    <!-- ===== Band 1 (blue): 5 Lakhs Native Tree Nursery ===== -->
+
+
+    <!-- =======================================================
+         BAND 1 — BLUE
+         5 LAKHS NATIVE TREE NURSERY
+    ======================================================== -->
+
     <div class="band band-blue">
-      <p class="initiatives-section-eyebrow"><em style="color: white;">Our</em> Initiatives</p>
-      <div>
 
-      </div style="display: flex; flex-flow: row nowrap">
+      <p class="initiatives-section-eyebrow">
+        <em style="color: white;">Our</em> Initiatives
+      </p>
+
       <div class="wrap">
+
         <div class="initiative">
-          <div class="img-box initiative-image reveal">
-            <div class="placeholder-mark">
-              <img src="/frontend/assets/image/environment/5Lakhn.jpg" alt="">
+
+          <!-- TOP ROW -->
+          <div class="initiative-top">
+
+            <!-- LEFT — IMAGE -->
+
+            <div class="img-box initiative-image reveal">
+
+              <div class="placeholder-mark">
+
+                <img
+                  src="/frontend/assets/image/environment/5Lakhn.jpg"
+                  alt="5 Lakhs Native Tree Nursery">
+
+              </div>
+
             </div>
+
+
+            <!-- RIGHT — CONTENT -->
+
+            <div class="initiative-content reveal reveal-delay-1">
+
+              <p class="initiative-label">
+                Overview
+              </p>
+
+              <h3
+                class="initiative-title"
+                style="color: white;">
+                5 Lakhs Native Tree Nursery
+              </h3>
+
+              <p>
+                Our nursery is the foundation of large-scale landscape
+                restoration, producing healthy native and fruit-bearing
+                saplings that support long-term environmental and community
+                development.
+              </p>
+
+              <p>
+                Designed to meet the needs of restoration projects, it ensures
+                a continuous supply of quality planting material for forests,
+                biodiversity, wildlife habitats, and community plantations.
+              </p>
+
+              <p class="initiative-closing">
+                A greener Gadchiroli is not built by plantations alone —
+                it is built through collective action and community ownership.
+              </p>
+
+            </div>
+
           </div>
 
-          <div class="initiative-content reveal reveal-delay-1">
-            <p class="initiative-label">Overview</p>
-            <h3 class="initiative-title" style="color: white;">5 Lakhs Native Tree Nursery</h3>
-            <p>Our nursery is the foundation of large-scale landscape restoration, producing healthy native and
-              fruit-bearing saplings that support long-term environmental and community development.</p>
-            <p>Designed to meet the needs of restoration projects, it ensures a continuous supply of quality planting
-              material for forests, biodiversity, wildlife habitats, and community plantations.</p>
-            <p class="initiative-closing">A greener Gadchiroli is not built by plantations alone — it is built through
-              collective action and community ownership.</p>
-          </div>
         </div>
+
       </div>
-    </div>
+
     </div>
 
-    <!-- ===== Band 2 (white): Women Green Livelihoods ===== -->
-    <div class="band band-white">
+
+    <!-- =======================================================
+         BAND 2 — WHITE
+         WOMEN GREEN LIVELIHOODS
+
+         CONTENT LEFT
+         IMAGE RIGHT
+         IMPACT BELOW BOTH
+    ======================================================== -->
+
+    <div class="band band-white band-2">
+
       <div class="wrap">
-        <div class="initiative reverse">
-          <div class="img-box initiative-image reveal">
-            <div class="placeholder-mark">
-              <img src="/frontend/assets/image/greenGadchiroli.jpg.jpg" alt="">
+
+        <div class="initiative">
+
+          <!-- =================================================
+               TOP ROW
+               CONTENT LEFT + IMAGE RIGHT
+          ================================================== -->
+
+          <div class="initiative-top">
+
+            <!-- LEFT — CONTENT -->
+
+            <div class="initiative-content reveal">
+
+              <h3 class="initiative-title">
+                Women Green Livelihoods
+              </h3>
+
+              <p>
+                For many women in rural Gadchiroli, employment opportunities
+                were often seasonal and located far from home.
+              </p>
+
+              <p>
+                Through nursery-based livelihood opportunities and skill
+                development initiatives, women gained access to local
+                employment, practical skills, and a stronger sense of
+                confidence.
+              </p>
+
+              <p>
+                Today, they contribute to household income while remaining
+                closely connected to their families and communities.
+              </p>
+
             </div>
+
+
+            <!-- RIGHT — IMAGE -->
+
+            <div class="img-box initiative-image reveal reveal-delay-1">
+
+              <div class="placeholder-mark">
+
+                <img
+                  src="/frontend/assets/image/greenGadchiroli.jpg.jpg"
+                  alt="Women Green Livelihoods">
+
+              </div>
+
+            </div>
+
           </div>
 
-          <div class="initiative-content reveal reveal-delay-1">
-            <h3 class="initiative-title">Women Green Livelihoods</h3>
-            <p>For many women in rural Gadchiroli, employment opportunities were often seasonal and located far from
-              home.</p>
-            <p>Through nursery-based livelihood opportunities and skill development initiatives, women gained access to
-              local employment, practical skills, and a stronger sense of confidence.</p>
-            <p>Today, they contribute to household income while remaining closely connected to their families and
-              communities.</p>
 
-            <p class="impact-title">Impact Highlights</p>
+          <!-- =================================================
+               BOTTOM ROW
+               IMPACT HIGHLIGHTS
+          ================================================== -->
+
+          <div class="initiative-bottom">
+
+            <p class="impact-title">
+              Impact Highlights
+            </p>
+
             <ul class="impact-stats">
-              <li><strong>200+</strong> Women Livelihoods Supported</li>
-              <li><strong>500+</strong> Families Impacted</li>
-              <li><strong>20+</strong> Villages Connected</li>
+
+              <li>
+                <strong>200+</strong>
+                <span>Women Livelihoods Supported</span>
+              </li>
+
+              <li>
+                <strong>500+</strong>
+                <span>Families Impacted</span>
+              </li>
+
+              <li>
+                <strong>20+</strong>
+                <span>Villages Connected</span>
+              </li>
+
             </ul>
 
-            <p class="initiative-closing">Every sapling nurtured creates income, confidence, skills, and a greener
-              future.</p>
+            <p class="initiative-closing">
+              Every sapling nurtured creates income, confidence, skills,
+              and a greener future.
+            </p>
+
           </div>
+
         </div>
+
       </div>
+
     </div>
 
-    <!-- ===== Band 3 (blue): Community Entrepreneurs ===== -->
-    <div class="band band-blue">
+
+    <!-- =======================================================
+         BAND 3 — BLUE
+         COMMUNITY ENTREPRENEURS
+
+         IMAGE LEFT
+         CONTENT RIGHT
+         KEY AREAS BELOW BOTH
+    ======================================================== -->
+
+    <div class="band band-blue band-3">
+
       <div class="wrap">
+
         <div class="initiative">
-          <div class="img-box initiative-image reveal">
-            <div class="placeholder-mark">
-              <img src="/frontend/assets/image/environment/communityEnterepreneurs.jpg" alt="">
+
+          <!-- =================================================
+               TOP ROW
+               IMAGE LEFT + CONTENT RIGHT
+          ================================================== -->
+
+          <div class="initiative-top">
+
+            <!-- LEFT — IMAGE -->
+
+            <div class="img-box initiative-image reveal">
+
+              <div class="placeholder-mark">
+
+                <img
+                  src="/frontend/assets/image/environment/communityEnterepreneurs.jpg"
+                  alt="Community Entrepreneurs">
+
+              </div>
+
             </div>
+
+
+            <!-- RIGHT — CONTENT -->
+
+            <div class="initiative-content reveal reveal-delay-1">
+
+              <h3
+                class="initiative-title"
+                style="color: white;">
+                Community Entrepreneurs
+              </h3>
+
+              <p>
+                The Community Nursery Initiative supports environmental
+                restoration while creating opportunities for local
+                entrepreneurs, workers, and service providers.
+              </p>
+
+              <p>
+                By sourcing materials and services locally, MIAM strengthens
+                village economies and promotes community-led green livelihoods.
+              </p>
+
+            </div>
+
           </div>
 
-          <div class="initiative-content reveal reveal-delay-1">
-            <h3 class="initiative-title" style="color: white;">Community Entrepreneurs</h3>
-            <p>The Community Nursery Initiative supports environmental restoration while creating opportunities for
-              local entrepreneurs, workers, and service providers.</p>
-            <p>By sourcing materials and services locally, MIAM strengthens village economies and promotes community-led
-              green livelihoods.</p>
 
-            <p class="impact-title">Key Areas of Impact</p>
+          <!-- =================================================
+               BOTTOM ROW
+               KEY AREAS
+          ================================================== -->
+
+          <div class="initiative-bottom">
+
+            <p class="impact-title">
+              Key Areas of Impact
+            </p>
+
             <ul class="key-areas">
-              <li>Local Employment Generation</li>
-              <li>Transportation &amp; Logistics Support</li>
-              <li>Organic Manure &amp; Compost Supply</li>
-              <li>Village Plantation Activities</li>
-              <li>Community Participation Events</li>
-              <li>Green Landscape Development</li>
+
+              <li>
+                Local Employment Generation
+              </li>
+
+              <li>
+                Transportation &amp; Logistics Support
+              </li>
+
+              <li>
+                Organic Manure &amp; Compost Supply
+              </li>
+
+              <li>
+                Village Plantation Activities
+              </li>
+
+              <li>
+                Community Participation Events
+              </li>
+
+              <li>
+                Green Landscape Development
+              </li>
+
             </ul>
 
-            <p class="initiative-closing">Every environmental investment should also create local economic
-              opportunities.</p>
+            <p class="initiative-closing">
+              Every environmental investment should also create local
+              economic opportunities.
+            </p>
+
           </div>
+
         </div>
+
       </div>
+
     </div>
 
   </section>

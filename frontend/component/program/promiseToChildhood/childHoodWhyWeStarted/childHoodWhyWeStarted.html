@@ -1,88 +1,113 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Why We Started • Promise to Childhood</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Why We Started • Promise to Childhood</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --blue: #004e8f;
+        --blue-deep: #0b1f4d;
+        --blue: #004e8f;
+        --ink: #10222f;
+        --grey: #5a6472;
+        --paper: #ffffff;
+        --line: rgba(0, 0, 0, 0.08);
 
-:root{
-  --blue: #004e8f;
-  --blue-deep: #0b1f4d;
-  --blue: #004e8f;
-  --ink: #10222f;
-  --grey: #5a6472;
-  --paper: #ffffff;
-  --line: rgba(0,0,0,0.08);
+        --font-head: "Lora", Georgia, serif;
+        --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
+      }
 
-  --font-head: "Playfair Display", Georgia, "Times New Roman", serif;
-  --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
-}
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--paper);
+        font-family: var(--font-body);
+        color: var(--ink);
+      }
 
-*{ box-sizing: border-box; }
-html,body{ margin:0; padding:0; background:var(--paper); font-family:var(--font-body); color:var(--ink); }
+      .wrap {
+        margin: 0 auto;
+        padding: 0 6vw;
+      }
 
-.wrap{ margin:0 auto; padding:0 6vw; }
+      /* ============ WHY WE STARTED SECTION ============ */
+      .section-why {
+        background: var(--paper);
+        padding: 10vh 0;
+        text-align: center;
+      }
 
-/* ============ WHY WE STARTED SECTION ============ */
-.section-why{
-  background: var(--paper);
-  padding: 10vh 0;
-  text-align:center;
-}
+      .why-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--font-body);
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--blue);
+        margin: 0 0 32px 0;
+      }
+      .why-eyebrow::before,
+      .why-eyebrow::after {
+        content: "";
+        width: 26px;
+        height: 2px;
+        background: var(--blue);
+      }
 
-.why-eyebrow{
-  display:inline-flex;
-  align-items:center;
-  gap:10px;
-  font-family: var(--font-body);
-  font-size:13px;
-  font-weight:600;
-  letter-spacing:0.22em;
-  text-transform:uppercase;
-  color:var(--blue);
-  margin:0 0 32px 0;
-}
-.why-eyebrow::before,
-.why-eyebrow::after{
-  content:"";
-  width:26px; height:2px;
-  background:var(--blue);
-}
+      .why-statement {
+        font-family: "Lora", Georgia, serif;
+        font-weight: 500;
+        font-size: clamp(20px, 2vw, 23px);
+        line-height: 1.5;
+        color: var(--ink);
+        /* max-width:760px; */
+        margin: 0 auto;
+      }
 
-.why-statement{
-  font-family: var(--font-head);
-  font-weight:500;
-  font-size:clamp(22px, 2.6vw, 30px);
-  line-height:1.6;
-  color:var(--ink);
-  /* max-width:760px; */
-  margin:0 auto;
-}
+      .why-statement strong {
+        font-weight: 600;
+        color: var(--blue-deep);
+      }
 
-.why-statement strong{
-  font-weight:700;
-  color:var(--blue-deep);
-}
-
-@media (max-width: 640px){
-  .section-why{ padding:7vh 0; }
-}
-
-</style>
-</head>
-<body>
-
-<!-- ============ SECTION: WHY WE STARTED ============ -->
-<section class="section-why" id="why-we-started">
-  <div class="wrap">
-    <p class="why-eyebrow">Why We Started</p>
-    <p class="why-statement">We believe that talent is not determined by the name of a school, but by the <strong>quality of education, mentorship, opportunities, and environment</strong> a child receives. With the right support, children from rural and tribal government schools can become tomorrow's leaders, innovators, entrepreneurs, scientists, civil servants, and professionals in leading companies.</p>
-  </div>
-</section>
-
-</body>
+      @media (max-width: 640px) {
+        .section-why {
+          padding: 7vh 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ============ SECTION: WHY WE STARTED ============ -->
+    <section class="section-why" id="why-we-started">
+      <div class="wrap">
+        <p class="why-eyebrow">Why We Started</p>
+        <p class="why-statement">
+          We believe that talent is not determined by the name of a school, but
+          by the
+          <strong
+            >quality of education, mentorship, opportunities, and
+            environment</strong
+          >
+          a child receives. With the right support, children from rural and
+          tribal government schools can become tomorrow's leaders, innovators,
+          entrepreneurs, scientists, civil servants, and professionals in
+          leading companies.
+        </p>
+      </div>
+    </section>
+  </body>
 </html>

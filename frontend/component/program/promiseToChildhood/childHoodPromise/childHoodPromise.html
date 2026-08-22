@@ -1,93 +1,112 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Our Promise • Promise to Childhood</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Promise • Promise to Childhood</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --blue-deep: #0b1f4d;
+        --blue: #cf2b23;
+        --ink: #10222f;
+        --paper: #ffffff;
+        --line: rgba(0, 0, 0, 0.08);
 
-:root{
-  --blue-deep: #0b1f4d;
-  --blue: #cf2b23;
-  --ink: #10222f;
-  --paper: #ffffff;
-  --line: rgba(0,0,0,0.08);
+        --font-head: "Lora", Georgia, serif;
+        --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
+      }
 
-  --font-head: "Playfair Display", Georgia, "Times New Roman", serif;
-  --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
-}
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--paper);
+        font-family: var(--font-body);
+        color: var(--ink);
+      }
 
-*{ box-sizing: border-box; }
-html,body{ margin:0; padding:0; background:var(--paper); font-family:var(--font-body); color:var(--ink); }
+      .wrap {
+        margin: 0 auto;
+        padding: 0 6vw;
+      }
 
-.wrap{ margin:0 auto; padding:0 6vw; }
+      /* ============ OUR PROMISE SECTION ============ */
+      .section-promise {
+        background: var(--paper);
+        padding: 9vh 0;
+        text-align: center;
+      }
 
-/* ============ OUR PROMISE SECTION ============ */
-.section-promise{
-  background: var(--paper);
-  padding: 9vh 0;
-  text-align:center;
-}
+      .promise-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--blue);
+        margin: 0 0 40px 0;
+      }
+      .promise-eyebrow::before,
+      .promise-eyebrow::after {
+        content: "";
+        width: 26px;
+        height: 2px;
+        background: var(--blue);
+      }
 
-.promise-eyebrow{
-  display:inline-flex;
-  align-items:center;
-  gap:10px;
-  font-size:13px;
-  font-weight:600;
-  letter-spacing:0.22em;
-  text-transform:uppercase;
-  color:var(--blue);
-  margin:0 0 40px 0;
-}
-.promise-eyebrow::before,
-.promise-eyebrow::after{
-  content:"";
-  width:26px; height:2px;
-  background:var(--blue);
-}
+      .promise-mark {
+        font-family: var(--font-head);
+        font-weight: 700;
+        font-size: 80px;
+        line-height: 1;
+        color: var(--blue);
+        opacity: 0.15;
+        margin: 0 0 -20px 0;
+      }
 
-.promise-mark{
-  font-family: var(--font-head);
-  font-weight:700;
-  font-size:80px;
-  line-height:1;
-  color:var(--blue);
-  opacity:0.15;
-  margin:0 0 -20px 0;
-}
+      .promise-quote {
+        font-family: "Lora", Georgia, serif;
+        font-style: italic;
+        font-weight: 600;
+        font-size: clamp(24px, 3.2vw, 38px);
+        line-height: 1.45;
+        color: var(--blue-deep);
 
-.promise-quote{
-  font-family: var(--font-head);
-  font-style:italic;
-  font-weight:600;
-  font-size:clamp(24px, 3.2vw, 38px);
-  line-height:1.45;
-  color:var(--blue-deep);
-  
-  margin:0 auto;
-}
+        margin: 0 auto;
+      }
 
-@media (max-width: 640px){
-  .section-promise{ padding:8vh 0; }
-  .promise-mark{ font-size:60px; }
-}
-
-</style>
-</head>
-<body>
-
-<!-- ============ SECTION: OUR PROMISE ============ -->
-<section class="section-promise" id="our-promise">
-  <div class="wrap">
-    <p class="promise-eyebrow">Our Promise</p>
-    <p class="promise-mark">&ldquo;</p>
-    <p class="promise-quote">No child should be left behind simply because they study in a government school.</p>
-  </div>
-</section>
-
-</body>
+      @media (max-width: 640px) {
+        .section-promise {
+          padding: 8vh 0;
+        }
+        .promise-mark {
+          font-size: 60px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ============ SECTION: OUR PROMISE ============ -->
+    <section class="section-promise" id="our-promise">
+      <div class="wrap">
+        <p class="promise-eyebrow">Our Promise</p>
+        <p class="promise-mark">&ldquo;</p>
+        <p class="promise-quote">
+          No child should be left behind simply because they study in a
+          government school.
+        </p>
+      </div>
+    </section>
+  </body>
 </html>

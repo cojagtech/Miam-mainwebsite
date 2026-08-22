@@ -137,7 +137,7 @@ a {
 }
 
 .section-heading {
-    font-family: var(--font-display);
+    font-family: "Lora", Georgia, serif;
     font-size: clamp(2rem, 4vw, 3rem);
     font-weight: 700;
     color: #cf2b23;
@@ -147,7 +147,7 @@ a {
 
 .section-heading em {
     color: #004E8F;
-    font-style: italic;
+    font-style: "Lora", Georgia, serif;
 }
 
 .section-sub {

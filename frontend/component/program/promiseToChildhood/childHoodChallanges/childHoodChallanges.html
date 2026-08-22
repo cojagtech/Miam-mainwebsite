@@ -1,140 +1,179 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Challenge • Promise to Childhood</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Challenge • Promise to Childhood</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --blue-deep: #0b1f4d;
+        --red: #cf2b23;
+        --blue: #004e8f;
+        --red-10: rgba(207, 43, 35, 0.08);
+        --ink: #10222f;
+        --grey: #5a6472;
+        --paper: #ffffff;
+        --line: rgba(0, 0, 0, 0.08);
 
-:root{
-  --blue-deep: #0b1f4d;
-  --red: #cf2b23;
-  --blue: #004e8f;
-  --red-10: rgba(207,43,35,0.08);
-  --ink: #10222f;
-  --grey: #5a6472;
-  --paper: #ffffff;
-  --line: rgba(0,0,0,0.08);
+        --font-head: "Lora", Georgia, serif;
+        --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
+      }
 
-  --font-head: "Playfair Display", Georgia, "Times New Roman", serif;
-  --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
-}
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--paper);
+        font-family: var(--font-body);
+        color: var(--ink);
+      }
 
-*{ box-sizing: border-box; }
-html,body{ margin:0; padding:0; background:var(--paper); font-family:var(--font-body); color:var(--ink); }
+      .wrap {
+        margin: 0 auto;
+        padding: 0 6vw;
+      }
 
-.wrap{  margin:0 auto; padding:0 6vw; }
+      /* ============ THE CHALLENGE SECTION ============ */
+      .section-challenge {
+        background: var(--paper);
+        padding: 2vh 0;
+        text-align: center;
+      }
 
-/* ============ THE CHALLENGE SECTION ============ */
-.section-challenge{
-  background: var(--paper);
-  padding: 2vh 0;
-  text-align:center;
-}
+      .challenge-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--blue);
+        margin: 0 0 28px 0;
+      }
+      .challenge-eyebrow::before,
+      .challenge-eyebrow::after {
+        content: "";
+        width: 26px;
+        height: 2px;
+        background: var(--blue);
+      }
 
-.challenge-eyebrow{
-  display:inline-flex;
-  align-items:center;
-  gap:10px;
-  font-size:13px;
-  font-weight:600;
-  letter-spacing:0.22em;
-  text-transform:uppercase;
-  color:var(--blue);
-  margin:0 0 28px 0;
-}
-.challenge-eyebrow::before,
-.challenge-eyebrow::after{
-  content:"";
-  width:26px; height:2px;
-  background:var(--blue);
-}
+      .challenge-intro {
+        font-size: 17px;
+        line-height: 1.8;
+        color: var(--grey);
+        /* max-width:680px; */
+        margin: 0 auto 6vh auto;
+      }
 
-.challenge-intro{
-  font-size:17px;
-  line-height:1.8;
-  color:var(--grey);
-  /* max-width:680px; */
-  margin:0 auto 6vh auto;
-}
+      .challenge-list {
+        list-style: none;
+        margin: 0 0 6vh 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+        text-align: left;
+      }
+      .challenge-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        background: var(--red-10);
+        border: 1px solid rgba(207, 43, 35, 0.14);
+        border-radius: 8px;
+        padding: 16px 18px;
+        font-size: 15px;
+        line-height: 1.5;
+        color: var(--ink);
+        font-weight: 500;
+      }
+      .challenge-list li .mark {
+        flex: 0 0 auto;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: var(--red);
+        color: #fff;
+        font-family: var(--font-body);
+        font-weight: 700;
+        font-size: 13px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 1px;
+      }
 
-.challenge-list{
-  list-style:none;
-  margin:0 0 6vh 0;
-  padding:0;
-  display:grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap:16px;
-  text-align:left;
-}
-.challenge-list li{
-  display:flex;
-  align-items:flex-start;
-  gap:14px;
-  background: var(--red-10);
-  border:1px solid rgba(207,43,35,0.14);
-  border-radius:8px;
-  padding:16px 18px;
-  font-size:15px;
-  line-height:1.5;
-  color:var(--ink);
-  font-weight:500;
-}
-.challenge-list li .mark{
-  flex:0 0 auto;
-  width:22px; height:22px;
-  border-radius:50%;
-  background:var(--red);
-  color:#fff;
-  font-family: var(--font-body);
-  font-weight:700;
-  font-size:13px;
-  display:flex; align-items:center; justify-content:center;
-  margin-top:1px;
-}
+      .challenge-closing {
+        font-family: "Lora", Georgia, serif;
+        font-style: italic;
+        font-weight: 600;
+        font-size: clamp(18px, 2vw, 22px);
+        color: var(--blue-deep);
+        /* max-width:640px; */
+        margin: 0 auto;
+        padding-top: 32px;
+        border-top: 1px solid var(--line);
+      }
 
-.challenge-closing{
-  font-family: var(--font-head);
-  font-style:italic;
-  font-weight:600;
-  font-size:clamp(18px, 2vw, 22px);
-  color:var(--blue-deep);
-  /* max-width:640px; */
-  margin:0 auto;
-  padding-top:32px;
-  border-top:1px solid var(--line);
-}
+      @media (max-width: 700px) {
+        .section-challenge {
+          padding: 7vh 0;
+        }
+        .challenge-list {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ============ SECTION: THE CHALLENGE ============ -->
+    <section class="section-challenge" id="the-challenge">
+      <div class="wrap">
+        <p class="challenge-eyebrow">The Challenge</p>
+        <p class="challenge-intro">
+          Millions of children in rural and tribal India attend government
+          schools. While their potential is limitless, they often face barriers
+          such as:
+        </p>
 
-@media (max-width: 700px){
-  .section-challenge{ padding:7vh 0; }
-  .challenge-list{ grid-template-columns:1fr; }
-}
+        <ul class="challenge-list">
+          <li><span class="mark">✕</span> Shortage of quality teachers</li>
+          <li>
+            <span class="mark">✕</span> Limited English communication skills
+          </li>
+          <li>
+            <span class="mark">✕</span> Few opportunities for personality
+            development
+          </li>
+          <li>
+            <span class="mark">✕</span> Inadequate exposure to sports, yoga, and
+            life skills
+          </li>
+          <li>
+            <span class="mark">✕</span> Limited access to digital education
+          </li>
+          <li>
+            <span class="mark">✕</span> Insufficient career guidance and
+            industry readiness
+          </li>
+        </ul>
 
-</style>
-</head>
-<body>
-
-<!-- ============ SECTION: THE CHALLENGE ============ -->
-<section class="section-challenge" id="the-challenge">
-  <div class="wrap">
-    <p class="challenge-eyebrow">The Challenge</p>
-    <p class="challenge-intro">Millions of children in rural and tribal India attend government schools. While their potential is limitless, they often face barriers such as:</p>
-
-    <ul class="challenge-list">
-      <li><span class="mark">✕</span> Shortage of quality teachers</li>
-      <li><span class="mark">✕</span> Limited English communication skills</li>
-      <li><span class="mark">✕</span> Few opportunities for personality development</li>
-      <li><span class="mark">✕</span> Inadequate exposure to sports, yoga, and life skills</li>
-      <li><span class="mark">✕</span> Limited access to digital education</li>
-      <li><span class="mark">✕</span> Insufficient career guidance and industry readiness</li>
-    </ul>
-
-    <p class="challenge-closing">These challenges prevent many talented children from reaching their full potential.</p>
-  </div>
-</section>
-
-</body>
+        <p class="challenge-closing">
+          These challenges prevent many talented children from reaching their
+          full potential.
+        </p>
+      </div>
+    </section>
+  </body>
 </html>
