@@ -6,67 +6,135 @@ function initFestivalCarousel() {
 
   carousel.dataset.initialized = "true";
 
-  const slides = carousel.querySelectorAll(".festival-slide");
-  const dots = document.querySelectorAll(".festival-dot");
+  /* ==========================================================
+     FESTIVAL DATA
+     Each festival maps to a folder under BASE and lists the
+     photos it contains. To add/remove a photo, just add/remove
+     its number in the `photos` array (files are 1.jpg, 2.jpg …).
+  ========================================================== */
+  const BASE = "/frontend/assets/image/community/festival";
+
+  const festivals = [
+    { name: "Holi",             folder: "holi",        photos: [1, 2, 3] },
+    { name: "Adivasi Day",      folder: "adivasi",     photos: [1, 2, 3] },
+    { name: "Ganesh Chaturthi", folder: "ganpati",     photos: [1, 2] },
+    { name: "Navratri",         folder: "navratri",    photos: [1, 2, 3, 4, 5] },
+    { name: "Diwali",           folder: "diwali",      photos: [1, 2, 3, 4] },
+    { name: "Christmas",        folder: "christmas",   photos: [1, 2, 3, 4] },
+  ];
+
+  const dotsWrap = document.querySelector(".festival-dots");
   const festivalItems = document.querySelectorAll(".festival-item");
   const prevBtn = document.querySelector(".festival-prev");
   const nextBtn = document.querySelector(".festival-next");
 
-  let current = 0;
+  let currentFestival = 0;
+  let currentPhoto = 0;
+  let slides = [];
+  let dots = [];
+  let countEl = null;
   let autoPlay;
 
-  function showSlide(index) {
+  // Build a safe image URL (folder names may contain spaces).
+  function photoSrc(festival, number) {
+    return encodeURI(`${BASE}/${festival.folder}/${number}.jpg`);
+  }
+
+  /* Render the photo slides + dots for the selected festival */
+  function loadFestival(index) {
+    currentFestival = index;
+    currentPhoto = 0;
+
+    const festival = festivals[index];
+
+    // Slides
+    carousel.innerHTML =
+      festival.photos
+        .map(
+          (number, i) => `
+        <div class="festival-slide${i === 0 ? " active" : ""}">
+          <div class="festival-name">${festival.name}</div>
+          <img
+            src="${photoSrc(festival, number)}"
+            alt="${festival.name} celebration ${i + 1}"
+            loading="lazy"
+          />
+        </div>`
+        )
+        .join("") +
+      `<div class="festival-count"></div>`;
+
+    slides = carousel.querySelectorAll(".festival-slide");
+    countEl = carousel.querySelector(".festival-count");
+
+    // Dots (one per photo)
+    dotsWrap.innerHTML = festival.photos
+      .map((_, i) => `<span class="festival-dot${i === 0 ? " active" : ""}"></span>`)
+      .join("");
+
+    dots = dotsWrap.querySelectorAll(".festival-dot");
+
+    dots.forEach((dot, i) => {
+      dot.addEventListener("click", () => {
+        showPhoto(i);
+        restartAutoPlay();
+      });
+    });
+
+    // Highlight the selected festival in the left list
+    festivalItems.forEach((item) => item.classList.remove("active"));
+    if (festivalItems[index]) festivalItems[index].classList.add("active");
+
+    showPhoto(0);
+  }
+
+  /* Show a photo within the current festival */
+  function showPhoto(index) {
+    if (!slides.length) return;
+
     if (index >= slides.length) index = 0;
     if (index < 0) index = slides.length - 1;
 
     slides.forEach((slide) => slide.classList.remove("active"));
-
     dots.forEach((dot) => dot.classList.remove("active"));
 
-    festivalItems.forEach((item) => item.classList.remove("active"));
-
     slides[index].classList.add("active");
-    dots[index].classList.add("active");
-    festivalItems[index].classList.add("active");
+    if (dots[index]) dots[index].classList.add("active");
 
-    current = index;
+    if (countEl) countEl.textContent = `${index + 1} / ${slides.length}`;
+
+    currentPhoto = index;
   }
 
-  function nextSlide() {
-    showSlide(current + 1);
+  function nextPhoto() {
+    showPhoto(currentPhoto + 1);
   }
 
-  function prevSlide() {
-    showSlide(current - 1);
+  function prevPhoto() {
+    showPhoto(currentPhoto - 1);
   }
+
+  /* Festival selection — changes festival on click */
+  festivalItems.forEach((item, index) => {
+    item.addEventListener("click", () => {
+      loadFestival(index);
+      restartAutoPlay();
+    });
+  });
 
   nextBtn.addEventListener("click", () => {
-    nextSlide();
+    nextPhoto();
     restartAutoPlay();
   });
 
   prevBtn.addEventListener("click", () => {
-    prevSlide();
+    prevPhoto();
     restartAutoPlay();
   });
 
-  dots.forEach((dot, index) => {
-    dot.addEventListener("click", () => {
-      showSlide(index);
-      restartAutoPlay();
-    });
-  });
-
-  festivalItems.forEach((item, index) => {
-    item.addEventListener("click", () => {
-      showSlide(index);
-
-      restartAutoPlay();
-    });
-  });
-
+  /* Auto scroll through the current festival's photos */
   function startAutoPlay() {
-    autoPlay = setInterval(nextSlide, 2500);
+    autoPlay = setInterval(nextPhoto, 2500);
   }
 
   function stopAutoPlay() {
@@ -93,17 +161,17 @@ function initFestivalCarousel() {
     touchEndX = e.changedTouches[0].screenX;
 
     if (touchStartX - touchEndX > 60) {
-      nextSlide();
+      nextPhoto();
       restartAutoPlay();
     }
 
     if (touchEndX - touchStartX > 60) {
-      prevSlide();
+      prevPhoto();
       restartAutoPlay();
     }
   });
 
-  showSlide(0);
+  loadFestival(0);
   startAutoPlay();
 }
 
