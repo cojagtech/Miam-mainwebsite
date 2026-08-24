@@ -122,7 +122,7 @@
 
     .story-photo img {
       width: 100%;
-      aspect-ratio: 4 / 5;
+      aspect-ratio: 4 / 6.2;
       object-fit: cover;
       object-position: center top;
       border-radius: 8px;
@@ -216,6 +216,20 @@
       color: #fff;
       margin: 0;
       padding-bottom: 18px;
+      border-bottom: 1px solid var(--line-on-blue);
+    }
+
+    /* When the address sits directly under the name (instead of after the
+       quote), drop the name's own underline and put a single rule after
+       the address instead — avoids the "two lines" look. */
+    .story-name:has(+ .story-address) {
+      border-bottom: none;
+      padding-bottom: 4px;
+    }
+
+    .story-name + .story-address {
+      border-top: none;
+      padding: 0 0 14px 0;
       border-bottom: 1px solid var(--line-on-blue);
     }
 
@@ -358,7 +372,7 @@
 <body>
   <section class="section-stories">
     <div class="stories-head">
-      <p class="stories-eyebrow">Stories of Change</p>
+    
       <h2 class="stories-heading">Voices from the field</h2>
     </div>
 
@@ -376,13 +390,14 @@
           <!-- ── Card 1: Parvin Sadmek ── -->
           <article class="story-card">
             <div class="story-photo">
-              <span class="story-badge">Stories of Change</span>
+             
               <img src="/frontend/assets/image/womenEmpowerment/skillDevelopment/storiesOfChange/pravinSadmek.png"
                 alt="Portrait of Parvin Sadmek" />
             </div>
             <div>
               <p class="story-mark">&ldquo;</p>
               <p class="story-name">Parvin Sadmek</p>
+              <p class="story-address">Allapalli Village, Gadchiroli, Maharashtra</p>
               <p class="story-quote">
                 I am a widow and a mother of two children. Earlier, I worked as a daily wage labourer, and the work was
                 only seasonal. To earn a living, I often had to travel to Andhra Pradesh for chilli harvesting while
@@ -393,14 +408,13 @@
                 Today, I support my family with a stable income while helping shape the future of young students. This
                 journey has given me confidence, dignity, and a sense of purpose that I never thought possible.
               </p>
-              <p class="story-address">Allapalli Village, Gadchiroli, Maharashtra</p>
             </div>
           </article>
 
           <!-- ── Card 2: Savina Pagade ── -->
           <article class="story-card">
             <div class="story-photo">
-              <span class="story-badge">Stories of Change</span>
+             
               <img style="object-position: center 20%;"
                 src="/frontend/assets/image/womenEmpowerment/skillDevelopment/storiesOfChange/savinaPagade.jpg"
                 alt="Portrait of Savina Pagade" />
@@ -408,6 +422,7 @@
             <div>
               <p class="story-mark">&ldquo;</p>
               <p class="story-name">Savina Pagade</p>
+              <p class="story-address">Chintalpeth Village, Gadchiroli, Maharashtra</p>
               <p class="story-quote">
                 I am a widow and mother of two children. Earlier, I worked in a transport company, performing
                 labour-intensive tasks such as road sweeping and stone collection to support my family.
@@ -418,20 +433,20 @@
                 could achieve. The training has given me financial stability, self-confidence, and a brighter future for
                 my children.
               </p>
-              <p class="story-address">Chintalpeth Village, Gadchiroli, Maharashtra</p>
             </div>
           </article>
 
           <!-- ── Card 3: Laxmi Naitam ── -->
           <article class="story-card">
             <div class="story-photo">
-              <span class="story-badge">Stories of Change</span>
+             
               <img src="/frontend/assets/image/womenEmpowerment/skillDevelopment/storiesOfChange/laxmiNaitam.jpg"
                 alt="Portrait of Laxmi Naitam" style="object-position: 50% 10%;" />
             </div>
             <div>
               <p class="story-mark">&ldquo;</p>
               <p class="story-name">Laxmi Naitam</p>
+              <p class="story-address">Wadlapeth Village, Gadchiroli, Maharashtra</p>
               <p class="story-quote">
                 Despite completing my education, I struggled to find employment opportunities in my village. I wanted to
                 build a career but lacked the guidance and platform to move forward.
@@ -441,7 +456,6 @@
                 Today, I confidently teach village students and have even represented my community by speaking in
                 English on stage at the Collector's Office. MIAM helped me discover my potential and believe in myself.
               </p>
-              <p class="story-address">Wadlapeth Village, Gadchiroli, Maharashtra</p>
             </div>
           </article>
 

@@ -1,4 +1,104 @@
 <link rel="stylesheet" href="/frontend/component/program/humananimal/humananimalInitiatives/humananimalInitiatives.css">
+<style>
+  /* Override default (bottom-right) position for tags marked --top-left */
+  .hks-location-tag--top-left {
+    top: 16px;
+    left: 16px;
+    right: auto;
+    bottom: auto;
+  }
+
+  /* ═══════ 70/30 grid split: image on top, location tag as a bar below ═══════ */
+  /* Applies to both Forest Food Corridors and Snake Rescue cards, since they
+     share the same .hks-initiative-card__image / .hks-location-tag markup. */
+
+  .hks-initiative-card__image {
+    display: grid;
+    grid-template-rows: 7fr 3fr;
+    aspect-ratio: 4 / 5;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .hks-initiative-card__image .hks-slider {
+    grid-row: 1;
+    height: 100%;
+    width: 100%;
+    position: relative;
+  }
+
+  .hks-initiative-card__image .hks-slider__track,
+  .hks-initiative-card__image .hks-slider__slide {
+    height: 100%;
+  }
+
+  .hks-initiative-card__image .hks-slider__slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Location tag now lives in the bottom 30% row instead of floating over the image */
+  .hks-initiative-card__image .hks-location-tag {
+    grid-row: 2;
+    position: static;
+    top: auto;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #1e7a3f;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: center;
+    padding: 10px 16px;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .hks-initiative-card__image .hks-location-tag .material-icons-outlined {
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  /* Responsive tweaks */
+  @media (max-width: 768px) {
+    .hks-initiative-card__image {
+      aspect-ratio: 4 / 4.5;
+    }
+
+    .hks-initiative-card__image .hks-location-tag {
+      font-size: 0.85rem;
+      padding: 8px 12px;
+      line-height: 1.3;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hks-initiative-card__image {
+      aspect-ratio: 1 / 1.15;
+    }
+
+    .hks-initiative-card__image .hks-location-tag {
+      font-size: 0.78rem;
+      padding: 8px 10px;
+      gap: 6px;
+    }
+
+    .hks-initiative-card__image .hks-location-tag .material-icons-outlined {
+      font-size: 18px;
+    }
+  }
+</style>
 
 <!-- ═══════════════ FOREST FOOD CORRIDORS ═══════════════ -->
 <section class="hks-initiatives" id="initiatives" aria-label="Forest Food Corridors">
@@ -50,10 +150,10 @@
           <div class="hks-slider__dots" role="tablist" aria-label="Slide navigation"></div>
         </div>
 
-        <!-- LOCATION TAG: update text to the actual site location -->
+        <!-- LOCATION TAG: now sits in the bottom 30% row instead of overlaying the image -->
         <div class="hks-location-tag">
           <span class="material-icons-outlined">location_on</span>
-          Gadchiroli, Maharashtra
+          Chaprala Wildlife Sanctuary Gadchiroli, Maharashtra
         </div>
       </div>
 
@@ -174,10 +274,10 @@
           <div class="hks-slider__dots" role="tablist" aria-label="Slide navigation"></div>
         </div>
 
-        <!-- LOCATION TAG: update text to the actual site location -->
+        <!-- LOCATION TAG: now sits in the bottom 30% row instead of overlaying the image -->
         <div class="hks-location-tag">
           <span class="material-icons-outlined">location_on</span>
-          Gadchiroli, Maharashtra
+          Snake Rescue Gadchiroli, Maharashtra
         </div>
       </div>
     </article>

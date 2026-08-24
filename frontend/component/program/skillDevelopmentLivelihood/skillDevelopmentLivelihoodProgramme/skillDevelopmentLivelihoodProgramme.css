@@ -76,11 +76,12 @@
   aspect-ratio: auto;
 }
 
+/* Slowed down: slides now ease across over 0.9s instead of 0.45s */
 .programme-slider-track {
   width: 100%;
   height: 100%;
   display: flex;
-  transition: transform 0.45s ease;
+  transition: transform 0.9s ease;
   will-change: transform;
 }
 
