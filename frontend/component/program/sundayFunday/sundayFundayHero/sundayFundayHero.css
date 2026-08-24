@@ -14,7 +14,7 @@
   --line: rgba(0, 0, 0, 0.08);
   --line-on-blue: rgba(255, 255, 255, 0.16);
 
-  --font-head: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-head: "Lora", Georgia, serif ;
   --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
 }
 
@@ -192,7 +192,7 @@ img {
 }
 
 .hero__title {
-  font-family: var(--font-head);
+  font-family: "Lora", Georgia, serif;
   font-weight: 700;
   font-size: clamp(4rem, 3.6vw, 3rem);
   line-height: 1.2;
@@ -234,7 +234,7 @@ img {
   background: linear-gradient(to right, var(--blue-deep), rgba(11, 31, 77, 0));
 }
 .intro-heading {
-  font-family: var(--font-head);
+  font-family: "Lora", Georgia, serif !important;
   font-weight: 700;
   font-size: clamp(28px, 3.2vw, 40px);
   margin: 0 0 32px 0;
