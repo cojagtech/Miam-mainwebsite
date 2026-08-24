@@ -57,7 +57,7 @@
 
 /* Main heading */
 .areas-heading {
-  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-family: var(--font-head);
   font-weight: 700;
   font-size: clamp(2rem, 3.2vw, 2.8rem);
   line-height: 1.2;
