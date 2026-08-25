@@ -35,9 +35,14 @@ function initFestivalCarousel() {
   let countEl = null;
   let autoPlay;
 
-  // Build a safe image URL (folder names may contain spaces).
+  // Build the image URL, then resolve it against the site root that
+  // componentLoader.js detected (e.g. "/miam/"). Images are injected by JS
+  // after the loader runs, so they miss its automatic [src] rewriting — we
+  // resolve here so paths work whether the site is served at the domain root
+  // or from a sub-folder (XAMPP, cPanel, GitHub Pages).
   function photoSrc(festival, number) {
-    return encodeURI(`${BASE}/${festival.folder}/${number}.jpg`);
+    const url = `${BASE}/${festival.folder}/${number}.jpg`;
+    return typeof miamResolvePath === "function" ? miamResolvePath(url) : url;
   }
 
   /* Render the photo slides + dots for the selected festival */
