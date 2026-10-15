@@ -1,0 +1,23 @@
+export const MESSAGES = Object.freeze({
+  OK: "OK",
+  VALIDATION_FAILED: "Validation failed",
+  ROUTE_NOT_FOUND: "Route not found",
+  INVALID_JSON: "Request body is not valid JSON",
+  BODY_TOO_LARGE: "Request body is too large",
+  ORIGIN_NOT_ALLOWED: "Request origin is not allowed",
+  TOO_MANY_REQUESTS: "Too many requests. Please try again later.",
+  SERVER_ERROR: "Something went wrong. Please try again.",
+
+  USER_EXISTS: "User already exists",
+  USER_NOT_FOUND: "No account found for this email",
+  SIGNUP_NOT_ALLOWED: "This email is not allowed to sign up",
+  OTP_SENT: "A verification code has been sent to your email",
+  OTP_EXPIRED: "Code expired or not requested. Please request a new code.",
+  OTP_TOO_MANY_ATTEMPTS: "Too many incorrect attempts. Please request a new code.",
+  MAIL_FAILED: "Could not send the email. Please try again in a moment.",
+  SIGNUP_SUCCESS: "Account created",
+  LOGIN_SUCCESS: "Logged in",
+  LOGOUT_SUCCESS: "Logged out",
+  AUTH_REQUIRED: "Please log in",
+  SESSION_EXPIRED: "Your session has expired. Please log in again.",
+});

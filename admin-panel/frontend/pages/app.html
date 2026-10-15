@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Mïam Admin</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/tokens.css" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/layout.css" />
+  </head>
+
+  <body class="is-loading">
+    <div class="app">
+      <header class="topbar">
+        <div class="topbar__brand">
+          <img src="../assets/images/miam-logo.png" alt="Mïam Charitable Trust" width="120" height="46" />
+          <span class="topbar__label">Admin Panel</span>
+        </div>
+        <div class="topbar__user">
+          <div class="topbar__who">
+            <div class="topbar__name" id="admin-name"></div>
+            <div class="topbar__email" id="admin-email"></div>
+          </div>
+          <button class="btn btn--ghost" type="button" id="logout">Log out</button>
+        </div>
+      </header>
+
+      <!-- The sidebar and page editor are added in Phase 4 (see implementation.md). -->
+      <main class="content" id="view">
+        <section class="card">
+          <h1 id="welcome">Welcome</h1>
+          <p>You're logged in. Page editing will appear here once the content editor is built.</p>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="../js/main.js"></script>
+  </body>
+</html>

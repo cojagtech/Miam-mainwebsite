@@ -13,7 +13,7 @@ An admin panel that lets non-developers change the **text and images** on the M�
 
 **In scope**
 
-1. A login-protected admin panel.
+1. A login-protected admin panel with **email OTP sign-up and login** (no passwords). ✅ built (§6.1)
 2. A sidebar that mirrors the site navbar: same order, same dropdown groups, and sub-pages nested under their parents.
 3. For each page, a list of its sections (hero, about, impact…) and for each section, its editable **text** and **images**.
 4. Saving writes the change straight into the site's HTML files, so the public site needs **no runtime change** and stays fully static.
@@ -120,7 +120,6 @@ admin-panel/
 │   ├── .env.example                      ✓
 │   ├── .gitignore                        ✓
 │   ├── .eslintrc.json / .prettierrc
-│   ├── jest.config.js
 │   ├── server.js                         # loads env, runs loaders, app.listen, graceful shutdown
 │   ├── app.js                            # builds and exports the express app (used by tests)
 │   │
@@ -152,8 +151,9 @@ admin-panel/
 │   │   ├── controllers/                  ✓   one per route file
 │   │   │
 │   │   ├── services/                     ✓
-│   │   │   ├── auth.service.js           # check email + password, issue the login cookie
-│   │   │   ├── token.service.js          # sign and verify the JWT
+│   │   │   ├── auth.service.js           # ✅ OTP sign-up / login, audit
+│   │   │   ├── otp.service.js            # ✅ issue / verify / revoke one-time codes
+│   │   │   ├── token.service.js          # ✅ sign and verify the JWT
 │   │   │   ├── page.service.js           # registry → sidebar tree, page details
 │   │   │   ├── content.service.js        # read fields, validate, save (the save pipeline, §7.4)
 │   │   │   ├── media.service.js          # upload, process, list
@@ -182,8 +182,11 @@ admin-panel/
 │   │   │   ├── image.provider.js         # sharp: resize to max 1920px, re-encode
 │   │   │   ├── backup.provider.js        # copy a file into storage/backups before write, prune old ones
 │   │   │   ├── lock.provider.js          # per-file mutex so two saves to one file run in turn
-│   │   │   ├── admins.provider.js        # read storage/admins.json
-│   │   │   └── auditLog.provider.js      # append to logs/audit.log, read recent entries
+│   │   │   ├── jsonStore.provider.js     # ✅ locked, atomic JSON-file store (used instead of a DB)
+│   │   │   ├── admins.provider.js        # ✅ storage/admins.json
+│   │   │   ├── otp.provider.js           # ✅ in-memory pending codes
+│   │   │   ├── mail.provider.js          # ✅ smtp / console / memory
+│   │   │   └── auditLog.provider.js      # ✅ append to logs/audit.log
 │   │   │
 │   │   ├── registry/                     ✓
 │   │   │   └── pages.registry.js         # sidebar tree + page → section → file mapping (§5)
@@ -198,13 +201,12 @@ admin-panel/
 │   │       └── slugify.js
 │   │
 │   ├── scripts/                          ✓
-│   │   ├── createAdmin.js                # add an admin or reset a password in storage/admins.json
 │   │   ├── buildRegistry.js              # draft registry entries from header.html + loadComponent calls
 │   │   ├── cmsScan.js                    # propose data-cms tags; --write to apply
 │   │   └── cmsVerify.js                  # check registry files exist and data-cms keys are unique
 │   │
 │   ├── storage/                          # runtime only, git-ignored
-│   │   ├── admins.json
+│   │   ├── admins.json                   # created on first sign-up
 │   │   ├── backups/
 │   │   └── tmp/
 │   ├── logs/                             # runtime only, git-ignored
@@ -356,12 +358,36 @@ Navbar entries with no editable page behind them appear greyed out with a short 
 
 | Need | Where it lives | Format |
 |---|---|---|
-| Admin logins | `storage/admins.json` | `[{ "email": "…", "name": "…", "passwordHash": "<bcrypt>" }]`, managed only by `npm run admin:create`. There is no sign-up page. |
+| Admin accounts | `storage/admins.json` | `[{ "id", "name", "email", "createdAt", "lastLoginAt" }]`, created by the sign-up flow (§6.1). No passwords are stored. |
+| Pending OTP codes | in memory (`otp.provider.js`) | HMAC of the code, expiry, attempts, sent time. Lost on restart, which only means requesting a new code. |
 | Undo / restore | `storage/backups/<file-path-slug>/<ISO-time>__<admin>.html` | an exact copy of the file before each save. The last `BACKUP_KEEP` copies per file are kept. |
-| Change log | `logs/audit.log` | one JSON line per action: `{ time, admin, action, page, section, keys, file, ip, requestId }` |
-| Login session | signed JWT in an httpOnly cookie | expires after `JWT_EXPIRES_IN` (default 8h). There are no refresh tokens. |
+| Change log | `logs/audit.log` | one JSON line per action: `{ time, action, admin, ip, requestId, … }`. Sign-up, login and logout are logged today; content changes will add `page, section, keys, file`. |
+| Login session | signed JWT (HS256) in an httpOnly cookie `miam_admin` | expires after `JWT_EXPIRES_IN` (default 8h). There are no refresh tokens. Removing someone from `admins.json` ends their session on their next request. |
 
 The whole `storage/` and `logs/` folders are git-ignored and should be included in the server's normal backups.
+
+### 6.1 Authentication: email OTP (built)
+
+No passwords. Both sign-up and login work by emailing a 6-digit code.
+
+```
+Sign-up:  name + email ─▶ POST /auth/signup/request-otp ─▶ email with code
+                          ├─ email already registered → 409 "User already exists"
+                          └─ email not on SIGNUP_ALLOWED_EMAILS → 403
+          email + code ─▶ POST /auth/signup/verify ─▶ account created + logged in (201)
+
+Login:    email ─▶ POST /auth/login/request-otp ─▶ email with code
+                   └─ no account → 404 "No account found for this email"
+          email + code ─▶ POST /auth/login/verify ─▶ logged in (200)
+```
+
+- **Who can sign up:** `SIGNUP_ALLOWED_EMAILS` holds a comma list of exact emails and/or `@domain.com` entries. Empty means sign-up is off, and `*` means anyone. `*` is refused in production, because every account can edit the live site.
+- **Codes:** 6 digits from `crypto.randomInt`. Only an HMAC-SHA256 (keyed with `JWT_SECRET`) is kept, and it's compared in constant time. A code is single-use and tied to one purpose (`signup` or `login`) and one email, so a login code can't finish a sign-up. It expires after `OTP_TTL_MINUTES` (10). After `OTP_MAX_ATTEMPTS` (5) wrong tries it is destroyed. A new code can't be requested during `OTP_RESEND_SECONDS` (60), and the API returns 429 with `retryAfter`. If the email fails to send, the code is withdrawn so the user can retry at once.
+- **Rate limits per IP per 15 min:** `OTP_REQUEST_LIMIT` (5) code requests and `OTP_VERIFY_LIMIT` (10) verify attempts, on top of the general API limit.
+- **Emails are normalised** (trimmed, lowercased) by the validator, so `Ridam@X.com` and `ridam@x.com` are the same account.
+- **Race safety:** the "already exists" check runs again inside the `admins.json` write lock, so two sign-ups for one email can't both succeed.
+- **Email delivery:** `MAIL_TRANSPORT=smtp` uses nodemailer and is required in production. `console` prints the code in the server log for local development. `memory` is used by tests.
+- **Trade-off, accepted on purpose:** "User already exists" and "No account found" tell a visitor whether an email is registered. That's fine for a small internal admin panel, and the rate limits keep it from being used for bulk checks.
 
 ---
 
@@ -397,10 +423,13 @@ The whole `storage/` and `logs/` folders are git-ignored and should be included 
 
 | Method | Path | Access | Purpose |
 |---|---|---|---|
-| GET | `/health` | public | liveness, plus whether SITE_ROOT is readable and writable |
-| POST | `/auth/login` | public, rate limited | email + password → sets the login cookie |
-| POST | `/auth/logout` | logged in | clears the cookie |
-| GET | `/auth/me` | logged in | current admin |
+| GET | `/health` | public | liveness ✅ |
+| POST | `/auth/signup/request-otp` | public, rate limited | `{ name, email }` → emails a code; 409 if the email exists, 403 if not allowed ✅ |
+| POST | `/auth/signup/verify` | public, rate limited | `{ email, otp }` → creates the account, sets the cookie (201) ✅ |
+| POST | `/auth/login/request-otp` | public, rate limited | `{ email }` → emails a code; 404 if no account ✅ |
+| POST | `/auth/login/verify` | public, rate limited | `{ email, otp }` → sets the cookie ✅ |
+| POST | `/auth/logout` | any | clears the cookie ✅ |
+| GET | `/auth/me` | logged in | current admin ✅ |
 | GET | `/pages/tree` | logged in | sidebar tree |
 | GET | `/pages/:pageId` | logged in | page details + sections + preview URL |
 | GET | `/content/:pageId/:sectionId` | logged in | fields of one section + `etag` |
@@ -429,8 +458,9 @@ The whole `storage/` and `logs/` folders are git-ignored and should be included 
 
 ### 7.5 Security checklist
 
-- Passwords are bcrypt hashes in `admins.json`. Login has a strict rate limit (5 tries per 15 min per IP + email).
-- The JWT goes in an **httpOnly, Secure, SameSite=Strict** cookie, never in `localStorage`. Requests that change data also need a matching `Origin` header (`originCheck`).
+- Email OTP login with no passwords. Code handling and rate limits are described in §6.1.
+- The JWT goes in an **httpOnly, SameSite=Strict, Path=/api** cookie (also `Secure` in production), never in `localStorage`. Requests that change data from a browser must come from this server or a `CORS_ORIGIN` origin (`originCheck`).
+- In production the server refuses to start if `MAIL_TRANSPORT` isn't `smtp`, if `SIGNUP_ALLOWED_EMAILS` is `*`, or if `JWT_SECRET` still has the example value.
 - CORS allows only the admin frontend's origin. `helmet` defaults are on.
 - **Path sandbox:** only files in the registry are writable, and every path goes through `safeResolve`.
 - Uploads: file type checked from the file's magic bytes (`file-type`), not its extension. Max `UPLOAD_MAX_MB`. Re-encoding with sharp removes metadata and anything embedded. File names are generated (`<slug>-<shortHash>.<ext>`), never taken from the user.
@@ -453,7 +483,7 @@ The whole `storage/` and `logs/` folders are git-ignored and should be included 
 
 ### 9.1 Shell and routing
 
-- `pages/login.html`: a standalone login form. On success it redirects to `app.html`.
+- `pages/login.html` ✅: Log in / Sign up tabs → email (plus name for sign-up) → 6-digit code with a resend countdown. "User already exists" offers *Log in instead*, and "No account found" offers *Sign up instead*. The code is submitted automatically once 6 digits are typed or pasted. On success it redirects to `app.html`. `#signup` in the URL opens the Sign up tab.
 - `pages/app.html`: topbar (logo, page search, admin name, logout), sidebar and `<main id="view">`.
 - Hash router (`core/router.js`):
 
@@ -464,7 +494,7 @@ The whole `storage/` and `logs/` folders are git-ignored and should be included 
   | `#/pages/:pageId/:sectionId` | page editor with that section open |
   | `#/history` | all backups, filter by page, restore |
 
-- `core/authGuard.js` calls `/auth/me` on load. `api/http.js` sends the admin to the login page on any 401.
+- `core/authGuard.js` ✅: `requireAdmin()` calls `/auth/me` and sends the user to the login page on 401. `redirectIfLoggedIn()` skips the login page when a session already exists.
 
 ### 9.2 Sidebar behaviour
 
@@ -516,8 +546,12 @@ The admin reuses the site's look: Lora for headings, DM Sans for body text, Mate
 |---|---|
 | `SITE_ROOT` | **absolute** path to the site's `frontend/` folder. The backend can't write anywhere outside it. |
 | `SITE_URL` | used for the preview iframe and "Open live page" |
-| `JWT_SECRET`, `JWT_EXPIRES_IN` | login cookie signing and lifetime |
-| `CORS_ORIGIN` | admin frontend origin |
+| `JWT_SECRET`, `JWT_EXPIRES_IN` | login cookie signing and lifetime; the secret also keys the OTP hashes |
+| `CORS_ORIGIN` | extra admin frontend origins (only when the UI isn't served by the backend) |
+| `SIGNUP_ALLOWED_EMAILS` | who may sign up (§6.1) |
+| `OTP_TTL_MINUTES`, `OTP_MAX_ATTEMPTS`, `OTP_RESEND_SECONDS`, `OTP_REQUEST_LIMIT`, `OTP_VERIFY_LIMIT` | OTP rules (§6.1) |
+| `MAIL_TRANSPORT`, `SMTP_*`, `MAIL_FROM` | email delivery |
+| `STORAGE_DIR`, `LOGS_DIR` | optional; default `storage/` and `logs/` inside the backend |
 | `UPLOAD_MAX_MB`, `BACKUP_KEEP`, `LOG_LEVEL` | tunables |
 
 Frontend settings live in `frontend/js/config/config.js` (`API_BASE`, `SITE_URL`).
@@ -529,18 +563,18 @@ Frontend settings live in `frontend/js/config/config.js` (`API_BASE`, `SITE_URL`
 | Purpose | Package |
 |---|---|
 | server | `express@5`, `helmet`, `cors`, `compression`, `cookie-parser` |
-| auth | `jsonwebtoken`, `bcrypt` |
+| auth | `jsonwebtoken`, `nodemailer` (OTP emails) |
 | validation | `joi` |
 | HTML | `parse5` (with `sourceCodeLocationInfo`), `sanitize-html` |
 | images | `multer`, `sharp`, `file-type` |
 | safety | `express-rate-limit`, `async-mutex` (per-file lock) |
 | logging | `pino`, `pino-http`, `pino-pretty` (dev) |
 | config | `dotenv` |
-| dev | `nodemon`, `eslint`, `prettier`, `jest`, `supertest` |
+| dev | `supertest`; tests use Node's built-in `node:test`, and `node --watch` replaces nodemon |
 
 Module format: **ES modules** (`"type": "module"`), Node 20 LTS or newer.
 
-**npm scripts:** `dev` (nodemon), `start`, `test`, `test:watch`, `lint`, `format`, `admin:create`, `registry:build`, `cms:scan`, `cms:verify`.
+**npm scripts:** `dev` (`node --watch`), `start`, `test` ✅; later `lint`, `format`, `registry:build`, `cms:scan`, `cms:verify`.
 
 ---
 
@@ -549,8 +583,8 @@ Module format: **ES modules** (`"type": "module"`), Node 20 LTS or newer.
 **Local**
 
 1. Run the public site through XAMPP (or any static server) at `http://localhost/miam`.
-2. In `admin-panel/backend`: `cp .env.example .env`, set `SITE_ROOT` to the absolute path of `miam/frontend`, then run `npm i`, `npm run admin:create` and `npm run dev`.
-3. Serve `admin-panel/frontend` with Live Server (port 5500) or from the backend itself (below).
+2. In `admin-panel/backend`: `cp .env.example .env`, set `SITE_ROOT` to the absolute path of `miam/frontend` and set a random `JWT_SECRET`, then run `npm i` and `npm run dev`.
+3. Open `http://localhost:5000/admin/` (the backend serves the admin UI) and sign up. With `MAIL_TRANSPORT=console` the code appears in the backend terminal. Live Server also works: open it on the same hostname as the API, because `localhost` and `127.0.0.1` count as different sites for the cookie.
 
 **Production**
 
@@ -564,7 +598,8 @@ Module format: **ES modules** (`"type": "module"`), Node 20 LTS or newer.
 ## 13. Testing
 
 - **Unit:** `htmlContent.provider` is the most important. Cases: extracting each field type; patching leaves every other byte unchanged (compare snapshots); entities, `<br>`, nested inline tags, CRLF files, UTF-8 (`Mïam`, `₹`, Marathi/Hindi text). Also `safeResolve` (traversal attempts), validators, sanitiser.
-- **Integration (supertest):** login → edit → backup → restore; 409 on a stale etag; 401 without the cookie; uploads with a bad type or oversized file are rejected.
+- **Auth (built, 18 tests):** `tests/unit/otp.service.test.js` and `tests/integration/auth.test.js` cover sign-up, "User already exists" (including case and space variants), 404 on login for an unknown email, single-use codes, purposes kept apart, the attempt countdown and code burn, resend cooldown, tampered cookie, logout, and the origin check. Each test file gets its own temporary storage folder via `tests/setup.js`.
+- **Integration (supertest), still to come:** edit → backup → restore; 409 on a stale etag; uploads with a bad type or oversized file are rejected.
 - **Fixtures:** copies of real components in `tests/fixtures/`. Tests run against a temporary copy, never the real site.
 - **`cmsVerify.js`** runs in CI (GitHub Actions) on every push, so a markup change that drops a `data-cms` key is caught.
 
@@ -577,15 +612,17 @@ Module format: **ES modules** (`"type": "module"`), Node 20 LTS or newer.
 - [ ] Clean up stale leftovers on the site that would confuse the registry: the wrong placeholder IDs in `pages/index/index.html`, the unused `pages/index/index.js`, and duplicate loaders.
 
 ### Phase 1: backend foundation
-- [ ] `package.json`, ESLint/Prettier, `server.js` / `app.js`, loaders.
-- [ ] `config/env.js` with validation; `logger`, `ApiError`, `ApiResponse`, `asyncHandler`.
-- [ ] Middlewares: requestId, error, notFound, validate, rateLimit.
-- [ ] `/health`. Jest + supertest set up.
+- [x] `package.json`, `server.js` / `app.js`, loaders.
+- [x] `config/env.js` with validation; `logger`, `ApiError`, `ApiResponse`, `asyncHandler`.
+- [x] Middlewares: requestId, error, notFound, validate, rateLimit, originCheck.
+- [x] `/health`. `node:test` + supertest set up.
+- [ ] ESLint/Prettier.
 
-### Phase 2: login
-- [ ] `admins.provider`, `createAdmin.js`.
-- [ ] Login / logout / me, cookie, origin check, login rate limit.
-- [ ] `auditLog.provider` writing login events.
+### Phase 2: authentication (email OTP)
+- [x] `jsonStore`, `admins`, `otp`, `mail` and `auditLog` providers.
+- [x] Sign-up and login by emailed code, logout, me, cookie, origin check, rate limits (§6.1).
+- [x] Login / sign-up page and a protected app shell with logout in the admin frontend.
+- [ ] Configure real SMTP (e.g. a Google Workspace or transactional mail account) before going live.
 
 ### Phase 3: content engine (core)
 - [ ] `siteFs.provider` (sandbox, atomic write), `lock.provider`, `backup.provider`.
@@ -595,8 +632,9 @@ Module format: **ES modules** (`"type": "module"`), Node 20 LTS or newer.
 - [ ] `/pages`, `/content` and `/history` endpoints.
 
 ### Phase 4: admin frontend
-- [ ] Design tokens, base layout, login page.
-- [ ] `http.js`, auth guard, router, store.
+- [x] Design tokens, base styles, login page, topbar.
+- [x] `http.js`, auth guard.
+- [ ] Router, store.
 - [ ] Sidebar (tree, dropdowns, search, mobile drawer, keyboard).
 - [ ] Page editor with field components, unsaved-changes guard, preview iframe, conflict dialog.
 - [ ] Dashboard and history views.

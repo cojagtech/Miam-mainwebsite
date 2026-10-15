@@ -1,6 +1,0 @@
-/* css/ — real files: tokens.css (colours, spacing, fonts; match the site's Lora / DM Sans palette),
-   base.css, layout.css (sidebar + topbar grid), components.css, editor.css, login.css */
-:root {
-  --color-bg: #fdf8f0;
-  --sidebar-w: 280px;
-}

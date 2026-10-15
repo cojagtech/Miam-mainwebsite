@@ -1,0 +1,120 @@
+.auth {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: var(--space-6) var(--space-4);
+}
+
+.auth__card {
+  width: 100%;
+  max-width: 420px;
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.auth__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+
+.auth__brand img {
+  width: 200px;
+  height: auto;
+}
+
+.auth__eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.auth__title {
+  margin-bottom: var(--space-1);
+  font-size: 24px;
+}
+
+.auth__subtitle {
+  margin-bottom: var(--space-5);
+  color: var(--color-text-muted);
+  font-size: 15px;
+}
+
+.auth__footer {
+  margin-top: var(--space-5);
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+/* ── Tabs ────────────────────────────────────────────── */
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-1);
+  margin-bottom: var(--space-5);
+  padding: var(--space-1);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+}
+
+.tabs__tab {
+  min-height: 40px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tabs__tab[aria-selected="true"] {
+  background: var(--color-surface);
+  color: var(--color-primary);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+}
+
+/* ── Verify step ─────────────────────────────────────── */
+.sent-to {
+  margin-bottom: var(--space-4);
+  font-size: 14px;
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.sent-to strong {
+  color: var(--color-text);
+}
+
+.otp-input {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.5em;
+  text-align: center;
+}
+
+.resend {
+  margin-top: var(--space-4);
+  font-size: 14px;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 480px) {
+  .auth {
+    justify-content: flex-start;
+    padding-top: var(--space-5);
+  }
+
+  .auth__card {
+    padding: var(--space-5) var(--space-4);
+  }
+}

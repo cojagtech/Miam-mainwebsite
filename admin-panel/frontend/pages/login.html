@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Log in — Mïam Admin</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/tokens.css" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/auth.css" />
+  </head>
+
+  <body>
+    <main class="auth">
+      <section class="auth__card" aria-labelledby="auth-title">
+        <header class="auth__brand">
+          <img src="../assets/images/miam-logo.png" alt="Mïam Charitable Trust" width="200" height="76" />
+          <p class="auth__eyebrow">Admin Panel</p>
+        </header>
+
+        <div class="tabs" role="tablist" aria-label="Choose how to continue">
+          <button class="tabs__tab" type="button" role="tab" id="tab-login" data-mode="login" aria-selected="true" aria-controls="auth-panel">
+            Log in
+          </button>
+          <button class="tabs__tab" type="button" role="tab" id="tab-signup" data-mode="signup" aria-selected="false" aria-controls="auth-panel" tabindex="-1">
+            Sign up
+          </button>
+        </div>
+
+        <div id="auth-panel" role="tabpanel" aria-labelledby="tab-login">
+          <h1 class="auth__title" id="auth-title">Welcome back</h1>
+          <p class="auth__subtitle" id="auth-subtitle">Enter your email and we'll send you a 6-digit code.</p>
+
+          <div class="alert" id="alert" role="alert" hidden></div>
+
+          <!-- Step 1: who are you -->
+          <form id="request-form" novalidate>
+            <div class="field" id="name-field" hidden>
+              <label for="name">Full name</label>
+              <input id="name" name="name" type="text" autocomplete="name" maxlength="80" />
+              <p class="field__error" id="name-error"></p>
+            </div>
+
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" />
+              <p class="field__error" id="email-error"></p>
+            </div>
+
+            <button class="btn btn--primary btn--block" type="submit" id="request-submit">Send code</button>
+          </form>
+
+          <!-- Step 2: enter the emailed code -->
+          <form id="verify-form" novalidate hidden>
+            <p class="sent-to">
+              Code sent to <strong id="sent-email"></strong>.
+              <button class="link" type="button" id="change-email">Change</button>
+            </p>
+
+            <div class="field">
+              <label for="otp">6-digit code</label>
+              <input
+                id="otp"
+                name="otp"
+                class="otp-input"
+                type="text"
+                inputmode="numeric"
+                autocomplete="one-time-code"
+                maxlength="6"
+              />
+              <p class="field__error" id="otp-error"></p>
+            </div>
+
+            <button class="btn btn--primary btn--block" type="submit" id="verify-submit">Verify and continue</button>
+
+            <p class="resend">
+              Didn't get it?
+              <button class="link" type="button" id="resend" disabled>Resend code</button>
+              <span id="resend-timer" aria-live="polite"></span>
+            </p>
+          </form>
+        </div>
+      </section>
+
+      <p class="auth__footer">Mïam Charitable Trust · Website admin</p>
+    </main>
+
+    <script type="module" src="../js/login.js"></script>
+  </body>
+</html>
