@@ -7,6 +7,7 @@ export const MESSAGES = Object.freeze({
   ORIGIN_NOT_ALLOWED: "Request origin is not allowed",
   TOO_MANY_REQUESTS: "Too many requests. Please try again later.",
   SERVER_ERROR: "Something went wrong. Please try again.",
+  DB_UNAVAILABLE: "The database is not reachable right now. Please try again in a moment.",
 
   USER_EXISTS: "User already exists",
   USER_NOT_FOUND: "No account found for this email",

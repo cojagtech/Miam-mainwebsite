@@ -10,9 +10,9 @@ import { config } from "../config/env.js";
 import { AUDIT_ACTION, OTP_PURPOSE } from "../constants/auth.js";
 import { HTTP_STATUS } from "../constants/httpStatus.js";
 import { MESSAGES } from "../constants/messages.js";
-import { adminsProvider } from "../providers/admins.provider.js";
-import { auditLogProvider } from "../providers/auditLog.provider.js";
 import { mailProvider } from "../providers/mail.provider.js";
+import { adminsRepository } from "../repositories/admins.repository.js";
+import { auditLogRepository } from "../repositories/auditLog.repository.js";
 import { ApiError } from "../utils/ApiError.js";
 import { logger } from "../utils/logger.js";
 import { otpService } from "./otp.service.js";
@@ -55,7 +55,7 @@ async function sendCode(purpose, email, code) {
     await mailProvider.send({ to: email, ...otpEmail(purpose, code) });
   } catch (err) {
     // Don't leave an unsent code blocking the resend cooldown.
-    otpService.revoke(purpose, email);
+    await otpService.revoke(purpose, email).catch(() => {});
     logger.error({ err, purpose }, "Failed to send OTP email");
     throw new ApiError(HTTP_STATUS.BAD_GATEWAY, MESSAGES.MAIL_FAILED);
   }
@@ -63,7 +63,7 @@ async function sendCode(purpose, email, code) {
 
 async function audit(action, admin, ctx) {
   try {
-    await auditLogProvider.write({ action, admin: admin.email, ...ctx });
+    await auditLogRepository.create({ action, admin, ...ctx });
   } catch (err) {
     logger.error({ err, action }, "Failed to write audit log");
   }
@@ -75,37 +75,37 @@ function pendingResponse(email) {
 
 export const authService = {
   async requestSignupOtp({ name, email }) {
-    if (await adminsProvider.findByEmail(email)) {
+    if (await adminsRepository.findByEmail(email)) {
       throw new ApiError(HTTP_STATUS.CONFLICT, MESSAGES.USER_EXISTS);
     }
     if (!isSignupAllowed(email)) {
       throw new ApiError(HTTP_STATUS.FORBIDDEN, MESSAGES.SIGNUP_NOT_ALLOWED);
     }
-    const code = otpService.issue(OTP_PURPOSE.SIGNUP, email, { name });
+    const code = await otpService.issue(OTP_PURPOSE.SIGNUP, email, { name });
     await sendCode(OTP_PURPOSE.SIGNUP, email, code);
     return pendingResponse(email);
   },
 
   async verifySignup({ email, otp }, ctx) {
-    const { name } = otpService.verify(OTP_PURPOSE.SIGNUP, email, otp);
-    const admin = await adminsProvider.create({ name, email });
+    const { name } = await otpService.verify(OTP_PURPOSE.SIGNUP, email, otp);
+    const admin = await adminsRepository.create({ name, email });
     if (!admin) throw new ApiError(HTTP_STATUS.CONFLICT, MESSAGES.USER_EXISTS);
     await audit(AUDIT_ACTION.SIGNUP, admin, ctx);
     return { admin, ...tokenService.sign(admin) };
   },
 
   async requestLoginOtp({ email }) {
-    if (!(await adminsProvider.findByEmail(email))) {
+    if (!(await adminsRepository.findByEmail(email))) {
       throw new ApiError(HTTP_STATUS.NOT_FOUND, MESSAGES.USER_NOT_FOUND);
     }
-    const code = otpService.issue(OTP_PURPOSE.LOGIN, email);
+    const code = await otpService.issue(OTP_PURPOSE.LOGIN, email);
     await sendCode(OTP_PURPOSE.LOGIN, email, code);
     return pendingResponse(email);
   },
 
   async verifyLogin({ email, otp }, ctx) {
-    otpService.verify(OTP_PURPOSE.LOGIN, email, otp);
-    const admin = await adminsProvider.recordLogin(email);
+    await otpService.verify(OTP_PURPOSE.LOGIN, email, otp);
+    const admin = await adminsRepository.recordLogin(email);
     if (!admin) throw new ApiError(HTTP_STATUS.NOT_FOUND, MESSAGES.USER_NOT_FOUND);
     await audit(AUDIT_ACTION.LOGIN, admin, ctx);
     return { admin, ...tokenService.sign(admin) };

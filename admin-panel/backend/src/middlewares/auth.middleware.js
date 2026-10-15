@@ -1,13 +1,13 @@
 import { config } from "../config/env.js";
 import { HTTP_STATUS } from "../constants/httpStatus.js";
 import { MESSAGES } from "../constants/messages.js";
-import { adminsProvider } from "../providers/admins.provider.js";
+import { adminsRepository } from "../repositories/admins.repository.js";
 import { tokenService } from "../services/token.service.js";
 import { ApiError } from "../utils/ApiError.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 
-// Resolves the session cookie to an admin, or null. The admin must still exist in
-// admins.json, so removing someone from that file ends their session immediately.
+// Resolves the session cookie to an admin, or null. The admin must still exist in the
+// admins table, so deleting someone's row ends their session on their next request.
 async function adminFromCookie(req) {
   const token = req.cookies?.[config.cookie.name];
   if (!token) return { admin: null, reason: MESSAGES.AUTH_REQUIRED };
@@ -19,7 +19,7 @@ async function adminFromCookie(req) {
     return { admin: null, reason: MESSAGES.SESSION_EXPIRED };
   }
 
-  const admin = await adminsProvider.findById(payload.sub);
+  const admin = await adminsRepository.findById(payload.sub);
   return { admin, reason: admin ? null : MESSAGES.AUTH_REQUIRED };
 }
 

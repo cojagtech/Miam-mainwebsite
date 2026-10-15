@@ -4,7 +4,7 @@ An admin panel that lets non-developers change the **text and images** on the M�
 
 - **Frontend:** plain HTML / CSS / JavaScript (ES modules, no framework, no build step), the same as the main site.
 - **Backend:** Node.js 20+ and Express 5, layered as routes → controllers → services → providers.
-- **No database.** Site content stays in the site's HTML files. The admin panel's own data (logins, backups, change log) lives in a few files on disk.
+- **Database:** Supabase (Postgres) for the admin panel's own data: accounts, login codes, audit log, backup history. Site content stays in the site's HTML files. Schema, migrations and the hand-over guide are in `admin-panel/database/` (see its README).
 - **Location:** `admin-panel/` at the repo root, next to the public site in `frontend/`.
 
 ---
@@ -96,127 +96,135 @@ The public site is static HTML fragments loaded by `frontend/js/componentLoader.
 │  (unchanged static site)    │   (sandboxed SITE_ROOT)   │   → providers (fs, parse5,│
 └─────────────────────────────┘                          │      sharp, backup, lock) │
                                                          └─────────────┬─────────────┘
-                                                                       ▼
-                                                     backend/storage/  admins.json, backups/
-                                                     backend/logs/     audit.log
+                                                                       ▼ DATABASE_URL (Postgres, TLS)
+                                                         ┌───────────────────────────┐
+                                                         │  Supabase                 │
+                                                         │  schema miam_admin:       │
+                                                         │    admins, otp_codes,     │
+                                                         │    audit_log,             │
+                                                         │    content_backups        │
+                                                         │  Storage: content-backups │
+                                                         └───────────────────────────┘
 ```
 
 - **Site content** stays in the site's HTML files, which remain the single source of truth.
-- **Admin data** lives in files instead of a database (§6).
+- **Admin data** lives in Supabase (§6).
 - The backend can only write inside `SITE_ROOT`, and only to files listed in the page registry (§5).
 
 ---
 
 ## 4. Directory structure
 
-`✓` marks folders created now (each holds an `example.*` file so git tracks it). Every other file listed is to be created during implementation.
+`✅` = built. `✓` = folder exists with an `example.*` placeholder (so git tracks it). Everything else is still to be created.
 
 ```
 admin-panel/
 ├── implementation.md
 │
+├── database/                             ✓   everything that defines the database
+│   ├── README.md                         ✅ schema, setup, schema changes, hand-over to the client
+│   └── migrations/
+│       └── 0001_init.sql                 ✅ miam_admin schema: admins, otp_codes, audit_log,
+│                                             content_backups, RLS, storage bucket
+│
 ├── backend/
-│   ├── package.json
-│   ├── .env.example                      ✓
-│   ├── .gitignore                        ✓
-│   ├── .eslintrc.json / .prettierrc
-│   ├── server.js                         # loads env, runs loaders, app.listen, graceful shutdown
-│   ├── app.js                            # builds and exports the express app (used by tests)
+│   ├── package.json                      ✅
+│   ├── .env.example                      ✅
+│   ├── .gitignore                        ✅
+│   ├── server.js                         ✅ runs loaders, starts jobs, app.listen, graceful shutdown
+│   ├── app.js                            ✅ builds and exports the express app
 │   │
 │   ├── src/
-│   │   ├── config/                       ✓
-│   │   │   ├── env.js                    # validates process.env with Joi, exports frozen config
-│   │   │   ├── cors.js
+│   │   ├── config/
+│   │   │   ├── env.js                    ✅ validates process.env with Joi, exports frozen config
+│   │   │   ├── cors.js                   ✅
 │   │   │   └── upload.js                 # size limit, allowed image types
 │   │   │
-│   │   ├── constants/                    ✓
-│   │   │   ├── httpStatus.js
-│   │   │   ├── messages.js
+│   │   ├── constants/
+│   │   │   ├── auth.js                   ✅ OTP purposes, audit actions
+│   │   │   ├── httpStatus.js             ✅
+│   │   │   ├── messages.js               ✅
 │   │   │   └── fieldTypes.js
 │   │   │
-│   │   ├── loaders/                      ✓
-│   │   │   ├── index.js                  # runs loaders in order
-│   │   │   ├── storage.loader.js         # checks SITE_ROOT is writable, creates storage/ and logs/
-│   │   │   └── express.loader.js         # helmet, cors, cookies, json, compression, logging, routes, errors
+│   │   ├── loaders/
+│   │   │   ├── index.js                  ✅ runs loaders in order
+│   │   │   ├── db.loader.js              ✅ connection check, refuses to start with pending migrations
+│   │   │   ├── site.loader.js            ✅ warns if SITE_ROOT isn't writable
+│   │   │   └── express.loader.js         ✅ helmet, cors, cookies, json, compression, logging, routes, errors
 │   │   │
-│   │   ├── routes/                       ✓
-│   │   │   ├── index.js                  # mounts everything under /api/v1
-│   │   │   ├── health.routes.js
-│   │   │   ├── auth.routes.js
+│   │   ├── jobs/
+│   │   │   └── cleanup.job.js            ✅ hourly: delete expired OTP codes
+│   │   │
+│   │   ├── routes/
+│   │   │   ├── index.js                  ✅ mounts everything under /api/v1
+│   │   │   ├── health.routes.js          ✅
+│   │   │   ├── auth.routes.js            ✅
 │   │   │   ├── pages.routes.js
 │   │   │   ├── content.routes.js
 │   │   │   ├── media.routes.js
 │   │   │   └── history.routes.js
 │   │   │
-│   │   ├── controllers/                  ✓   one per route file
+│   │   ├── controllers/                      one per route file (auth ✅, health ✅)
 │   │   │
-│   │   ├── services/                     ✓
-│   │   │   ├── auth.service.js           # ✅ OTP sign-up / login, audit
-│   │   │   ├── otp.service.js            # ✅ issue / verify / revoke one-time codes
-│   │   │   ├── token.service.js          # ✅ sign and verify the JWT
+│   │   ├── services/
+│   │   │   ├── auth.service.js           ✅ OTP sign-up / login, audit
+│   │   │   ├── otp.service.js            ✅ issue / verify / revoke one-time codes
+│   │   │   ├── token.service.js          ✅ sign and verify the JWT
+│   │   │   ├── migration.service.js      ✅ apply / list database/migrations
 │   │   │   ├── page.service.js           # registry → sidebar tree, page details
 │   │   │   ├── content.service.js        # read fields, validate, save (the save pipeline, §7.4)
 │   │   │   ├── media.service.js          # upload, process, list
 │   │   │   └── history.service.js        # list backups, compare, restore
 │   │   │
-│   │   ├── middlewares/                  ✓
-│   │   │   ├── requestId.middleware.js   # x-request-id on every request and log line
-│   │   │   ├── auth.middleware.js        # verify the login cookie → req.admin
-│   │   │   ├── originCheck.middleware.js # changing requests must come from CORS_ORIGIN
-│   │   │   ├── validate.middleware.js    # validate({ body, params, query }) with Joi
-│   │   │   ├── upload.middleware.js      # multer memory storage + size and type limits
-│   │   │   ├── rateLimit.middleware.js   # strict limit on /auth/login, general limit on /api
-│   │   │   ├── notFound.middleware.js
-│   │   │   └── error.middleware.js       # ApiError → JSON, hides stack in production
+│   │   ├── repositories/                     the only files with SQL
+│   │   │   ├── admins.repository.js      ✅
+│   │   │   ├── otpCodes.repository.js    ✅
+│   │   │   ├── auditLog.repository.js    ✅
+│   │   │   ├── migrations.repository.js  ✅
+│   │   │   └── contentBackups.repository.js
 │   │   │
-│   │   ├── validators/                   ✓
+│   │   ├── middlewares/
+│   │   │   ├── requestId.middleware.js   ✅ x-request-id on every request and log line
+│   │   │   ├── auth.middleware.js        ✅ verify the login cookie → req.admin
+│   │   │   ├── originCheck.middleware.js ✅ changing requests must come from an allowed origin
+│   │   │   ├── validate.middleware.js    ✅ validate({ body, params, query }) with Joi
+│   │   │   ├── rateLimit.middleware.js   ✅ OTP request/verify limits, general API limit
+│   │   │   ├── notFound.middleware.js    ✅
+│   │   │   ├── error.middleware.js       ✅ ApiError → JSON, 503 on database outage
+│   │   │   └── upload.middleware.js      # multer memory storage + size and type limits
+│   │   │
+│   │   ├── validators/
+│   │   │   ├── auth.validator.js         ✅
 │   │   │   ├── common.validator.js       # page and section ids
-│   │   │   ├── auth.validator.js
 │   │   │   ├── content.validator.js      # checks values against each field's type
 │   │   │   └── media.validator.js
 │   │   │
-│   │   ├── providers/                    ✓
+│   │   ├── providers/
+│   │   │   ├── database.provider.js      ✅ pg pool (Supabase session pooler, TLS), query, transaction
+│   │   │   ├── mail.provider.js          ✅ smtp / console
 │   │   │   ├── siteFs.provider.js        # safeResolve(), read/write inside SITE_ROOT only, atomic write
 │   │   │   ├── htmlContent.provider.js   # parse5: extractFields(html), patchFields(html, changes)
 │   │   │   ├── sanitizer.provider.js     # allow-list for richtext
 │   │   │   ├── image.provider.js         # sharp: resize to max 1920px, re-encode
-│   │   │   ├── backup.provider.js        # copy a file into storage/backups before write, prune old ones
-│   │   │   ├── lock.provider.js          # per-file mutex so two saves to one file run in turn
-│   │   │   ├── jsonStore.provider.js     # ✅ locked, atomic JSON-file store (used instead of a DB)
-│   │   │   ├── admins.provider.js        # ✅ storage/admins.json
-│   │   │   ├── otp.provider.js           # ✅ in-memory pending codes
-│   │   │   ├── mail.provider.js          # ✅ smtp / console / memory
-│   │   │   └── auditLog.provider.js      # ✅ append to logs/audit.log
+│   │   │   ├── backup.provider.js        # upload/download file copies in Supabase Storage
+│   │   │   └── lock.provider.js          # per-file mutex so two saves to one file run in turn
 │   │   │
 │   │   ├── registry/                     ✓
 │   │   │   └── pages.registry.js         # sidebar tree + page → section → file mapping (§5)
 │   │   │
-│   │   └── utils/                        ✓
-│   │       ├── ApiError.js
-│   │       ├── ApiResponse.js
-│   │       ├── asyncHandler.js
-│   │       ├── logger.js                 # pino (pino-pretty in dev)
+│   │   └── utils/
+│   │       ├── ApiError.js               ✅
+│   │       ├── ApiResponse.js            ✅
+│   │       ├── asyncHandler.js           ✅
+│   │       ├── logger.js                 ✅ pino (pino-pretty in dev)
 │   │       ├── hash.js                   # sha256 of file content → ETag
-│   │       ├── paths.js
 │   │       └── slugify.js
 │   │
-│   ├── scripts/                          ✓
-│   │   ├── buildRegistry.js              # draft registry entries from header.html + loadComponent calls
-│   │   ├── cmsScan.js                    # propose data-cms tags; --write to apply
-│   │   └── cmsVerify.js                  # check registry files exist and data-cms keys are unique
-│   │
-│   ├── storage/                          # runtime only, git-ignored
-│   │   ├── admins.json                   # created on first sign-up
-│   │   ├── backups/
-│   │   └── tmp/
-│   ├── logs/                             # runtime only, git-ignored
-│   │   ├── app.log
-│   │   └── audit.log
-│   │
-│   └── tests/
-│       ├── unit/                         ✓
-│       ├── integration/                  ✓
-│       └── fixtures/                     ✓   sample component HTML for tests
+│   └── scripts/
+│       ├── migrate.js                    ✅ npm run db:migrate / db:status
+│       ├── buildRegistry.js              # draft registry entries from header.html + loadComponent calls
+│       ├── cmsScan.js                    # propose data-cms tags; --write to apply
+│       └── cmsVerify.js                  # check registry files exist and data-cms keys are unique
 │
 └── frontend/
     ├── index.html                        # redirects to pages/login.html or pages/app.html
@@ -354,17 +362,27 @@ Navbar entries with no editable page behind them appear greyed out with a short 
 
 ---
 
-## 6. Admin data without a database
+## 6. Admin data (Supabase)
 
-| Need | Where it lives | Format |
-|---|---|---|
-| Admin accounts | `storage/admins.json` | `[{ "id", "name", "email", "createdAt", "lastLoginAt" }]`, created by the sign-up flow (§6.1). No passwords are stored. |
-| Pending OTP codes | in memory (`otp.provider.js`) | HMAC of the code, expiry, attempts, sent time. Lost on restart, which only means requesting a new code. |
-| Undo / restore | `storage/backups/<file-path-slug>/<ISO-time>__<admin>.html` | an exact copy of the file before each save. The last `BACKUP_KEEP` copies per file are kept. |
-| Change log | `logs/audit.log` | one JSON line per action: `{ time, action, admin, ip, requestId, … }`. Sign-up, login and logout are logged today; content changes will add `page, section, keys, file`. |
-| Login session | signed JWT (HS256) in an httpOnly cookie `miam_admin` | expires after `JWT_EXPIRES_IN` (default 8h). There are no refresh tokens. Removing someone from `admins.json` ends their session on their next request. |
+Full schema and the hand-over guide: [`database/README.md`](database/README.md). Migrations: `database/migrations/*.sql`, applied with `npm run db:migrate`.
 
-The whole `storage/` and `logs/` folders are git-ignored and should be included in the server's normal backups.
+| Need | Where it lives |
+|---|---|
+| Admin accounts | `miam_admin.admins`, created by the sign-up flow (§6.1). No passwords are stored. |
+| Pending OTP codes | `miam_admin.otp_codes`, holding the HMAC of each code plus expiry, attempts and sent time. Used codes are deleted immediately; an hourly job removes expired ones. |
+| Undo / restore | `miam_admin.content_backups` (metadata) + private Storage bucket `content-backups` (the file copies). Old copies are pruned per file. *(The table and bucket exist; the feature comes with the content engine.)* |
+| Change log | `miam_admin.audit_log`. Sign-up, login and logout are logged today; content changes will add page, section, keys and file in `details`. |
+| Login session | signed JWT (HS256) in an httpOnly cookie `miam_admin`, not stored in the database. It expires after `JWT_EXPIRES_IN` (default 8h). Deleting an admin's row ends their session on their next request. |
+
+**How the backend talks to the database**
+
+- `providers/database.provider.js`: one `pg` connection pool (Supabase **Session pooler**, TLS) with `query` and `transaction`.
+- `repositories/*.repository.js`: the only files with SQL. Services call repositories and never write SQL.
+- Every check-and-change on login codes is a single SQL statement (upsert with a cooldown condition, delete-if-hash-matches), so two requests at once can't use one code twice.
+- At startup `loaders/db.loader.js` checks the connection and refuses to start if a migration is pending or an applied migration was edited.
+- If the database goes down, requests get **503 "The database is not reachable right now"** and `/health` reports `database: "down"`.
+
+**Ownership:** the Supabase project currently belongs to a personal account. The steps for moving it to the client's account (project transfer, or new project + data copy) are in `database/README.md` §4.
 
 ### 6.1 Authentication: email OTP (built)
 
@@ -385,8 +403,8 @@ Login:    email ─▶ POST /auth/login/request-otp ─▶ email with code
 - **Codes:** 6 digits from `crypto.randomInt`. Only an HMAC-SHA256 (keyed with `JWT_SECRET`) is kept, and it's compared in constant time. A code is single-use and tied to one purpose (`signup` or `login`) and one email, so a login code can't finish a sign-up. It expires after `OTP_TTL_MINUTES` (10). After `OTP_MAX_ATTEMPTS` (5) wrong tries it is destroyed. A new code can't be requested during `OTP_RESEND_SECONDS` (60), and the API returns 429 with `retryAfter`. If the email fails to send, the code is withdrawn so the user can retry at once.
 - **Rate limits per IP per 15 min:** `OTP_REQUEST_LIMIT` (5) code requests and `OTP_VERIFY_LIMIT` (10) verify attempts, on top of the general API limit.
 - **Emails are normalised** (trimmed, lowercased) by the validator, so `Ridam@X.com` and `ridam@x.com` are the same account.
-- **Race safety:** the "already exists" check runs again inside the `admins.json` write lock, so two sign-ups for one email can't both succeed.
-- **Email delivery:** `MAIL_TRANSPORT=smtp` uses nodemailer and is required in production. `console` prints the code in the server log for local development. `memory` is used by tests.
+- **Race safety:** the unique constraint on `admins.email` makes the final decision (`insert … on conflict do nothing`), so two sign-ups for one email can't both succeed.
+- **Email delivery:** `MAIL_TRANSPORT=smtp` uses nodemailer and is required in production. `console` prints the code in the server log for local development.
 - **Trade-off, accepted on purpose:** "User already exists" and "No account found" tell a visitor whether an email is registered. That's fine for a small internal admin panel, and the rate limits keep it from being used for bulk checks.
 
 ---
@@ -423,7 +441,7 @@ Login:    email ─▶ POST /auth/login/request-otp ─▶ email with code
 
 | Method | Path | Access | Purpose |
 |---|---|---|---|
-| GET | `/health` | public | liveness ✅ |
+| GET | `/health` | public | liveness + database status (503 if the database is down) ✅ |
 | POST | `/auth/signup/request-otp` | public, rate limited | `{ name, email }` → emails a code; 409 if the email exists, 403 if not allowed ✅ |
 | POST | `/auth/signup/verify` | public, rate limited | `{ email, otp }` → creates the account, sets the cookie (201) ✅ |
 | POST | `/auth/login/request-otp` | public, rate limited | `{ email }` → emails a code; 404 if no account ✅ |
@@ -439,7 +457,7 @@ Login:    email ─▶ POST /auth/login/request-otp ─▶ email with code
 | GET | `/history?page=&section=` | logged in | backups for a page or section, newest first, with who changed it |
 | GET | `/history/:backupId/diff` | logged in | before/after of the changed fields |
 | POST | `/history/:backupId/restore` | logged in | restore a backup (this also backs up the current version first) |
-| GET | `/history/log?limit=` | logged in | recent entries from `audit.log` for the dashboard |
+| GET | `/history/log?limit=` | logged in | recent entries from `miam_admin.audit_log` for the dashboard |
 
 ### 7.4 Save pipeline (`content.service.save`)
 
@@ -449,11 +467,11 @@ Login:    email ─▶ POST /auth/login/request-otp ─▶ email with code
 4. Read the file and compute its sha256. If it differs from the `etag` the client sent, return **409 Conflict** ("This section was changed by someone else, reload").
 5. Run `htmlContent.extractFields`. Every key in `changes` must exist, and each value must match its field type (`content.validator`): text length, image path only under `/frontend/assets/`, alt text required.
 6. Clean richtext with `sanitizer.provider`.
-7. Back up the file (`backup.provider`).
+7. Back up the file (`backup.provider` uploads it to the `content-backups` bucket and adds a `content_backups` row).
 8. Run `htmlContent.patchFields`, which splices only the changed ranges.
 9. Re-parse the result as a safety check: all keys must still be present.
 10. Write atomically: write to `file.tmp`, then rename it over the original.
-11. Append to `audit.log` and release the lock.
+11. Insert the `audit_log` row and release the lock.
 12. Return the new fields and the new `etag`.
 
 ### 7.5 Security checklist
@@ -463,7 +481,7 @@ Login:    email ─▶ POST /auth/login/request-otp ─▶ email with code
 - In production the server refuses to start if `MAIL_TRANSPORT` isn't `smtp`, if `SIGNUP_ALLOWED_EMAILS` is `*`, or if `JWT_SECRET` still has the example value.
 - CORS allows only the admin frontend's origin. `helmet` defaults are on.
 - **Path sandbox:** only files in the registry are writable, and every path goes through `safeResolve`.
-- Uploads: file type checked from the file's magic bytes (`file-type`), not its extension. Max `UPLOAD_MAX_MB`. Re-encoding with sharp removes metadata and anything embedded. File names are generated (`<slug>-<shortHash>.<ext>`), never taken from the user.
+- Uploads: file type checked from the file's magic bytes (`file-type`), not its extension. Size-limited. Re-encoding with sharp removes metadata and anything embedded. File names are generated (`<slug>-<shortHash>.<ext>`), never taken from the user.
 - Text is escaped and richtext is limited to `strong em b i br`, both on the server.
 - Joi validation on every input. Unknown keys are rejected.
 - No secrets in the repo, only `.env.example`.
@@ -540,19 +558,31 @@ The admin reuses the site's look: Lora for headings, DM Sans for body text, Mate
 
 ## 10. Configuration
 
-`backend/.env.example` lists every variable. `config/env.js` validates them with Joi at startup and stops the server with a clear message if any are missing.
+`backend/.env.example` lists what you need to set. `config/env.js` validates everything with Joi at startup and stops the server with a clear message if anything is missing or wrong.
+
+**Required**
 
 | Variable | Notes |
 |---|---|
 | `SITE_ROOT` | **absolute** path to the site's `frontend/` folder. The backend can't write anywhere outside it. |
 | `SITE_URL` | used for the preview iframe and "Open live page" |
-| `JWT_SECRET`, `JWT_EXPIRES_IN` | login cookie signing and lifetime; the secret also keys the OTP hashes |
-| `CORS_ORIGIN` | extra admin frontend origins (only when the UI isn't served by the backend) |
+| `DATABASE_URL` | Supabase **Session pooler** connection string (password URL-encoded). TLS is always on. |
+| `JWT_SECRET` | signs the login cookie and keys the OTP hashes (32+ characters) |
 | `SIGNUP_ALLOWED_EMAILS` | who may sign up (§6.1) |
-| `OTP_TTL_MINUTES`, `OTP_MAX_ATTEMPTS`, `OTP_RESEND_SECONDS`, `OTP_REQUEST_LIMIT`, `OTP_VERIFY_LIMIT` | OTP rules (§6.1) |
-| `MAIL_TRANSPORT`, `SMTP_*`, `MAIL_FROM` | email delivery |
-| `STORAGE_DIR`, `LOGS_DIR` | optional; default `storage/` and `logs/` inside the backend |
-| `UPLOAD_MAX_MB`, `BACKUP_KEEP`, `LOG_LEVEL` | tunables |
+| `MAIL_TRANSPORT` | `console` (dev) or `smtp`; with `smtp` also `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` |
+
+**Optional (defaults in `env.js`)**
+
+| Variable | Default |
+|---|---|
+| `NODE_ENV`, `PORT` | `development`, `5000` |
+| `JWT_EXPIRES_IN` | `8h` |
+| `CORS_ORIGIN` | empty. In development any `localhost` / `127.0.0.1` port (e.g. Live Server) is allowed automatically; in production list the admin UI's origin here if it isn't served by the backend. |
+| `OTP_TTL_MINUTES`, `OTP_MAX_ATTEMPTS`, `OTP_RESEND_SECONDS` | `10`, `5`, `60` |
+| `OTP_REQUEST_LIMIT`, `OTP_VERIFY_LIMIT` (per IP per 15 min) | `5`, `10` |
+| `LOG_LEVEL` | `info` |
+
+Upload size and backup count will be added with the features that use them.
 
 Frontend settings live in `frontend/js/config/config.js` (`API_BASE`, `SITE_URL`).
 
@@ -563,6 +593,7 @@ Frontend settings live in `frontend/js/config/config.js` (`API_BASE`, `SITE_URL`
 | Purpose | Package |
 |---|---|
 | server | `express@5`, `helmet`, `cors`, `compression`, `cookie-parser` |
+| database | `pg` (node-postgres) |
 | auth | `jsonwebtoken`, `nodemailer` (OTP emails) |
 | validation | `joi` |
 | HTML | `parse5` (with `sourceCodeLocationInfo`), `sanitize-html` |
@@ -570,11 +601,11 @@ Frontend settings live in `frontend/js/config/config.js` (`API_BASE`, `SITE_URL`
 | safety | `express-rate-limit`, `async-mutex` (per-file lock) |
 | logging | `pino`, `pino-http`, `pino-pretty` (dev) |
 | config | `dotenv` |
-| dev | `supertest`; tests use Node's built-in `node:test`, and `node --watch` replaces nodemon |
+| dev | `pino-pretty`; `node --watch` replaces nodemon |
 
 Module format: **ES modules** (`"type": "module"`), Node 20 LTS or newer.
 
-**npm scripts:** `dev` (`node --watch`), `start`, `test` ✅; later `lint`, `format`, `registry:build`, `cms:scan`, `cms:verify`.
+**npm scripts:** `dev` (`node --watch`), `start`, `db:migrate`, `db:status` ✅; later `lint`, `format`, `registry:build`, `cms:scan`, `cms:verify`.
 
 ---
 
@@ -583,7 +614,7 @@ Module format: **ES modules** (`"type": "module"`), Node 20 LTS or newer.
 **Local**
 
 1. Run the public site through XAMPP (or any static server) at `http://localhost/miam`.
-2. In `admin-panel/backend`: `cp .env.example .env`, set `SITE_ROOT` to the absolute path of `miam/frontend` and set a random `JWT_SECRET`, then run `npm i` and `npm run dev`.
+2. In `admin-panel/backend`: `cp .env.example .env`, set `SITE_ROOT` to the absolute path of `miam/frontend`, a random `JWT_SECRET` and the Supabase `DATABASE_URL`. Then run `npm i`, `npm run db:migrate` and `npm run dev`.
 3. Open `http://localhost:5000/admin/` (the backend serves the admin UI) and sign up. With `MAIL_TRANSPORT=console` the code appears in the backend terminal. Live Server also works: open it on the same hostname as the API, because `localhost` and `127.0.0.1` count as different sites for the cookie.
 
 **Production**
@@ -595,13 +626,13 @@ Module format: **ES modules** (`"type": "module"`), Node 20 LTS or newer.
 
 ---
 
-## 13. Testing
+## 13. Quality checks
 
-- **Unit:** `htmlContent.provider` is the most important. Cases: extracting each field type; patching leaves every other byte unchanged (compare snapshots); entities, `<br>`, nested inline tags, CRLF files, UTF-8 (`Mïam`, `₹`, Marathi/Hindi text). Also `safeResolve` (traversal attempts), validators, sanitiser.
-- **Auth (built, 18 tests):** `tests/unit/otp.service.test.js` and `tests/integration/auth.test.js` cover sign-up, "User already exists" (including case and space variants), 404 on login for an unknown email, single-use codes, purposes kept apart, the attempt countdown and code burn, resend cooldown, tampered cookie, logout, and the origin check. Each test file gets its own temporary storage folder via `tests/setup.js`.
-- **Integration (supertest), still to come:** edit → backup → restore; 409 on a stale etag; uploads with a bad type or oversized file are rejected.
-- **Fixtures:** copies of real components in `tests/fixtures/`. Tests run against a temporary copy, never the real site.
-- **`cmsVerify.js`** runs in CI (GitHub Actions) on every push, so a markup change that drops a `data-cms` key is caught.
+The project has **no automated test suite** (decided on purpose). Instead:
+
+- **Manual check before each release:** sign up, then "User already exists" for the same email, then login, a wrong code, logout. Then edit a section, check the site, restore the backup.
+- **`npm run cms:verify`** (Phase 3) is run before deploying, so a markup change that drops a `data-cms` key is caught.
+- **Startup checks** stop the server on bad settings, an unreachable database or pending migrations.
 
 ---
 
@@ -615,18 +646,24 @@ Module format: **ES modules** (`"type": "module"`), Node 20 LTS or newer.
 - [x] `package.json`, `server.js` / `app.js`, loaders.
 - [x] `config/env.js` with validation; `logger`, `ApiError`, `ApiResponse`, `asyncHandler`.
 - [x] Middlewares: requestId, error, notFound, validate, rateLimit, originCheck.
-- [x] `/health`. `node:test` + supertest set up.
+- [x] `/health` with database status.
 - [ ] ESLint/Prettier.
 
+### Phase 1b: database (Supabase)
+- [x] `database/migrations/0001_init.sql` (admins, otp_codes, audit_log, content_backups, RLS, storage bucket) and `database/README.md` (schema + hand-over guide).
+- [x] `pg` pool provider, repositories, migration runner (`db:migrate`, `db:status`), startup check, 503 on database outage, hourly cleanup of expired codes.
+- [x] Run `npm run db:migrate` against the Supabase project (personal account, region ap-northeast-2).
+- [ ] Move the Supabase project to the client's account (`database/README.md` §4).
+
 ### Phase 2: authentication (email OTP)
-- [x] `jsonStore`, `admins`, `otp`, `mail` and `auditLog` providers.
+- [x] `admins`, `otpCodes` and `auditLog` repositories, `mail` provider.
 - [x] Sign-up and login by emailed code, logout, me, cookie, origin check, rate limits (§6.1).
 - [x] Login / sign-up page and a protected app shell with logout in the admin frontend.
 - [ ] Configure real SMTP (e.g. a Google Workspace or transactional mail account) before going live.
 
 ### Phase 3: content engine (core)
-- [ ] `siteFs.provider` (sandbox, atomic write), `lock.provider`, `backup.provider`.
-- [ ] `htmlContent.provider` (extract + patch) with the full unit test suite.
+- [ ] `siteFs.provider` (sandbox, atomic write), `lock.provider`, `backup.provider` (Supabase Storage via `@supabase/supabase-js`; needs `SUPABASE_URL` + service role key in `.env`).
+- [ ] `htmlContent.provider` (extract + patch).
 - [ ] `buildRegistry.js`, then review `pages.registry.js`. `cmsScan.js` and `cmsVerify.js`.
 - [ ] Tag Home and About Us components with `data-cms`.
 - [ ] `/pages`, `/content` and `/history` endpoints.
@@ -655,7 +692,9 @@ Module format: **ES modules** (`"type": "module"`), Node 20 LTS or newer.
 | Risk | Mitigation |
 |---|---|
 | Tagging about 500 component files is the biggest effort. | `cmsScan.js` drafts the tags; review page by page in sidebar order. |
-| A developer edits a component and removes a tag by accident. | `cmsVerify.js` in CI. |
+| A developer edits a component and removes a tag by accident. | Run `cms:verify` before deploying. |
+| The Supabase project sits on a personal account. | Hand-over guide in `database/README.md` §4; do it before go-live. |
+| Supabase can pause Free-plan projects that are inactive for a while. | Use a paid plan for production; on Free, restore the project from the dashboard if it gets paused. |
 | Some folders and files have spaces or odd characters (`Human…Animal Coexistence.jpeg`, `Child education/`). | The backend URL-encodes paths; new uploads use safe names. |
 | A deploy from git overwrites edits made in the admin. | Commit server changes regularly (§12). |
 | Browsers cache old HTML fragments. | New image names on upload; recommend short cache headers for `.html`. |

@@ -1,8 +1,19 @@
 import { createApp } from "./app.js";
 import { config } from "./src/config/env.js";
+import { startCleanupJob } from "./src/jobs/cleanup.job.js";
+import { db } from "./src/providers/database.provider.js";
 import { logger } from "./src/utils/logger.js";
 
-const app = await createApp();
+let app;
+try {
+  app = await createApp();
+} catch (err) {
+  logger.fatal(err.message);
+  await db.close().catch(() => {});
+  process.exit(1);
+}
+
+const stopCleanup = startCleanupJob();
 
 const server = app.listen(config.port, () => {
   logger.info(`Admin API on http://localhost:${config.port}/api/v1 — admin UI at http://localhost:${config.port}/admin/`);
@@ -10,7 +21,11 @@ const server = app.listen(config.port, () => {
 
 function shutdown(signal, code = 0) {
   logger.info({ signal }, "Shutting down");
-  server.close(() => process.exit(code));
+  stopCleanup();
+  server.close(async () => {
+    await db.close().catch(() => {});
+    process.exit(code);
+  });
   setTimeout(() => process.exit(1), 10_000).unref();
 }
 

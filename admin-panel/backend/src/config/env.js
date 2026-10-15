@@ -10,14 +10,24 @@ const BACKEND_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), 
 
 dotenv.config({ path: path.join(BACKEND_ROOT, ".env"), quiet: true });
 
+const DATABASE_URL_HELP =
+  "DATABASE_URL must be a postgresql://… connection string with the placeholders filled in " +
+  "(URL-encode special characters in the password)";
+
 const schema = Joi.object({
-  NODE_ENV: Joi.string().valid("development", "production", "test").default("development"),
+  NODE_ENV: Joi.string().valid("development", "production").default("development"),
   PORT: Joi.number().port().default(5000),
 
   SITE_ROOT: Joi.string().required(),
   SITE_URL: Joi.string().uri().required(),
-  STORAGE_DIR: Joi.string().default("storage"),
-  LOGS_DIR: Joi.string().default("logs"),
+
+  DATABASE_URL: Joi.string()
+    .uri({ scheme: ["postgres", "postgresql"] })
+    .required()
+    .messages({
+      "string.uri": DATABASE_URL_HELP,
+      "string.uriCustomScheme": DATABASE_URL_HELP,
+    }),
 
   JWT_SECRET: Joi.string().min(32).required(),
   JWT_EXPIRES_IN: Joi.string().default("8h"),
@@ -32,7 +42,7 @@ const schema = Joi.object({
   OTP_REQUEST_LIMIT: Joi.number().integer().min(1).default(5),
   OTP_VERIFY_LIMIT: Joi.number().integer().min(1).default(10),
 
-  MAIL_TRANSPORT: Joi.string().valid("smtp", "console", "memory").default("console"),
+  MAIL_TRANSPORT: Joi.string().valid("smtp", "console").default("console"),
   SMTP_HOST: Joi.string().when("MAIL_TRANSPORT", { is: "smtp", then: Joi.required() }),
   SMTP_PORT: Joi.number().port().default(587),
   SMTP_SECURE: Joi.boolean().default(false),
@@ -40,8 +50,6 @@ const schema = Joi.object({
   SMTP_PASS: Joi.string().allow(""),
   MAIL_FROM: Joi.string().when("MAIL_TRANSPORT", { is: "smtp", then: Joi.required() }),
 
-  UPLOAD_MAX_MB: Joi.number().min(1).default(5),
-  BACKUP_KEEP: Joi.number().integer().min(1).default(20),
   LOG_LEVEL: Joi.string()
     .valid("fatal", "error", "warn", "info", "debug", "trace", "silent")
     .default("info"),
@@ -70,18 +78,17 @@ if (isProd && signupAllowList.includes("*")) {
 export const config = Object.freeze({
   env: env.NODE_ENV,
   isProd,
-  isTest: env.NODE_ENV === "test",
   port: env.PORT,
   logLevel: env.LOG_LEVEL,
 
   paths: Object.freeze({
-    backendRoot: BACKEND_ROOT,
     siteRoot: path.resolve(env.SITE_ROOT),
-    storageDir: path.resolve(BACKEND_ROOT, env.STORAGE_DIR),
-    logsDir: path.resolve(BACKEND_ROOT, env.LOGS_DIR),
     adminFrontend: path.resolve(BACKEND_ROOT, "../frontend"),
+    migrations: path.resolve(BACKEND_ROOT, "../database/migrations"),
   }),
   siteUrl: env.SITE_URL,
+
+  db: Object.freeze({ url: env.DATABASE_URL }),
 
   jwt: Object.freeze({ secret: env.JWT_SECRET, expiresIn: env.JWT_EXPIRES_IN }),
   cookie: Object.freeze({ name: "miam_admin", path: "/api", secure: isProd }),
@@ -90,7 +97,7 @@ export const config = Object.freeze({
   signup: Object.freeze({ allowList: signupAllowList }),
   otp: Object.freeze({
     length: 6,
-    ttlMs: env.OTP_TTL_MINUTES * 60 * 1000,
+    ttlSeconds: env.OTP_TTL_MINUTES * 60,
     maxAttempts: env.OTP_MAX_ATTEMPTS,
     resendSeconds: env.OTP_RESEND_SECONDS,
   }),
@@ -111,7 +118,4 @@ export const config = Object.freeze({
       pass: env.SMTP_PASS,
     }),
   }),
-
-  upload: Object.freeze({ maxBytes: env.UPLOAD_MAX_MB * 1024 * 1024 }),
-  backupKeep: env.BACKUP_KEEP,
 });

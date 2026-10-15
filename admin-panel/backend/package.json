@@ -11,10 +11,10 @@
   "scripts": {
     "dev": "node --watch server.js",
     "start": "node server.js",
-    "test": "node --test \"tests/**/*.test.js\""
+    "db:migrate": "node scripts/migrate.js",
+    "db:status": "node scripts/migrate.js --status"
   },
   "dependencies": {
-    "async-mutex": "^0.5.0",
     "compression": "^1.8.2",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
@@ -25,11 +25,11 @@
     "joi": "^18.2.9",
     "jsonwebtoken": "^9.0.3",
     "nodemailer": "^10.1.1",
+    "pg": "^8.23.1",
     "pino": "^10.4.0",
     "pino-http": "^11.0.0"
   },
   "devDependencies": {
-    "pino-pretty": "^13.2.0",
-    "supertest": "^7.3.1"
+    "pino-pretty": "^13.2.0"
   }
 }

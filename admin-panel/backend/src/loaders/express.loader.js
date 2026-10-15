@@ -26,7 +26,6 @@ export function expressLoader(app) {
     pinoHttp({
       logger,
       genReqId: (req) => req.id,
-      autoLogging: !config.isTest,
       quietReqLogger: true,
       serializers: {
         req: (req) => ({ id: req.id, method: req.method, url: req.url }),
