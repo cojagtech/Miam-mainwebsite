@@ -1,0 +1,60 @@
+/* ═══════════════════════ CALL TO ACTION (white) ═══════════════════════ */
+.section-cta {
+  background: var(--paper);
+  padding: 12vh 0;
+  text-align: center;
+}
+
+.cta-heading {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(28px, 3.4vw, 42px);
+  color: #004E8F;
+  margin: 0 0 22px 0;
+}
+
+.cta-heading span{
+  color: #cf2b23;
+
+}
+
+.cta-copy {
+  font-size: 17px;
+  line-height: 1.85;
+  color: var(--grey);
+  max-width: 640px;
+  margin: 0 auto 5vh auto;
+}
+
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.cta-actions .btn-outline {
+  color: #004E8F;
+  border-color: var(--line);
+}
+
+.cta-actions .btn-outline:hover {
+  border-color: #004E8F;
+  background: var(--blue-10);
+}
+
+@media (max-width:900px) {
+  .why-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .focus-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width:560px) {
+  .focus-grid {
+    grid-template-columns: 1fr;
+  }
+}

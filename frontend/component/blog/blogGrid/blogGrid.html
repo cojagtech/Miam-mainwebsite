@@ -1,0 +1,14 @@
+<link rel="stylesheet" href="/frontend/component/blog/blogGrid/blogGrid.css">
+<!-- ═══════════════════════ BLOG GRID ═══════════════════════ -->
+<section class="blog-section">
+  <div class="blog-grid reveal" data-blog-grid>
+    <!-- Posts are rendered here by js/blog.js from data/blogs.json -->
+    <div class="blog-grid__loading">
+      <span class="material-icons-outlined">hourglass_empty</span>
+      <p>Loading articles…</p>
+    </div>
+  </div>
+</section>
+
+<!-- Renders cards into [data-blog-grid] above from blogs.json -->
+<script src="/frontend/component/blog/blog.js" defer></script>

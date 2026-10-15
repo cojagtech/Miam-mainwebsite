@@ -1,0 +1,104 @@
+.partner-impact {
+  padding: var(--section-pad);
+  background: var(--env-hero-bg);
+  color: #ffffff;
+}
+
+.blue .partner-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 1rem;
+}
+ 
+.blue .partner-eyebrow::before,
+.blue .partner-eyebrow::after {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.72);
+}
+.partner-eyebrow--light {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+
+.partner-impact .partner-heading {
+  color: #ffffff;
+}
+
+.partner-impact .partner-heading em {
+  color: #cf2b23;
+}
+.partner{
+  display: block;
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.72);
+  max-width: 760px;
+  margin: 0 auto;
+}
+.partner-impact__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+}
+
+.partner-impact__card {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  padding: 1.6rem 1rem;
+  text-align: center;
+  backdrop-filter: blur(4px);
+  transition: 0.3s ease;
+}
+
+.partner-impact__card:hover {
+  transform: translateY(-6px);
+  background: rgba(255, 255, 255, 0.11);
+}
+
+.partner-impact__card strong {
+  display: block;
+  font-family: var(--font-display);
+  color: var(--clr-accent-light);
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1;
+  margin-bottom: 0.6rem;
+}
+
+.partner-impact__card span {
+  color: rgba(255, 255, 255, 0.78);
+  font-weight: 700;
+}
+
+.partner-impact__card--wide {
+  grid-column: span 3;
+}
+
+@media (max-width: 850px) {
+  .partner-impact__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .partner-impact__card--wide {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 520px) {
+  .partner-impact__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .partner-impact__card--wide {
+    grid-column: span 1;
+  }
+}

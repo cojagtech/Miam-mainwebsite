@@ -1,0 +1,69 @@
+.fundraising-hero {
+  position: relative;
+  min-height: 62vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--env-dark-gradient);
+  padding: 8rem 5% 6rem;
+  text-align: center;
+}
+.fundraising-hero__content {
+  position: relative;
+  z-index: 2;
+  max-width: 780px;
+  margin: 0 auto;
+}
+.fundraising-hero__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(20, 184, 166, 0.16);
+  border: 1px solid rgba(20, 184, 166, 0.35);
+  color: var(--clr-accent-light);
+  padding: 0.5rem 1.1rem;
+  border-radius: var(--r-pill);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+.fundraising-hero__tag .material-icons-outlined {
+  font-size: 16px;
+}
+.fundraising-hero__headline {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 5vw, 4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #ffffff;
+  margin-bottom: 1.4rem;
+}
+.fundraising-hero__headline em {
+  color: var(--clr-accent-light);
+  font-style: italic;
+}
+.fundraising-hero__support {
+  font-size: clamp(0.98rem, 1.3vw, 1.12rem);
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.75;
+  margin: 0 auto 2.2rem;
+  max-width: 640px;
+}
+.fundraising-hero__actions {
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 768px) {
+  .fundraising-hero {
+    min-height: auto;
+    padding: 6.5rem 6% 4.5rem;
+  }
+  .fundraising-hero__actions .school-btn {
+    width: 100%;
+    max-width: 320px;
+  }
+}

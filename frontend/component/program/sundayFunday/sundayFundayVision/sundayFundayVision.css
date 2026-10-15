@@ -1,0 +1,87 @@
+/* ═══════════════════════ OUR VISION ═══════════════════════ */
+
+.section-vision {
+  background: #ffffff;
+  padding: 12vh 0;
+  text-align: center;
+}
+
+/* ── Eyebrow: — OUR VISION — ── */
+.section-vision .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+
+  margin: 0 0 1.5rem 0;
+
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+
+  color: #004E8F !important;
+}
+
+.section-vision .eyebrow::before,
+.section-vision .eyebrow::after {
+  content: "";
+  width: 36px;
+  height: 2px;
+  background: #004E8F !important;
+  flex-shrink: 0;
+}
+
+/* ── Vision Statement ── */
+.vision-statement {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.5;
+
+  color: #004E8F;
+
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* ═══════════════════════ RESPONSIVE ═══════════════════════ */
+
+@media (max-width: 768px) {
+  .section-vision {
+    padding: 8vh 5%;
+  }
+
+  .section-vision .eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    gap: 10px;
+  }
+
+  .section-vision .eyebrow::before,
+  .section-vision .eyebrow::after {
+    width: 28px;
+  }
+
+  .vision-statement {
+    font-size: clamp(21px, 5vw, 28px);
+    line-height: 1.5;
+  }
+}
+
+@media (max-width: 480px) {
+  .section-vision {
+    padding: 4rem 5%;
+  }
+
+  .section-vision .eyebrow::before,
+  .section-vision .eyebrow::after {
+    width: 22px;
+  }
+
+  .vision-statement {
+    font-size: 20px;
+    line-height: 1.55;
+  }
+}

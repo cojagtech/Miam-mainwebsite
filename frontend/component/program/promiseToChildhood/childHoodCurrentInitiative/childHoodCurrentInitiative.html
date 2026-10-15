@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Our Current Initiative • Promise to Childhood</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* =========================================================
+       PROMISE TO CHILDHOOD MODULE
+       All CSS is scoped under .promise-childhood-section
+       to prevent conflicts with other MIAM modules.
+    ========================================================= */
+
+      .promise-childhood-section {
+        --blue: #004e8f;
+        --blue-deep: #0b1f4d;
+        --blue-15: rgba(158, 213, 255, 0.15);
+        --blue-10: rgba(207, 43, 35, 0.1);
+        --ink: #10222f;
+        --grey: #5a6472;
+        --paper: #ffffff;
+        --mist: #f5f6f6;
+        --line: rgba(0, 0, 0, 0.08);
+
+        --font-head: "Lora", Georgia, serif;
+        --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
+
+        width: 100%;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--font-body);
+        overflow: hidden;
+      }
+
+      /* =========================================================
+       RESET ONLY INSIDE THIS MODULE
+    ========================================================= */
+
+      .promise-childhood-section *,
+      .promise-childhood-section *::before,
+      .promise-childhood-section *::after {
+        box-sizing: border-box;
+      }
+
+      .promise-childhood-section img {
+        max-width: 100%;
+        display: block;
+      }
+
+      /* =========================================================
+       MAIN CONTAINER
+    ========================================================= */
+
+      .promise-childhood-section .wrap {
+        width: 100%;
+        max-width: 1350px;
+        margin: 0 auto;
+        padding: 0 40px;
+      }
+
+      /* =========================================================
+       EYEBROW
+    ========================================================= */
+
+      .promise-childhood-section .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+
+        color: var(--blue) !important;
+
+        margin: 0 0 22px 0;
+      }
+
+      .promise-childhood-section .eyebrow::before,
+      .promise-childhood-section .eyebrow::after {
+        content: "";
+
+        width: 30px;
+        height: 2px;
+
+        background: var(--blue) !important;
+      }
+
+      /* =========================================================
+       SECTION
+    ========================================================= */
+
+      .promise-childhood-section .section-initiative {
+        width: 100%;
+        background: var(--paper);
+        padding: 8vh 0;
+      }
+
+      /* =========================================================
+       IMAGE + CONTENT
+    ========================================================= */
+
+      .promise-childhood-section .initiative-grid {
+        width: 100%;
+
+        display: grid;
+
+        /*
+        Wider image + wider content
+      */
+        grid-template-columns: 1fr 1.15fr;
+
+        gap: 55px;
+
+        align-items: center;
+
+        margin-bottom: 7vh;
+      }
+
+      /* =========================================================
+       IMAGE CARD
+    ========================================================= */
+
+      .promise-childhood-section .img-box {
+        position: relative;
+
+        width: 100%;
+        max-width: none;
+
+        height: 450px;
+
+        border-radius: 12px;
+
+        overflow: hidden;
+
+        background:
+          linear-gradient(160deg, var(--blue-15) 0%, transparent 55%),
+          linear-gradient(-20deg, var(--blue-10) 0%, transparent 50%),
+          var(--mist);
+
+        box-shadow: 0 12px 30px rgba(0, 78, 143, 0.12);
+      }
+
+      .promise-childhood-section .img-box img {
+        width: 100%;
+        height: 100%;
+
+        display: block;
+
+        object-fit: cover;
+
+        object-position: 20% center;
+
+        transition:
+          transform 0.35s ease,
+          filter 0.35s ease;
+      }
+
+      .promise-childhood-section .img-box:hover img {
+        transform: scale(1.04);
+        filter: brightness(0.94);
+      }
+
+      /* =========================================================
+       RIGHT SIDE CONTENT
+    ========================================================= */
+
+      .promise-childhood-section .initiative-grid > div:last-child {
+        width: 100%;
+        max-width: 800px;
+      }
+
+      .promise-childhood-section .initiative-copy {
+        width: 100%;
+      }
+
+      .promise-childhood-section .initiative-copy p {
+        width: 100%;
+
+        font-size: 17px;
+        line-height: 1.8;
+
+        color: var(--grey);
+
+        margin: 0 0 20px 0;
+      }
+
+      .promise-childhood-section .initiative-copy p:last-child {
+        margin-bottom: 0;
+      }
+
+      /* =========================================================
+       PROGRAMMES LABEL
+    ========================================================= */
+
+      .promise-childhood-section .programmes-label {
+        font-size: 13px;
+        font-weight: 700;
+
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+
+        color: var(--blue);
+
+        margin: 0 0 24px 0;
+
+        text-align: center;
+      }
+
+      /* =========================================================
+       PROGRAMMES LIST
+    ========================================================= */
+
+      .promise-childhood-section .programmes-list {
+        list-style: none;
+
+        margin: 0 0 7vh 0;
+        padding: 0;
+
+        display: grid;
+
+        grid-template-columns: repeat(3, 1fr);
+
+        gap: 14px;
+      }
+
+      .promise-childhood-section .programmes-list li {
+        display: flex;
+
+        align-items: flex-start;
+
+        gap: 12px;
+
+        background: var(--blue-15);
+
+        border: 1px solid rgba(0, 78, 143, 0.14);
+
+        border-radius: 8px;
+
+        padding: 14px 16px;
+
+        font-size: 14.5px;
+        line-height: 1.5;
+
+        color: var(--ink);
+
+        font-weight: 500;
+
+        transition:
+          transform 0.25s ease,
+          box-shadow 0.25s ease;
+      }
+
+      .promise-childhood-section .programmes-list li:hover {
+        transform: translateY(-4px);
+
+        box-shadow: 0 10px 24px rgba(0, 78, 143, 0.12);
+      }
+
+      /* =========================================================
+       CHECK MARK
+    ========================================================= */
+
+      .promise-childhood-section .programmes-list li .mark {
+        flex: 0 0 auto;
+
+        width: 20px;
+        height: 20px;
+
+        border-radius: 50%;
+
+        background: var(--blue);
+
+        color: #fff;
+
+        font-weight: 700;
+        font-size: 11px;
+
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+
+        margin-top: 1px;
+      }
+
+      .promise-childhood-section .programmes-list li:last-child {
+        grid-column: 2;
+      }
+
+      /* =========================================================
+       CLOSING TEXT
+    ========================================================= */
+
+      .promise-childhood-section .initiative-closing {
+        font-family: var(--font-head);
+
+        font-style: italic;
+
+        font-weight: 600;
+
+        font-size: clamp(19px, 2.2vw, 24px);
+
+        color: var(--blue-deep);
+
+        max-width: 900px;
+
+        margin: 0 auto;
+
+        padding-top: 32px;
+
+        border-top: 1px solid var(--line);
+
+        text-align: center;
+
+        line-height: 1.6;
+      }
+
+      /* =========================================================
+       LAPTOP
+    ========================================================= */
+
+      @media (max-width: 1200px) {
+        .promise-childhood-section .wrap {
+          max-width: 1200px;
+          padding: 0 35px;
+        }
+
+        .promise-childhood-section .initiative-grid {
+          grid-template-columns: 1fr 1.1fr;
+          gap: 40px;
+        }
+
+        .promise-childhood-section .img-box {
+          height: 410px;
+        }
+
+        .promise-childhood-section .initiative-grid > div:last-child {
+          max-width: 700px;
+        }
+
+        .promise-childhood-section .initiative-copy p {
+          font-size: 16px;
+          line-height: 1.75;
+        }
+      }
+
+      /* =========================================================
+       TABLET
+    ========================================================= */
+
+      @media (max-width: 900px) {
+        .promise-childhood-section .section-initiative {
+          padding: 6vh 0;
+        }
+
+        .promise-childhood-section .wrap {
+          max-width: 100%;
+          padding: 0 5vw;
+        }
+
+        .promise-childhood-section .initiative-grid {
+          grid-template-columns: 1fr;
+
+          gap: 35px;
+
+          margin-bottom: 6vh;
+        }
+
+        .promise-childhood-section .img-box {
+          width: 100%;
+
+          max-width: 750px;
+
+          height: 380px;
+
+          margin: 0 auto;
+        }
+
+        .promise-childhood-section .initiative-grid > div:last-child {
+          width: 100%;
+
+          max-width: 850px;
+
+          margin: 0 auto;
+        }
+
+        .promise-childhood-section .initiative-copy p {
+          font-size: 16px;
+
+          line-height: 1.75;
+        }
+
+        .promise-childhood-section .programmes-list {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      /* =========================================================
+       MOBILE
+    ========================================================= */
+
+      @media (max-width: 560px) {
+        .promise-childhood-section .section-initiative {
+          padding: 6vh 0;
+        }
+
+        .promise-childhood-section .wrap {
+          padding: 0 5vw;
+        }
+
+        .promise-childhood-section .initiative-grid {
+          gap: 25px;
+        }
+
+        .promise-childhood-section .img-box {
+          width: 100%;
+
+          max-width: 100%;
+
+          height: 280px;
+
+          border-radius: 10px;
+        }
+
+        .promise-childhood-section .initiative-grid > div:last-child {
+          width: 100%;
+
+          max-width: none;
+        }
+
+        .promise-childhood-section .initiative-copy p {
+          font-size: 15px;
+
+          line-height: 1.7;
+
+          margin-bottom: 16px;
+        }
+
+        .promise-childhood-section .eyebrow {
+          font-size: 11.5px;
+
+          letter-spacing: 0.16em;
+        }
+
+        .promise-childhood-section .eyebrow::before,
+        .promise-childhood-section .eyebrow::after {
+          width: 22px;
+        }
+
+        .promise-childhood-section .programmes-list {
+          grid-template-columns: 1fr;
+
+          gap: 12px;
+        }
+
+        .promise-childhood-section .programmes-list li {
+          padding: 13px 14px;
+
+          font-size: 14px;
+        }
+
+        .promise-childhood-section .initiative-closing {
+          font-size: 18px;
+
+          padding-top: 26px;
+        }
+      }
+
+      /* =========================================================
+       SMALL MOBILE
+    ========================================================= */
+
+      @media (max-width: 420px) {
+        .promise-childhood-section .wrap {
+          padding: 0 4.5vw;
+        }
+
+        .promise-childhood-section .img-box {
+          height: 230px;
+        }
+
+        .promise-childhood-section .initiative-copy p {
+          font-size: 14.5px;
+
+          line-height: 1.7;
+        }
+
+        .promise-childhood-section .eyebrow {
+          font-size: 11px;
+
+          letter-spacing: 0.14em;
+        }
+
+        .promise-childhood-section .programmes-list li {
+          padding: 12px;
+
+          font-size: 13.5px;
+        }
+
+        .promise-childhood-section .programmes-list li .mark {
+          width: 19px;
+          height: 19px;
+
+          font-size: 10px;
+        }
+
+        .promise-childhood-section .initiative-closing {
+          font-size: 17px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- =========================================================
+       PROMISE TO CHILDHOOD
+  ========================================================== -->
+
+    <section class="promise-childhood-section" id="our-current-initiative">
+      <div class="section-initiative">
+        <div class="wrap">
+          <!-- =====================================================
+             IMAGE + CONTENT
+        ====================================================== -->
+
+          <div class="initiative-grid">
+            <!-- IMAGE -->
+
+            <div class="img-box">
+              <img
+                src="/frontend/assets/image/Child%20education/zilaParishad/promiseToChildhood/Initiatives1.JPG"
+                alt="Promise to Childhood Initiative"
+              />
+            </div>
+
+            <!-- CONTENT -->
+
+            <div>
+              <p class="eyebrow">Our Current Initiative</p>
+
+              <div class="initiative-copy">
+                <p>
+                  Surjagad Ispat Pvt. Ltd. and MIAM Charitable Trust have
+                  adopted the villages of Wadlapet, Chintalpet, and
+                  Dinacherpalli, where we work closely with Zilla Parishad
+                  Schools and Anganwadi Centres to strengthen children's
+                  education and overall development.
+                </p>
+
+                <p>
+                  Beyond providing educational materials, stationery, and
+                  learning resources, our in-house team of trained educators
+                  works regularly with students inside schools.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- =====================================================
+             PROGRAMMES
+        ====================================================== -->
+
+          <p class="programmes-label">Our programmes focus on</p>
+
+          <ul class="programmes-list">
+            <li>
+              <span class="mark">✓</span>
+              Quality Learning
+            </li>
+
+            <li>
+              <span class="mark">✓</span>
+              Personality Development
+            </li>
+
+            <li>
+              <span class="mark">✓</span>
+              Spoken English
+            </li>
+
+            <li>
+              <span class="mark">✓</span>
+              Yoga &amp; Physical Fitness
+            </li>
+
+            <li>
+              <span class="mark">✓</span>
+              Sports
+            </li>
+
+            <li>
+              <span class="mark">✓</span>
+              Leadership Skills
+            </li>
+
+            <li>
+              <span class="mark">✓</span>
+              Confidence Building
+            </li>
+
+            <li>
+              <span class="mark">✓</span>
+              Digital Literacy
+            </li>
+
+            <li>
+              <span class="mark">✓</span>
+              Values &amp; Life Skills
+            </li>
+
+            <li>
+              <span class="mark">✓</span>
+              Career Readiness
+            </li>
+          </ul>
+
+          <!-- =====================================================
+             CLOSING
+        ====================================================== -->
+
+          <p class="initiative-closing">
+            Our mission is to ensure that every child studying in a government
+            school develops the knowledge, confidence, and skills needed to
+            compete for opportunities in higher education, public service, and
+            the modern workforce.
+          </p>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

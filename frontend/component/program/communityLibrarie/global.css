@@ -1,0 +1,71 @@
+/* ═══════════════ GLOBAL DESIGN VARIABLES ═══════════════ */
+
+:root {
+  /* Typography */
+  --font-display: 'Lora', Georgia, serif;
+  --font-body: 'DM Sans', 'Segoe UI', sans-serif;
+  
+  /* Primary Colors */
+  --ink-primary: #1e2b3c;
+  --ink-secondary: #4a5b6e;
+  --ink-light: #f8fafc;
+  --ink-light-muted: #cbd5e1;
+  
+  /* Background Colors */
+  --bg-white: #ffffff;
+  --bg-ivory: #f9f7f4;
+  --bg-surface: #f1f5f9;
+  
+  /* Accent Colors */
+  --clr-teal: #0f766e;
+  --clr-teal-deep: #115e59;
+  --clr-teal-bg: #ccfbf1;
+  --clr-forest-deep: #0b1f33;
+  --clr-coral: #e07a5f;
+  --clr-amber: #d97706;
+  
+  /* Borders */
+  --border-soft: #e9eef3;
+  
+  /* Border Radius */
+  --r-soft: 1.25rem;
+  --r-pill: 50px;
+  
+  /* Shadows */
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.04);
+  --shadow-hover: 0 16px 36px rgba(0, 0, 0, 0.07);
+  --shadow-soft: 0 6px 18px rgba(0, 0, 0, 0.05);
+  
+  /* Transitions */
+  --t-fast: 0.25s;
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* Spacing */
+  --sp-2: 0.5rem;
+  --sp-3: 1rem;
+  --sp-4: 1.5rem;
+  --sp-5: 2rem;
+  --sp-6: 2.5rem;
+  --sp-8: 3.5rem;
+  --sp-10: 5rem;
+  --sp-12: 6rem;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-white);
+  color: #004E8F;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.material-icons-outlined {
+  font-size: 1.25rem;
+  vertical-align: middle;
+}

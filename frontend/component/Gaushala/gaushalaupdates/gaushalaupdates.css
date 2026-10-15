@@ -1,0 +1,108 @@
+.gaushala-updates {
+  padding: var(--section-pad);
+  background: var(--bg-ivory);
+}
+.gaushala-updates__stats {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+}
+.gaushala-updates__stat {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: #ffffff;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-lg);
+  padding: 1.1rem 1.6rem;
+  box-shadow: var(--shadow-card);
+  min-width: 240px;
+}
+.gaushala-updates__stat .material-icons-outlined {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--clr-teal-bg);
+  color: #004e8f;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+.gaushala-updates__stat strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--env-red);
+}
+.gaushala-updates__stat span {
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+  font-weight: 600;
+}
+
+.gaushala-updates__tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+.gaushala-updates__tab {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.65rem 1.4rem;
+  border-radius: var(--r-pill);
+  border: 2px solid rgba(0, 78, 143, 0.25);
+  background: transparent;
+  color: #004e8f;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+.gaushala-updates__tab:hover {
+  border-color: var(--clr-teal);
+}
+.gaushala-updates__tab.is-active {
+  background: var(--clr-teal);
+  border-color: var(--clr-teal);
+  color: #ffffff;
+}
+.gaushala-updates__panels {
+  max-width: 720px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-lg);
+  padding: 2rem;
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+.gaushala-updates__panel {
+  display: none;
+  color: var(--ink-secondary);
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+.gaushala-updates__panel.is-active {
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .gaushala-updates__stat {
+    min-width: 100%;
+  }
+  .gaushala-updates__tabs {
+    gap: 0.5rem;
+  }
+  .gaushala-updates__tab {
+    padding: 0.55rem 1.1rem;
+    font-size: 0.78rem;
+  }
+  .gaushala-updates__panels {
+    padding: 1.5rem;
+  }
+}

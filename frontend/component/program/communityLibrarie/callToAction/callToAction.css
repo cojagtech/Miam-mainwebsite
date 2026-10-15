@@ -1,0 +1,135 @@
+/* ═══════════════ CALL TO ACTION SECTION ═══════════════ */
+
+.cta-section {
+  padding: 5rem 5%;
+  background: var(--bg-ivory);
+  text-align: center;
+}
+
+.cta-section__inner {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.cta-header {
+  margin-bottom: 1.5rem;
+  animation: fadeUp 0.6s ease-out forwards;
+  opacity: 0;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 0.8rem;
+}
+
+.eyebrow--teal {
+  color: var(--clr-teal);
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  font-weight: 600;
+  color: #004E8F;
+  margin-bottom: 1rem;
+}
+
+.section-heading em {
+  font-style: italic;
+  color: var(--clr-teal-deep);
+}
+
+.cta-description {
+  font-size: 1.1rem;
+  color: var(--ink-secondary);
+  line-height: 1.75;
+  margin: 1.5rem 0 2.5rem;
+  max-width: 620px;
+  margin-left: auto;
+  margin-right: auto;
+  animation: fadeUp 0.6s ease-out 0.15s forwards;
+  opacity: 0;
+}
+
+.cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  animation: fadeUp 0.6s ease-out 0.3s forwards;
+  opacity: 0;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.8rem;
+  border-radius: var(--r-pill);
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  transition: all var(--t-fast) var(--ease-smooth);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn--primary {
+  background: var(--clr-teal-deep);
+  color: white;
+  border: 2px solid var(--clr-teal-deep);
+}
+
+.btn--primary:hover {
+  background: #0e4b47;
+  border-color: #0e4b47;
+}
+
+.btn--outline-dark {
+  background: transparent;
+  color: #004E8F;
+  border: 2px solid #004E8F;
+}
+
+.btn--outline-dark:hover {
+  background: #004E8F;
+  color: white;
+}
+
+.btn--lg {
+  padding: 0.9rem 2.2rem;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .cta-section {
+    padding: 3.5rem 5%;
+  }
+  
+  .cta-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .cta-buttons .btn {
+    width: 100%;
+    max-width: 320px;
+    justify-content: center;
+  }
+}

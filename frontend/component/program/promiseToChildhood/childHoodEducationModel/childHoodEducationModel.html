@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The MIAM Education Model • Promise to Childhood</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --blue: #004e8f;
+        --blue-15: rgba(158, 213, 255, 0.15);
+        --blue-deep: #0b1f4d;
+        /* --blue-10: rgba(163, 214, 255, 0.07); */
+        --blue-20: #cf2b23;
+        --ink: #10222f;
+        --grey: #5a6472;
+        --paper: #ffffff;
+        --line: rgba(0, 0, 0, 0.08);
+
+        --font-head: "Lora", Georgia, serif;
+        --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--paper);
+        font-family: var(--font-body);
+        color: var(--ink);
+      }
+
+      .wrap {
+        margin: 0 auto;
+        padding: 0 6vw;
+      }
+
+      /* ============ MIAM EDUCATION MODEL SECTION ============ */
+      .section-model {
+        background: var(--paper);
+        padding: 10vh 0;
+        text-align: center;
+      }
+
+      .model-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--blue);
+        margin: 0 0 22px 0;
+      }
+      .model-eyebrow::before,
+      .model-eyebrow::after {
+        content: "";
+        width: 26px;
+        height: 2px;
+        background: var(--blue);
+      }
+
+      .model-heading {
+        font-family: "Lora", Georgia, serif;
+        font-weight: 700;
+        font-size: clamp(28px, 3.2vw, 38px);
+        color: var(--blue-deep);
+        margin: 0 0 20px 0;
+      }
+
+      .model-intro {
+        font-size: 17px;
+        line-height: 1.8;
+        color: var(--grey);
+        /* max-width:680px; */
+        margin: 0 auto 6vh auto;
+      }
+
+      .model-label {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--blue);
+        margin: 0 0 24px 0;
+      }
+
+      .model-list {
+        list-style: none;
+        margin: 0 0 6vh 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+        text-align: left;
+      }
+      .model-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        background: var(--blue-15);
+        border: 1px solid rgba(0, 78, 143, 0.14);
+        border-radius: 8px;
+        padding: 15px 18px;
+        font-size: 15px;
+        line-height: 1.5;
+        color: var(--ink);
+        font-weight: 500;
+      }
+      .model-list li .mark {
+        flex: 0 0 auto;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: var(--blue);
+        color: #fff;
+        font-weight: 700;
+        font-size: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 1px;
+      }
+
+      .model-closing {
+        font-family: "Lora", Georgia, serif;
+        font-style: italic;
+        font-weight: 600;
+        font-size: clamp(18px, 2vw, 22px);
+        color: var(--blue-deep);
+        /* max-width:680px; */
+        margin: 0 auto;
+        padding-top: 32px;
+        border-top: 1px solid var(--line);
+      }
+
+      @media (max-width: 700px) {
+        .section-model {
+          padding: 7vh 0;
+        }
+        .model-list {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ============ SECTION: THE MIAM EDUCATION MODEL ============ -->
+    <section class="section-model" id="miam-education-model">
+      <div class="wrap">
+        <p class="model-eyebrow">The MIAM Education Model</p>
+        <h2 class="model-heading">The MIAM Education Model</h2>
+        <p class="model-intro">
+          Our approach goes beyond improving academic performance. We focus on
+          developing confident, capable, and future-ready young citizens through
+          holistic education.
+        </p>
+
+        <p class="model-label">Our model includes</p>
+        <ul class="model-list">
+          <li><span class="mark">✓</span> Additional trained teachers</li>
+          <li><span class="mark">✓</span> Quality academic support</li>
+          <li><span class="mark">✓</span> Personality Development</li>
+          <li><span class="mark">✓</span> Spoken English</li>
+          <li><span class="mark">✓</span> Computer &amp; Digital Education</li>
+          <li><span class="mark">✓</span> Yoga &amp; Sports</li>
+          <li><span class="mark">✓</span> Leadership Development</li>
+          <li><span class="mark">✓</span> Confidence Building</li>
+          <li>
+            <span class="mark">✓</span> Values &amp; Life Skills Education
+          </li>
+          <li><span class="mark">✓</span> Career Guidance</li>
+        </ul>
+
+        <p class="model-closing">
+          Our goal is not only to help children score better in examinations,
+          but to prepare them for life.
+        </p>
+      </div>
+    </section>
+  </body>
+</html>

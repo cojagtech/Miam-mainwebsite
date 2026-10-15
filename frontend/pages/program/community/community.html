@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" class="mm-preload">
+
+<head>
+      <style id="mm-anti-fouc">html.mm-preload{visibility:hidden;animation:mm-force-reveal 0s 1.4s forwards}@keyframes mm-force-reveal{to{visibility:visible}}</style>
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>community | Mïam Charitable Trust </title>
+
+
+     <script>
+  (function() {
+    var m = location.pathname.match(/^(.*?\/frontend\/)/i);
+    var root = m ? m[1] : '/';
+    document.write('<link rel="stylesheet" href="' + root + 'common/newLoader/pageLoader.css">');
+    document.write('<script src="' + root + 'common/newLoader/pageLoader.js"><\/script>');
+  })();
+</script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet" />
+    <link rel="canonical" href="https://miamcharitabletrust.com/about.html" />
+    <!-- CSS -->
+    <link rel="stylesheet" href="../../../../../../../assets/Css/common.css">
+    <link rel="stylesheet" href="../../aboutUs/aboutUs.css">
+    <link rel="stylesheet" href="../../../common/loader/pageLoader.css">
+
+    <!-- SCRIPTS -->
+    <script type="module" src="../../../component/aboutUs/achievement/achievement.js"></script>
+    <script src="../../../common/loader/pageLoader.js"></script>
+
+  <link rel="stylesheet" href="../../../layout/header/header.css" />
+  <link rel="stylesheet" href="../../../layout/footer/footer.css" />
+  <link rel="stylesheet" href="../../../common/pageTransition/pageTransition.css" />
+</head>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        /* font-family: "DM Sans", system-ui, sans-serif; */
+        background: #ffffff;
+        line-height: 1.6;
+        color: #333;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+</style>
+
+<body>
+    <div id="top-loader"></div>
+    <!-- ═══════════════ HEADER ═══════════════ -->
+    <div id="header-placeholder"></div>
+
+    <!-- ═══════════════ MAIN CONTENT ═══════════════ -->
+    <main>
+        <div id="communityHero-placeholder"></div>
+        <div id="communityWhyWeStarted-placeholder"></div>
+        <div id="communityOurVision-placeholder"></div>
+        <div id="communityOurMission-placeholder"></div>
+        <div id="communityOurFocusAreas-placeholder"></div>
+        <div id="communityFestival-placeholder"></div>
+        <div id="communityCallToAction-placeholder"></div>
+    </main>
+
+    <!-- ═══════════════ FOOTER ═══════════════ -->
+    <div id="footer-placeholder"></div>
+
+    <script src="../../../js/componentLoader.js"></script>
+    <script>
+
+        // Layout
+        loadComponent('/frontend/layout/header/header.html', 'header-placeholder');
+        loadComponent('/frontend/layout/footer/footer.html', 'footer-placeholder');
+
+        // Page Components
+        loadComponent('/frontend/component/program/community/communityHero/communityHero.html', 'communityHero-placeholder');
+        loadComponent('/frontend/component/program/community/communityWhyWeStarted/communityWhyWeStarted.html', 'communityWhyWeStarted-placeholder');
+        loadComponent('/frontend/component/program/community/communityOurVision/communityOurVision.html', 'communityOurVision-placeholder');
+        loadComponent('/frontend/component/program/community/communityOurMission/communityOurMission.html', 'communityOurMission-placeholder');
+        loadComponent('/frontend/component/program/community/communityOurFocusAreas/communityOurFocusAreas.html', 'communityOurFocusAreas-placeholder');
+        // loadComponent('/frontend/component/program/community/communityFestival/communityFestival.html', 'communityFestival-placeholder');
+        loadComponent('/frontend/component/program/community/communityFestival/communityFestival.html','communityFestival-placeholder');
+         // Wait until the component is loaded
+        const waitFestival = setInterval(() => {
+            if (document.querySelector(".festival-carousel")) {
+                clearInterval(waitFestival);
+                initFestivalCarousel();
+            }
+        }, 100);
+        loadComponent('/frontend/component/program/community/communityCallToAction/communityCallToAction.html', 'communityCallToAction-placeholder');
+
+    </script>
+    <script src="../../../component/program/community/communityFestival/communityFestival.js"></script>
+    <script type="module" src="../../../component/aboutUs/achievement/achievement.js"></script>
+
+  <script src="../../../common/pageTransition/pageTransition.js" defer></script>
+</body>
+
+</html>

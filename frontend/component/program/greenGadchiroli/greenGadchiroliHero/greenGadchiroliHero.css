@@ -1,0 +1,195 @@
+
+*{ box-sizing:border-box; margin:0; padding:0; }
+html,body{ background:#0b1f4d; }
+body{ font-family:"DM Sans", sans-serif; -webkit-font-smoothing:antialiased; }
+
+:root {
+  --env-hero-bg: #0b1f4d;
+  --env-green: #04831b;
+  --env-green-light: #6ee7a8;
+
+  --font-display: "Lora", Georgia, serif;
+  --font-body: "DM Sans", sans-serif;
+}
+
+/* ── REVEAL ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  animation: revealUp 0.65s ease forwards;
+}
+.reveal-delay-1 { animation-delay: 0.1s; }
+.reveal-delay-2 { animation-delay: 0.2s; }
+.reveal-delay-3 { animation-delay: 0.3s; }
+
+@keyframes revealUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; animation: none; }
+}
+
+/* ── HERO ── */
+.mg-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--env-hero-bg);
+  display: grid;
+  grid-template-columns: 45% 55%;
+  align-items: stretch;
+}
+
+.mg-hero__content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  padding: 5rem 4rem 5rem 5%;
+  display: flex;
+  align-items: center;
+  background: var(--env-hero-bg);
+}
+
+.mg-hero__content-inner {
+  max-width: 560px;
+}
+
+/* Pill eyebrow tag, matching hks-hero__launch-tag */
+.mg-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(4, 131, 27, 0.16);
+  border: 1px solid rgba(4, 131, 27, 0.35);
+  color: var(--env-green-light);
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 1.4rem;
+}
+.mg-hero__eyebrow .material-icons-outlined {
+  font-size: 16px;
+}
+
+/* Title — Lora serif, matching site hero style */
+.mg-hero__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.18;
+  color: #fff;
+  letter-spacing: -0.01em;
+  margin-bottom: 1.6rem;
+}
+.mg-hero__title .line-solid {
+  display: block;
+  color: #ffffff;
+  font-weight: 700;
+  font-style: normal;
+}
+.mg-hero__title .line-accent {
+  display: block;
+  color: var(--env-green-light);
+  font-weight: 600;
+  font-style: italic;
+}
+
+.mg-hero__desc {
+  font-family: var(--font-body);
+}
+.mg-hero__desc p {
+  font-size: clamp(0.95rem, 1.4vw, 1.05rem);
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.75;
+  max-width: 480px;
+  margin: 0 0 1.1rem 0;
+}
+.mg-hero__desc p:first-child {
+  color: rgba(255, 255, 255, 0.92);
+}
+.mg-hero__desc p:last-child { margin-bottom: 0; }
+
+.mg-hero__media {
+  position: relative;
+  height: 100%;
+  align-self: stretch;
+  margin: 0;
+  padding: 0;
+  z-index: 1;
+}
+.mg-hero__bg {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  margin: 0;
+  border-radius: 0;
+}
+.mg-hero__media::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 140px;
+  z-index: 2;
+  background: linear-gradient(to right, var(--env-hero-bg), rgba(11, 31, 77, 0));
+}
+
+/* placeholder image space (swap for real <img>) */
+.mg-hero__placeholder{
+  width:100%; height:100%; min-height:100%;
+  margin:0; padding:0; border-radius:0;
+  display:flex; align-items:center; justify-content:center;
+  gap:10px; flex-direction:column;
+  background:
+    linear-gradient(160deg, rgba(255,255,255,0.06) 0%, transparent 55%),
+    linear-gradient(-20deg, rgba(4,131,27,0.14) 0%, transparent 50%),
+    #12295c;
+  color: rgba(255,255,255,0.4);
+  font-family: var(--font-body);
+  font-size:12px;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  overflow: hidden;
+}
+.mg-hero__placeholder img{
+  width:100%; height:100%; object-fit:cover; display:block;
+}
+
+/* ── WAVE DIVIDER, matching wave-divider--hks-to-white ── */
+.wave-mg{
+  display: flex;
+  line-height: 0;
+  overflow: hidden;
+  margin-top: -1px;
+  background: var(--env-hero-bg);
+  color: #ffffff;
+}
+.wave-mg svg{ display:block; width:100%; height:auto; }
+.wave-mg path{ fill:currentColor; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .mg-hero {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    min-height: unset;
+  }
+  .mg-hero__content { padding: 3rem 5% 3.5rem; order: 2; }
+  .mg-hero__media { order: 1; height: 55vw; min-height: 240px; max-height: 420px; }
+  .mg-hero__media::before {
+    width: unset; height: 80px; top: unset;
+    left: 0; right: 0; bottom: 0;
+    background: linear-gradient(to top, var(--env-hero-bg), rgba(11, 31, 77, 0));
+  }
+  .mg-hero__title { font-size: clamp(1.7rem, 5vw, 2.2rem); }
+}
+@media (max-width: 640px) {
+  .mg-hero__content { padding: 2rem 5% 3rem; }
+  .mg-hero__media { height: 60vw; }
+}

@@ -1,0 +1,89 @@
+/* ── Photo wrapper becomes a column: badge on top, image below ── */
+.story-photo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  aspect-ratio: unset; /* let content define height instead of forcing aspect-ratio on the whole wrapper */
+
+  /* Made bigger: give the whole card more room to grow, instead of
+     being capped by whatever narrower width it had before. */
+  width: 100%;
+  max-width: 640px;   /* was effectively ~480–560px before, based on your screenshots */
+  margin-inline: auto;
+}
+
+/* ── Badge: no longer absolutely positioned, sits above the image ── */
+.story-badge {
+  position: static;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 0.78rem;      /* bumped up slightly to match the bigger card */
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.5rem 1rem;    /* bumped up slightly */
+  border-radius: 999px;
+}
+
+.story-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+  flex-shrink: 0;
+}
+
+/* ── The actual image: taller aspect ratio so the card grows downward
+     (width/top stay put, only the bottom edge extends further down) ── */
+.story-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 6.8;   /* was 4 / 6 — a bit taller still, extra height added at the bottom */
+  object-fit: cover;
+  border-radius: 12px;     /* slightly larger radius to match the bigger card */
+  display: block;
+}
+
+/* ── Nav arrows scaled up to match the bigger card ── */
+.story-photo .hks-slider__nav {
+  width: 40px;
+  height: 40px;
+}
+
+.story-photo .hks-slider__nav .material-icons-outlined {
+  font-size: 22px;
+}
+
+/* ── Dots scaled up slightly too ── */
+.story-photo .hks-slider__dots {
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.story-photo .hks-slider__dot {
+  width: 8px;
+  height: 8px;
+}
+
+/* Responsive: stay bigger on tablets, shrink gracefully on phones */
+@media (max-width: 768px) {
+  .story-photo {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .story-badge {
+    font-size: 0.7rem;
+    padding: 0.4rem 0.8rem;
+  }
+
+  .story-photo .hks-slider__nav {
+    width: 34px;
+    height: 34px;
+  }
+}

@@ -1,0 +1,247 @@
+/* ═══════════════════════════════════════════════════════
+   OUR MISSION — COMMUNITY
+   Left Content | Right Image
+═══════════════════════════════════════════════════════ */
+
+.cw-mission-section {
+  padding: 5rem 5%;
+  background: #ffffff;
+}
+
+
+/* ── Main Container ── */
+
+.cw-mission-section__inner {
+  max-width: 1150px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+
+/* ═══════════════════════════════════════════════════════
+   LEFT SIDE — CONTENT
+═══════════════════════════════════════════════════════ */
+
+.cw-mission-content {
+  text-align: left;
+}
+
+
+/* ── Eyebrow: — TURNING PURPOSE INTO ACTION — ── */
+
+.cw-mission-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+
+  margin: 0 0 1rem;
+
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+
+  color: #004E8F;
+}
+
+
+.cw-mission-eyebrow::before,
+.cw-mission-eyebrow::after {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: #004E8F;
+  flex-shrink: 0;
+}
+
+
+/* ── Main Heading: Our Mission ── */
+
+.cw-mission-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.22em;
+
+  margin: 0 0 1.25rem;
+
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 3.2vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+
+/* Our = Red */
+
+.cw-mission-heading__red {
+  color: #cf2b23;
+}
+
+
+/* Mission = Blue */
+
+.cw-mission-heading__blue {
+  color: #004E8F;
+}
+
+
+/* ── Description ── */
+
+.cw-mission-text {
+  max-width: 540px;
+  margin: 0;
+
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.75;
+
+  color: #5a6472;
+}
+
+
+/* ═══════════════════════════════════════════════════════
+   RIGHT SIDE — IMAGE
+═══════════════════════════════════════════════════════ */
+
+.cw-mission-image {
+  position: relative;
+
+  width: 100%;
+  height: 360px;
+
+  overflow: hidden;
+  border-radius: 20px;
+
+  background: #f2f4f7;
+
+  box-shadow:
+    0 16px 40px rgba(11, 31, 77, 0.14);
+}
+
+
+.cw-mission-image img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  display: block;
+
+  transition: transform 0.5s ease;
+}
+
+
+.cw-mission-image:hover img {
+  transform: scale(1.04);
+}
+
+
+/* ═══════════════════════════════════════════════════════
+   RESPONSIVE — TABLET
+═══════════════════════════════════════════════════════ */
+
+@media (max-width: 900px) {
+
+  .cw-mission-section {
+    padding: 4rem 5%;
+  }
+
+  .cw-mission-section__inner {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .cw-mission-content {
+    text-align: center;
+  }
+
+  .cw-mission-heading {
+    justify-content: center;
+  }
+
+  .cw-mission-text {
+    margin: 0 auto;
+  }
+
+  .cw-mission-image {
+    max-width: 650px;
+    height: 380px;
+    margin: 0 auto;
+  }
+}
+
+
+/* ═══════════════════════════════════════════════════════
+   RESPONSIVE — MOBILE
+═══════════════════════════════════════════════════════ */
+
+@media (max-width: 600px) {
+
+  .cw-mission-section {
+    padding: 3.5rem 5%;
+  }
+
+  .cw-mission-section__inner {
+    gap: 2rem;
+  }
+
+  .cw-mission-eyebrow {
+    gap: 0.55rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+  }
+
+  .cw-mission-eyebrow::before,
+  .cw-mission-eyebrow::after {
+    width: 18px;
+  }
+
+  .cw-mission-heading {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .cw-mission-text {
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .cw-mission-image {
+    height: 280px;
+    border-radius: 16px;
+  }
+}
+
+
+/* ═══════════════════════════════════════════════════════
+   VERY SMALL MOBILE
+═══════════════════════════════════════════════════════ */
+
+@media (max-width: 380px) {
+
+  .cw-mission-eyebrow {
+    font-size: 0.6rem;
+    gap: 0.4rem;
+  }
+
+  .cw-mission-eyebrow::before,
+  .cw-mission-eyebrow::after {
+    width: 14px;
+  }
+
+  .cw-mission-heading {
+    font-size: 1.8rem;
+  }
+
+  .cw-mission-image {
+    height: 230px;
+  }
+}

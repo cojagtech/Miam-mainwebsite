@@ -1,0 +1,250 @@
+/* ═══════════════════════════════════════════════════════
+   COMPONENT: Environment / Initiatives
+   environmentInitiatives.css
+   (Self-contained — no external CSS variables required)
+   ═══════════════════════════════════════════════════════ */
+
+.env-initiatives {
+  padding: 1rem 2rem 5rem;
+  background: #FFFFFF;
+  margin-top: -1px;
+  box-sizing: border-box;
+}
+
+/* .env-initiatives *,
+.env-initiatives *::before,
+.env-initiatives *::after {
+  box-sizing: inherit;
+} */
+
+.env-initiatives__inner {
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.env-initiatives__header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.env-eyebrow--green {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #15803D;
+  margin-bottom: 1rem;
+}
+
+.env-eyebrow--green .material-icons-outlined {
+  font-size: 18px;
+  color: #15803D;
+}
+
+.env-section-sub {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  color: #6B7280;
+  max-width: 720px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+.env-initiatives__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+  width: 100%;
+}
+
+/* Initiative Card */
+.initiative-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: #ffffff;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  width: 100%;
+}
+
+.initiative-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(21, 128, 61, 0.18);
+}
+
+.initiative-card__image-wrap {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: linear-gradient(135deg, #14532D 0%, #16A34A 100%);
+}
+
+.initiative-card__image-wrap--fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.initiative-card__image-wrap--fallback::after {
+  content: '🌿';
+  font-size: 4rem;
+  opacity: 0.4;
+}
+
+.initiative-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.initiative-card:hover .initiative-card__img {
+  transform: scale(1.07);
+}
+
+.initiative-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(5, 46, 22, 0.55) 0%, transparent 55%);
+  pointer-events: none;
+}
+
+.initiative-card__badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  color: #14532D;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.75rem;
+  border-radius: 100px;
+}
+
+.initiative-card__badge .material-icons-outlined {
+  font-size: 14px;
+}
+
+.initiative-card__body {
+  padding: 1.5rem 1rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.initiative-card__name {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #004E8F;
+  margin: 0;
+}
+
+.initiative-card--featured .initiative-card__name {
+  color: #002c50
+}
+
+.initiative-card__tagline {
+  font-size: 0.9rem;
+  color: #4B5563;
+  line-height: 1.6;
+  margin: 0;
+  flex: 1;
+}
+
+.btn-env-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 1rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #16A34A;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: gap 0.2s;
+}
+
+.btn-env-cta .material-icons-outlined {
+  font-size: 16px;
+  transition: transform 0.2s;
+}
+
+.initiative-card:hover .btn-env-cta {
+  color: #15803D;
+}
+
+.initiative-card:hover .btn-env-cta .material-icons-outlined {
+  transform: translateX(4px);
+}
+
+.initiative-card--featured .btn-env-cta {
+  color: #004E8F
+}
+
+.initiative-card--featured:hover .btn-env-cta {
+  color: #004E8F
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .env-initiatives__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .env-initiatives__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .env-initiatives__grid {
+    gap: 1.25rem;
+  }
+
+  .env-initiatives {
+    padding: 3.5rem 1.25rem;
+  }
+}
+
+.env-wave {
+  position: relative;
+  width: 100%;
+  height: 80px;
+  line-height: 0;
+  display: block;
+}
+
+.env-wave svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* White section above -> dark green section below */
+.env-wave--white-to-dark {
+  color: #0B2818;
+  /* this becomes the wave's fill color */
+  background: #FFFFFF;
+  ;
+}

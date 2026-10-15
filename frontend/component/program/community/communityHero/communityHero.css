@@ -1,0 +1,557 @@
+/* ════════════════════════════════════════════════════
+   ABOUT US HERO — COMPLETE COMPONENT CSS
+
+   Heading Font : Lora
+   Body Font    : DM Sans
+
+   Main White   : #ffffff
+   Accent Blue  : #8fd8ff
+   Navy BG      : #0b1f4d
+════════════════════════════════════════════════════ */
+
+
+/* ════════════════════════════════════════════════════
+   FONT VARIABLES
+════════════════════════════════════════════════════ */
+
+:root {
+  --font-display: "Lora", Georgia, serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+
+  --au-navy: #0b1f4d;
+  --au-white: #ffffff;
+  --au-accent-blue: #8fd8ff;
+  --au-red: #d94a47;
+}
+
+
+/* ════════════════════════════════════════════════════
+   HERO SECTION
+════════════════════════════════════════════════════ */
+
+.au-hero {
+  position: relative;
+
+  width: 100%;
+  min-height: 102vh;
+
+  display: grid;
+  grid-template-columns: 45% 55%;
+  align-items: stretch;
+
+  background: var(--au-navy);
+  overflow: hidden;
+}
+
+
+/* ════════════════════════════════════════════════════
+   LEFT SIDE — CONTENT
+════════════════════════════════════════════════════ */
+.aeyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(126, 182, 232, 0.35);
+  color: #7eb6e8;
+  padding: 0.5rem 1rem;
+  border-radius: 100px;
+  font-family: "Lora", serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-bottom: 1.4rem;
+}
+
+.aeyebrow svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: #7eb6e8;
+}
+.au-hero__content {
+  position: relative;
+  z-index: 3;
+
+  width: 100%;
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+
+  padding: 5rem 4rem 5rem 5%;
+
+  background: var(--au-navy);
+}
+
+
+.au-hero__content-inner {
+  width: 100%;
+  max-width: 600px;
+}
+
+
+/* ════════════════════════════════════════════════════
+   EYEBROW
+════════════════════════════════════════════════════ */
+
+.au-hero .au-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  margin: 0 0 1.4rem;
+
+  font-family: "DM Sans", system-ui, sans-serif !important;
+  font-size: 0.78rem;
+  font-weight: 600 !important;
+  line-height: 1.4;
+
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+
+  color: #6fa8dc;
+}
+
+
+.au-hero .au-hero__eyebrow::before {
+  content: "";
+
+  width: 30px;
+  height: 2px;
+
+  flex-shrink: 0;
+
+  background: var(--au-red);
+}
+
+
+/* ════════════════════════════════════════════════════
+   HERO TITLE
+════════════════════════════════════════════════════ */
+
+.au-hero .au-hero__title {
+  margin: 0 0 1.7rem;
+
+  font-family: "Lora", Georgia, serif !important;
+  font-size: clamp(2.8rem, 4.5vw, 5rem);
+  font-weight: 700 !important;
+  font-style: normal;
+
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+
+  color: var(--au-white);
+}
+
+
+/* First line — White Bold */
+
+.au-hero .au-hero__title .line-solid {
+  display: block;
+
+  font-family: "Lora", Georgia, serif !important;
+  font-weight: 700 !important;
+  font-style: normal !important;
+
+  line-height: 1.06;
+
+  color: var(--au-white);
+}
+
+
+/* Second line — Light Blue Italic */
+
+.au-hero .au-hero__title .line-accent {
+  display: block;
+
+  font-family: "Lora", Georgia, serif !important;
+  font-weight: 600 !important;
+  font-style: italic !important;
+
+  line-height: 1.08;
+
+  color: var(--au-accent-blue);
+}
+
+
+/* ════════════════════════════════════════════════════
+   DESCRIPTION
+════════════════════════════════════════════════════ */
+
+.au-hero .au-hero__desc {
+  max-width: 520px;
+
+  margin: 0 0 2rem;
+
+  font-family: "DM Sans", system-ui, sans-serif !important;
+  font-size: clamp(0.95rem, 1.4vw, 1.08rem);
+  font-weight: 400 !important;
+  font-style: normal;
+
+  line-height: 1.75;
+
+  color: rgba(255, 255, 255, 0.78);
+}
+
+
+/* ════════════════════════════════════════════════════
+   BUTTON CONTAINER
+════════════════════════════════════════════════════ */
+
+.au-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+
+  gap: 0.85rem;
+}
+
+
+/* ════════════════════════════════════════════════════
+   COMMON BUTTON STYLES
+════════════════════════════════════════════════════ */
+
+.au-hero .au-hero__actions .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 46px;
+
+  padding: 0.7rem 1.6rem;
+
+  border-radius: 100px;
+
+  font-family: "DM Sans", system-ui, sans-serif !important;
+  font-size: 0.9rem;
+  font-weight: 700 !important;
+  line-height: 1.2;
+
+  letter-spacing: 0.03em;
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+
+/* ════════════════════════════════════════════════════
+   PRIMARY BUTTON
+════════════════════════════════════════════════════ */
+
+.au-hero .au-hero__actions .btn-primary {
+  background: var(--au-red) !important;
+  color: var(--au-white) !important;
+
+  border: 2px solid var(--au-red) !important;
+}
+
+
+.au-hero .au-hero__actions .btn-primary:hover {
+  background: #c33e3b !important;
+  border-color: #c33e3b !important;
+
+  transform: translateY(-2px);
+}
+
+
+/* ════════════════════════════════════════════════════
+   OUTLINE BUTTON
+════════════════════════════════════════════════════ */
+
+.au-hero .au-hero__actions .btn-outline {
+  background: transparent !important;
+  color: var(--au-white) !important;
+
+  border: 2px solid rgba(255, 255, 255, 0.55) !important;
+}
+
+
+.au-hero .au-hero__actions .btn-outline:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+
+  border-color: var(--au-white) !important;
+
+  transform: translateY(-2px);
+}
+
+
+/* ════════════════════════════════════════════════════
+   RIGHT SIDE — MEDIA
+════════════════════════════════════════════════════ */
+
+.au-hero__media {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 72vh;
+
+  overflow: hidden;
+}
+
+
+/* ════════════════════════════════════════════════════
+   HERO IMAGE
+════════════════════════════════════════════════════ */
+
+.au-hero .au-hero__bg {
+  position: absolute;
+  inset: 0;
+
+  width: 100% !important;
+  height: 100% !important;
+
+  max-width: none;
+
+  display: block;
+
+  object-fit: cover;
+  object-position: center center;
+}
+
+
+/* ════════════════════════════════════════════════════
+   LEFT-EDGE IMAGE GRADIENT
+════════════════════════════════════════════════════ */
+
+.au-hero__media::before {
+  content: "";
+
+  position: absolute;
+  z-index: 2;
+
+  top: 0;
+  bottom: 0;
+  left: 0;
+
+  width: 160px;
+
+  pointer-events: none;
+
+  background: linear-gradient(
+    to right,
+    var(--au-navy) 0%,
+    rgba(11, 31, 77, 0.75) 20%,
+    rgba(11, 31, 77, 0.3) 55%,
+    rgba(11, 31, 77, 0) 100%
+  );
+}
+
+
+/* ════════════════════════════════════════════════════
+   TABLET
+════════════════════════════════════════════════════ */
+
+@media (max-width: 1100px) {
+
+  .au-hero {
+    grid-template-columns: 48% 52%;
+  }
+
+
+  .au-hero__content {
+    padding:
+      4rem
+      2.5rem
+      4rem
+      5%;
+  }
+
+
+  .au-hero .au-hero__title {
+    font-size: clamp(2.4rem, 4.5vw, 4rem);
+  }
+}
+
+
+/* ════════════════════════════════════════════════════
+   MOBILE / TABLET STACKED LAYOUT
+════════════════════════════════════════════════════ */
+
+@media (max-width: 900px) {
+
+  .au-hero {
+    min-height: auto;
+
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+  }
+
+
+  /* Image first */
+
+  .au-hero__media {
+    order: 1;
+
+    width: 100%;
+    height: 55vw;
+
+    min-height: 280px;
+    max-height: 450px;
+  }
+
+
+  /* Content second */
+
+  .au-hero__content {
+    order: 2;
+
+    padding: 3.5rem 5% 4rem;
+  }
+
+
+  .au-hero__content-inner {
+    max-width: 680px;
+  }
+
+
+  .au-hero .au-hero__title {
+    font-size: clamp(2.2rem, 7vw, 3.5rem);
+  }
+
+
+  /* Bottom image gradient on mobile */
+
+  .au-hero__media::before {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 120px;
+
+    background: linear-gradient(
+      to top,
+      var(--au-navy) 0%,
+      rgba(11, 31, 77, 0.75) 25%,
+      rgba(11, 31, 77, 0) 100%
+    );
+  }
+}
+
+
+/* ════════════════════════════════════════════════════
+   SMALL MOBILE
+════════════════════════════════════════════════════ */
+
+@media (max-width: 640px) {
+
+  .au-hero__media {
+    height: 65vw;
+
+    min-height: 250px;
+    max-height: 380px;
+  }
+
+
+  .au-hero__content {
+    padding: 2.5rem 5% 3rem;
+  }
+
+
+  .au-hero .au-hero__title {
+    margin-bottom: 1.25rem;
+
+    font-size: clamp(2rem, 9vw, 2.8rem);
+    line-height: 1.08;
+  }
+
+
+  .au-hero .au-hero__title .line-solid,
+  .au-hero .au-hero__title .line-accent {
+    line-height: 1.08;
+  }
+
+
+  .au-hero .au-hero__desc {
+    margin-bottom: 1.75rem;
+
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+
+  .au-hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+
+    width: 100%;
+  }
+
+
+  .au-hero .au-hero__actions .btn {
+    width: 100%;
+
+    padding: 0.85rem 1.25rem;
+  }
+}
+
+
+/* ════════════════════════════════════════════════════
+   EXTRA SMALL MOBILE
+════════════════════════════════════════════════════ */
+
+@media (max-width: 380px) {
+
+  .au-hero__content {
+    padding: 2rem 5% 2.5rem;
+  }
+
+
+  .au-hero .au-hero__title {
+    font-size: 1.85rem;
+  }
+
+
+  .au-hero .au-hero__desc {
+    font-size: 0.9rem;
+  }
+}
+
+
+/* ════════════════════════════════════════════════════
+   REVEAL FIX FOR MOBILE
+════════════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+
+  .au-hero .reveal,
+  .au-hero .reveal.reveal-delay-1,
+  .au-hero .reveal.reveal-delay-2,
+  .au-hero .reveal.reveal-delay-3,
+  .au-hero .reveal.reveal-delay-4,
+  .au-hero .reveal.reveal-delay-5 {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    visibility: visible !important;
+  }
+}
+
+
+/* ════════════════════════════════════════════════════
+   REDUCED MOTION
+════════════════════════════════════════════════════ */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .au-hero .au-hero__actions .btn {
+    transition: none;
+  }
+
+
+  .au-hero .au-hero__actions .btn:hover {
+    transform: none;
+  }
+}

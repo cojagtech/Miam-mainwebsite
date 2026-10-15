@@ -1,0 +1,981 @@
+<!-- ══════════════════════════════════════════
+     COMPONENT: Awareness / Our Focus Areas
+     Blue bg. Each focus area card has its own image + description;
+     cards with sub-points show a thumbnail image per sub-point.
+     Layout: 4 cards on top row, 3 cards on bottom row.
+     ══════════════════════════════════════════ -->
+<link
+  rel="stylesheet"
+  href="/frontend/component/program/awareness/awarenessOurFocusAreas/awarenessOurFocusAreas.css"
+/>
+<!-- ══════════════════════════════════════════
+     COMPONENT: Awareness / Awareness Programs
+     5 programs as alternating horizontal rows — image carousel on one
+     side, content on the other, flipping per row. "Read More" expands
+     the remaining copy: intro paragraph(s), Problem/Campaign/Solution
+     or narrative copy, and impact stats.
+     ══════════════════════════════════════════ -->
+<link
+  rel="stylesheet"
+  href="/frontend/component/program/awareness/awarenessOurFocusAreas/awarenessOurFocusAreas.css"
+/>
+<section
+  class="awp-section"
+  id="awareness-programs"
+  aria-label="Awareness programs"
+>
+  <div class="awp-section__inner">
+    <div class="awp-section-header">
+      <span class="awp-eyebrow"> Informing Minds, Inspiring Action </span>
+
+      <h2 class="awp-main-heading">
+        <span class="awp-main-heading__red">Awareness</span>
+        <span class="awp-main-heading__blue">Programs</span>
+      </h2>
+
+      <p class="awp-section__tagline">Creating Awareness. Inspiring Change.</p>
+
+      <p class="awp-section__intro">
+        We believe lasting change begins with awareness. Through workshops,
+        school programmes, village campaigns, and community outreach, we help
+        people make informed choices that promote healthier lives, safer
+        communities, environmental responsibility, and sustainable development.
+      </p>
+    </div>
+
+    <!-- Our Focus Areas — quick jump links to each programme below -->
+    <nav class="awp-quicklinks" aria-label="Our focus areas">
+      <a href="#nasha-mukti-awareness" class="awp-quicklinks__item"
+        >Nasha Mukti Awareness</a
+      >
+      <a href="#snake-rescue-release" class="awp-quicklinks__item"
+        >Snake Rescue &amp; Release Awareness</a
+      >
+      <a href="#fire-safety-awareness" class="awp-quicklinks__item"
+        >Fire Safety Awareness</a
+      >
+      <a href="#yoga-wellness" class="awp-quicklinks__item"
+        >Yoga Wellness Initiative</a
+      >
+      <a href="#school-eco-club" class="awp-quicklinks__item"
+        >School Eco Club</a
+      >
+    </nav>
+
+    <div class="awp-list">
+      <!-- 1. Nasha Mukti Awareness — image left -->
+      <article class="awp-row" id="nasha-mukti-awareness">
+        <div class="awp-row__media">
+          <span class="material-icons-outlined awp-row__icon-fallback"
+            >healing</span
+          >
+
+          <div
+            class="awp-carousel"
+            data-awp-carousel
+            role="group"
+            aria-roledescription="carousel"
+            aria-label="Nasha Mukti Awareness photos"
+          >
+            <div class="awp-carousel__track">
+              <div class="awp-carousel__slide">
+                <img
+                  src="/frontend/assets/image/awareness/nashaMuktiAwareness/58.png"
+                  alt="Nasha Mukti Awareness photo 1"
+                  loading="lazy"
+                  onerror="this.closest('.awp-carousel__slide').style.display='none'"
+                />
+              </div>
+              <div class="awp-carousel__slide">
+                <img
+                  src="/frontend/assets/image/awareness/nashaMuktiAwareness/59.png"
+                  alt="Nasha Mukti Awareness photo 2"
+                  loading="lazy"
+                  onerror="this.closest('.awp-carousel__slide').style.display='none'"
+                />
+              </div>
+              <div class="awp-carousel__slide">
+                <img
+                  src="/frontend/assets/image/awareness/nashaMuktiAwareness/62.png"
+                  alt="Nasha Mukti Awareness photo 3"
+                  loading="lazy"
+                  onerror="this.closest('.awp-carousel__slide').style.display='none'"
+                />
+              </div>
+              <div class="awp-carousel__slide">
+                <img
+                  src="/frontend/assets/image/awareness/nashaMuktiAwareness/nashaMukti.png"
+                  alt="Nasha Mukti Awareness photo 4"
+                  loading="lazy"
+                  onerror="this.closest('.awp-carousel__slide').style.display='none'"
+                />
+              </div>
+              <!-- <div class="awp-carousel__slide">
+                <img
+                  src="/frontend/assets/image/awareness/nashaMuktiAwareness/nashaMukti-5.png"
+                  alt="Nasha Mukti Awareness photo 5"
+                  loading="lazy"
+                  onerror="this.closest('.awp-carousel__slide').style.display='none'"
+                />
+              </div> -->
+            </div>
+
+            <button
+              class="awp-carousel__btn awp-carousel__btn--prev"
+              type="button"
+              aria-label="Previous image"
+            >
+              <span class="material-icons-outlined">chevron_left</span>
+            </button>
+            <button
+              class="awp-carousel__btn awp-carousel__btn--next"
+              type="button"
+              aria-label="Next image"
+            >
+              <span class="material-icons-outlined">chevron_right</span>
+            </button>
+
+            <div class="awp-carousel__dots">
+              <button
+                class="awp-carousel__dot"
+                type="button"
+                aria-label="Go to image 1"
+              ></button>
+              <button
+                class="awp-carousel__dot"
+                type="button"
+                aria-label="Go to image 2"
+              ></button>
+              <button
+                class="awp-carousel__dot"
+                type="button"
+                aria-label="Go to image 3"
+              ></button>
+              <button
+                class="awp-carousel__dot"
+                type="button"
+                aria-label="Go to image 4"
+              ></button>
+              <button
+                class="awp-carousel__dot"
+                type="button"
+                aria-label="Go to image 5"
+              ></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="awp-row__content">
+          <h3>Nasha Mukti Awareness</h3>
+          <p class="awp-row__subheading">Children as Change Makers</p>
+
+          <button class="awp-more-btn" type="button" aria-expanded="false">
+            <span class="awp-more-btn__label">Read More</span>
+            <span class="material-icons-outlined awp-more-btn__icon"
+              >expand_more</span
+            >
+          </button>
+
+          <div class="awp-row__more">
+            <div class="awp-row__more-inner">
+              <!-- Sub-programme 1 -->
+              <div class="awp-subprogram">
+                <h4 class="awp-subprogram__title">
+                  Don&rsquo;t Drink and Drive
+                </h4>
+
+                <blockquote class="awp-quote">
+                  &ldquo;Papa, Aap Hamare Hero Ho... Daroo Pee Kar Gaadi Mat
+                  Chalao.&rdquo;
+                  <span
+                    >(&ldquo;Papa, you are our hero&hellip; please don&rsquo;t
+                    drink and drive.&rdquo;)</span
+                  >
+                </blockquote>
+
+                <p>
+                  <strong>Problem:</strong> One drunk-driving mistake can cost a
+                  life and change an entire family&rsquo;s future.
+                </p>
+                <p>
+                  <strong>Our Campaign:</strong> Through the poem &ldquo;Papa,
+                  Aap Hamare Hero Ho,&rdquo; MIAM empowers children to take the
+                  message of safe driving from school to home &mdash; because
+                  sometimes, a child&rsquo;s voice can reach where warnings
+                  cannot.
+                </p>
+                <p>
+                  <strong>Solution:</strong> By turning children into change
+                  makers, we encourage parents to think, act responsibly, and
+                  come home safe.
+                </p>
+              </div>
+
+              <!-- Sub-programme 2 -->
+              <div class="awp-subprogram">
+                <h4 class="awp-subprogram__title">
+                  Tobacco &amp; Addiction Prevention
+                </h4>
+
+                <blockquote class="awp-quote">
+                  &ldquo;&#8377;50 &#2325;&#2366;
+                  &#2326;&#2352;&#2381;&#2352;&#2366;, &#8377;5
+                  &#2354;&#2366;&#2326; &#2325;&#2366;
+                  &#2325;&#2376;&#2306;&#2360;&#2352; &#2325;&#2366;
+                  &#2326;&#2352;&#2381;&#2330;&#2366;&rdquo;
+                  <span
+                    >(&ldquo;&#8377;50 worth of tobacco, &#8377;5 lakh worth of
+                    cancer treatment.&rdquo;)</span
+                  >
+                </blockquote>
+
+                <p>
+                  <strong>Problem:</strong> A parent&rsquo;s addiction can
+                  influence a child&rsquo;s habits, putting the health and
+                  future of the next generation at risk.
+                  <em
+                    >&ldquo;&#2310;&#2312; &#2348;&#2366;&#2348;&#2366;
+                    &#2326;&#2366;&#2340;&#2366;&#2340;...
+                    &#2350;&#2381;&#2361;&#2339;&#2370;&#2344;
+                    &#2310;&#2350;&#2381;&#2361;&#2368; &#2346;&#2339;
+                    &#2326;&#2366;&#2340;&#2379;.&rdquo;</em
+                  >
+                </p>
+                <p>
+                  <strong>Our Campaign:</strong> MIAM empowers children as
+                  change makers, taking the anti-tobacco message from school to
+                  home and community through rallies, songs, and poems.
+                </p>
+                <p>
+                  <strong>Solution:</strong> By making children the voice of
+                  change, the campaign helps families understand the health and
+                  financial consequences of tobacco addiction, encouraging
+                  prevention and healthier choices across generations.
+                </p>
+              </div>
+
+              <p class="awp-tagline-quote">
+                Awareness &bull; Prevention &bull; Behaviour Change &bull;
+                Healthier Communities
+              </p>
+
+              <h4 class="awp-row__block-title">Impact Created</h4>
+              <ul class="awp-stats">
+                <li>2,000+ People Reached</li>
+                <li>
+                  100+ Individuals Encouraged Toward Addiction-Free Living
+                </li>
+                <li>Several Women Voluntarily Quit Kharra Consumption</li>
+                <li>Increased Awareness Among Children &amp; Families</li>
+                <li>Positive Behavioral Changes Observed in Communities</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. Snake Rescue & Release Awareness — image right -->
+      <article class="awp-row awp-row--reverse" id="snake-rescue-release">
+        <div class="awp-row__media">
+          <span class="material-icons-outlined awp-row__icon-fallback"
+            >nature</span
+          >
+
+          <div
+            class="awp-carousel"
+            data-awp-carousel
+            role="group"
+            aria-roledescription="carousel"
+            aria-label="Snake Rescue and Release Awareness photos"
+          >
+            <div class="awp-carousel__track">
+              <div class="awp-carousel__slide">
+                <img
+                  src="/frontend/assets/image/awareness/snakeRescueRelease/IMG_4614.jpg"
+                  alt="Snake Rescue and Release Awareness photo 1"
+                  loading="lazy"
+                  onerror="this.closest('.awp-carousel__slide').style.display='none'"
+                />
+              </div>
+              <div class="awp-carousel__slide">
+                <img
+                  src="/frontend/assets/image/awareness/snakeRescueRelease/Screenshot 2024-12-26 145053.png"
+                  alt="Snake Rescue and Release Awareness photo 2"
+                  loading="lazy"
+                  onerror="this.closest('.awp-carousel__slide').style.display='none'"
+                />
+              </div>
+              <div class="awp-carousel__slide">
+                <img
+                  src="/frontend/assets/image/awareness/snakeRescueRelease/snakeRescue.jpg"
+                  alt="Snake Rescue and Release Awareness photo 3"
+                  loading="lazy"
+                  onerror="this.closest('.awp-carousel__slide').style.display='none'"
+                />
+              </div>
+              <div class="awp-carousel__slide">
+                <img
+                  src="/frontend/assets/image/awareness/snakeRescueRelease/WhatsApp Image 2024-11-21 at 4.27.29 PM.jpg"
+                  alt="Snake Rescue and Release Awareness photo 4"
+                  loading="lazy"
+                  onerror="this.closest('.awp-carousel__slide').style.display='none'"
+                />
+              </div>
+              <!-- <div class="awp-carousel__slide">
+                <img
+                  src="/frontend/assets/image/awareness/snakeRescueRelease/snakeRescue-5.jpg"
+                  alt="Snake Rescue and Release Awareness photo 5"
+                  loading="lazy"
+                  onerror="this.closest('.awp-carousel__slide').style.display='none'"
+                />
+              </div> -->
+            </div>
+
+            <button
+              class="awp-carousel__btn awp-carousel__btn--prev"
+              type="button"
+              aria-label="Previous image"
+            >
+              <span class="material-icons-outlined">chevron_left</span>
+            </button>
+            <button
+              class="awp-carousel__btn awp-carousel__btn--next"
+              type="button"
+              aria-label="Next image"
+            >
+              <span class="material-icons-outlined">chevron_right</span>
+            </button>
+
+            <div class="awp-carousel__dots">
+              <button
+                class="awp-carousel__dot"
+                type="button"
+                aria-label="Go to image 1"
+              ></button>
+              <button
+                class="awp-carousel__dot"
+                type="button"
+                aria-label="Go to image 2"
+              ></button>
+              <button
+                class="awp-carousel__dot"
+                type="button"
+                aria-label="Go to image 3"
+              ></button>
+              <button
+                class="awp-carousel__dot"
+                type="button"
+                aria-label="Go to image 4"
+              ></button>
+              <button
+                class="awp-carousel__dot"
+                type="button"
+                aria-label="Go to image 5"
+              ></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="awp-row__content">
+          <h3>Snake Rescue &amp; Release Awareness</h3>
+          <p class="awp-row__subheading">From Fear to Understanding</p>
+
+          <button class="awp-more-btn" type="button" aria-expanded="false">
+            <span class="awp-more-btn__label">Read More</span>
+            <span class="material-icons-outlined awp-more-btn__icon"
+              >expand_more</span
+            >
+          </button>
+
+          <div class="awp-row__more">
+            <div class="awp-row__more-inner">
+              <p>
+                When Surjagad Ispat Pvt. Ltd. began working in rural villages,
+                it observed that snakes entering homes were often killed out of
+                fear and lack of awareness &mdash; posing risks to both people
+                and wildlife.
+              </p>
+              <p>
+                In partnership with MIAM Charitable Trust, a practical Snake
+                Rescue &amp; Release Awareness Program was initiated to equip
+                communities with the knowledge and skills to respond safely,
+                protect lives, and enable the safe rescue and release of snakes.
+              </p>
+              <p>
+                The initiative turns fear into understanding and responsible
+                action, promoting community safety, biodiversity conservation,
+                and human&ndash;wildlife coexistence.
+              </p>
+
+              <p class="awp-tagline-quote">
+                &ldquo;Protecting Lives. Preserving Nature.&rdquo;
+              </p>
+
+              <h4 class="awp-row__block-title">Impact</h4>
+              <ul class="awp-stats">
+                <li>500+ People Reached</li>
+                <li>25&ndash;30 Snakes Safely Rescued &amp; Released</li>
+                <li>Increased Environmental Awareness Across Villages</li>
+                <li>Promoted Safer Human-Wildlife Coexistence</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. Fire Safety Awareness — image left -->
+      <article class="awp-row" id="fire-safety-awareness">
+        <div class="awp-row__media">
+          <span class="material-icons-outlined awp-row__icon-fallback"
+            >local_fire_department</span
+          >
+
+          <div
+            class="awp-carousel"
+            data-awp-carousel
+            role="group"
+            aria-roledescription="carousel"
+            aria-label="Fire Safety Awareness photos"
+          >
+            <div class="awp-carousel__track">
+              <div class="awp-carousel__slide">
+                <img
+                  src="/frontend/assets/image/awareness/fireSafetyAwareness/Cam-A1998T01.jpg"
+                  alt="Fire Safety Awareness photo 1"
+                  loading="lazy"
+                  onerror="this.closest('.awp-carousel__slide').style.display='none'"
+                />
+              </div>
+              <div class="awp-carousel__slide">
+                <img
+                  src="/frontend/assets/image/awareness/fireSafetyAwareness/Cam-A2003T01.jpg"
+                  alt="Fire Safety Awareness photo 2"
+                  loading="lazy"
+                  onerror="this.closest('.awp-carousel__slide').style.display='none'"
+                />
+              </div>
+              <div class="awp-carousel__slide">
+                <img
+                  src="/frontend/assets/image/awareness/fireSafetyAwareness/fireSafety.jpg"
+                  alt="Fire Safety Awareness photo 3"
+                  loading="lazy"
+                  onerror="this.closest('.awp-carousel__slide').style.display='none'"
+                />
+              </div>
+              <!-- <div class="awp-carousel__slide">
+                <img
+                  src="/frontend/assets/image/awareness/fireSafetyAwareness/fireSafety-4.jpg"
+                  alt="Fire Safety Awareness photo 4"
+                  loading="lazy"
+                  onerror="this.closest('.awp-carousel__slide').style.display='none'"
+                />
+              </div>
+              <div class="awp-carousel__slide">
+                <img
+                  src="/frontend/assets/image/awareness/fireSafetyAwareness/fireSafety-5.jpg"
+                  alt="Fire Safety Awareness photo 5"
+                  loading="lazy"
+                  onerror="this.closest('.awp-carousel__slide').style.display='none'"
+                />
+              </div> -->
+            </div>
+
+            <button
+              class="awp-carousel__btn awp-carousel__btn--prev"
+              type="button"
+              aria-label="Previous image"
+            >
+              <span class="material-icons-outlined">chevron_left</span>
+            </button>
+            <button
+              class="awp-carousel__btn awp-carousel__btn--next"
+              type="button"
+              aria-label="Next image"
+            >
+              <span class="material-icons-outlined">chevron_right</span>
+            </button>
+
+            <div class="awp-carousel__dots">
+              <button
+                class="awp-carousel__dot"
+                type="button"
+                aria-label="Go to image 1"
+              ></button>
+              <button
+                class="awp-carousel__dot"
+                type="button"
+                aria-label="Go to image 2"
+              ></button>
+              <button
+                class="awp-carousel__dot"
+                type="button"
+                aria-label="Go to image 3"
+              ></button>
+              <button
+                class="awp-carousel__dot"
+                type="button"
+                aria-label="Go to image 4"
+              ></button>
+              <button
+                class="awp-carousel__dot"
+                type="button"
+                aria-label="Go to image 5"
+              ></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="awp-row__content">
+          <h3>Fire Safety Awareness</h3>
+          <p class="awp-row__subheading">
+            Building Safer, Prepared Communities
+          </p>
+
+          <button class="awp-more-btn" type="button" aria-expanded="false">
+            <span class="awp-more-btn__label">Read More</span>
+            <span class="material-icons-outlined awp-more-btn__icon"
+              >expand_more</span
+            >
+          </button>
+
+          <div class="awp-row__more">
+            <div class="awp-row__more-inner">
+              <p>
+                As industries bring new opportunities to rural communities,
+                safety awareness must grow alongside development.
+              </p>
+              <p>
+                Surjagad Ispat Pvt. Ltd., in partnership with MIAM Charitable
+                Trust, conducts practical fire-safety training to help
+                communities prevent fire hazards, respond confidently in
+                emergencies, and protect lives and livelihoods.
+              </p>
+
+              <p class="awp-motto">
+                Fire Prevention &bull; Emergency Response &bull; Community
+                Preparedness
+              </p>
+              <p class="awp-tagline-quote">
+                &ldquo;Because preparedness today can save a life
+                tomorrow.&rdquo;
+              </p>
+
+              <h4 class="awp-row__block-title">Impact</h4>
+              <ul class="awp-stats">
+                <li>5 Villages Connected</li>
+                <li>50+ Men Trained</li>
+                <li>100+ Women Trained</li>
+                <li>Strengthened Grassroots Preparedness</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. Yoga Wellness Initiative — image right -->
+      <article class="awp-row awp-row--reverse" id="yoga-wellness">
+        <div class="awp-row__media">
+          <span class="material-icons-outlined awp-row__icon-fallback"
+            >self_improvement</span
+          >
+
+          <div
+            class="awp-carousel"
+            data-awp-carousel
+            role="group"
+            aria-roledescription="carousel"
+            aria-label="Yoga Wellness Initiative photos"
+          >
+            <div class="awp-carousel__track">
+              <div class="awp-carousel__slide">
+                <img
+                  src="/frontend/assets/image/awareness/yogaWellness/DSC04330 (1).jpg"
+                  alt="Yoga Wellness Initiative photo 1"
+                  loading="lazy"
+                  onerror="this.closest('.awp-carousel__slide').style.display='none'"
+                />
+              </div>
+              <div class="awp-carousel__slide">
+                <img
+                  src="/frontend/assets/image/awareness/yogaWellness/DSC04358 (1).jpg"
+                  alt="Yoga Wellness Initiative photo 2"
+                  loading="lazy"
+                  onerror="this.closest('.awp-carousel__slide').style.display='none'"
+                />
+              </div>
+              <div class="awp-carousel__slide">
+                <img
+                  src="/frontend/assets/image/awareness/yogaWellness/DSC04381 (1).jpg"
+                  alt="Yoga Wellness Initiative photo 3"
+                  loading="lazy"
+                  onerror="this.closest('.awp-carousel__slide').style.display='none'"
+                />
+              </div>
+              <div class="awp-carousel__slide">
+                <img
+                  src="/frontend/assets/image/awareness/yogaWellness/yogaWellness.jpg"
+                  alt="Yoga Wellness Initiative photo 4"
+                  loading="lazy"
+                  onerror="this.closest('.awp-carousel__slide').style.display='none'"
+                />
+              </div>
+              <!-- <div class="awp-carousel__slide">
+                <img
+                  src="/frontend/assets/image/awareness/yogaWellness/yogaWellness-5.jpg"
+                  alt="Yoga Wellness Initiative photo 5"
+                  loading="lazy"
+                  onerror="this.closest('.awp-carousel__slide').style.display='none'"
+                />
+              </div> -->
+            </div>
+
+            <button
+              class="awp-carousel__btn awp-carousel__btn--prev"
+              type="button"
+              aria-label="Previous image"
+            >
+              <span class="material-icons-outlined">chevron_left</span>
+            </button>
+            <button
+              class="awp-carousel__btn awp-carousel__btn--next"
+              type="button"
+              aria-label="Next image"
+            >
+              <span class="material-icons-outlined">chevron_right</span>
+            </button>
+
+            <div class="awp-carousel__dots">
+              <button
+                class="awp-carousel__dot"
+                type="button"
+                aria-label="Go to image 1"
+              ></button>
+              <button
+                class="awp-carousel__dot"
+                type="button"
+                aria-label="Go to image 2"
+              ></button>
+              <button
+                class="awp-carousel__dot"
+                type="button"
+                aria-label="Go to image 3"
+              ></button>
+              <button
+                class="awp-carousel__dot"
+                type="button"
+                aria-label="Go to image 4"
+              ></button>
+              <button
+                class="awp-carousel__dot"
+                type="button"
+                aria-label="Go to image 5"
+              ></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="awp-row__content">
+          <h3>Yoga Wellness Initiative</h3>
+          <p class="awp-row__subheading">
+            Nurturing Physical, Mental &amp; Emotional Well-Being
+          </p>
+
+          <button class="awp-more-btn" type="button" aria-expanded="false">
+            <span class="awp-more-btn__label">Read More</span>
+            <span class="material-icons-outlined awp-more-btn__icon"
+              >expand_more</span
+            >
+          </button>
+
+          <div class="awp-row__more">
+            <div class="awp-row__more-inner">
+              <p>
+                The Yoga Wellness Initiative by MIAM Charitable Trust conducts
+                weekly Saturday sessions designed to nurture physical, mental,
+                and emotional well-being in children. By introducing young minds
+                to age-appropriate asanas, breathwork, and mindfulness
+                exercises, the program builds core physical fitness, enhances
+                academic concentration, and instills lifelong personal
+                discipline.
+              </p>
+              <p>
+                Beyond physical health, these interactive classes create a
+                positive, structured environment where children learn stress
+                management, self-awareness, and emotional resilience early in
+                life.
+              </p>
+
+              <h4 class="awp-row__block-title">Impact</h4>
+              <ul class="awp-stats">
+                <li>150+ Children Benefiting</li>
+                <li>3 Villages Connected</li>
+                <li>Promoting Focus, Discipline &amp; Health Awareness</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. School Eco Club — image left -->
+      <article class="awp-row" id="school-eco-club">
+        <div class="awp-row__media">
+          <span class="material-icons-outlined awp-row__icon-fallback"
+            >park</span
+          >
+
+          <div
+            class="awp-carousel"
+            data-awp-carousel
+            role="group"
+            aria-roledescription="carousel"
+            aria-label="School Eco Club photos"
+          >
+            <div class="awp-carousel__track">
+              <div class="awp-carousel__slide">
+                <img
+                  src="/frontend/assets/image/awareness/summerEnvironmental/DSC07044.jpg"
+                  alt="School Eco Club photo 1"
+                  loading="lazy"
+                  onerror="this.closest('.awp-carousel__slide').style.display='none'"
+                />
+              </div>
+              <div class="awp-carousel__slide">
+                <img
+                  src="/frontend/assets/image/awareness/summerEnvironmental/DSC07118.jpg"
+                  alt="School Eco Club photo 2"
+                  loading="lazy"
+                  onerror="this.closest('.awp-carousel__slide').style.display='none'"
+                />
+              </div>
+              <div class="awp-carousel__slide">
+                <img
+                  src="/frontend/assets/image/awareness/summerEnvironmental/DSC07134.jpg"
+                  alt="School Eco Club photo 3"
+                  loading="lazy"
+                  onerror="this.closest('.awp-carousel__slide').style.display='none'"
+                />
+              </div>
+              <div class="awp-carousel__slide">
+                <img
+                  src="/frontend/assets/image/awareness/summerEnvironmental/DSC07136.jpg"
+                  alt="School Eco Club photo 4"
+                  loading="lazy"
+                  onerror="this.closest('.awp-carousel__slide').style.display='none'"
+                />
+              </div>
+              <div class="awp-carousel__slide">
+                <img
+                  src="/frontend/assets/image/awareness/summerEnvironmental/summerAwareness.jpg"
+                  alt="School Eco Club photo 5"
+                  loading="lazy"
+                  onerror="this.closest('.awp-carousel__slide').style.display='none'"
+                />
+              </div>
+            </div>
+
+            <button
+              class="awp-carousel__btn awp-carousel__btn--prev"
+              type="button"
+              aria-label="Previous image"
+            >
+              <span class="material-icons-outlined">chevron_left</span>
+            </button>
+            <button
+              class="awp-carousel__btn awp-carousel__btn--next"
+              type="button"
+              aria-label="Next image"
+            >
+              <span class="material-icons-outlined">chevron_right</span>
+            </button>
+
+            <div class="awp-carousel__dots">
+              <button
+                class="awp-carousel__dot"
+                type="button"
+                aria-label="Go to image 1"
+              ></button>
+              <button
+                class="awp-carousel__dot"
+                type="button"
+                aria-label="Go to image 2"
+              ></button>
+              <button
+                class="awp-carousel__dot"
+                type="button"
+                aria-label="Go to image 3"
+              ></button>
+              <button
+                class="awp-carousel__dot"
+                type="button"
+                aria-label="Go to image 4"
+              ></button>
+              <button
+                class="awp-carousel__dot"
+                type="button"
+                aria-label="Go to image 5"
+              ></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="awp-row__content">
+          <h3>School Eco Club</h3>
+          <p class="awp-row__subheading">3-Day Environmental Summer Workshop</p>
+
+          <button class="awp-more-btn" type="button" aria-expanded="false">
+            <span class="awp-more-btn__label">Read More</span>
+            <span class="material-icons-outlined awp-more-btn__icon"
+              >expand_more</span
+            >
+          </button>
+
+          <div class="awp-row__more">
+            <div class="awp-row__more-inner">
+              <p>
+                Since 2025, MIAM, in partnership with Surjagad Ispat Pvt. Ltd.,
+                has been engaging children through play-based environmental
+                learning, planting, and hands-on activities.
+              </p>
+              <p>
+                The workshop nurtures sustainable habits, environmental
+                responsibility, and a lifelong connection with nature &mdash;
+                helping children grow into responsible green citizens.
+              </p>
+
+              <h4 class="awp-row__block-title">Implementation Footprint</h4>
+              <ul class="awp-stats">
+                <li><strong>2025:</strong>&nbsp;Wadlapeth ZP School</li>
+                <li><strong>2026:</strong>&nbsp;Jamgaon ZP School</li>
+              </ul>
+
+              <p class="awp-tagline-quote">
+                &ldquo;Learning Through Play. Growing with Nature.&rdquo;
+              </p>
+
+              <h4 class="awp-row__block-title">Impact</h4>
+              <ul class="awp-stats">
+                <li>4 Schools Connected</li>
+                <li>150+ Students Participated</li>
+                <li>Environmental Learning Through Plantation</li>
+                <li>Nature-Based Activities</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+    <!-- /.awp-list -->
+  </div>
+  <!-- /.awp-section__inner -->
+</section>
+
+<!-- ══════════════════════════════════════════
+     Read More / Read Less toggle
+     ══════════════════════════════════════════ -->
+<script>
+  (function () {
+    document.querySelectorAll(".awp-more-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var row = btn.closest(".awp-row");
+        if (!row) return;
+
+        var expanded = row.classList.toggle("is-expanded");
+        btn.setAttribute("aria-expanded", expanded ? "true" : "false");
+
+        var label = btn.querySelector(".awp-more-btn__label");
+        if (label) label.textContent = expanded ? "Read Less" : "Read More";
+      });
+    });
+  })();
+</script>
+
+<!-- ══════════════════════════════════════════
+     Image carousel: autoplay + prev/next + dots
+     ══════════════════════════════════════════ -->
+<script>
+  (function () {
+    document.querySelectorAll("[data-awp-carousel]").forEach(function (carousel) {
+      var track = carousel.querySelector(".awp-carousel__track");
+      var slides = Array.prototype.slice.call(
+        carousel.querySelectorAll(".awp-carousel__slide")
+      );
+      var dots = Array.prototype.slice.call(
+        carousel.querySelectorAll(".awp-carousel__dot")
+      );
+      var prevBtn = carousel.querySelector(".awp-carousel__btn--prev");
+      var nextBtn = carousel.querySelector(".awp-carousel__btn--next");
+
+      if (!track || slides.length === 0) return;
+
+      var index = 0;
+      var total = slides.length;
+      var AUTOPLAY_MS = 4500;
+      var timer = null;
+
+      function goTo(target) {
+        index = ((target % total) + total) % total;
+
+        track.style.transform = "translateX(-" + index * 100 + "%)";
+
+        slides.forEach(function (slide, i) {
+          slide.setAttribute("aria-hidden", i === index ? "false" : "true");
+        });
+
+        dots.forEach(function (dot, i) {
+          dot.classList.toggle("is-active", i === index);
+        });
+      }
+
+      function next() {
+        goTo(index + 1);
+      }
+
+      function prev() {
+        goTo(index - 1);
+      }
+
+      function startAutoplay() {
+        stopAutoplay();
+        if (total > 1) {
+          timer = setInterval(next, AUTOPLAY_MS);
+        }
+      }
+
+      function stopAutoplay() {
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+        }
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener("click", function () {
+          next();
+          startAutoplay();
+        });
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener("click", function () {
+          prev();
+          startAutoplay();
+        });
+      }
+
+      dots.forEach(function (dot, i) {
+        dot.addEventListener("click", function () {
+          goTo(i);
+          startAutoplay();
+        });
+      });
+
+      carousel.addEventListener("mouseenter", stopAutoplay);
+      carousel.addEventListener("mouseleave", startAutoplay);
+      carousel.addEventListener("touchstart", stopAutoplay, { passive: true });
+      carousel.addEventListener("touchend", startAutoplay, { passive: true });
+
+      goTo(0);
+      startAutoplay();
+    });
+  })();
+</script>

@@ -1,0 +1,139 @@
+/* ==========================================================
+   MIAM CHARITABLE TRUST
+   VIDEO GALLERY HERO
+========================================================== */
+
+.video-gallery-hero {
+  width: 100%;
+  background: #0b1f4d;
+  color: #ffffff;
+  padding: 110px 5% 100px;
+}
+
+.video-gallery-hero__inner {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* ==========================================================
+   EYEBROW
+========================================================== */
+
+.video-gallery-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  margin-bottom: 18px;
+
+  color: #ffffff;
+
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.video-gallery-hero__eyebrow::before,
+.video-gallery-hero__eyebrow::after {
+  content: "";
+
+  width: 35px;
+  height: 2px;
+
+  background: #cf2b23;
+}
+
+/* ==========================================================
+   TITLE
+========================================================== */
+
+.video-gallery-hero__title {
+  margin: 0;
+
+  font-family: "Lora", Georgia, serif;
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  font-weight: 700;
+
+  line-height: 1.2;
+
+  color: #ffffff;
+}
+
+.video-gallery-hero__title span {
+  color: #cf2b23;
+}
+
+/* ==========================================================
+   DESCRIPTION
+========================================================== */
+
+.video-gallery-hero__description {
+  max-width: 800px;
+
+  margin: 22px auto 0;
+
+  color: rgba(255, 255, 255, 0.82);
+
+  font-family: "DM Sans", sans-serif;
+  font-size: 1.05rem;
+
+  line-height: 1.8;
+}
+
+/* ==========================================================
+   TABLET
+========================================================== */
+
+@media (max-width: 768px) {
+
+  .video-gallery-hero {
+    padding: 85px 5% 75px;
+  }
+
+  .video-gallery-hero__title {
+    font-size: 2.8rem;
+  }
+
+  .video-gallery-hero__description {
+    font-size: 0.95rem;
+  }
+
+}
+
+/* ==========================================================
+   MOBILE
+========================================================== */
+
+@media (max-width: 600px) {
+
+  .video-gallery-hero {
+    padding: 70px 6% 65px;
+  }
+
+  .video-gallery-hero__eyebrow {
+    font-size: 0.68rem;
+    gap: 8px;
+  }
+
+  .video-gallery-hero__eyebrow::before,
+  .video-gallery-hero__eyebrow::after {
+    width: 22px;
+  }
+
+  .video-gallery-hero__title {
+    font-size: 2.15rem;
+  }
+
+  .video-gallery-hero__description {
+    margin-top: 16px;
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+
+}

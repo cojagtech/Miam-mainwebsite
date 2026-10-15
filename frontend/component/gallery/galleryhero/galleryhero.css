@@ -1,0 +1,306 @@
+/* =========================================================
+   MIAM CHARITABLE TRUST
+   GALLERY HERO
+========================================================= */
+
+.gallery-hero {
+  width: 100%;
+  min-height: 58vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #0b1f4d;
+  color: #ffffff;
+
+  padding: 100px 5% 90px;
+
+  position: relative;
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   SUBTLE BACKGROUND EFFECT
+========================================================= */
+
+.gallery-hero::before {
+  content: "";
+
+  position: absolute;
+
+  width: 420px;
+  height: 420px;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.035);
+
+  top: -180px;
+  right: -100px;
+
+  pointer-events: none;
+}
+
+.gallery-hero::after {
+  content: "";
+
+  position: absolute;
+
+  width: 300px;
+  height: 300px;
+
+  border-radius: 50%;
+
+  background: rgba(207, 43, 35, 0.08);
+
+  bottom: -150px;
+  left: -80px;
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   CONTAINER
+========================================================= */
+
+.gallery-hero__container {
+  width: 100%;
+  max-width: 950px;
+
+  margin: 0 auto;
+
+  text-align: center;
+
+  position: relative;
+  z-index: 2;
+}
+
+
+/* =========================================================
+   EYEBROW
+========================================================= */
+
+.gallery-hero__eyebrow {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  margin-bottom: 18px;
+
+  color: #ffffff;
+
+  font-family: "DM Sans", sans-serif;
+
+  font-size: 0.78rem;
+
+  font-weight: 700;
+
+  letter-spacing: 0.18em;
+
+  text-transform: uppercase;
+}
+
+.gallery-hero__eyebrow::before,
+.gallery-hero__eyebrow::after {
+  content: "";
+
+  width: 34px;
+  height: 2px;
+
+  background: #cf2b23;
+
+  display: block;
+}
+
+
+/* =========================================================
+   TITLE
+========================================================= */
+
+.gallery-hero__title {
+  margin: 0;
+
+  font-family: "Lora", Georgia, serif;
+
+  font-size: clamp(2.8rem, 6vw, 5rem);
+
+  line-height: 1.15;
+
+  font-weight: 700;
+
+  color: #ffffff;
+}
+
+.gallery-hero__title em {
+  color: #cf2b23;
+
+  font-style: italic;
+
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.gallery-hero__description {
+  max-width: 760px;
+
+  margin: 25px auto 0;
+
+  font-family: "DM Sans", sans-serif;
+
+  font-size: 1.05rem;
+
+  line-height: 1.8;
+
+  color: rgba(255, 255, 255, 0.82);
+}
+
+
+/* =========================================================
+   BUTTON
+========================================================= */
+
+.gallery-hero__button {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  margin-top: 32px;
+
+  padding: 14px 27px;
+
+  border-radius: 999px;
+
+  background: #cf2b23;
+
+  color: #ffffff;
+
+  text-decoration: none;
+
+  font-family: "DM Sans", sans-serif;
+
+  font-size: 0.95rem;
+
+  font-weight: 700;
+
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.gallery-hero__button .material-icons-outlined {
+  font-size: 20px;
+}
+
+.gallery-hero__button:hover {
+  background: #ffffff;
+
+  color: #0b1f4d;
+
+  transform: translateY(-3px);
+
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 768px) {
+
+  .gallery-hero {
+    min-height: 52vh;
+
+    padding: 85px 6% 75px;
+  }
+
+  .gallery-hero__title {
+    font-size: clamp(2.5rem, 8vw, 4rem);
+  }
+
+  .gallery-hero__description {
+    font-size: 0.98rem;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+  .gallery-hero {
+    min-height: 50vh;
+
+    padding: 75px 5% 65px;
+  }
+
+  .gallery-hero__eyebrow {
+    font-size: 0.68rem;
+
+    gap: 8px;
+  }
+
+  .gallery-hero__eyebrow::before,
+  .gallery-hero__eyebrow::after {
+    width: 22px;
+  }
+
+  .gallery-hero__title {
+    font-size: 2.4rem;
+  }
+
+  .gallery-hero__description {
+    margin-top: 18px;
+
+    font-size: 0.9rem;
+
+    line-height: 1.7;
+  }
+
+  .gallery-hero__button {
+    margin-top: 25px;
+
+    padding: 12px 21px;
+
+    font-size: 0.88rem;
+  }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 400px) {
+
+  .gallery-hero {
+    padding: 65px 5% 55px;
+  }
+
+  .gallery-hero__title {
+    font-size: 2.1rem;
+  }
+
+  .gallery-hero__description {
+    font-size: 0.86rem;
+  }
+
+}

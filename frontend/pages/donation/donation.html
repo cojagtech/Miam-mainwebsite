@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Donations — Mïam Charitable Trust</title>
+
+   <script>
+  (function() {
+    var m = location.pathname.match(/^(.*?\/frontend\/)/i);
+    var root = m ? m[1] : '/';
+    document.write('<link rel="stylesheet" href="' + root + 'common/newLoader/pageLoader.css">');
+    document.write('<script src="' + root + 'common/newLoader/pageLoader.js"><\/script>');
+  })();
+</script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet" />
+
+  <!-- Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet" />
+
+  <!-- Loader -->
+  <link rel="stylesheet" href="../../common/loader/loader.css" />
+  <link rel="stylesheet" href="../../common/pageTransition/pageTransition.css" />
+
+</head>
+
+<body class="page-donation">
+  <div id="header-placeholder"></div>
+
+  <main>
+    <div id="donation-hero-placeholder"></div>
+    <div id="donation-choose-placeholder"></div>
+    <div id="donation-need-form-placeholder"></div>
+    <div id="donation-birthday-form-placeholder"></div>
+    <div id="donation-cause-select-placeholder"></div>
+    <div id="donation-cause-form-environment-placeholder"></div>
+    <div id="donation-cause-form-education-placeholder"></div>
+    <div id="donation-cause-form-women-placeholder"></div>
+    <div id="donation-cause-form-animal-placeholder"></div>
+    <div id="donation-cause-form-community-placeholder"></div>
+    <div id="donation-why-donate-placeholder"></div>
+    <div id="donation-FAQ-placeholder"></div>
+    <div id="donation-CTA-placeholder"></div>
+  </main>
+
+  <div id="footer-placeholder"></div>
+  <div id="donation-secure-payment-placeholder"></div>
+
+  <script src="../../js/componentLoader.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      loadComponent("/frontend/layout/header/header.html", "header-placeholder");
+      loadComponent("/frontend/layout/footer/footer.html", "footer-placeholder");
+
+      loadComponent("/frontend/component/donationDynamic/donationHero/donationHero.html", "donation-hero-placeholder");
+      loadComponent("/frontend/component/donationDynamic/donationWhyDonate/donationWhyDonate.html", "donation-why-donate-placeholder");
+      loadComponent("/frontend/component/donationDynamic/donationChoose/donationChoose.html", "donation-choose-placeholder");
+      loadComponent("/frontend/component/donationDynamic/needDonateForm/needDonateForm.html", "donation-need-form-placeholder");
+      loadComponent("/frontend/component/donationDynamic/birthdayDonateForm/birthdayDonateForm.html", "donation-birthday-form-placeholder");
+      loadComponent("/frontend/component/donationDynamic/donationCauseSelect/donationCauseSelect.html", "donation-cause-select-placeholder");
+      loadComponent("/frontend/component/donationDynamic/donationCauseDonationForm/environmentCauseDonationForm.html", "donation-cause-form-environment-placeholder");
+      loadComponent("/frontend/component/donationDynamic/donationCauseDonationForm/educationCauseDonationForm.html", "donation-cause-form-education-placeholder");
+      loadComponent("/frontend/component/donationDynamic/donationCauseDonationForm/womenCauseDonationForm.html", "donation-cause-form-women-placeholder");
+      loadComponent("/frontend/component/donationDynamic/donationCauseDonationForm/animalCauseDonationForm.html", "donation-cause-form-animal-placeholder");
+      loadComponent("/frontend/component/donationDynamic/donationCauseDonationForm/communityCauseDonationForm.html", "donation-cause-form-community-placeholder");
+      loadComponent("/frontend/component/donationDynamic/donationFAQ/donationFAQ.html", "donation-FAQ-placeholder");
+      loadComponent("/frontend/component/donationDynamic/donationCTA/donationCTA.html", "donation-CTA-placeholder");
+      loadComponent("/frontend/component/donationDynamic/securePayment/securePayment.html", "donation-secure-payment-placeholder");
+    });
+  </script>
+
+  <!-- Show / hide donation forms: needDonateForm, birthdayDonateForm,
+       causeSelect, and the 5 causeDonationForm variants.
+       Class-based, so any future .dn-toggle-section is picked up automatically. -->
+  <script>
+    (function () {
+      function closeAllForms() {
+        document.querySelectorAll(".dn-toggle-section").forEach(function (section) {
+          section.hidden = true;
+        });
+      }
+
+      // Opens a toggle section (a form, or the cause-select grid) and scrolls to it
+      function openForm(id) {
+        closeAllForms();
+        var section = document.getElementById(id);
+        if (!section) return;
+        section.hidden = false;
+        requestAnimationFrame(function () {
+          section.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      }
+
+      // Closes the current section and returns to a target — either another
+      // toggle section (re-opened) or a static, always-visible section (just scrolled to)
+      function closeAndReturn(currentId, returnId) {
+        var current = document.getElementById(currentId);
+        if (current) current.hidden = true;
+
+        var target = document.getElementById(returnId);
+        if (!target) return;
+
+        if (target.classList.contains("dn-toggle-section")) {
+          target.hidden = false;
+        }
+        requestAnimationFrame(function () {
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      }
+
+      // Event delegation — works even though cards/forms load asynchronously
+      document.addEventListener("click", function (e) {
+        var opener = e.target.closest("[data-open-form]");
+        if (opener) {
+          e.preventDefault();
+          openForm(opener.getAttribute("data-open-form"));
+          return;
+        }
+
+        var closer = e.target.closest("[data-close-form]");
+        if (closer) {
+          e.preventDefault();
+          var currentId = closer.getAttribute("data-close-form");
+          var returnId = closer.getAttribute("data-return-to") || "donation-options";
+          closeAndReturn(currentId, returnId);
+        }
+      });
+    })();
+  </script>
+
+  <script src="../../layout/header/header.js" defer></script>
+  <script src="../../common/loader/pageLoader.js"></script>
+  <script src="../../common/pageTransition/pageTransition.js" defer></script>
+</body>
+
+</html>

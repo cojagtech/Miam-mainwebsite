@@ -1,0 +1,105 @@
+:root{
+  --navy:#0B1F4D;
+  --coral:#D94A47;
+  --coral-dark:#B93733;
+  --ink:#16213E;
+  --ink-soft:#5B6478;
+  --line:#E7E9F0;
+  --radius:16px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+
+body{font-family:'Poppins',sans-serif;}
+
+h2,h4{
+  font-family:'Playfair Display',serif;
+  font-weight:700;
+  color:var(--navy);
+  line-height:1.15;
+}
+
+a{text-decoration:none;color:inherit;}
+
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px;}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:#004E8F;
+}
+.eyebrow::before{
+  content:"";width:22px;height:2px;background:var(--coral);display:inline-block;
+}
+
+.head{text-align:center;max-width:680px;margin:0 auto 56px;}
+.head h2{font-size:clamp(28px,3.2vw,38px);margin-top:14px;}
+
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:13px 26px;border-radius:999px;
+  font-weight:600;font-size:14.5px;
+  border:none;cursor:pointer;transition:transform .2s ease, box-shadow .2s ease;
+}
+.btn-coral{
+  background:var(--coral);color:#fff;
+  box-shadow:0 10px 24px -8px rgba(217,74,71,.65);
+}
+.btn-coral:hover{
+  transform:translateY(-2px);
+  box-shadow:0 14px 30px -8px rgba(217,74,71,.75);
+}
+
+/* ===== TIERS ===== */
+.tiers{padding:96px 0;}
+
+.tiers-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
+}
+@media(max-width:900px){.tiers-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){.tiers-grid{grid-template-columns:1fr;}}
+
+.tier{
+  border:1.5px solid var(--line);border-radius:var(--radius);
+  padding:28px 24px;background:#fff;position:relative;
+  transition:border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.tier:hover{
+  border-color:var(--coral);
+  transform:translateY(-4px);
+  box-shadow:0 18px 34px -22px rgba(217,74,71,.5);
+}
+
+.tier.featured{
+  border-color:var(--navy);
+  background:linear-gradient(180deg,#fff, #F4F8FF);
+}
+.tier.featured::before{
+  content:"MOST NEEDED";position:absolute;top:-11px;left:24px;
+  background:var(--navy);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.08em;
+  padding:5px 12px;border-radius:999px;
+}
+
+.tier .amount{
+  font-family:'Playfair Display',serif;font-size:30px;color:var(--coral);font-weight:700;
+}
+.tier h4{font-size:15.5px;font-weight:600;margin:10px 0 8px;color:#004E8F;}
+.tier p{font-size:13.5px;color:var(--ink-soft);}
+
+.tier-custom{
+  border:1.5px dashed var(--coral);border-radius:var(--radius);
+  padding:28px 24px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:10px;
+  background:#FFF7F6;
+}
+.tier-custom h4{color:var(--coral-dark);font-size:16px;}
+.tier-custom p{font-size:13.5px;color:var(--ink-soft);}
+.tier-custom input{
+  width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);
+  font-size:14px;font-family:inherit;
+}
+.tier-custom .btn{margin-top:6px;}
+
+@media(max-width:768px){
+  .tiers{padding:64px 0;}
+  .wrap{padding:0 20px;}
+}

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" class="mm-preload">
+
+<head>
+    <style id="mm-anti-fouc">html.mm-preload{visibility:hidden;animation:mm-force-reveal 0s 1.4s forwards}@keyframes mm-force-reveal{to{visibility:visible}}</style>
+<meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campaign — Mïam Charitable Trust</title>
+
+   <script>
+  (function() {
+    var m = location.pathname.match(/^(.*?\/frontend\/)/i);
+    var root = m ? m[1] : '/';
+    document.write('<link rel="stylesheet" href="' + root + 'common/newLoader/pageLoader.css">');
+    document.write('<script src="' + root + 'common/newLoader/pageLoader.js"><\/script>');
+  })();
+</script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet" />
+
+  <!-- Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet" />
+
+  <!-- Loader -->
+  <link rel="stylesheet" href="../../common/loader/loader.css" />
+
+  <!-- Component CSS -->
+  <link rel="stylesheet" href="/frontend\component\campaign2\campaignHero\campaignHero.css" />
+  <link rel="stylesheet" href="/frontend\component\campaign2\campaignVision\campaignVision.css" />
+  <link rel="stylesheet" href="/frontend\component\campaign2\campaignContribution\campaignContribution.css" />
+  <link rel="stylesheet" href="/frontend\component\campaign2\campaignGoal\campaignGoal.css" />
+  <link rel="stylesheet" href="/frontend\component\campaign2\campaignChoose\campaignChoose.css" />
+  <link rel="stylesheet" href="/frontend\component\campaign2\campaignFunding\campaignFunding.css" />
+  <link rel="stylesheet" href="/frontend\component\campaign2\campaignJourney\campaignJourney.css" />
+  <link rel="stylesheet" href="/frontend\component\campaign2\campaignImpact\campaignImpact.css" />
+  <link rel="stylesheet" href="/frontend\component\campaign2\campaignStoryOfChange\campaignStoryOfChange.css" />
+  <link rel="stylesheet" href="/frontend\component\campaign2\campaignUpdate\campaignUpdate.css" />
+  <link rel="stylesheet" href="/frontend\component\campaign2\campaignSupport\campaignSupport.css" />
+  <link rel="stylesheet" href="/frontend\component\campaign2\campaignFaq\campaignFaq.css" />
+  <link rel="stylesheet" href="/frontend\component\campaign2\campaignCta\campaignCta.css" />
+  <link rel="stylesheet"
+    href="../../component/campaign/campaignHowDonationCreateImpact/campaignHowDonationCreateImpact.css" />
+  <link rel="stylesheet" href="../../component/campaign/campaignImpactGlance/campaignImpactGlance.css" />
+  <link rel="stylesheet" href="../../component/campaign/campaignBecomeADoner/campaignBecomeADoner.css" />
+
+  <!-- Common Campaign CSS -->
+  <link rel="stylesheet" href="campaign.css" />
+  <link rel="stylesheet" href="../../layout/header/header.css" />
+  <link rel="stylesheet" href="../../layout/footer/footer.css" />
+  <link rel="stylesheet" href="../../common/pageTransition/pageTransition.css" />
+</head>
+
+<body class="page-campaign">
+  <div id="header-placeholder"></div>
+
+  <main>
+    <div id="campaign-hero-placeholder"></div>
+    <div id="campaign-Vision-placeholder"></div>
+    <div id="campaign-Contribution-placeholder"></div>
+    <div id="campaign-Goal-placeholder"></div>
+    <div id="campaign-Choose-placeholder"></div>
+    <div id="campaign-Funding-placeholder"></div>
+    <div id="campaign-Journey-placeholder"></div>
+    <div id="campaign-Impact-placeholder"></div>
+    <div id="campaign-StoryOfChange-placeholder"></div>
+    <div id="campaign-Update-placeholder"></div>
+    <div id="campaign-Support-placeholder"></div>
+    <div id="campaign-Faq-placeholder"></div>
+    <div id="campaign-Cta-placeholder"></div>
+    <div id="campaign-impact-glance-placeholder"></div>
+    <div id="campaign-become-a-doner-placeholder"></div>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="../../js/componentLoader.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      loadComponent("/frontend/layout/header/header.html", "header-placeholder");
+      loadComponent("/frontend/layout/footer/footer.html", "footer-placeholder");
+
+      loadComponent("/frontend/component/campaign2/campaignHero/campaignHero.html", "campaign-hero-placeholder");
+      loadComponent("/frontend/component/campaign2/campaignVision/campaignVision.html", "campaign-Vision-placeholder");
+      loadComponent("/frontend/component/campaign2/campaignContribution/campaignContribution.html", "campaign-Contribution-placeholder");
+      loadComponent("/frontend/component/campaign2/campaignGoal/campaignGoal.html", "campaign-Goal-placeholder");
+      loadComponent("/frontend/component/campaign2/campaignChoose/campaignChoose.html", "campaign-Choose-placeholder");
+      loadComponent("/frontend/component/campaign2/campaignFunding/campaignFunding.html", "campaign-Funding-placeholder");
+      loadComponent("/frontend/component/campaign2/campaignJourney/campaignJourney.html", "campaign-Journey-placeholder");
+      loadComponent("/frontend/component/campaign2/campaignImpact/campaignImpact.html", "campaign-Impact-placeholder");
+      loadComponent("/frontend/component/campaign2/campaignStoryOfChange/campaignStoryOfChange.html", "campaign-StoryOfChange-placeholder");
+      loadComponent("/frontend/component/campaign2/campaignUpdate/campaignUpdate.html", "campaign-Update-placeholder");
+      loadComponent("/frontend/component/campaign2/campaignSupport/campaignSupport.html", "campaign-Support-placeholder");
+      loadComponent("/frontend/component/campaign2/campaignFaq/campaignFaq.html", "campaign-Faq-placeholder");
+      loadComponent("/frontend/component/campaign2/campaignCta/campaignCta.html", "campaign-Cta-placeholder");
+      loadComponent("/frontend/component/campaign2/campaignImpactGlance/campaignImpactGlance.html", "campaign-ImpactGlance-placeholder");
+      loadComponent("/frontend/component/campaign2/campaignBecomeADoner/campaignBecomeADoner.html", " campaign-BecomeADoner-placeholder");
+
+      // --- Dedupe fix: remove duplicate "Beyond Funding" sections ---
+      // Some components load asynchronously, so wait a moment for all
+      // fetches to finish before checking for duplicates.
+      setTimeout(function () {
+        var beyondSections = document.querySelectorAll(".beyond");
+        if (beyondSections.length > 1) {
+          for (var i = 1; i < beyondSections.length; i++) {
+            beyondSections[i].remove();
+          }
+        }
+      }, 500);
+    });
+  </script>
+
+  <script src="../../layout/header/header.js" defer></script>
+  <script src="../../common/loader/pageLoader.js"></script>
+  <script src="../../common/pageTransition/pageTransition.js" defer></script>
+</body>
+
+</html>

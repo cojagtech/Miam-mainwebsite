@@ -1,0 +1,430 @@
+/* ==========================================================
+   MIAM CHARITABLE TRUST
+   VIDEO GALLERY
+========================================================== */
+
+:root {
+  --video-blue: #24499f;
+  --video-blue-dark: #0b1f4d;
+  --video-red: #cf2b23;
+
+  --video-text: #39465e;
+  --video-muted: #5d6778;
+
+  --video-light: #f6f9fd;
+  --video-border: #e5ebf3;
+
+  --video-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  --video-shadow-hover: 0 18px 40px rgba(0, 0, 0, 0.18);
+}
+
+
+/* ==========================================================
+   GLOBAL
+========================================================== */
+
+.miam-video-gallery {
+  width: 100%;
+
+  padding: 5rem 5%;
+
+  background: #ffffff;
+
+  font-family: "DM Sans", system-ui, sans-serif;
+}
+
+.video-gallery-container {
+  width: 100%;
+
+  max-width: 1400px;
+
+  margin: 0 auto;
+}
+
+
+/* ==========================================================
+   HEADER
+========================================================== */
+
+.video-gallery-header {
+  text-align: center;
+
+  margin-bottom: 3.5rem;
+}
+
+.video-gallery-eyebrow {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  margin-bottom: 12px;
+
+  color: var(--video-blue);
+
+  font-size: 0.76rem;
+
+  font-weight: 700;
+
+  letter-spacing: 0.15em;
+
+  text-transform: uppercase;
+}
+
+.video-gallery-eyebrow::before,
+.video-gallery-eyebrow::after {
+  content: "";
+
+  width: 30px;
+
+  height: 2px;
+
+  background: var(--video-blue);
+}
+
+
+.video-gallery-title {
+  margin: 0;
+
+  color: var(--video-blue-dark);
+
+  font-family: "Lora", Georgia, serif;
+
+  font-size: clamp(2rem, 3.5vw, 3rem);
+
+  font-weight: 700;
+
+  line-height: 1.2;
+}
+
+.video-gallery-title span {
+  color: var(--video-red);
+}
+
+
+.video-gallery-description {
+  max-width: 800px;
+
+  margin: 18px auto 0;
+
+  color: var(--video-muted);
+
+  font-size: 1rem;
+
+  line-height: 1.8;
+}
+
+
+/* ==========================================================
+   VIDEO GRID
+========================================================== */
+
+.video-gallery-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 30px;
+}
+
+
+/* ==========================================================
+   VIDEO CARD
+========================================================== */
+
+.video-card {
+  overflow: hidden;
+
+  background: #ffffff;
+
+  border: 1px solid var(--video-border);
+
+  border-radius: 16px;
+
+  box-shadow: var(--video-shadow);
+
+  display: flex;
+
+  flex-direction: column;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.video-card:hover {
+  transform: translateY(-8px);
+
+  box-shadow: var(--video-shadow-hover);
+}
+
+
+/* ==========================================================
+   VIDEO IMAGE
+========================================================== */
+
+.video-card__image {
+  position: relative;
+
+  width: 100%;
+
+  aspect-ratio: 16 / 9;
+
+  overflow: hidden;
+
+  background: #dfe7f0;
+}
+
+.video-card__image img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+
+  transition: transform 0.5s ease;
+}
+
+.video-card:hover .video-card__image img {
+  transform: scale(1.06);
+}
+
+
+/* ==========================================================
+   PLAY ICON OVER IMAGE
+========================================================== */
+
+.video-card__play {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: 58px;
+  height: 58px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  transform: translate(-50%, -50%);
+
+  border-radius: 50%;
+
+  background: rgba(11, 31, 77, 0.9);
+
+  color: #ffffff;
+
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.video-card__play .material-icons-outlined {
+  font-size: 34px;
+
+  margin-left: 3px;
+}
+
+.video-card:hover .video-card__play {
+  background: var(--video-red);
+
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+
+/* ==========================================================
+   CARD CONTENT
+========================================================== */
+
+.video-card__content {
+  padding: 20px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  flex: 1;
+}
+
+.video-card__content h3 {
+  margin: 0 0 18px;
+
+  color: var(--video-blue);
+
+  font-family: "Lora", Georgia, serif;
+
+  font-size: 1.2rem;
+
+  line-height: 1.4;
+}
+
+
+/* ==========================================================
+   WATCH BUTTON
+========================================================== */
+
+.video-card__button {
+  margin-top: auto;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  width: 100%;
+
+  padding: 13px 18px;
+
+  border-radius: 999px;
+
+  background: var(--video-red);
+
+  color: #ffffff;
+
+  text-decoration: none;
+
+  font-size: 0.92rem;
+
+  font-weight: 600;
+
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.video-card__button:hover {
+  background: var(--video-blue);
+
+  transform: translateY(-2px);
+}
+
+.video-card__button .material-icons-outlined {
+  font-size: 20px;
+}
+
+
+/* ==========================================================
+   TABLET
+   2 CARDS PER ROW
+========================================================== */
+
+@media (max-width: 991px) {
+
+  .miam-video-gallery {
+    padding: 4rem 4%;
+  }
+
+  .video-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 25px;
+  }
+
+}
+
+
+/* ==========================================================
+   SMALL TABLET
+========================================================== */
+
+@media (max-width: 700px) {
+
+  .video-gallery-grid {
+    gap: 20px;
+  }
+
+  .video-gallery-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .video-gallery-description {
+    font-size: 0.94rem;
+  }
+
+}
+
+
+/* ==========================================================
+   MOBILE
+   1 CARD PER ROW
+========================================================== */
+
+@media (max-width: 600px) {
+
+  .miam-video-gallery {
+    padding: 3.5rem 5%;
+  }
+
+  .video-gallery-grid {
+    grid-template-columns: 1fr;
+
+    gap: 22px;
+  }
+
+  .video-gallery-header {
+    margin-bottom: 2.2rem;
+  }
+
+  .video-gallery-eyebrow {
+    font-size: 0.68rem;
+
+    gap: 7px;
+  }
+
+  .video-gallery-eyebrow::before,
+  .video-gallery-eyebrow::after {
+    width: 20px;
+  }
+
+  .video-gallery-title {
+    font-size: 2rem;
+  }
+
+  .video-gallery-description {
+    font-size: 0.88rem;
+
+    line-height: 1.7;
+  }
+
+  .video-card {
+    border-radius: 13px;
+  }
+
+  .video-card__content {
+    padding: 17px;
+  }
+
+  .video-card__content h3 {
+    font-size: 1.1rem;
+  }
+
+}
+
+
+/* ==========================================================
+   SMALL MOBILE
+========================================================== */
+
+@media (max-width: 400px) {
+
+  .miam-video-gallery {
+    padding: 3rem 4%;
+  }
+
+  .video-gallery-grid {
+    gap: 18px;
+  }
+
+  .video-card__play {
+    width: 50px;
+    height: 50px;
+  }
+
+}

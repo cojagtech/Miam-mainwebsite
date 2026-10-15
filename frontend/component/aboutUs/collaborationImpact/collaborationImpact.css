@@ -1,0 +1,226 @@
+/* ==========================================================
+   collaborationImpact.css
+   Premium "Our Partners" Section
+   ========================================================== */
+
+/* .au-inner{
+    max-width:1200px;
+    margin:auto;
+    padding:0 5%;
+}
+
+.au-sec{
+    padding:7rem 0;
+}*/
+
+.au-sec--surface{
+    background:#f7f2ea;
+}
+
+/*.au-sec-header{
+    text-align:center;
+    margin-bottom:4rem;
+}
+
+.eyebrow{
+    display:inline-block;
+    font-size:.82rem;
+    font-weight:700;
+    letter-spacing:.32em;
+    text-transform:uppercase;
+    color:#2f63f6;
+    margin-bottom:1rem;
+}
+
+.section-heading{
+    font-family:"Lora",serif;
+    font-size:clamp(3rem,5vw,4.5rem);
+    line-height:1.1;
+    color:#181818;
+    margin-bottom:1rem;
+}
+
+.section-heading em{
+    color:#2f63f6;
+    font-style:italic;
+}
+
+.section-sub{
+    max-width:760px;
+    margin:auto;
+    font-size:1.15rem;
+    color:#596273;
+    line-height:1.8;
+} */
+
+/* ================= Grid ================= */
+
+.partners-cats{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:2rem;
+}
+
+/* ================= Card ================= */
+
+.partner-cat{
+    background:#fff;
+    border-radius:20px;
+    border:1px solid #1e3a8a1f;
+    padding:2rem;
+    box-shadow:0 10px 40px rgba(10,30,70,.08);
+}
+
+.partner-cat:hover{
+    transform:translateY(-8px);
+    box-shadow:0 25px 60px rgba(10,30,70,.15);
+}
+
+.partner-cat__head{
+    display:flex;
+    align-items:center;
+    gap:0.75rem;
+    margin-bottom:1rem;
+}
+
+.partner-cat__icon{
+    width:44px;
+    height:44px;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+}
+
+.partner-cat__icon .material-icons-outlined{
+    font-size:22px!important;
+}
+
+.partner-cat__icon--teal {
+  background: #2563eb1a;
+  color: #2563eb;
+}
+
+.partner-cat__icon--teal .material-icons-outlined {
+  color: #2563eb;
+}
+
+.partner-cat__icon--coral{
+    background:#d94a471a;
+}
+
+.partner-cat__icon--coral .material-icons-outlined {
+  color: #d94a47;
+}
+
+.partner-cat__icon--amber{
+    Background : rgb(178, 242, 160);
+}
+
+.partner-cat__icon--amber .material-icons-outlined {
+  color: #296101;
+}
+
+.partner-cat__icon--forest{
+    background: rgba(59, 130, 246, 0.1);
+}
+
+.partner-cat__icon--forest .material-icons-outlined {
+  color: #3b82f6;
+}
+
+.partner-cat h3{
+    font-family: "Lora", serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 0.4rem;
+}
+
+.partner-cat p{
+    font-size: 0.9rem;
+  color: #4a4a4a;
+  line-height: 1.65;
+}
+
+/* ================= Bottom strip ================= */
+
+.partner-logo-strip{
+    display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid #1e3a8a1f;
+}
+
+.partner-logo-placeholder{
+    padding: 0.45rem 1rem;
+  background: #f7f2ea;
+  border: 1px dashed #1e3a8a1f;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  color: #7a7a7a;
+  font-style: italic;
+}
+
+/* ================= Wave ================= */
+
+.wave-au{
+    line-height:0;
+    overflow:hidden;
+    margin-top:-1px;
+}
+
+.wave-au svg{
+    display:block;
+    width:100%;
+}
+
+/* ================= Responsive ================= */
+
+@media(max-width:1100px){
+
+.partners-cats{
+    grid-template-columns:1fr;
+}
+
+}
+
+@media(max-width:768px){
+
+.au-sec{
+    padding:5rem 0;
+}
+
+.section-heading{
+    font-size:2.6rem;
+}
+
+.section-sub{
+    font-size:1rem;
+}
+
+.partner-cat{
+    padding:1.6rem;
+}
+
+.partner-cat h3{
+    font-size:1.55rem;
+}
+
+.partner-cat p{
+    font-size:.96rem;
+}
+
+.partner-cat__icon{
+    width:52px;
+    height:52px;
+}
+
+.partner-cat__icon .material-icons-outlined{
+    font-size:26px!important;
+}
+
+}

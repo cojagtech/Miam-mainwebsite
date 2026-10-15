@@ -1,0 +1,508 @@
+/* ═══════════════════════════════════════════════════════
+   COMPONENT: Environment / Approach
+   environmentApproach.css
+   (Self-contained — no external CSS variables required)
+   ═══════════════════════════════════════════════════════ */
+
+.env-approach {
+  padding: 5rem 1.5rem 5.5rem;
+  background: #FFFFFF;
+  box-sizing: border-box;
+}
+
+.env-approach *,
+.env-approach *::before,
+.env-approach *::after {
+  box-sizing: inherit;
+}
+
+.env-approach__inner {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.env-approach__header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 2rem;
+}
+
+.env-eyebrow--green {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  width: fit-content;
+  margin: 0 auto 1rem;
+
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #15803D;
+}
+
+.env-eyebrow--green::before,
+.env-eyebrow--green::after {
+  content: "";
+  display: block;
+  width: 26px;
+  height: 2px;
+  background: #15803D;
+  flex-shrink: 0;
+}
+.env-eyebrow--green .material-icons-outlined {
+  font-size: 18px;
+  color: #15803D;
+}
+
+.env-section-heading {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: #1F2937;
+  margin: 0 0 1.25rem;
+  line-height: 1.2;
+}
+.env-section-heading em {
+  font-style: italic;
+  color: #15803D;
+  font-weight: 700;
+}
+
+.env-section-sub {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  color: #6B7280;
+  max-width: 640px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* ── Hub-and-spoke model diagram ── */
+.env-approach-diagram {
+  position: relative;
+  width: min(600px, 92vw);
+  aspect-ratio: 1 / 1;
+  margin: 3rem auto 2.5rem;
+}
+
+.env-approach-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.env-approach-lines line {
+  stroke: rgba(21, 128, 61, 0.18);
+  stroke-width: 1.4;
+  stroke-dasharray: 3 4;
+}
+
+.env-approach-hub {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 24%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: #14532D;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: 0 14px 34px rgba(20, 83, 45, 0.3);
+  padding: 6px;
+  z-index: 2;
+}
+.env-approach-hub .material-icons-outlined {
+  font-size: clamp(20px, 2.6vw, 30px);
+  color: #FBBF24;
+  margin-bottom: 4px;
+}
+.env-approach-hub__label {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(10px, 1.15vw, 13.5px);
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.25;
+}
+.env-approach-hub__sub {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(7.5px, 0.85vw, 9.5px);
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.65);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 2px;
+}
+
+.env-approach-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 136px;
+  z-index: 2;
+}
+
+.env-approach-node__icon {
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: #F0FDF4;
+  border: 1.5px solid rgba(21, 128, 61, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
+  flex-shrink: 0;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.env-approach-node:hover .env-approach-node__icon {
+  transform: translateY(-3px);
+  border-color: rgba(21, 128, 61, 0.35);
+  box-shadow: 0 12px 26px rgba(21, 128, 61, 0.16);
+}
+.env-approach-node__icon .material-icons-outlined {
+  font-size: 33px;
+  color: #15803D;
+}
+
+.env-approach-node__label {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #1F2937;
+  line-height: 1.35;
+  margin: 0;
+  background: #FFFFFF;
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+/* ── Closing statement ── */
+.env-approach-closing {
+  text-align: center;
+  margin-top: 1rem;
+}
+.env-approach-closing__rule {
+  width: 56px;
+  height: 2px;
+  background:  #15803D;
+  margin: 0 auto 1.5rem;
+}
+.env-approach-closing__text {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  color: #004E8F;
+  max-width: 640px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+/* Wave divider */
+.env-approach-wave {
+  position: relative;
+  width: 100%;
+  height: 80px;
+  color: #FBF3E8;      /* the surface it transitions INTO (matches env-challenges cream) */
+  background: #FFFFFF; /* the surface it transitions FROM */
+  line-height: 0;
+}
+.env-approach-wave svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Reveal animation (shared pattern) ── */
+.reveal {
+  opacity: 1;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.08s; }
+.reveal-delay-2 { transition-delay: 0.16s; }
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .env-section-heading { font-size: 1.9rem; }
+}
+
+@media (max-width: 640px) {
+
+  .env-approach {
+    padding: 3.5rem 1.25rem 4rem;
+  }
+
+  /* Keep desktop flowchart layout */
+  .env-approach-diagram {
+    position: relative;
+    width: min(360px, 95vw);
+    aspect-ratio: 1 / 1;
+    margin: 2.5rem auto;
+  }
+
+  .env-approach-lines {
+    display: block;
+  }
+
+  .env-approach-hub {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 34%;
+    aspect-ratio: 1 / 1;
+    padding: 8px;
+  }
+
+  .env-approach-hub .material-icons-outlined {
+    font-size: 22px;
+  }
+
+  .env-approach-hub__label {
+    font-size: 11px;
+  }
+
+  .env-approach-hub__sub {
+    font-size: 8px;
+  }
+
+  .env-approach-node {
+    position: absolute;
+    width: 100px;
+    transform: translate(-50%, -50%);
+  }
+
+  .env-approach-node__icon {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 8px;
+  }
+
+  .env-approach-node__icon .material-icons-outlined {
+    font-size: 26px;
+  }
+
+  .env-approach-node__label {
+    font-size: 12px;
+    line-height: 1.3;
+    padding: 2px 3px;
+  }
+
+  .env-section-heading {
+    font-size: 1.6rem;
+  }
+
+  .env-section-sub {
+    font-size: 0.95rem;
+  }
+
+  .env-approach-closing__text {
+    font-size: 1.1rem;
+  }
+
+  /* ===========================
+   Center Flowchart on Mobile
+=========================== */
+
+.env-approach-diagram{
+    width: 400px;
+    max-width: 96vw;
+    height: 400px;
+    margin: 2.5rem auto;
+    position: relative;
+}
+
+/* Center Hub */
+.env-approach-hub{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+}
+
+/* Nodes */
+.env-approach-node{
+    position:absolute;
+    transform:translate(-50%,-50%);
+    width:100px;
+}
+
+/* Top */
+.env-approach-node:nth-of-type(2){
+    top:5%;
+    left:50%;
+}
+
+/* Top Right */
+.env-approach-node:nth-of-type(3){
+    top:24%;
+    left:87%;
+}
+
+/* Bottom Right */
+.env-approach-node:nth-of-type(4){
+    top:76%;
+    left:87%;
+}
+
+/* Bottom */
+.env-approach-node:nth-of-type(5){
+    top:95%;
+    left:50%;
+}
+
+/* Bottom Left */
+.env-approach-node:nth-of-type(6){
+    top:76%;
+    left:13%;
+}
+
+/* Top Left */
+.env-approach-node:nth-of-type(7){
+    top:24%;
+    left:13%;
+}
+
+.env-approach-lines{
+    display:block;
+    width:100%;
+    height:100%;
+}
+}
+
+
+/* ═══════════════════════════════════════════════════════
+   Landscape Video Card
+═══════════════════════════════════════════════════════ */
+
+.env-approach-video {
+  max-width: 920px;
+  margin: 4rem auto 0;
+  text-align: center;
+}
+
+.env-approach-video__header {
+  max-width: 680px;
+  margin: 0 auto 1.8rem;
+}
+
+.env-approach-video__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 0.8rem;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #15803d;
+}
+
+.env-approach-video__eyebrow::before,
+.env-approach-video__eyebrow::after {
+  content: "";
+  width: 24px;
+  height: 2px;
+  background: #15803d;
+}
+
+.env-approach-video__header h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  color: #004e8f;
+  margin: 0 0 0.75rem;
+  line-height: 1.25;
+}
+
+.env-approach-video__header p {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  color: #6b7280;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.env-approach-video__card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 24px;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, rgba(21, 128, 61, 0.12), transparent),
+    #0b1f4d;
+  border: 1px solid rgba(21, 128, 61, 0.18);
+  box-shadow: 0 22px 55px rgba(11, 31, 77, 0.18);
+}
+
+.env-approach-video__card video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .env-approach-video {
+    margin-top: 3rem;
+  }
+
+  .env-approach-video__card {
+    border-radius: 18px;
+  }
+
+  .env-approach-video__header p {
+    font-size: 0.95rem;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .env-approach-video {
+    margin-top: 2.5rem;
+  }
+
+  .env-approach-video__eyebrow {
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    gap: 8px;
+  }
+
+  .env-approach-video__eyebrow::before,
+  .env-approach-video__eyebrow::after {
+    width: 18px;
+  }
+
+  .env-approach-video__card {
+    border-radius: 14px;
+  }
+
+  .env-approach-video__header h3 {
+    font-size: 1.35rem;
+  }
+
+  .env-approach-video__header p {
+    font-size: 0.9rem;
+  }
+}

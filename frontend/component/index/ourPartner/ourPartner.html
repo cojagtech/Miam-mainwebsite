@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Our Partners in Impact - MIAM Charitable Trust">
+  <title>Our Partners in Impact — MIAM</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+
+  <link rel="stylesheet" href="/Frontend/component/index/ourPartner/ourPartner.css">
+</head>
+
+<body>
+  <!-- ═══════════════════════════════════════════
+       SECTION 5 — PARTNERS IN IMPACT
+  ═══════════════════════════════════════════ -->
+  <section class="partners-section" id="partners" aria-label="Our Partners in Impact">
+    <div class="s-inner">
+      <p class="partners-label">Our Partners in Impact</p>
+    </div>
+
+    <div class="partners-slider-wrap">
+      <!-- Track populated dynamically from assets/images/Partners/ -->
+      <div class="partners-track" id="partners-track" aria-label="Partner logos"></div>
+    </div>
+
+    <div class="partners-cta">
+      <p>Want to partner with us?
+        <a href="#csr">Explore CSR Partnerships →</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Wave surface to dark -->
+  <div class="wave--surface-to-dark" style="margin-top:0">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+      <path d="M0,30 C360,70 720,10 1080,50 C1260,70 1380,20 1440,30 L1440,80 L0,80 Z" fill="currentColor"/>
+    </svg>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function initPartnersSlider() {
+        var track = document.getElementById('partners-track');
+        if (!track) return;
+
+        var files = [
+          'Surjagad Transport.png',
+          'Ariha.jpg',
+          'Mani jewel.jpg',
+          'Kalyan.jpg',
+          'Green lab.jpg',
+          'Aura Jewels.jpg',
+          'sparkle diamonds.jpg',
+          'Laxmi Diamond.jpg',
+          'Walking tree.jpg',
+          'Riverstone jewellers.jpg',
+          'Unique chains pvt ltd.jpg',
+          'Hari Krishna Exports pvt ltd.jpg',
+          'Ferrari.jpg',
+          'SRK.jpg',
+          'S Vinodkumar.jpg',
+          'Star jewellery.jpg',
+          'titan company.jpg',
+          'Platinum Guild.jpg',
+          'Sheetal.jpg',
+          'Birdhichand Ghanshyamdas jewellers.jpg',
+          'kiran.jpg',
+          'ORO.jpg',
+          'KP sanghavi.jpg',
+          'jewelex.jpg',
+          'KGK.jpg',
+          'venus jewel.jpg',
+          'SURJAGAD ISPAT PVT LTD final logo png.png',
+          'Limelight.jpg',
+          'Uni Design.jpg',
+          'Dharmanandan Diamonds.jpg'
+        ];
+
+        track.innerHTML = '';
+
+        function createLogoImg(filename) {
+          var img = document.createElement('img');
+          img.src = '/Frontend/assets/image/Partners/' + filename;
+          img.alt = 'Partner Logo';
+          img.className = 'partner-logo';
+          img.loading = 'lazy';
+          img.onerror = function () { img.style.display = 'none'; };
+          return img;
+        }
+
+        for (var pass = 0; pass < 2; pass++) {
+          for (var i = 0; i < files.length; i++) {
+            track.appendChild(createLogoImg(files[i]));
+          }
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initPartnersSlider);
+      } else {
+        initPartnersSlider();
+      }
+    })();
+  </script>
+
+</body>
+</html>

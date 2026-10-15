@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en" class="mm-preload">
+  <head>
+      <style id="mm-anti-fouc">html.mm-preload{visibility:hidden;animation:mm-force-reveal 0s 1.4s forwards}@keyframes mm-force-reveal{to{visibility:visible}}</style>
+<meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mïam Charitable Trust — Home</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Material Icons -->
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../common/loader/loader.css" />
+    <!-- <link rel="stylesheet" href="../../../../../../style.css"> -->
+    <script src="../../common/loader/loader.js"></script>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "DM Sans", system-ui, sans-serif;
+        background: #fdf8f0;
+        line-height: 1.6;
+        color: #333;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+    </style>
+    <link rel="stylesheet" href="../../layout/header/header.css" />
+  <link rel="stylesheet" href="../../layout/footer/footer.css" />
+  <link rel="stylesheet" href="../../common/pageTransition/pageTransition.css" />
+</head>
+
+  <body>
+    <div id="page-loader" class="loader">
+      <div class="loading-text">
+        <img
+          src="../../assets/image/logo/miam-logo.png"
+          alt="Mïam Charitable Trust Logo"
+        />
+      </div>
+      <div class="loading-bar-background">
+        <div class="loading-bar">
+          <div class="white-bars-container">
+            <div class="white-bar"></div>
+            <div class="white-bar"></div>
+            <div class="white-bar"></div>
+            <div class="white-bar"></div>
+            <div class="white-bar"></div>
+            <div class="white-bar"></div>
+            <div class="white-bar"></div>
+            <div class="white-bar"></div>
+            <div class="white-bar"></div>
+            <div class="white-bar"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- ═══════════════ HEADER ═══════════════ -->
+    <div id="header-placeholder"></div>
+
+    <!-- ═══════════════ MAIN CONTENT ═══════════════ -->
+    <main>
+      <div id="hero-placeholder"></div>
+      <div id="aboutMiam-placeholder"></div>
+      <!-- <div id="sectionall-placeholder"></div> -->
+
+      <div id="section2-placeholder"></div>
+      <div id="section3-placeholder"></div>
+      <div id="section4-placeholder"></div>
+      <div id="section5-placeholder"></div>
+      <div id="section6-placeholder"></div>
+
+      <div id="guiding-value-placeholder"></div>
+      <div id="stories-of-change-placeholder"></div>
+      <div id="our-partner-placeholder"></div>
+      <div id="csrPartnership-placeholder"></div>
+      <!-- <div id="latestUpdates-placeholder"></div> -->
+      <div id="makeDifferenceToday-placeholder"></div>
+    </main>
+
+    <!-- ═══════════════ FOOTER ═══════════════ -->
+    <div id="footer-placeholder"></div>
+
+    <script src="../../js/componentLoader.js"></script>
+    <script>
+      // Layout
+      loadComponent(
+        "/Frontend/layout/header/header.html",
+        "header-placeholder",
+      );
+      loadComponent(
+        "/Frontend/layout/footer/footer.html",
+        "footer-placeholder",
+      );
+
+      // Page Components
+      loadComponent(
+        "/Frontend/component/index/hero/hero.html",
+        "hero-placeholder",
+      );
+
+      loadComponent(
+        "/Frontend/component/index/makeDifferenceToday/makeDifferenceToday.html",
+        "make-difference-placeholder",
+      );
+      // loadComponent(
+      //   "/Frontend/component/index/aboutMiam/aboutMiam.html",
+      //   "aboutMiam-placeholder",
+      // );
+      // loadComponent(
+      //   "/Frontend/component/index/section2to5/sectionall.html",
+      //   "sectionall-placeholder",
+      // );
+
+      loadComponent('/Frontend/component/index/aboutMiam/aboutmiam.html', 'section2-placeholder');
+      loadComponent('/Frontend/component/index/coreBelief/corebelief.html', 'section3-placeholder');
+      loadComponent('/Frontend/component/index/theMaimWay/miamway.html', 'section4-placeholder');
+      loadComponent('/Frontend/component/index/focusArea/focusarea.html', 'section5-placeholder');
+      loadComponent('/Frontend/component/index/impact/impact.html', 'section6-placeholder');
+
+      loadComponent(
+        "/Frontend/component/index/storiesOfChange/storiesOfChange.html",
+        "stories-of-change-placeholder",
+      );
+      loadComponent(
+        "/Frontend/component/index/csrPartnership/csrPartnership.html",
+        "csrPartnership-placeholder",
+      );
+      // loadComponent('/Frontend/component/index/storiesOfChange/storiesOfChange.html', 'sectionall-placeholder');
+      // loadComponent('/component/index/ourGuidingValue/ourGuidingValue.html', 'guiding-value-placeholder');
+      loadComponent(
+        "/Frontend/component/index/latestUpdates/latestUpdates.html",
+        "latestUpdates-placeholder",
+      );
+      loadComponent(
+        "/Frontend/component/index/makeDifferenceToday/makeDifferenceToday.html",
+        "makeDifferenceToday-placeholder",
+      );
+    </script>
+    <script src="../../common/pageTransition/pageTransition.js" defer></script>
+</body>
+</html>

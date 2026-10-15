@@ -1,0 +1,168 @@
+.hks-impact {
+    padding: var(--section-pad);
+    background: var(--env-dark-gradient);
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+}
+
+.hks-impact::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(50% 60% at 10% 20%, rgba(4, 131, 27, 0.2), transparent),
+        radial-gradient(40% 50% at 90% 80%, rgba(252, 211, 77, 0.12), transparent);
+    pointer-events: none;
+}
+
+.hks-impact__inner {
+    position: relative;
+    z-index: 1;
+}
+
+.hks-impact__header .section-heading {
+    color: #ffffff;
+}
+
+.hks-impact__header .section-heading em {
+    color: #6ee7a8;
+}
+
+.eyebrow--light {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+
+    color: #04831b;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+
+    margin: 0 0 1rem 0;
+}
+
+.eyebrow--light::before,
+.eyebrow--light::after {
+    content: "";
+    width: 28px;
+    height: 2px;
+    background: #04831b;
+    display: inline-block;
+}
+
+.hks-outcomes {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.25rem;
+}
+
+.hks-outcome {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 18px;
+    padding: 1.6rem 1.25rem;
+    text-align: center;
+    transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.hks-outcome:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.hks-outcome .material-icons-outlined {
+    font-size: 32px;
+    color: #6ee7a8;
+    display: block;
+    margin-bottom: 0.85rem;
+}
+
+.hks-outcome strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 2rem;
+    color: #ffffff;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+
+.hks-outcome p {
+    font-size: 0.86rem;
+    color: rgba(255, 255, 255, 0.72);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* ═══════════════════════════════════════════════════════
+   RESPONSIVE — HKS IMPACT
+═══════════════════════════════════════════════════════ */
+
+/* Large tablets / small laptops */
+@media (max-width: 1024px) {
+  .hks-impact {
+    padding: 4.5rem 5%;
+  }
+
+  .hks-outcomes {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.1rem;
+  }
+
+  .hks-outcome {
+    padding: 1.5rem 1.1rem;
+  }
+}
+
+/* Tablets — 2 per row */
+@media (max-width: 768px) {
+    .hks-outcomes {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+
+    .hks-outcome {
+        padding: 1.4rem 1rem;
+    }
+
+    .hks-outcome strong {
+        font-size: 1.7rem;
+    }
+
+    .hks-outcome p {
+        font-size: 0.8rem;
+    }
+}
+
+/* Small phones — 1 per row */
+@media (max-width: 480px) {
+    .hks-outcomes {
+        grid-template-columns: 1fr;
+        gap: 0.9rem;
+    }
+
+    .hks-outcome {
+        padding: 1.4rem 1.25rem;
+    }
+
+    .hks-outcome .material-icons-outlined {
+        font-size: 30px;
+        margin-bottom: 0.7rem;
+    }
+
+    .hks-outcome strong {
+        font-size: 1.8rem;
+    }
+
+    .hks-outcome p {
+        font-size: 0.78rem;
+    }
+}

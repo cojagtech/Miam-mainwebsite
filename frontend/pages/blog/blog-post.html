@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" class="mm-preload">
+
+<head>
+    <style id="mm-anti-fouc">html.mm-preload{visibility:hidden;animation:mm-force-reveal 0s 1.4s forwards}@keyframes mm-force-reveal{to{visibility:visible}}</style>
+<meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Read field stories, CSR insights, and updates from Mïam Charitable Trust — covering education, animal welfare, environment, and rural development across India.">
+  <title>Blog | Mïam Charitable Trust</title>
+  <!-- Title, canonical, OG, Twitter & JSON-LD tags below are updated dynamically per post by blog.js -->
+
+   <script>
+  (function() {
+    var m = location.pathname.match(/^(.*?\/frontend\/)/i);
+    var root = m ? m[1] : '/';
+    document.write('<link rel="stylesheet" href="' + root + 'common/newLoader/pageLoader.css">');
+    document.write('<script src="' + root + 'common/newLoader/pageLoader.js"><\/script>');
+  })();
+</script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet">
+
+  <!-- Material Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+  <link rel="stylesheet" href="../../common/loader/pageLoader.css">
+
+  <!-- Canonical (fallback; blog.js overwrites this with the post-specific URL) -->
+  <link rel="canonical" href="https://miamcharitabletrust.com/blog-post.html">
+  <link rel="alternate" hreflang="en" href="https://miamcharitabletrust.com/blog-post.html?lang=en">
+  <link rel="alternate" hreflang="hi" href="https://miamcharitabletrust.com/blog-post.html?lang=hi">
+  <link rel="alternate" hreflang="mr" href="https://miamcharitabletrust.com/blog-post.html?lang=mr">
+  <link rel="alternate" hreflang="ar" href="https://miamcharitabletrust.com/blog-post.html?lang=ar">
+  <link rel="alternate" hreflang="fr" href="https://miamcharitabletrust.com/blog-post.html?lang=fr">
+  <link rel="alternate" hreflang="ru" href="https://miamcharitabletrust.com/blog-post.html?lang=ru">
+  <link rel="alternate" hreflang="x-default" href="https://miamcharitabletrust.com/blog-post.html">
+
+  <!-- Open Graph (fallback defaults; blog.js overwrites these per post) -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Mïam Charitable Trust">
+  <meta property="og:title" content="Blog | Mïam Charitable Trust">
+  <meta property="og:description" content="Field notes, CSR strategy, NGO partnerships, and stories from rural India.">
+  <meta property="og:url" content="https://miamcharitabletrust.com/blog-post.html">
+  <meta property="og:image" content="https://miamcharitabletrust.com/assets/logo/miam-logo.jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://miamcharitabletrust.com/assets/og/og-default.jpg">
+  <meta name="twitter:title" content="MIAM Blog — CSR &amp; NGO Insights">
+  <meta name="twitter:description" content="Articles on CSR partnerships, rural education, and NGO funding in India.">
+
+  <!-- JSON-LD: Breadcrumb (BlogPosting JSON-LD is added dynamically by blog.js) -->
+  <script
+    type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://miamcharitabletrust.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://miamcharitabletrust.com/blog.html"},{"@type":"ListItem","position":3,"name":"Article","item":"https://miamcharitabletrust.com/blog-post.html"}]}</script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "DM Sans", system-ui, sans-serif;
+      background: #fdf8f0;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+  <link rel="stylesheet" href="../../layout/header/header.css" />
+  <link rel="stylesheet" href="../../layout/footer/footer.css" />
+  <link rel="stylesheet" href="../../common/pageTransition/pageTransition.css" />
+</head>
+
+<body>
+  <div id="top-loader"></div>
+
+  <!-- ═══════════════ HEADER ═══════════════ -->
+  <div id="header-placeholder"></div>
+  <a id="main" tabindex="-1" aria-hidden="true"></a>
+
+  <!-- ═══════════════ MAIN CONTENT ═══════════════ -->
+  <main>
+    <div id="blogPost-placeholder"></div>
+  </main>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <div id="footer-placeholder"></div>
+
+  <script src="../../js/componentLoader.js"></script>
+  <script src="../../common/loader/pageLoader.js"></script>
+  <script>
+    // Layout
+    loadComponent('/frontend/layout/header/header.html', 'header-placeholder');
+    loadComponent('/frontend/layout/footer/footer.html', 'footer-placeholder');
+
+    // Page Components
+    loadComponent('/frontend/component/blog/blogPost/blogPost.html', 'blogPost-placeholder');
+  </script>
+
+  <!-- Header JS -->
+  <script src="../../layout/header/header.js" defer></script>
+
+  <!-- i18n / global site scripts -->
+  <script src="../../../../../js/i18n.js" defer></script>
+  <script src="../../../../../js/cms.js" defer></script>
+
+  <script src="../../common/pageTransition/pageTransition.js" defer></script>
+</body>
+
+</html>

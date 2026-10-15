@@ -1,0 +1,42 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   HAR AANGAN — PROBLEM
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.hks-problem {
+  padding: var(--section-pad);
+  background: var(--bg-white);
+}
+
+.hks-problem__card {
+  max-width: 900px;
+  margin: 0 auto;
+  background: var(--bg-white);
+  border: 1px solid rgba(4, 131, 27, 0.14);
+  border-left: 5px solid var(--env-green);
+  border-radius: 0 var(--r-xl) var(--r-xl) 0;
+  padding: 2rem 2.3rem;
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+  box-shadow: var(--shadow-card);
+}
+
+.hks-problem__card .material-icons-outlined {
+  color: var(--env-green);
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.hks-problem__card p {
+  color: var(--ink-secondary);
+  font-size: 1.08rem;
+  line-height: 1.8;
+}
+
+@media (max-width: 720px) {
+  .hks-problem {
+    padding-top: 48px;
+    padding-bottom: 48px;
+
+  }
+}

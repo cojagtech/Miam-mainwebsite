@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brand Promise — MIAM Charitable Trust</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #8fd8ff;
+      --rugved-blue: #004e8f;
+      --red-10: rgba(207, 43, 35, 0.10);
+      --blue: #004e8f;
+      --blue-15: rgba(0, 78, 143, 0.15);
+      --grey: #727271;
+      --bg: #ffffff;
+
+      --font-head: "Helvetica Now Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --font-sub: "DM Sans", system-ui, sans-serif;
+      --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      font-family: var(--font-body);
+    }
+
+    .fade-in {
+      animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+    }
+
+    @keyframes rise {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fade-in {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+
+    /* ===== Section 6: Brand Promise ===== */
+    .promise-section {
+      position: relative;
+      overflow: hidden;
+      background: var(--bg);
+      padding: 0.1rem 7vw;
+
+      /* Center content horizontally and vertically */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      /* Optional: give section enough height for vertical centering */
+      min-height: 400px;
+    }
+
+    /* faint tint shapes to echo the brand palette without leaving white */
+    .promise-section::before,
+    .promise-section::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+
+    .promise-container {
+      position: relative;
+      z-index: 2;
+      max-width: 920px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .promise-eyebrow {
+      font-family: var(--font-sub);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #004E8F;
+      margin: 0 0 28px 0;
+
+      /* Left-right lines alignment */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .promise-eyebrow::before,
+    .promise-eyebrow::after {
+      content: "";
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: #004E8F;
+      flex-shrink: 0;
+    }
+
+    .promise-statement {
+      font-family: var(--font-head);
+      font-size: 44px;
+      line-height: 1.35;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #004E8F;
+      margin: 0;
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    .promise-statement .accent-blue {
+      color: var(--blue);
+    }
+
+    .promise-statement .accent-red {
+      color: var(--red);
+    }
+
+    .promise-divider {
+      display: inline-block;
+      color: var(--grey);
+      opacity: 0.4;
+      margin: 0 14px;
+      font-weight: 400;
+    }
+
+    @media (max-width: 760px) {
+      .promise-section {
+        padding: 1.5rem 6vw 1rem;
+      }
+
+      .promise-statement {
+        font-size: 28px;
+        line-height: 1.4;
+      }
+
+      .promise-divider {
+        display: block;
+        margin: 6px 0;
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <section class="promise-section">
+    <div class="promise-container">
+      <p class="promise-eyebrow fade-in" style="animation-delay:0.05s">Brand Promise</p>
+      <h2 class="promise-statement fade-in" style="animation-delay:0.15s">
+        <span class="accent-blue">Solving Root Causes.</span><span class="promise-divider">•</span><span
+          class="accent-red">Building Self-Reliance.</span><span class="promise-divider">•</span>Creating Lasting
+        Impact.
+      </h2>
+    </div>
+  </section>
+
+</body>
+
+</html>

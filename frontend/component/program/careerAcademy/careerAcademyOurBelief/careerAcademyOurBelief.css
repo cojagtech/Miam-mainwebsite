@@ -1,0 +1,121 @@
+/* ════════════════════════════════════════════════════
+   OUR BELIEF — Component CSS
+   careerAcademy/careerAcademyOurBelief/careerAcademyOurBelief.css
+   (Self-contained — no external CSS variables required)
+════════════════════════════════════════════════════ */
+
+.ca-belief {
+    background: #ffffff;
+    padding: 4.5rem 1.5rem;
+}
+
+.ca-belief__inner {
+    max-width: 780px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.ca-belief .section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.15;
+  font-weight: 700;
+  margin-bottom: 3rem;
+}
+
+.ca-belief__inner .title-red {
+  color: #004e8f;
+}
+
+.ca-belief__inner .title-blue {
+  color: #cf2b23;
+}
+
+.ca-belief__eyebrow{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+
+    font-family:Arial, Helvetica, sans-serif;
+    font-size:.78rem;
+    font-weight:700;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+
+    color:#004E8F;
+    margin-bottom:1.75rem;
+}
+
+.ca-belief__eyebrow::before,
+.ca-belief__eyebrow::after{
+    content:"";
+    width:36px;
+    height:2px;
+    background:#004E8F;
+    flex-shrink:0;
+}
+.ca-belief__line {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+    color: #4B5563;
+    line-height: 1.75;
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+.ca-belief__line--bold {
+    font-weight: 700;
+    color: #0B1F4D;
+}
+
+.ca-belief__tagline-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    margin: 2.5rem 0;
+}
+
+.ca-belief__divider {
+    flex: 1;
+    max-width: 70px;
+    height: 2px;
+    background: #004e8f;
+    opacity: 0.6;
+}
+
+.ca-belief__tagline {
+    font-family: 'Lora', Georgia, serif;
+    font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+    font-weight: 700;
+    color: #cf2b23;
+    line-height: 1.3;
+    flex-shrink: 0;
+}
+
+.ca-belief__tagline em {
+    font-style: italic;
+    color: #004e8f;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+    .ca-belief {
+        padding: 3rem 1.25rem;
+    }
+
+    .ca-belief__tagline-wrap {
+        flex-direction: column;
+        gap: 0.75rem;
+        margin: 1.25rem 0;
+    }
+
+    .ca-belief__divider {
+        max-width: 50px;
+    }
+
+    .ca-belief__inner .section-title{
+        margin-bottom: 1rem;
+    }
+}

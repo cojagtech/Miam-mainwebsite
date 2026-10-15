@@ -1,0 +1,1002 @@
+/* ============================================================
+   MIAM CAREER ACADEMY — CHINTALPETH, GADCHIROLI
+   Responsive Layout + Image Slider
+   ============================================================ */
+
+:root {
+  --blue: #004e8f;
+  --blue-deep: #0b1f4d;
+
+  --blue-08: rgba(0, 78, 143, 0.08);
+  --blue-15: rgba(0, 78, 143, 0.15);
+
+  --red: #cf2b23;
+  --red-08: rgba(207, 43, 35, 0.08);
+  --red-18: rgba(207, 43, 35, 0.18);
+
+  --gold: #d9a24b;
+
+  --ink: #10222f;
+  --grey: #5a6472;
+
+  --paper: #ffffff;
+  --line: rgba(0, 0, 0, 0.08);
+
+  --font-head: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
+}
+
+
+/* ============================================================
+   GLOBAL
+   ============================================================ */
+
+.academy-gadchiroli *,
+.academy-gadchiroli *::before,
+.academy-gadchiroli *::after {
+  box-sizing: border-box;
+}
+
+.academy-gadchiroli {
+  background: var(--paper);
+  font-family: var(--font-body);
+  color: var(--ink);
+  padding: 10vh 0;
+}
+
+.academy-gadchiroli .wrap {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 6vw;
+}
+
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+
+.ag-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.ag-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+
+  color: var(--blue);
+  margin: 0;
+}
+
+.ag-eyebrow::before,
+.ag-eyebrow::after {
+  content: "";
+  width: 26px;
+  height: 2px;
+  background: var(--blue);
+}
+
+.ag-pill {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+
+  color: var(--blue);
+  background: var(--blue-08);
+
+  border: 1px solid var(--blue-15);
+  border-radius: 999px;
+
+  padding: 6px 14px;
+  white-space: nowrap;
+}
+
+.ag-title {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(26px, 2.8vw, 34px);
+
+  color: var(--blue);
+
+  margin: 0 0 8px;
+  line-height: 1.2;
+}
+
+.ag-title span {
+  color: var(--red);
+}
+
+.ag-subtitle {
+  font-family: var(--font-head);
+  font-style: italic;
+  font-weight: 600;
+
+  font-size: clamp(16px, 1.6vw, 19px);
+
+  color: var(--blue);
+
+  margin: 0 0 6vh;
+}
+
+
+/* ============================================================
+   MAIN BLOCK
+   ============================================================ */
+
+.ag-block {
+  display: grid;
+
+  grid-template-columns: 0.9fr 1.1fr;
+
+  gap: 5vw;
+
+  align-items: center;
+
+  margin-bottom: 8vh;
+}
+
+
+/* ============================================================
+   BLOCK 2 — WIDER IMAGE
+   ============================================================ */
+
+.ag-block.reverse {
+  /*
+    IMAGE = 1.25fr
+    CONTENT = 0.75fr
+
+    Increase first value to make image wider.
+    Example:
+    1.3fr 0.7fr
+    1.4fr 0.6fr
+  */
+
+  grid-template-columns: 1.25fr 0.75fr;
+
+  gap: 4vw;
+}
+
+.ag-block.reverse .ag-media {
+  order: 2;
+}
+
+.ag-block.reverse .ag-content {
+  order: 1;
+}
+
+
+/* ============================================================
+   BLOCK 1 IMAGE COLUMN
+   ============================================================ */
+
+.img-column {
+  display: grid;
+  grid-template-rows: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.img-column .img-box {
+  aspect-ratio: 4 / 2.5;
+
+  border-radius: 18px;
+  overflow: hidden;
+
+  background: linear-gradient(
+    135deg,
+    var(--blue-deep) 0%,
+    var(--blue) 100%
+  );
+
+  box-shadow: 0 18px 40px -18px rgba(11, 31, 77, 0.35);
+}
+
+.img-column .img-box img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+}
+
+
+/* ============================================================
+   COMMON MEDIA
+   ============================================================ */
+
+.ag-media {
+  position: relative;
+
+  width: 100%;
+
+  aspect-ratio: 4 / 5;
+
+  border-radius: 18px;
+  overflow: hidden;
+
+  background: linear-gradient(
+    135deg,
+    var(--blue-deep) 0%,
+    var(--blue) 100%
+  );
+
+  box-shadow: 0 18px 40px -18px rgba(11, 31, 77, 0.35);
+}
+
+.ag-media > img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+}
+
+
+/* ============================================================
+   BLOCK 2 — IMAGE SLIDER
+   ============================================================ */
+
+.ag-media.ag-slider {
+  position: relative;
+
+  width: 100%;
+
+  /*
+    IMAGE CARD HEIGHT
+
+    Current:
+    4 / 5
+
+    For slightly shorter:
+    4 / 4.5
+
+    For more landscape:
+    5 / 4
+
+    For wider and shorter:
+    16 / 11
+  */
+
+  aspect-ratio: 4 / 4.5;
+
+  overflow: hidden;
+
+  border-radius: 18px;
+
+  background: linear-gradient(
+    135deg,
+    var(--blue-deep) 0%,
+    var(--blue) 100%
+  );
+
+  box-shadow: 0 18px 40px -18px rgba(11, 31, 77, 0.35);
+}
+
+
+/* ============================================================
+   SLIDER TRACK
+   ============================================================ */
+
+.ag-slider-track {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+}
+
+
+/* ============================================================
+   SLIDES
+   ============================================================ */
+
+.ag-slide {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  opacity: 0;
+
+  transform: scale(1.04);
+
+  transition:
+    opacity 0.6s ease,
+    transform 0.8s ease;
+
+  pointer-events: none;
+}
+
+.ag-slide.active {
+  opacity: 1;
+
+  transform: scale(1);
+
+  z-index: 1;
+}
+
+
+/* ============================================================
+   PREVIOUS / NEXT BUTTONS
+   ============================================================ */
+
+.ag-slider-btn {
+  position: absolute;
+
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  z-index: 5;
+
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(255, 255, 255, 0.45);
+
+  border-radius: 50%;
+
+  background: rgba(11, 31, 77, 0.72);
+
+  color: #ffffff;
+
+  font-size: 20px;
+
+  line-height: 1;
+
+  cursor: pointer;
+
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.ag-slider-btn:hover {
+  background: var(--red);
+
+  transform: translateY(-50%) scale(1.08);
+}
+
+.ag-slider-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.ag-slider-btn.prev {
+  left: 15px;
+}
+
+.ag-slider-btn.next {
+  right: 15px;
+}
+
+
+/* ============================================================
+   SLIDER DOTS
+   ============================================================ */
+
+.ag-slider-dots {
+  position: absolute;
+
+  left: 50%;
+  bottom: 16px;
+
+  transform: translateX(-50%);
+
+  z-index: 5;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  padding: 7px 10px;
+
+  border-radius: 999px;
+
+  background: rgba(11, 31, 77, 0.55);
+
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.ag-slider-dot {
+  width: 7px;
+  height: 7px;
+
+  padding: 0;
+
+  border: none;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.55);
+
+  cursor: pointer;
+
+  transition:
+    width 0.25s ease,
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.ag-slider-dot:hover {
+  transform: scale(1.15);
+}
+
+.ag-slider-dot.active {
+  width: 20px;
+
+  border-radius: 999px;
+
+  background: #ffffff;
+}
+
+
+/* ============================================================
+   CONTENT
+   ============================================================ */
+
+.ag-copy p {
+  font-size: 16px;
+
+  line-height: 1.8;
+
+  color: var(--grey);
+
+  margin: 0 0 16px;
+}
+
+.ag-copy p:last-of-type {
+  margin-bottom: 20px;
+}
+
+
+/* ============================================================
+   LIST LABEL
+   ============================================================ */
+
+.ag-list-label {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  font-size: 13px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.12em;
+
+  text-transform: uppercase;
+
+  color: var(--blue);
+
+  margin: 0 0 18px;
+}
+
+.ag-list-label::before,
+.ag-list-label::after {
+  content: "";
+
+  width: 20px;
+  height: 2px;
+
+  background: var(--blue);
+
+  flex: 0 0 auto;
+}
+
+
+/* ============================================================
+   BARRIERS
+   ============================================================ */
+
+.ag-barriers {
+  list-style: none;
+
+  margin: 0;
+  padding: 0;
+
+  display: grid;
+
+  gap: 10px;
+}
+
+.ag-barriers li {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  background: var(--red-08);
+
+  border: 1px solid var(--red-18);
+
+  border-radius: 10px;
+
+  padding: 10px 14px;
+
+  font-size: 14px;
+
+  font-weight: 500;
+
+  color: var(--ink);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.ag-barriers li:hover {
+  transform: translateX(3px);
+
+  background: rgba(207, 43, 35, 0.13);
+
+  box-shadow: 0 6px 18px -10px rgba(207, 43, 35, 0.35);
+}
+
+.ag-barriers li .mark {
+  flex: 0 0 auto;
+
+  width: 20px;
+  height: 20px;
+
+  border-radius: 50%;
+
+  background: var(--red);
+
+  color: #ffffff;
+
+  font-weight: 700;
+
+  font-size: 11px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* ============================================================
+   POSITIVE LIST
+   ============================================================ */
+
+.ag-list {
+  list-style: none;
+
+  margin: 0;
+  padding: 0;
+
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 12px 16px;
+}
+
+.ag-list li {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 10px;
+
+  font-size: 14.5px;
+
+  font-weight: 500;
+
+  line-height: 1.5;
+
+  color: var(--ink);
+
+  background: var(--paper);
+
+  border: 1px solid var(--line);
+
+  border-radius: 10px;
+
+  padding: 10px 12px 10px 10px;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.ag-list li:hover {
+  transform: translateX(3px);
+
+  background: var(--paper);
+
+  border-color: var(--blue-15);
+
+  box-shadow: 0 6px 18px -10px rgba(11, 31, 77, 0.35);
+}
+
+.ag-list li .mark {
+  flex: 0 0 auto;
+
+  width: 20px;
+  height: 20px;
+
+  border-radius: 6px;
+
+  background: var(--blue);
+
+  color: #ffffff;
+
+  font-weight: 700;
+
+  font-size: 11px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  margin-top: 1px;
+}
+
+
+/* ============================================================
+   CLOSING
+   ============================================================ */
+
+.ag-closing {
+  margin-top: 8vh;
+
+  background: linear-gradient(
+    135deg,
+    var(--blue-deep) 0%,
+    var(--blue) 100%
+  );
+
+  border-radius: 16px;
+
+  padding: 36px 40px;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 20px;
+}
+
+.ag-closing .bar {
+  width: 4px;
+
+  align-self: stretch;
+
+  background: var(--red);
+
+  border-radius: 3px;
+
+  flex: 0 0 auto;
+}
+
+.ag-closing p {
+  font-family: var(--font-head);
+
+  font-style: italic;
+
+  font-weight: 600;
+
+  font-size: clamp(16px, 1.7vw, 19px);
+
+  line-height: 1.6;
+
+  color: #ffffff;
+
+  margin: 0;
+}
+
+
+/* ============================================================
+   TABLET
+   ============================================================ */
+
+@media (max-width: 1024px) {
+
+  .academy-gadchiroli {
+    padding: 8vh 0;
+  }
+
+  .ag-block {
+    gap: 4vw;
+  }
+
+  .ag-block.reverse {
+    /*
+      Slightly wider image on tablet
+    */
+    grid-template-columns: 1.2fr 0.8fr;
+
+    gap: 3vw;
+  }
+
+  .ag-media.ag-slider {
+    aspect-ratio: 4 / 4.2;
+  }
+}
+
+
+/* ============================================================
+   TABLET / MOBILE
+   ============================================================ */
+
+@media (max-width: 900px) {
+
+  .ag-subtitle {
+    margin-bottom: 5vh;
+  }
+
+  .ag-block,
+  .ag-block.reverse {
+    grid-template-columns: 1fr;
+
+    gap: 2rem;
+
+    margin-bottom: 6vh;
+  }
+
+  /*
+    Image appears first on mobile
+  */
+
+  .ag-media,
+  .ag-block.reverse .ag-media {
+    order: -1 !important;
+  }
+
+  .ag-content,
+  .ag-block.reverse .ag-content {
+    order: 2 !important;
+  }
+
+  /*
+    Landscape slider
+  */
+
+  .ag-media.ag-slider {
+    aspect-ratio: 16 / 10;
+  }
+
+  .ag-list {
+    grid-template-columns: 1fr;
+  }
+
+  /*
+    Closing section
+  */
+
+  .ag-closing {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    padding: 28px;
+
+    margin-top: 6vh;
+  }
+
+  .ag-closing .bar {
+    width: 100%;
+
+    height: 3px;
+  }
+
+  /*
+    Slider buttons
+  */
+
+  .ag-slider-btn {
+    width: 40px;
+    height: 40px;
+
+    font-size: 18px;
+  }
+
+  .ag-slider-btn.prev {
+    left: 12px;
+  }
+
+  .ag-slider-btn.next {
+    right: 12px;
+  }
+}
+
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 600px) {
+
+  .academy-gadchiroli {
+    padding: 6vh 0;
+  }
+
+  .academy-gadchiroli .wrap {
+    padding: 0 7vw;
+  }
+
+  .ag-head {
+    gap: 10px;
+  }
+
+  .ag-subtitle {
+    margin-bottom: 4vh;
+  }
+
+  .ag-block,
+  .ag-block.reverse {
+    margin-bottom: 4.5vh;
+  }
+
+  /*
+    Block 1 images
+  */
+
+  .img-column {
+    gap: 10px;
+  }
+
+  .img-column .img-box {
+    aspect-ratio: 4 / 2.5;
+
+    border-radius: 14px;
+  }
+
+  /*
+    Slider
+  */
+
+  .ag-media.ag-slider {
+    aspect-ratio: 4 / 3;
+
+    border-radius: 14px;
+  }
+
+  .ag-copy p {
+    font-size: 14.5px;
+  }
+
+  .ag-barriers li {
+    font-size: 13px;
+
+    padding: 9px 12px;
+  }
+
+  .ag-list li {
+    font-size: 13.5px;
+
+    padding: 9px 10px 9px 9px;
+  }
+
+  /*
+    Buttons
+  */
+
+  .ag-slider-btn {
+    width: 34px;
+    height: 34px;
+
+    font-size: 16px;
+  }
+
+  .ag-slider-btn.prev {
+    left: 9px;
+  }
+
+  .ag-slider-btn.next {
+    right: 9px;
+  }
+
+  /*
+    Dots
+  */
+
+  .ag-slider-dots {
+    bottom: 10px;
+
+    gap: 5px;
+
+    padding: 6px 8px;
+  }
+
+  .ag-slider-dot {
+    width: 6px;
+    height: 6px;
+  }
+
+  .ag-slider-dot.active {
+    width: 16px;
+  }
+
+  /*
+    Closing
+  */
+
+  .ag-closing {
+    padding: 22px;
+  }
+
+  .ag-closing p {
+    font-size: 15px;
+  }
+}
+
+
+/* ============================================================
+   SMALL MOBILE
+   ============================================================ */
+
+@media (max-width: 380px) {
+
+  .ag-eyebrow {
+    font-size: 12px;
+  }
+
+  .ag-pill {
+    font-size: 11.5px;
+
+    padding: 5px 12px;
+  }
+
+  .ag-list-label {
+    font-size: 12px;
+  }
+
+  .ag-media.ag-slider {
+    aspect-ratio: 4 / 3;
+
+    border-radius: 12px;
+  }
+
+  .ag-slider-btn {
+    width: 31px;
+    height: 31px;
+
+    font-size: 14px;
+  }
+
+  .ag-slider-btn.prev {
+    left: 7px;
+  }
+
+  .ag-slider-btn.next {
+    right: 7px;
+  }
+}

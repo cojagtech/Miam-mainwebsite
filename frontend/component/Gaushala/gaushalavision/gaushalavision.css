@@ -1,0 +1,147 @@
+.gaushala-vision {
+  padding: var(--section-pad);
+  background: var(--bg-ivory);
+}
+.gaushala-vision__heading-red {
+  color: #cf2b23;
+  font-style: normal;
+  font-weight: 700;
+}
+.gaushala-vision__heading-blue {
+  color: #004e8f;
+  font-style: italic;
+  font-weight: 600;
+}
+.gaushala-vision__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  max-width: 1050px;
+  margin: 0 auto;
+}
+.gaushala-vision__card {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid rgba(20, 184, 166, 0.14);
+  border-radius: 18px;
+  padding: 1.6rem 1.2rem;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  cursor: pointer;
+  transform: translateY(0);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease,
+    background 0.3s ease;
+}
+.gaushala-vision__card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(20, 184, 166, 0.1),
+    rgba(143, 216, 255, 0.16)
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.gaushala-vision__card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 22px 55px rgba(11, 31, 77, 0.16);
+  border-color: rgba(20, 184, 166, 0.35);
+}
+.gaushala-vision__card:hover::before {
+  opacity: 1;
+}
+.gaushala-vision__card .material-icons-outlined {
+  position: relative;
+  z-index: 1;
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--clr-teal-bg);
+  color: #004e8f;
+  font-size: 28px;
+  transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.gaushala-icon{
+    position: relative;
+  z-index: 1;
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--clr-teal-bg);
+  color: #004e8f;
+  font-size: 28px;
+  transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease,
+    box-shadow 0.3s ease;
+} 
+.gaushala-vision__card:hover .material-icons-outlined  {
+  transform: translateY(-4px) scale(1.08);
+  background: var(--clr-teal);
+  color: #ffffff;
+  box-shadow: 0 12px 26px rgba(20, 184, 166, 0.28);
+}
+.gaushala-vision__card:hover .gaushala-icon {
+  transform: translateY(-4px) scale(1.08);
+  background: var(--clr-teal);
+  color: #ffffff;
+  box-shadow: 0 12px 26px rgba(20, 184, 166, 0.28);
+}
+.gaushala-vision__card p {
+  position: relative;
+  z-index: 1;
+  color: #004e8f;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.45;
+  transition: color 0.3s ease;
+}
+.gaushala-vision__card:hover p {
+  color: var(--clr-teal);
+}
+.gaushala-vision__card--wide {
+  grid-column: span 3;
+}
+
+@media (max-width: 900px) {
+  .gaushala-vision__grid {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 720px;
+  }
+  .gaushala-vision__card--wide {
+    grid-column: span 2;
+  }
+  .gaushala-vision__card:hover {
+    transform: translateY(-6px);
+  }
+}
+@media (max-width: 600px) {
+  .gaushala-vision__grid {
+    grid-template-columns: 1fr;
+  }
+  .gaushala-vision__card--wide {
+    grid-column: span 1;
+  }
+  .gaushala-vision__card {
+    padding: 1.25rem 1rem;
+  }
+  .gaushala-vision__card:hover {
+    transform: translateY(-4px);
+  }
+  .gaushala-vision__card .material-icons-outlined {
+    width: 48px;
+    height: 48px;
+    font-size: 24px;
+  }
+}

@@ -1,0 +1,227 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   SPONSORSHIP — IMPACT STORIES
+   Classic editorial layout: alternating image / text rows
+   ═══════════════════════════════════════════════════════════════════════════ */
+.eyebrow--green{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:0.85rem;
+
+  font-size:0.75rem;
+  font-weight:700;
+  letter-spacing:0.16em;
+  text-transform:uppercase;
+  color:#004E8F;
+}
+
+.eyebrow--green::before,
+.eyebrow--green::after{
+  content:"";
+  width:38px;
+  height:2px;
+  background:#004E8F;
+  flex-shrink:0;
+}
+.eyd-story-section {
+  padding: var(--section-pad);
+  padding-top: 48px;
+  background: var(--bg-white);
+}
+
+.eyd-story-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4.5rem;
+}
+
+/* ── Story row ── */
+.eyd-story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+/* Alternate the direction on every other story for classic rhythm */
+.eyd-story--reverse .eyd-story__media {
+  order: 2;
+}
+
+.eyd-story--reverse .eyd-story__content {
+  order: 1;
+}
+
+/* ── Media ── */
+.eyd-story__media {
+  position: relative;
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-hover);
+  aspect-ratio: 4 / 3;
+  background: var(--env-dark-gradient); /* placeholder tint while image/video space is empty */
+}
+
+.eyd-story__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.eyd-story__media img,
+.eyd-story__media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 20% 15%;
+  display: block;
+  border-radius: inherit;
+}
+
+/* ── Content ── */
+.eyd-story__content {
+  position: relative;
+  padding-left: 1.75rem;
+  border-left: 3px solid var(--env-green);
+}
+
+.eyd-story--reverse .eyd-story__content {
+  padding-left: 0;
+  padding-right: 1.75rem;
+  border-left: none;
+  border-right: 3px solid var(--env-green);
+}
+
+.eyd-story__quote-icon {
+  display: block;
+  color: var(--env-green);
+  opacity: 0.35;
+  font-size: 2.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.eyd-story--reverse .eyd-story__quote-icon {
+  transform: scaleX(-1);
+}
+
+.eyd-story__title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+  line-height: 1.35;
+  color: #004E8F;
+  margin-bottom: 1rem;
+}
+
+.eyd-story__content p {
+  color: var(--ink-secondary);
+  font-size: 1rem;
+  line-height: 1.85;
+  margin-bottom: 1rem;
+}
+
+.eyd-story__content p:last-child {
+  margin-bottom: 0;
+}
+
+/* Placeholder styling for Story 2 until real content is supplied */
+.eyd-story__title--placeholder {
+  color: var(--ink-tertiary);
+}
+
+.eyd-story__placeholder-text {
+  font-style: italic;
+  color: var(--ink-tertiary) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   RESPONSIVE BREAKPOINTS
+   ═══════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 1024px) {
+  .eyd-story {
+    gap: 2.5rem;
+  }
+
+  .eyd-story-list {
+    gap: 3.75rem;
+  }
+}
+
+/* Tablet — stack image above text, drop the alternating direction */
+@media (max-width: 800px) {
+  .eyd-story,
+  .eyd-story--reverse {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .eyd-story__media,
+  .eyd-story--reverse .eyd-story__media {
+    order: 1;
+    aspect-ratio: 16 / 10;
+  }
+
+  .eyd-story__content,
+  .eyd-story--reverse .eyd-story__content {
+    order: 2;
+    padding-left: 1.5rem;
+    padding-right: 0;
+    border-left: 3px solid var(--env-green);
+    border-right: none;
+  }
+
+  .eyd-story--reverse .eyd-story__quote-icon {
+    transform: none;
+  }
+
+  .eyd-story-list {
+    gap: 3rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .eyd-story-section {
+    padding: 3rem 5% 4rem;
+  }
+
+  .hks-section-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .eyd-story__media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .eyd-story__content {
+    padding-left: 1.15rem;
+  }
+
+  .eyd-story__quote-icon {
+    font-size: 2.25rem;
+  }
+
+  .eyd-story__title {
+    font-size: 1.25rem;
+  }
+
+  .eyd-story__content p {
+    font-size: 0.94rem;
+    line-height: 1.75;
+  }
+
+  .eyd-story-list {
+    gap: 2.5rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .eyd-story__content {
+    padding-left: 0.9rem;
+    border-left-width: 2px;
+  }
+}

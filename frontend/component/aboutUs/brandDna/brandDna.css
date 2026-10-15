@@ -1,0 +1,159 @@
+ :root{
+    --red: #cf2b23;
+    --red-10: rgba(207,43,35,0.10);
+    --blue: #004e8f;
+    --blue-15: rgba(0,78,143,0.15);
+    --grey: #727271;
+    --bg: #ffffff;
+    --bg-deep: #f4f4f4;
+
+    --font-head: "Helvetica Now Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --font-sub: "DM Sans", system-ui, sans-serif;
+    --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
+  }
+
+  *{ box-sizing: border-box; }
+
+  html,body{
+    margin:0;
+    padding:0;
+    background: var(--bg);
+    font-family: var(--font-body);
+  }
+
+  .fade-in{
+    animation: rise 0.7s cubic-bezier(0.2,0.7,0.2,1) forwards;
+  }
+  @keyframes rise{
+    to{ opacity:1; transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .fade-in{ animation: none !important; opacity:1 !important; transform:none !important; }
+  }
+
+  /* ===== Section 5: Brand DNA (image) ===== */
+  .bdna-section{
+    position: relative;
+    overflow: hidden;
+    background: var(--bg);
+    padding: 50px 7vw 1px 7vw;
+    text-align: center;
+  }
+
+  .bdna-row{
+    position: relative;
+    z-index: 2;
+    max-width: 1100px;
+    margin: auto;
+    align-items: center;
+    gap: 6vw;
+  }
+
+  .bdna-content{
+    flex: 1 1 460px;
+    max-width: 520px;
+    margin: auto;
+  }
+
+.bdna-eyebrow {
+  font-family: var(--font-sub);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #004E8F;
+  margin: 0 0 18px 0;
+
+  /* Lines ko text ke left-right mein align karega */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.bdna-eyebrow::before,
+.bdna-eyebrow::after {
+  content: "";
+  display: block;
+  width: 26px;
+  height: 2px;
+  background: #004E8F;
+  flex-shrink: 0;
+}
+  .bdna-title{
+    font-family: var(--font-head);
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--blue);
+    margin: 0 0 20px 0;
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  .bdna-title em{
+    
+    color: #cf2b23;
+    
+  }
+
+  .bdna-text{
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 1.65;
+    color: var(--grey);
+    margin: 0;
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  .bdna-image{
+    position: relative;
+    flex: 1 1 420px;
+    aspect-ratio: 4 / 3;
+    max-width: 460px;
+    border-radius: 12px;
+    overflow: hidden;
+    background:
+      linear-gradient(160deg, var(--blue-15) 0%, transparent 55%),
+      linear-gradient(-20deg, var(--red-10) 0%, transparent 50%),
+      var(--bg-deep);
+    border: 1px solid rgba(0,0,0,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  .bdna-image img{
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .bdna-image .placeholder-mark{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: rgba(0,0,0,0.35);
+    font-family: var(--font-sub);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .bdna-image .placeholder-mark svg{ opacity: 0.6; }
+
+  @media (max-width: 900px){
+    .bdna-row{ flex-direction: column; }
+    .bdna-image{ max-width: 100%; width: 100%; order: -1; }
+    .bdna-content{ max-width: 100%; text-align: center; }
+  }
+
+  @media (max-width: 640px){
+    .bdna-section{ padding: 2rem 6vw 0.5rem ;}
+    .bdna-title{ font-size: 28px; }
+    .bdna-text{ font-size: 16px; }
+  }

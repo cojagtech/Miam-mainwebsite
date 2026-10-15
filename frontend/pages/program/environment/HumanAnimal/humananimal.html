@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" class="mm-preload">
+
+<head>
+    <style id="mm-anti-fouc">html.mm-preload{visibility:hidden;animation:mm-force-reveal 0s 1.4s forwards}@keyframes mm-force-reveal{to{visibility:visible}}</style>
+<meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Human–Wildlife Coexistence — Mïam Charitable Trust</title>
+
+   <script>
+  (function() {
+    var m = location.pathname.match(/^(.*?\/frontend\/)/i);
+    var root = m ? m[1] : '/';
+    document.write('<link rel="stylesheet" href="' + root + 'common/newLoader/pageLoader.css">');
+    document.write('<script src="' + root + 'common/newLoader/pageLoader.js"><\/script>');
+  })();
+</script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="../../../../common/loader/pageLoader.css">
+
+
+  <!-- Material Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet" />
+
+  <!-- Common CSS -->
+  <link rel="stylesheet" href="humananimal.css" />
+
+  <!-- Component CSS -->
+  <link rel="stylesheet" href="../../../../component/program/humananimal/humananimalhero/humananimalhero.css" />
+  <link rel="stylesheet" href="../../../../component/program/humananimal/humananimalProblem/humananimalProblem.css" />
+  <link rel="stylesheet"
+    href="../../../../component/program/humananimal/humananimalInitiatives/humananimalInitiatives.css" />
+  <link rel="stylesheet" href="../../../../component/program/humananimal/humananimalimpact/humananimalimpact.css" />
+  <link rel="stylesheet"
+    href="../../../../component/program/humananimal/humananimalJoinmission/humananimalJoinmission.css" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "DM Sans", system-ui, sans-serif;
+      background: #ffffff;
+      line-height: 1.6;
+      color: #0b1f4d;
+      overflow-x: hidden;
+    }
+  </style>
+  <link rel="stylesheet" href="../../../../layout/header/header.css" />
+  <link rel="stylesheet" href="../../../../layout/footer/footer.css" />
+  <link rel="stylesheet" href="../../../../common/pageTransition/pageTransition.css" />
+</head>
+<div id="top-loader"></div>
+
+<body class="page-humananimal">
+  <!-- ═══════════════ HEADER ═══════════════ -->
+  <div id="header-placeholder"></div>
+
+  <main>
+    <div id="humananimalHero-placeholder"></div>
+    <div id="humananimalProblem-placeholder"></div>
+    <div id="humananimalInitiatives-placeholder"></div>
+    <div id="humananimalImpact-placeholder"></div>
+    <div id="humananimalJoinmission-placeholder"></div>
+  </main>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <div id="footer-placeholder"></div>
+
+  <!-- Component Loader -->
+  <script src="../../../../js/componentLoader.js"></script>
+  <script src="../../../../common/loader/pageLoader.js"></script>
+
+  <script>
+    // Layout Components
+    loadComponent("/frontend/layout/header/header.html",
+      "header-placeholder",
+    );
+
+    loadComponent("/frontend/layout/footer/footer.html",
+      "footer-placeholder",
+    );
+
+    // Page Components
+    loadComponent("/frontend/component/program/humananimal/humananimalhero/humananimalhero.html",
+      "humananimalHero-placeholder",
+    );
+
+    loadComponent("/frontend/component/program/humananimal/humananimalProblem/humananimalProblem.html",
+      "humananimalProblem-placeholder",
+    );
+
+    loadComponent("/frontend/component/program/humananimal/humananimalInitiatives/humananimalInitiatives.html",
+      "humananimalInitiatives-placeholder",
+    );
+
+    loadComponent("/frontend/component/program/humananimal/humananimalimpact/humananimalimpact.html",
+      "humananimalImpact-placeholder",
+    );
+
+    loadComponent("/frontend/common/makeDifferenceToday/makeDifferenceToday.html",
+      "humananimalJoinmission-placeholder",
+    );
+  </script>
+
+  <!-- Header JS -->
+  <script src="../../../../layout/header/header.js" defer></script>
+
+  <!-- Footer JS -->
+  <!-- <script src="#" defer></script> -->
+  <script src="../../../../common/pageTransition/pageTransition.js" defer></script>
+</body>
+
+</html>

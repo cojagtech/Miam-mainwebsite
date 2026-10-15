@@ -1,0 +1,113 @@
+<!-- ═══════════════════════════════════════════════════════════════════════
+     DONATION — CHOOSE HOW TO GIVE
+     Dark navy section: 3 cards — Needed Most / Birthday / Choose a Cause
+     ═══════════════════════════════════════════════════════════════════════ -->
+<link rel="stylesheet" href="/frontend/component/donationDynamic/donationChoose/donationChoose.css" />
+
+<section class="dn-choose" id="donation-options" aria-label="Choose how you would like to give">
+  <div class="dn-choose__inner">
+
+    <!-- Header -->
+    <div class="dn-choose__header reveal">
+      <span class="dn-eyebrow">Give With Purpose</span>
+      <h2 class="dn-choose__heading">
+        Choose How You Would Like
+        <em>to Give</em>
+      </h2>
+    </div>
+
+    <!-- Cards grid -->
+    <div class="dn-choose__grid">
+
+      <!-- ── CARD 1: Donate Where Needed Most ── -->
+      <article class="dn-card reveal reveal-delay-1">
+
+        <!-- IMAGE SPACE -->
+        <div class="dn-card__img">
+          <!-- Replace with: <img src="/path/to/image.jpg" alt="Donate where needed most" loading="lazy" /> -->
+          <div class="dn-img-placeholder">
+            <span class="material-icons-outlined">volunteer_activism</span>
+            <span>Image</span>
+          </div>
+        </div>
+
+        <div class="dn-card__body">
+          <div class="dn-card__icon">
+            <span class="material-icons-outlined">favorite</span>
+          </div>
+          <h3 class="dn-card__title">Donate Where Needed Most</h3>
+          <p class="dn-card__desc">
+            Allow MIAM to direct your contribution to the area where it can
+            create the greatest impact across our programmes and communities.
+          </p>
+          <a href="#need-donate-form" class="dn-btn dn-btn--red dn-btn--md dn-card__cta"
+            data-open-form="need-donate-form">
+            <span class="material-icons-outlined">favorite</span>
+            Donate Now
+          </a>
+        </div>
+      </article>
+
+      <!-- ── CARD 2: Birthday / Special Occasion ── -->
+      <article class="dn-card reveal reveal-delay-2">
+
+        <!-- IMAGE SPACE -->
+        <div class="dn-card__img">
+          <!-- Replace with: <img src="/path/to/image.jpg" alt="Celebrate with purpose" loading="lazy" /> -->
+          <div class="dn-img-placeholder">
+            <span class="material-icons-outlined">celebration</span>
+            <span>Image</span>
+          </div>
+        </div>
+
+        <div class="dn-card__body">
+          <div class="dn-card__icon dn-card__icon--green">
+            <span class="material-icons-outlined">celebration</span>
+          </div>
+          <h3 class="dn-card__title">Donate on Your Birthday or Special Occasion</h3>
+          <p class="dn-card__desc">
+            Celebrate life's meaningful moments by giving back. Invite your
+            friends and family to support a cause that creates lasting change.
+          </p>
+          <a href="#birthday-donate-form" class="dn-btn dn-btn--blue dn-btn--md dn-card__cta"
+            data-open-form="birthday-donate-form">
+            <span class="material-icons-outlined">celebration</span>
+            Celebrate With Purpose
+          </a>
+        </div>
+      </article>
+
+      <!-- ── CARD 3: Choose a Cause ── -->
+      <article class="dn-card reveal reveal-delay-3">
+
+        <!-- IMAGE SPACE (optional — causes shown as pills instead) -->
+        <div class="dn-card__img">
+          <!-- Replace with: <img src="/path/to/image.jpg" alt="Choose a cause" loading="lazy" /> -->
+          <div class="dn-img-placeholder">
+            <span class="material-icons-outlined">explore</span>
+            <span>Image</span>
+          </div>
+        </div>
+
+        <div class="dn-card__body">
+          <div class="dn-card__icon dn-card__icon--cause">
+            <span class="material-icons-outlined">explore</span>
+          </div>
+          <h3 class="dn-card__title">Choose a Cause</h3>
+          <p class="dn-card__desc">
+            Passionate about a specific programme? Direct your support exactly
+            where your heart leads — education, environment, women's
+            empowerment, animal welfare, or community wellbeing.
+          </p>
+
+          <a href="#cause-select" class="dn-btn dn-btn--blue dn-btn--md dn-card__cta"
+            data-open-form="cause-select">
+            <span class="material-icons-outlined">explore</span>
+            Explore Causes
+          </a>
+        </div>
+      </article>
+
+    </div><!-- /.dn-choose__grid -->
+  </div><!-- /.dn-choose__inner -->
+</section>

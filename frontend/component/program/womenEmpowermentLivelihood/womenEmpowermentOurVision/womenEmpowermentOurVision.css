@@ -1,0 +1,101 @@
+/* ═══════════════════════ VISION / MISSION (statement blocks) ═══════════════════════ */
+.section-statement {
+  padding: 11vh 0;
+  text-align: center;
+}
+
+.section-statement.bg-blue {
+  background: linear-gradient(180deg, var(--blue-deep) 0%, var(--blue-mid) 100%);
+}
+
+.section-statement.bg-white {
+  background: var(--paper);
+}
+
+.statement-text {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: clamp(24px, 2.8vw, 32px);
+  line-height: 1.5;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.bg-blue .statement-text {
+  color: #fff;
+}
+
+.bg-white .statement-text {
+  color: var(--blue-deep);
+}
+
+/* ─────────────────────────────────────────────
+   Modifier: split layout — image left, text right
+   Only applies when .section-statement--split is present.
+   Doesn't affect plain .section-statement blocks elsewhere.
+   ───────────────────────────────────────────── */
+.section-statement--split {
+  text-align: left;
+  padding: 8vh 0;
+}
+
+.statement-split {
+  display: grid;
+  grid-template-columns: 42% 58%;
+  align-items: center;
+  gap: 4vw;
+}
+
+.statement-split__media {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 45px -18px rgba(0, 0, 0, 0.35);
+}
+
+.statement-split__img {
+  height: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  display: block;
+}
+
+.statement-split__content {
+  text-align: left;
+}
+
+.section-statement--split .eyebrow.center {
+  justify-content: flex-start;
+  text-align: left;
+  margin: 0 0 1rem 0;
+}
+
+.section-statement--split .statement-text {
+  margin: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 900px) {
+  .statement-split {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    gap: 2rem;
+  }
+
+  .statement-split__media {
+    order: 2;
+  }
+
+  .statement-split__content {
+    order: 1;
+    text-align: center;
+  }
+
+  .section-statement--split .eyebrow.center {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .statement-split__img {
+    aspect-ratio: 16 / 9;
+  }
+}

@@ -1,0 +1,256 @@
+/* ============================================================
+   MIAM CHARITABLE TRUST — SHARED THEME
+   Link this file on EVERY page, before the section-specific CSS.
+   Contains: design tokens (colors/fonts) + reusable components
+   (.eyebrow, .img-box, .chk-list, .section-label, .wrap, .wave)
+   ============================================================ */
+
+:root {
+  --blue: #004e8f;
+  --blue-deep: #0b1f4d;
+  --blue-mid: #0f2a5e;
+  --blue-15: rgba(0, 78, 143, 0.15);
+  --blue-10: rgba(0, 78, 143, 0.07);
+  --red: #2563eb;
+  --red-10: rgba(207, 43, 35, 0.10);
+  --gold: #2563eb;
+  --ink: #10222f;
+  --grey: #5a6472;
+  --paper: #ffffff;
+  --mist: #f5f6f6;  
+  --line: rgba(0, 0, 0, 0.08);
+  --line-on-blue: rgba(255, 255, 255, 0.16);
+
+  --font-head: "Lora", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  font-family: var(--font-body);
+  color: var(--ink);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ---------- layout helper ---------- */
+.wrap {
+  margin: 0 auto;
+  padding: 0 6vw;
+}
+
+/* ---------- eyebrow label ---------- */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #004E8F;
+  margin: 0 0 20px 0;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 26px;
+  height: 2px;
+  background: #004E8F;
+}
+.eyebrow::after {
+  content: "";
+  width: 26px;
+  height: 2px;
+  background: #004E8F;
+}
+
+.eyebrow.center {
+  justify-content: center;
+}
+
+.on-blue .eyebrow {
+  color: #004E8F;
+}
+
+.on-blue .eyebrow::before {
+  background: #004E8F;
+}
+
+/* ---------- image placeholder box — light theme ---------- */
+.img-box {
+  position: relative;
+  aspect-ratio: 2;
+  border-radius: 6px;
+  overflow: hidden;
+  background:
+    linear-gradient(160deg, var(--blue-15) 0%, transparent 55%),
+    linear-gradient(-20deg, var(--red-10) 0%, transparent 50%),
+    var(--mist);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.img-box .placeholder-mark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: rgba(0, 0, 0, 0.35);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.img-box .placeholder-mark svg {
+  opacity: 0.6;
+}
+
+/* ---------- image placeholder box — dark theme (on blue sections) ---------- */
+.img-box.on-dark {
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.07) 0%, transparent 55%),
+    linear-gradient(-20deg, rgba(217, 74, 71, 0.12) 0%, transparent 50%),
+    #12295c;
+  border: 1px solid var(--line-on-blue);
+}
+
+.img-box.on-dark .placeholder-mark {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+/* ---------- generic checklist ---------- */
+.chk-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.chk-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.chk-list li .mark {
+  flex: 0 0 auto;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+
+.chk-list.pos-light li {
+  color: var(--ink);
+}
+
+.chk-list.pos-light li .mark {
+  background: var(--blue);
+  color: #fff;
+}
+
+.chk-list.neg-light li {
+  color: var(--ink);
+}
+
+.chk-list.neg-light li .mark {
+  background: var(--red);
+  color: #fff;
+}
+
+.chk-list.pos-dark li {
+  color: #fff;
+}
+
+.chk-list.pos-dark li .mark {
+  border: 1.5px solid #004E8F;
+  color: #004E8F;
+  background: transparent;
+}
+
+.chk-list.cols-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.chk-list.cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* ---------- section label ---------- */
+.section-label {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin: 0 0 16px 0;
+}
+
+.section-label.light {
+  color: var(--blue);
+}
+
+.section-label.dark {
+  color: #004E8F;
+}
+
+/* ---------- wave divider (reusable between sections) ---------- */
+.wave {
+  width: 100%;
+  line-height: 0;
+  overflow: hidden;
+  background: var(--blue-deep);
+}
+
+.wave svg {
+  display: block;
+  width: 100%;
+  height: 80px;
+}
+
+.wave path {
+  fill: currentColor;
+}
+
+@media (max-width:900px) {
+  .chk-list.cols-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width:560px) {
+
+  .chk-list.cols-2,
+  .chk-list.cols-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- reusable placeholder icon markup (copy this SVG wherever a photo goes) ----------
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="2" y="4" width="20" height="16" rx="2" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="8" cy="10" r="1.6" fill="currentColor"/>
+  <path d="M3 17L9 12L13 15L16 12.5L21 16.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+------------------------------------------------------------------------------------------- */

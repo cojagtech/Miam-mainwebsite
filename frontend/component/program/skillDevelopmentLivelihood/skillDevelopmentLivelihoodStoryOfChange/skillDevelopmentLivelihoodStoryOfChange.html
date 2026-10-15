@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stories of Change — Slider</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,700&family=Karla:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --blue-deep: #0b1f3a;
+      --blue-mid: #123a63;
+      --blue-light: #6fa8dc;
+      --line-on-blue: rgba(255, 255, 255, 0.14);
+      --font-head: "Fraunces", serif;
+      --font-body: "Karla", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background: #050c18;
+    }
+
+    /* ═══════════════════════ STORIES OF CHANGE ═══════════════════════ */
+    .section-stories {
+      background: #0b1f4d;
+      padding: 8vh 1rem 8vh 1rem;
+    }
+
+    .stories-head {
+      text-align: center;
+      margin-bottom: 8vh;
+    }
+
+    .stories-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+
+      font-family: var(--font-body);
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.72);
+      margin: 0 0 14px 0;
+    }
+
+    .stories-eyebrow::before,
+    .stories-eyebrow::after {
+      content: "";
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.72);
+      flex-shrink: 0;
+    }
+
+    .stories-heading {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: clamp(28px, 3.2vw, 40px);
+      color: #fff;
+      margin: 0;
+    }
+
+    /* ── slider shell ── */
+    .stories-slider {
+      position: relative;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 84px;
+    }
+
+    .stories-track-viewport {
+      overflow: hidden;
+    }
+
+    .stories-track {
+      display: flex;
+      transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+      will-change: transform;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .stories-track {
+        transition: none;
+      }
+    }
+
+    .stories-track>.story-card {
+      flex: 0 0 100%;
+    }
+
+    /* ── card ── */
+    .story-card {
+      display: grid;
+      grid-template-columns: 0.75fr 1.25fr;
+      gap: 5vw;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--line-on-blue);
+      border-radius: 12px;
+      padding: 3.5vh 3vw;
+    }
+
+    /* ── photo wrapper — badge sits above the image now ── */
+    .story-photo {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .story-photo img {
+      width: 100%;
+      aspect-ratio: 4 / 6.2;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 8px;
+      display: block;
+      background: linear-gradient(150deg, var(--blue-light) 0%, var(--blue-mid) 100%);
+    }
+
+    /* ── "Stories of Change" badge above image ── */
+    .story-badge {
+      position: static;
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      padding: 5px 14px 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(111, 168, 220, 0.35);
+      white-space: nowrap;
+    }
+
+    .story-badge::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #fff;
+      flex-shrink: 0;
+    }
+
+    /* ── content side ── */
+    .story-mark {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 52px;
+      line-height: 1;
+      color: var(--blue-light);
+      opacity: 0.4;
+      margin: 0 0 -6px 0;
+    }
+
+    .story-quote {
+      font-size: 16px;
+      line-height: 1.85;
+      color: rgba(255, 255, 255, 0.85);
+      margin: 0 0 16px 0;
+      white-space: pre-line;
+    }
+
+    .story-quote:last-of-type {
+      margin-bottom: 0;
+    }
+
+    /* ── address line, shown after the quote, framed with rules above & below ── */
+    .story-address {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      color: #fff;
+      margin: 4px 0 20px 0;
+      padding: 14px 0 0 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-top: 1px solid var(--line-on-blue);
+    }
+
+    .story-address::before {
+      content: "";
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--blue-light);
+      flex-shrink: 0;
+    }
+
+    .story-name {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-style: italic;
+      font-size: 19px;
+      color: #fff;
+      margin: 0;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line-on-blue);
+    }
+
+    /* When the address sits directly under the name (instead of after the
+       quote), drop the name's own underline and put a single rule after
+       the address instead — avoids the "two lines" look. */
+    .story-name:has(+ .story-address) {
+      border-bottom: none;
+      padding-bottom: 4px;
+    }
+
+    .story-name + .story-address {
+      border-top: none;
+      padding: 0 0 14px 0;
+      border-bottom: 1px solid var(--line-on-blue);
+    }
+
+    .story-role {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-style: normal;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.55);
+      margin-top: 4px;
+    }
+
+    /* ── arrows ── */
+    .stories-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 1px solid var(--line-on-blue);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .stories-arrow:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.32);
+    }
+
+    .stories-arrow:active {
+      transform: translateY(-50%) scale(0.94);
+    }
+
+    .stories-arrow:focus-visible {
+      outline: 2px solid var(--blue-light);
+      outline-offset: 3px;
+    }
+
+    .stories-arrow svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .stories-arrow--prev {
+      left: 0;
+    }
+
+    .stories-arrow--next {
+      right: 0;
+    }
+
+    .stories-arrow:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+
+    /* ── dots ── */
+    .stories-dots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 5vh;
+    }
+
+    .stories-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.2s ease, width 0.2s ease;
+    }
+
+    .stories-dot:hover {
+      background: rgba(255, 255, 255, 0.5);
+    }
+
+    .stories-dot[aria-current="true"] {
+      background: var(--blue-light);
+      width: 22px;
+      border-radius: 5px;
+    }
+
+    .stories-dot:focus-visible {
+      outline: 2px solid var(--blue-light);
+      outline-offset: 2px;
+    }
+
+    /* ── responsive ── */
+    @media (max-width: 860px) {
+      .stories-slider {
+        padding: 0 52px;
+      }
+
+      .stories-arrow {
+        width: 42px;
+        height: 42px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .stories-slider {
+        padding: 0 0 56px 0;
+      }
+
+      .story-card {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .stories-arrow {
+        top: auto;
+        bottom: 0;
+        transform: none;
+      }
+
+      .stories-arrow--prev {
+        left: calc(50% - 60px);
+      }
+
+      .stories-arrow--next {
+        right: calc(50% - 60px);
+      }
+
+      .stories-arrow:active {
+        transform: scale(0.94);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <section class="section-stories">
+    <div class="stories-head">
+    
+      <h2 class="stories-heading">Voices from the field</h2>
+    </div>
+
+    <div class="stories-slider">
+      <button class="stories-arrow stories-arrow--prev" type="button" aria-label="Previous story">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+      </button>
+
+      <div class="stories-track-viewport">
+        <div class="stories-track" id="storiesTrack">
+
+          <!-- ── Card 1: Parvin Sadmek ── -->
+          <article class="story-card">
+            <div class="story-photo">
+             
+              <img src="/frontend/assets/image/womenEmpowerment/skillDevelopment/storiesOfChange/pravinSadmek.png"
+                alt="Portrait of Parvin Sadmek" />
+            </div>
+            <div>
+              <p class="story-mark">&ldquo;</p>
+              <p class="story-name">Parvin Sadmek</p>
+              <p class="story-address">Allapalli Village, Gadchiroli, Maharashtra</p>
+              <p class="story-quote">
+                I am a widow and a mother of two children. Earlier, I worked as a daily wage labourer, and the work was
+                only seasonal. To earn a living, I often had to travel to Andhra Pradesh for chilli harvesting while
+                also taking care of my children.
+                When I joined MIAM Academy, I received training in housekeeping and cleaning services. During the
+                programme, MIAM recognized my potential and encouraged me to continue learning. After completing my
+                training, I was given the opportunity to become a teacher and start teaching children at the academy.
+                Today, I support my family with a stable income while helping shape the future of young students. This
+                journey has given me confidence, dignity, and a sense of purpose that I never thought possible.
+              </p>
+            </div>
+          </article>
+
+          <!-- ── Card 2: Savina Pagade ── -->
+          <article class="story-card">
+            <div class="story-photo">
+             
+              <img style="object-position: center 20%;"
+                src="/frontend/assets/image/womenEmpowerment/skillDevelopment/storiesOfChange/savinaPagade.jpg"
+                alt="Portrait of Savina Pagade" />
+            </div>
+            <div>
+              <p class="story-mark">&ldquo;</p>
+              <p class="story-name">Savina Pagade</p>
+              <p class="story-address">Chintalpeth Village, Gadchiroli, Maharashtra</p>
+              <p class="story-quote">
+                I am a widow and mother of two children. Earlier, I worked in a transport company, performing
+                labour-intensive tasks such as road sweeping and stone collection to support my family.
+                MIAM saw my potential and placed me in its kitchen training programme. What I had learned through
+                everyday cooking at home was transformed into professional culinary skills. MIAM further supported me by
+                sending me to Nagpur for advanced chef training and later for specialized Chinese cuisine training.
+                Today, I cook with confidence in a professional environment and have developed skills I never imagined I
+                could achieve. The training has given me financial stability, self-confidence, and a brighter future for
+                my children.
+              </p>
+            </div>
+          </article>
+
+          <!-- ── Card 3: Laxmi Naitam ── -->
+          <article class="story-card">
+            <div class="story-photo">
+             
+              <img src="/frontend/assets/image/womenEmpowerment/skillDevelopment/storiesOfChange/laxmiNaitam.jpg"
+                alt="Portrait of Laxmi Naitam" style="object-position: 50% 10%;" />
+            </div>
+            <div>
+              <p class="story-mark">&ldquo;</p>
+              <p class="story-name">Laxmi Naitam</p>
+              <p class="story-address">Wadlapeth Village, Gadchiroli, Maharashtra</p>
+              <p class="story-quote">
+                Despite completing my education, I struggled to find employment opportunities in my village. I wanted to
+                build a career but lacked the guidance and platform to move forward.
+                Through MIAM Academy, I received training, mentorship, personality development sessions, and grooming
+                support that helped me build confidence and communication skills. I was then given the opportunity to
+                work as a teacher and support the education of children in my own community.
+                Today, I confidently teach village students and have even represented my community by speaking in
+                English on stage at the Collector's Office. MIAM helped me discover my potential and believe in myself.
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <button class="stories-arrow stories-arrow--next" type="button" aria-label="Next story">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M9 18l6-6-6-6" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="stories-dots" id="storiesDots"></div>
+  </section>
+
+  <script>
+    (function () {
+      const track = document.getElementById("storiesTrack");
+      const slides = Array.from(track.children);
+      const prevBtn = document.querySelector(".stories-arrow--prev");
+      const nextBtn = document.querySelector(".stories-arrow--next");
+      const dotsWrap = document.getElementById("storiesDots");
+      const slider = document.querySelector(".stories-slider");
+      let index = 0;
+      let autoplayTimer = null;
+      const AUTOPLAY_MS = 7000;
+
+      // Build dots
+      slides.forEach((_, i) => {
+        const dot = document.createElement("button");
+        dot.className = "stories-dot";
+        dot.type = "button";
+        dot.setAttribute("aria-label", "Go to story " + (i + 1));
+        dot.addEventListener("click", () => goTo(i, true));
+        dotsWrap.appendChild(dot);
+      });
+      const dots = Array.from(dotsWrap.children);
+
+      function render() {
+        track.style.transform = "translateX(" + -index * 100 + "%)";
+        dots.forEach((d, i) =>
+          d.setAttribute("aria-current", i === index ? "true" : "false")
+        );
+        prevBtn.disabled = false;
+        nextBtn.disabled = false;
+      }
+
+      function goTo(i, userTriggered) {
+        index = (i + slides.length) % slides.length;
+        render();
+        if (userTriggered) restartAutoplay();
+      }
+
+      function next(userTriggered) { goTo(index + 1, userTriggered); }
+      function prev(userTriggered) { goTo(index - 1, userTriggered); }
+
+      prevBtn.addEventListener("click", () => prev(true));
+      nextBtn.addEventListener("click", () => next(true));
+
+      // Keyboard support
+      slider.setAttribute("tabindex", "-1");
+      slider.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") prev(true);
+        if (e.key === "ArrowRight") next(true);
+      });
+
+      // Touch swipe
+      let touchStartX = null;
+      track.addEventListener("touchstart", (e) => {
+        touchStartX = e.touches[0].clientX;
+      }, { passive: true });
+      track.addEventListener("touchend", (e) => {
+        if (touchStartX === null) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 40) { dx < 0 ? next(true) : prev(true); }
+        touchStartX = null;
+      }, { passive: true });
+
+      // Autoplay — pause on hover / focus
+      function startAutoplay() { stopAutoplay(); autoplayTimer = setInterval(() => next(false), AUTOPLAY_MS); }
+      function stopAutoplay() { if (autoplayTimer) clearInterval(autoplayTimer); }
+      function restartAutoplay() { startAutoplay(); }
+
+      slider.addEventListener("mouseenter", stopAutoplay);
+      slider.addEventListener("mouseleave", startAutoplay);
+      slider.addEventListener("focusin", stopAutoplay);
+      slider.addEventListener("focusout", startAutoplay);
+
+      render();
+      startAutoplay();
+    })();
+  </script>
+</body>
+
+</html>

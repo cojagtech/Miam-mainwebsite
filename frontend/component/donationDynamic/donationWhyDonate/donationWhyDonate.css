@@ -1,0 +1,153 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   DONATION — WHY DONATE
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.dn-why {
+  padding: 1rem 5% 3rem;
+  background: #ffffff;
+}
+
+.dn-why__inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3rem;
+  text-align: center;
+}
+
+.dn-why__header{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ── Eyebrow ── */
+.dn-eyebrow {
+  display: flex;
+  font-family: var(--dn-font-body, "DM Sans", sans-serif);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--dn-blue-dark, #004e8f);
+  margin-bottom: 1rem;
+  align-items: center;
+  gap: 10px;
+}
+
+.dn-eyebrow::before,
+.dn-eyebrow::after {
+  content: "";
+  width: 35px;
+  height: 2px;
+  background: var(--dn-blue-dark, #004e8f);
+  flex-shrink: 0;
+}
+
+/* ── Heading ── */
+.dn-why__heading {
+  font-family: var(--dn-font, "Lora", Georgia, serif);
+  font-size: clamp(1.7rem, 4vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--dn-blue-dark, #004e8f);
+  margin: 0 0 1.25rem;
+}
+
+.dn-why__heading em {
+  font-style: italic;
+  color: var(--dn-red, #cf2b23);
+}
+
+/* ── Body ── */
+.dn-why__body {
+  font-family: var(--dn-font-body, "DM Sans", sans-serif);
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #4a4a4a;
+  margin: 0;
+  max-width: 760px;
+  align-self: center;
+}
+
+/* ── Trust icon pills ── */
+.dn-why__trust {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  width: 100%;
+}
+
+.dn-icon-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: #f0f5ff;
+  border: 1.5px solid rgba(0, 78, 143, 0.15);
+  border-radius: 9999px;
+  padding: 0.65rem 1.35rem 0.65rem 0.85rem;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+  cursor: default;
+}
+
+.dn-icon-pill:hover {
+  transform: translateY(-3px);
+  background: #e0ecff;
+  box-shadow: 0 6px 18px rgba(0, 78, 143, 0.12);
+}
+
+.dn-icon-pill__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(0, 78, 143, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.dn-icon-pill__icon .material-icons-outlined {
+  font-size: 18px;
+  color: var(--dn-blue-hero, #24499f);
+}
+
+.dn-icon-pill__label {
+  font-family: var(--dn-font-body, "DM Sans", sans-serif);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--dn-blue-dark, #004e8f);
+  white-space: nowrap;
+}
+
+/* ── Wave ── */
+.dn-wave { display: block; line-height: 0; overflow: hidden; }
+.dn-wave svg { display: block; width: 100%; height: auto; }
+.dn-wave--white-to-navy { background: #ffffff; color: #0b1f4d; }
+
+/* ── Reveal animation ── */
+.reveal { opacity: 0; transform: translateY(20px); animation: dn-rise 0.65s ease-out forwards; }
+.reveal-delay-2 { animation-delay: 0.2s; }
+@keyframes dn-rise { to { opacity: 1; transform: translateY(0); } }
+
+/* ═══════════════ RESPONSIVE ═══════════════ */
+@media (max-width: 640px) {
+  .dn-why { padding: 4.5rem 5% 4rem; }
+  .dn-why__trust { gap: 0.75rem; }
+  .dn-icon-pill { padding: 0.55rem 1rem 0.55rem 0.7rem; }
+  .dn-icon-pill__label { font-size: 0.82rem; }
+  .dn-icon-pill__icon { width: 30px; height: 30px; }
+  .dn-icon-pill__icon .material-icons-outlined { font-size: 16px; }
+}
+
+@media (max-width: 380px) {
+  .dn-icon-pill { width: 100%; justify-content: flex-start; border-radius: 12px; }
+}
+
+/* 4K */
+@media (min-width: 1800px) {
+  .dn-why__inner { max-width: 1050px; }
+}

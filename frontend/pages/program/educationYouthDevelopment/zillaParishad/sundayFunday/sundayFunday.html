@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" class="mm-preload">
+
+<head>
+    <style id="mm-anti-fouc">html.mm-preload{visibility:hidden;animation:mm-force-reveal 0s 1.4s forwards}@keyframes mm-force-reveal{to{visibility:visible}}</style>
+<meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mïam Charitable Trust — Suaday Funday</title>
+  
+  
+ <script>
+  (function() {
+    var m = location.pathname.match(/^(.*?\/frontend\/)/i);
+    var root = m ? m[1] : '/';
+    document.write('<link rel="stylesheet" href="' + root + 'common/newLoader/pageLoader.css">');
+    document.write('<script src="' + root + 'common/newLoader/pageLoader.js"><\/script>');
+  })();
+</script>
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet">
+
+  <!-- Material Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+
+  <!-- <link rel="stylesheet" href="../../../../../../../../../style.css"> -->
+  <!-- <link rel="stylesheet" href="../../../../../../../../../educationYouth/educationYouth.css"> -->
+  <!-- <link rel="stylesheet" href="../../../../../common/loader/pageLoader.css"> -->
+
+  <link rel="stylesheet" href="../../../../../layout/header/header.css" />
+  <link rel="stylesheet" href="../../../../../layout/footer/footer.css" />
+  <link rel="stylesheet" href="../../../../../common/pageTransition/pageTransition.css" />
+</head>
+
+<body>
+  <!-- <div id="top-loader"></div> -->
+
+  <!-- ═══════════════ HEADER ═══════════════ -->
+  <div id="header-placeholder"></div>
+
+  <!-- ═══════════════ MAIN CONTENT ═══════════════ -->
+  <main>
+    <div id="sundayFundayHero-placeholder"></div>
+    <div id="sundayFundayApproach-placeholder"></div>
+    <div id="sundayFundayImpact-placeholder"></div>
+    <div id="sundayFundayVision-placeholder"></div>
+    <div id="sundayFundayCallToAction-placeholder"></div>
+
+  </main>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <div id="footer-placeholder"></div>
+
+  <script src="../../../../../js/componentLoader.js"></script>
+  <script>
+    // Layout
+    loadComponent('/frontend/layout/header/header.html', 'header-placeholder');
+    loadComponent('/frontend/layout/footer/footer.html', 'footer-placeholder');
+
+    // Page Components
+    loadComponent('/frontend/component/program/sundayFunday/sundayFundayHero/sundayFundayHero.html', 'sundayFundayHero-placeholder')
+    loadComponent('/frontend/component/program/sundayFunday/sundayFundayApproach/sundayFundayApproach.html', 'sundayFundayApproach-placeholder');
+    loadComponent('/frontend/component/program/sundayFunday/sundayFundayImpact/sundayFundayImpact.html', 'sundayFundayImpact-placeholder');
+    loadComponent('/frontend/component/program/sundayFunday/sundayFundayVision/sundayFundayVision.html', 'sundayFundayVision-placeholder');
+    loadComponent('/frontend/component/program/sundayFunday/sundayFundayCallToAction/sundayFundayCallToAction.html', 'sundayFundayCallToAction-placeholder');
+
+  </script>
+  <!-- <script src="../../../../../common/loader/pageLoader.js"></script> -->
+  <script src="../../../../../common/pageTransition/pageTransition.js" defer></script>
+</body>
+
+</html>

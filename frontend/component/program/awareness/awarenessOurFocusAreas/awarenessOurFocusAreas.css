@@ -1,0 +1,865 @@
+/* ═══════════════ AWARENESS PROGRAMS SECTION ═══════════════ */
+
+.awp-section {
+  padding: 4rem 5%;
+  background: #ffffff;
+}
+
+.awp-section__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.awp-section-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}/* ═══════════════════════════════════════════════
+   AWARENESS PROGRAMS — SECTION HEADER
+═══════════════════════════════════════════════ */
+
+.awp-section-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+
+/* ── Eyebrow: — INFORMING MINDS, INSPIRING ACTION — ── */
+
+.awp-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+
+  margin: 0 0 1rem;
+
+  font-family: "Inter", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+
+  color: #004E8F;
+  opacity: 1;
+}
+
+.awp-eyebrow::before,
+.awp-eyebrow::after {
+  content: "";
+  width: 32px;
+  height: 2px;
+  background: #004E8F;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+
+/* ── Main Heading: Awareness Programs ── */
+
+.awp-main-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.22em;
+
+  margin: 0;
+
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 3.2vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+
+/* Awareness = Red */
+
+.awp-main-heading__red {
+  color: #cf2b23;
+}
+
+
+/* Programs = Regular Blue */
+
+.awp-main-heading__blue {
+  color: #004E8F;
+}
+
+
+/* ═══════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════ */
+
+@media (max-width: 600px) {
+
+  .awp-section-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .awp-eyebrow {
+    gap: 0.6rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+  }
+
+  .awp-eyebrow::before,
+  .awp-eyebrow::after {
+    width: 20px;
+  }
+
+  .awp-main-heading {
+    font-size: 2rem;
+  }
+}
+
+.awp-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #0b1f4d;
+  opacity: 0.85;
+}
+.awp-eyebrow::before,
+.awp-eyebrow::after {
+  content: "";
+  width: 32px;
+  height: 2px;
+  background: #163784;
+  display: inline-block;
+}
+/* ─── row list ─── */
+.awp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4.5rem;
+}
+
+/* ─── row: image + content, alternating direction ─── */
+.awp-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.25rem;
+  align-items: center;
+}
+
+.awp-row--reverse .awp-row__media {
+  order: 2;
+}
+
+.awp-row--reverse .awp-row__content {
+  order: 1;
+}
+
+/* ─── media ─── */
+.awp-row__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 1.1rem;
+  overflow: hidden;
+  background: #eef1f6;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.awp-row__icon-fallback {
+  font-size: 3rem;
+  color: #0b1f4d;
+  opacity: 0.25;
+}
+
+.awp-row__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ─── content ─── */
+.awp-row__content h3 {
+  font-family: 'Lora', Georgia, serif;
+  font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+  line-height: 1.28;
+  color: #24499f;;
+  margin: 0 0 0.5rem;
+}
+
+.awp-row__subheading {
+  font-size: 0.95rem;
+  font-style: italic;
+  line-height: 1.6;
+  color: #0b1f4d;
+  opacity: 0.78;
+  margin: 0 0 1.25rem;
+}
+
+/* ─── Read More button ─── */
+.awp-more-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #336df2;
+  cursor: pointer;
+  transition: gap 0.2s ease, opacity 0.2s ease;
+}
+
+.awp-more-btn:hover {
+  gap: 0.55rem;
+  opacity: 0.75;
+}
+
+.awp-more-btn__icon {
+  font-size: 19px;
+  transition: transform 0.3s ease;
+}
+
+.awp-row.is-expanded .awp-more-btn__icon {
+  transform: rotate(180deg);
+}
+
+/* ─── expandable content ───
+   grid-template-rows: 0fr → 1fr on the outer wrapper animates the height
+   of its single child (.awp-row__more-inner), which clips via overflow. */
+.awp-row__more {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-top: 0;
+  transition: grid-template-rows 0.4s ease, margin-top 0.4s ease;
+}
+
+.awp-row__more-inner {
+  overflow: hidden;
+  opacity: 0;
+  min-height: 0;
+  transition: opacity 0.3s ease;
+}
+
+.awp-row.is-expanded .awp-row__more {
+  grid-template-rows: 1fr;
+  margin-top: 1.25rem;
+}
+
+.awp-row.is-expanded .awp-row__more-inner {
+  opacity: 1;
+}
+
+.awp-row__content p {
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: #0b1f4d;
+  margin: 0 0 1rem;
+}
+
+.awp-row__content p:last-child {
+  margin-bottom: 0;
+}
+
+/* ─── quotes ─── */
+.awp-quote {
+  margin: 0 0 1rem;
+  padding: 0.9rem 1.1rem;
+  border-left: 3px solid #0b1f4d;
+  background: rgba(255, 0, 0, 0.129);
+  border-radius: 0 8px 8px 0;
+  font-family: 'Lora', Georgia, serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #0b1f4d;
+}
+
+.awp-quote span {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.84rem;
+  opacity: 0.75;
+}
+
+.awp-quote--tagline {
+  text-align: left;
+  font-size: 1.05rem;
+}
+
+/* ─── block titles ─── */
+.awp-row__block-title {
+  font-family: 'Lora', Georgia, serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0b1f4d;
+  opacity: 0.85;
+  margin: 1.25rem 0 0.65rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(11, 31, 77, 0.12);
+}
+
+.awp-row__more-inner > .awp-row__block-title:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+/* ─── key messages / focus areas ─── */
+.awp-points {
+  list-style: none;
+  margin: 0 0 0.4rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.awp-points li {
+  position: relative;
+  padding-left: 1.15rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #0b1f4d;
+}
+
+.awp-points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #0b1f4d;
+  opacity: 0.55;
+}
+
+.awp-points li strong {
+  font-weight: 700;
+}
+
+/* ─── impact stats ─── */
+.awp-stats {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.awp-stats li {
+  background: rgba(11, 31, 77, 0.06);
+  border: 1px solid rgba(11, 31, 77, 0.14);
+  border-radius: 999px;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: #0b1f4d;
+}
+
+.awp-stats li strong {
+  font-weight: 700;
+}
+
+/* ═══════════════ RESPONSIVE ═══════════════ */
+
+@media (max-width: 1024px) {
+  .awp-row {
+    gap: 2.5rem;
+  }
+
+  .awp-list {
+    gap: 3.75rem;
+  }
+}
+
+/* Tablet — stack image above content, drop the alternating direction */
+@media (max-width: 800px) {
+  .awp-row,
+  .awp-row--reverse {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .awp-row__media,
+  .awp-row--reverse .awp-row__media {
+    order: 1;
+    aspect-ratio: 16 / 10;
+  }
+
+  .awp-row__content,
+  .awp-row--reverse .awp-row__content {
+    order: 2;
+  }
+
+  .awp-list {
+    gap: 3rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .awp-section {
+    padding: 3rem 5.5%;
+  }
+
+  .awp-section-header {
+    margin-bottom: 2.25rem;
+  }
+
+  .awp-row__content h3 {
+    font-size: 1.2rem;
+  }
+
+  .awp-row__subheading {
+    font-size: 0.88rem;
+  }
+
+  .awp-row__content p {
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+
+  .awp-points li {
+    font-size: 0.84rem;
+  }
+
+  .awp-stats li {
+    font-size: 0.74rem;
+    padding: 0.4rem 0.75rem;
+  }
+
+  .awp-list {
+    gap: 2.5rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .awp-row__media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .awp-row__content h3 {
+    font-size: 1.1rem;
+  }
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   NEW — added to support the updated content structure only.
+   Everything above this point is unchanged from the original.
+═══════════════════════════════════════════════════════════ */
+
+/* ─── section header additions: tagline + intro paragraph ─── */
+.awp-section__tagline {
+  margin: 0 0 1rem;
+  font-family: 'Lora', Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: #cf2b23;
+}
+
+.awp-section__intro {
+  max-width: 680px;
+  margin: 0 auto;
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: #0b1f4d;
+  opacity: 0.78;
+}
+
+/* ─── Our Focus Areas quick-links (anchors down to each row) ─── */
+.awp-quicklinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 0 0 3rem;
+}
+
+.awp-quicklinks__item {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: rgba(11, 31, 77, 0.06);
+  border: 1px solid rgba(11, 31, 77, 0.14);
+  color: #0b1f4d;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.awp-quicklinks__item:hover {
+  background: #24499f;
+  border-color: #24499f;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* ─── short bulleted category line (e.g. "Fire Prevention • Emergency
+       Response • Community Preparedness") ─── */
+.awp-motto {
+  margin: 0 0 0.9rem;
+  font-weight: 700;
+  font-size: 0.86rem;
+  letter-spacing: 0.03em;
+  color: #24499f;
+}
+
+/* ─── short italic pull-quote line before Impact (e.g. "Protecting Lives.
+       Preserving Nature.") ─── */
+.awp-tagline-quote {
+  margin: 0 0 1.25rem;
+  font-family: 'Lora', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1rem;
+  color: #cf2b23;
+}
+
+/* ─── sub-programmes within a row (e.g. Nasha Mukti's two campaigns) ─── */
+.awp-subprogram {
+  padding-top: 1.25rem;
+  margin-top: 1.25rem;
+  border-top: 1px solid rgba(11, 31, 77, 0.12);
+}
+
+.awp-subprogram:first-child {
+  padding-top: 0;
+  margin-top: 0;
+  border-top: none;
+}
+
+.awp-subprogram__title {
+  font-family: 'Lora', Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #24499f;
+  margin: 0 0 0.6rem;
+}
+
+/* ═══════════════ NEW ELEMENTS — RESPONSIVE ═══════════════ */
+
+@media (max-width: 600px) {
+  .awp-section__tagline {
+    font-size: 1.02rem;
+  }
+
+  .awp-section__intro {
+    font-size: 0.9rem;
+  }
+
+  .awp-quicklinks {
+    gap: 0.45rem;
+    margin-bottom: 2.25rem;
+  }
+
+  .awp-quicklinks__item {
+    font-size: 0.74rem;
+    padding: 0.42rem 0.8rem;
+  }
+
+  .awp-motto {
+    font-size: 0.8rem;
+  }
+
+  .awp-tagline-quote {
+    font-size: 0.92rem;
+  }
+
+  .awp-subprogram__title {
+    font-size: 0.98rem;
+  }
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   NEW — image carousel inside .awp-row__media
+   (4–5 photos, autoplay, prev/next buttons, dots)
+═══════════════════════════════════════════════════════════ */
+
+.awp-carousel {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.awp-carousel__track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+  will-change: transform;
+}
+
+.awp-carousel__slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.awp-carousel__slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ─── prev / next buttons ─── */
+.awp-carousel__btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  color: #0b1f4d;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.awp-carousel__btn:hover {
+  background: #24499f;
+  color: #ffffff;
+}
+
+.awp-carousel__btn--prev {
+  left: 12px;
+}
+
+.awp-carousel__btn--next {
+  right: 12px;
+}
+
+.awp-carousel__btn .material-icons-outlined {
+  font-size: 20px;
+}
+
+/* ─── dots ─── */
+.awp-carousel__dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12px;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.awp-carousel__dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  transition: background 0.2s ease, width 0.2s ease, border-radius 0.2s ease;
+}
+
+.awp-carousel__dot.is-active {
+  width: 18px;
+  border-radius: 4px;
+  background: #ffffff;
+}
+
+/* ═══════════════ CAROUSEL — RESPONSIVE ═══════════════ */
+
+@media (max-width: 600px) {
+  .awp-carousel__btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .awp-carousel__btn--prev {
+    left: 8px;
+  }
+
+  .awp-carousel__btn--next {
+    right: 8px;
+  }
+
+  .awp-carousel__btn .material-icons-outlined {
+    font-size: 18px;
+  }
+
+  .awp-carousel__dots {
+    bottom: 8px;
+    gap: 5px;
+  }
+
+  .awp-carousel__dot {
+    width: 6px;
+    height: 6px;
+  }
+
+  .awp-carousel__dot.is-active {
+    width: 14px;
+  }
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   IMAGE CAROUSEL — added inside .awp-row__media
+   Fills the existing media shell (aspect-ratio, border-radius,
+   overflow, box-shadow, background all stay exactly as before);
+   the carousel just fills that shell edge-to-edge.
+═══════════════════════════════════════════════════════════ */
+
+.awp-row__media {
+  padding: 0;
+}
+
+.awp-carousel {
+  position: absolute;
+  inset: 0;
+}
+
+.awp-carousel__track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.awp-carousel__slide {
+  position: relative;
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  background: #eef1f6;
+}
+
+/* Icon fallback now lives per-slide, centered, behind the image */
+.awp-carousel__slide .awp-row__icon-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.awp-carousel__slide img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ─── prev / next buttons ─── */
+.awp-carousel__btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #0b1f4d;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.awp-carousel__btn:hover {
+  background: #ffffff;
+  transform: translateY(-50%) scale(1.08);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.26);
+}
+
+.awp-carousel__btn .material-icons-outlined {
+  font-size: 20px;
+}
+
+.awp-carousel__btn--prev {
+  left: 12px;
+}
+
+.awp-carousel__btn--next {
+  right: 12px;
+}
+
+/* ─── dots ─── */
+.awp-carousel__dots {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+}
+
+.awp-carousel__dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.awp-carousel__dot.is-active {
+  background: #ffffff;
+  transform: scale(1.3);
+}
+
+/* ═══════════════ CAROUSEL — RESPONSIVE ═══════════════ */
+
+@media (max-width: 600px) {
+  .awp-carousel__btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .awp-carousel__btn .material-icons-outlined {
+    font-size: 18px;
+  }
+
+  .awp-carousel__btn--prev {
+    left: 8px;
+  }
+
+  .awp-carousel__btn--next {
+    right: 8px;
+  }
+
+  .awp-carousel__dots {
+    bottom: 8px;
+  }
+}

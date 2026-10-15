@@ -1,0 +1,39 @@
+.hks-cta {
+  padding: 6rem 5% 7rem;
+  background: var(--bg-ivory);
+  text-align: center;
+}
+
+.hks-cta__inner {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.hks-cta .section-heading em {
+  color: var(--env-green);
+}
+
+.hks-cta .eyebrow {
+  display: inline-block;
+  margin-bottom: 1.2rem;
+}
+
+.hks-cta__sub {
+  font-size: 1.08rem;
+  color: var(--ink-secondary);
+  line-height: 1.8;
+  margin: 1.3rem auto 0;
+  max-width: 780px;
+}
+
+@media (max-width: 768px) {
+  .hks-cta__sub {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hks-cta {
+    padding: 3.8rem 5% 4.5rem;
+  }
+}
