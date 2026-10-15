@@ -564,18 +564,18 @@ The admin reuses the site's look: Lora for headings, DM Sans for body text, Mate
 
 | Variable | Notes |
 |---|---|
-| `SITE_ROOT` | **absolute** path to the site's `frontend/` folder. The backend can't write anywhere outside it. |
-| `SITE_URL` | used for the preview iframe and "Open live page" |
 | `DATABASE_URL` | Supabase **Session pooler** connection string (password URL-encoded). TLS is always on. |
 | `JWT_SECRET` | signs the login cookie and keys the OTP hashes (32+ characters) |
 | `SIGNUP_ALLOWED_EMAILS` | who may sign up (§6.1) |
-| `MAIL_TRANSPORT` | `console` (dev) or `smtp`; with `smtp` also `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` |
+| `MAIL_TRANSPORT` | `console` (dev) or `smtp`; with `smtp` also `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` (a display name alone is fine; the address then comes from `SMTP_USER`) |
 
 **Optional (defaults in `env.js`)**
 
 | Variable | Default |
 |---|---|
 | `NODE_ENV`, `PORT` | `development`, `5000` |
+| `SITE_ROOT` | `../../frontend`, i.e. this repo's site folder, so it works on every machine without changes. Relative paths resolve from `admin-panel/backend`. Set it only when the site lives elsewhere (e.g. `/var/www/miam/frontend` on the server). The backend can't write outside it. |
+| `SITE_URL` | empty: the backend serves the public site itself at `/frontend/…` for previews (no XAMPP needed). Set it only when the site is hosted elsewhere, e.g. `https://miamcharitabletrust.com`. |
 | `JWT_EXPIRES_IN` | `8h` |
 | `CORS_ORIGIN` | empty. In development any `localhost` / `127.0.0.1` port (e.g. Live Server) is allowed automatically; in production list the admin UI's origin here if it isn't served by the backend. |
 | `OTP_TTL_MINUTES`, `OTP_MAX_ATTEMPTS`, `OTP_RESEND_SECONDS` | `10`, `5`, `60` |
@@ -584,7 +584,7 @@ The admin reuses the site's look: Lora for headings, DM Sans for body text, Mate
 
 Upload size and backup count will be added with the features that use them.
 
-Frontend settings live in `frontend/js/config/config.js` (`API_BASE`, `SITE_URL`).
+The admin frontend has no settings file to edit: `frontend/js/config/config.js` works out the API and site address from the page's own URL.
 
 ---
 
@@ -613,13 +613,13 @@ Module format: **ES modules** (`"type": "module"`), Node 20 LTS or newer.
 
 **Local**
 
-1. Run the public site through XAMPP (or any static server) at `http://localhost/miam`.
-2. In `admin-panel/backend`: `cp .env.example .env`, set `SITE_ROOT` to the absolute path of `miam/frontend`, a random `JWT_SECRET` and the Supabase `DATABASE_URL`. Then run `npm i`, `npm run db:migrate` and `npm run dev`.
-3. Open `http://localhost:5000/admin/` (the backend serves the admin UI) and sign up. With `MAIL_TRANSPORT=console` the code appears in the backend terminal. Live Server also works: open it on the same hostname as the API, because `localhost` and `127.0.0.1` count as different sites for the cookie.
+1. In `admin-panel/backend`: `cp .env.example .env`, set a random `JWT_SECRET` and the Supabase `DATABASE_URL`. Nothing machine-specific is needed: the site folder is found relative to the repo. Then run `npm i`, `npm run db:migrate` and `npm run dev`.
+2. Open `http://localhost:5000/admin/` for the admin. The public site is at `http://localhost:5000/frontend/pages/index/index.html`, with no XAMPP needed.
+3. Sign up. With `MAIL_TRANSPORT=console` the code appears in the backend terminal. Live Server also works: open it on the same hostname as the API, because `localhost` and `127.0.0.1` count as different sites for the cookie.
 
 **Production**
 
-- The backend must run **on the same server as the site files**, since it writes to them directly. That needs a VPS or a cPanel host with Node.js support. Run it under PM2, behind Nginx/Apache with HTTPS.
+- The backend must run **on the same server as the site files**, since it writes to them directly. That needs a VPS or a cPanel host with Node.js support. Run it under PM2, behind Nginx/Apache with HTTPS. If the deployed repo keeps the same layout (`frontend/` next to `admin-panel/`), no `SITE_ROOT` is needed. Otherwise set `SITE_ROOT` and `SITE_URL` to the live site.
 - The backend also serves `admin-panel/frontend` as static files at `/admin`, so the frontend and API share one origin. This keeps cookie handling simple.
 - `admin-panel/` must **not** be inside the public web root.
 - **Git:** changes made through the admin land in the server's copy of the site. The team should either commit those regularly or treat the server as the source of truth, so a later deploy from git doesn't overwrite them.

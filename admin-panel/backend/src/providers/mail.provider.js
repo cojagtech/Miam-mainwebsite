@@ -6,7 +6,10 @@ import nodemailer from "nodemailer";
 import { config } from "../config/env.js";
 import { logger } from "../utils/logger.js";
 
-const { transport, from, smtp } = config.mail;
+const { transport, smtp } = config.mail;
+
+// MAIL_FROM may be just a display name ("Mïam Admin"); then send from the SMTP account.
+const from = config.mail.from?.includes("@") ? config.mail.from : { name: config.mail.from, address: smtp.user };
 
 const transporter =
   transport === "smtp"

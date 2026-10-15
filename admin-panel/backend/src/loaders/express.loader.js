@@ -15,7 +15,7 @@ import routes from "../routes/index.js";
 import { logger } from "../utils/logger.js";
 
 export function expressLoader(app) {
-  const siteOrigin = new URL(config.siteUrl).origin;
+  const siteOrigins = config.siteUrl ? [new URL(config.siteUrl).origin] : [];
 
   app.disable("x-powered-by");
   // Behind Nginx/Apache in production, so req.ip and req.protocol come from the proxy headers.
@@ -35,6 +35,12 @@ export function expressLoader(app) {
       customSuccessMessage: (req, res, ms) => `${req.method} ${req.originalUrl} ${res.statusCode} ${Math.round(ms)}ms`,
     }),
   );
+
+  // Without SITE_URL, this server also serves the public site (for previews), at the same
+  // /frontend/... paths the site links to. Mounted before helmet: the site needs its own
+  // inline scripts and third-party embeds, which the admin's strict CSP would block.
+  if (!config.siteUrl) app.use("/frontend", express.static(config.paths.siteRoot));
+
   app.use(
     helmet({
       strictTransportSecurity: config.isProd,
@@ -43,8 +49,8 @@ export function expressLoader(app) {
           "default-src": ["'self'"],
           "style-src": ["'self'", "https://fonts.googleapis.com"],
           "font-src": ["'self'", "https://fonts.gstatic.com"],
-          "img-src": ["'self'", "data:", siteOrigin],
-          "frame-src": ["'self'", siteOrigin],
+          "img-src": ["'self'", "data:", ...siteOrigins],
+          "frame-src": ["'self'", ...siteOrigins],
           "connect-src": ["'self'"],
           // Local dev runs over plain http; only force https in production.
           "upgrade-insecure-requests": config.isProd ? [] : null,
@@ -56,8 +62,8 @@ export function expressLoader(app) {
   app.use(cookieParser());
   app.use(express.json({ limit: "1mb" }));
 
-  // The admin frontend is served by this server at /admin, so in production the UI and API
-  // share one origin. In development it can also run from Live Server (see CORS_ORIGIN).
+  // The admin frontend is served at /admin, so the UI and API share one origin.
+  // In development it can also run from Live Server (any localhost port is allowed).
   app.use("/admin", express.static(config.paths.adminFrontend));
   app.get("/", (req, res) => res.redirect("/admin/"));
 

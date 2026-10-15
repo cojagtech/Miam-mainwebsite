@@ -18,8 +18,10 @@ const schema = Joi.object({
   NODE_ENV: Joi.string().valid("development", "production").default("development"),
   PORT: Joi.number().port().default(5000),
 
-  SITE_ROOT: Joi.string().required(),
-  SITE_URL: Joi.string().uri().required(),
+  // Relative paths resolve from admin-panel/backend; the default is this repo's site folder.
+  SITE_ROOT: Joi.string().default("../../frontend"),
+  // Only when the public site is hosted elsewhere; otherwise this server serves it at /frontend.
+  SITE_URL: Joi.string().uri().allow("").default(""),
 
   DATABASE_URL: Joi.string()
     .uri({ scheme: ["postgres", "postgresql"] })
@@ -82,11 +84,11 @@ export const config = Object.freeze({
   logLevel: env.LOG_LEVEL,
 
   paths: Object.freeze({
-    siteRoot: path.resolve(env.SITE_ROOT),
+    siteRoot: path.resolve(BACKEND_ROOT, env.SITE_ROOT),
     adminFrontend: path.resolve(BACKEND_ROOT, "../frontend"),
     migrations: path.resolve(BACKEND_ROOT, "../database/migrations"),
   }),
-  siteUrl: env.SITE_URL,
+  siteUrl: env.SITE_URL || null,
 
   db: Object.freeze({ url: env.DATABASE_URL }),
 
