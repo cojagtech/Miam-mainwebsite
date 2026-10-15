@@ -1,3 +1,4 @@
+export { escapeHtml } from "./escapeHtml.js";
 export const qs = (selector, root = document) => root.querySelector(selector);
 
 // Shows a button's spinner and blocks double submits while `task` runs.

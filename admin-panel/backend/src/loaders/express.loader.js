@@ -65,6 +65,7 @@ export function expressLoader(app) {
   // The admin frontend is served at /admin, so the UI and API share one origin.
   // In development it can also run from Live Server (any localhost port is allowed).
   app.use("/admin", express.static(config.paths.adminFrontend));
+  app.get("/favicon.ico", (req, res) => res.status(204).end());
   app.get("/", (req, res) => res.redirect("/admin/"));
 
   app.use("/api/v1", cors(corsOptions), apiLimiter, originCheck, routes);

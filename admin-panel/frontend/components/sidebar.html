@@ -1,0 +1,27 @@
+<!-- components/sidebar.html — Sidebar navigation component fragment for Mïam Admin -->
+<aside class="sidebar" id="sidebar" role="navigation" aria-label="Main Admin Navigation">
+  <div class="sidebar__search">
+    <div class="sidebar__search-input-wrap">
+      <span class="material-icons-outlined sidebar__search-icon">search</span>
+      <input
+        type="text"
+        class="sidebar__search-input"
+        id="sidebar-search-input"
+        placeholder="Search pages..."
+        aria-label="Search pages"
+      />
+    </div>
+  </div>
+  <nav class="sidebar__nav">
+    <ul class="sidebar__list" id="sidebar-nav-list">
+      <!-- Populated dynamically by js/components/sidebar.js -->
+    </ul>
+  </nav>
+  <div class="sidebar__footer">
+    <div style="display:flex; align-items:center;">
+      <span class="sidebar__status-indicator"></span>
+      <span>Site Connected</span>
+    </div>
+    <span class="sidebar__badge sidebar__badge--coral">v1.0</span>
+  </div>
+</aside>
