@@ -32,7 +32,9 @@ const schema = Joi.object({
     }),
 
   JWT_SECRET: Joi.string().min(32).required(),
-  JWT_EXPIRES_IN: Joi.string().default("8h"),
+  // Logged out after this long without activity, and in any case this long after the code was entered.
+  SESSION_IDLE_MINUTES: Joi.number().integer().min(5).max(240).default(30),
+  SESSION_MAX_HOURS: Joi.number().integer().min(1).max(24).default(12),
   CORS_ORIGIN: Joi.string().allow("").default(""),
 
   // "" = sign-up disabled, "*" = anyone, otherwise comma list of emails and/or "@domain.com"
@@ -92,7 +94,11 @@ export const config = Object.freeze({
 
   db: Object.freeze({ url: env.DATABASE_URL }),
 
-  jwt: Object.freeze({ secret: env.JWT_SECRET, expiresIn: env.JWT_EXPIRES_IN }),
+  jwt: Object.freeze({ secret: env.JWT_SECRET }),
+  session: Object.freeze({
+    idleSeconds: env.SESSION_IDLE_MINUTES * 60,
+    maxSeconds: env.SESSION_MAX_HOURS * 60 * 60,
+  }),
   cookie: Object.freeze({ name: "miam_admin", path: "/api", secure: isProd }),
   cors: Object.freeze({ origins: env.CORS_ORIGIN.split(",").map((s) => s.trim()).filter(Boolean) }),
 

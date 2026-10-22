@@ -8,7 +8,8 @@ Everything that defines the database lives in this folder, so it can be rebuilt 
 database/
 ├── README.md              ← this file
 └── migrations/
-    └── 0001_init.sql      ← schema, tables, indexes, RLS, storage bucket
+    ├── 0001_init.sql      ← schema, tables, indexes, RLS, storage bucket
+    └── 0002_roles.sql     ← role column (super_admin / admin / unauthorized), single super admin
 ```
 
 The backend connects with a normal Postgres connection string (`DATABASE_URL` in `admin-panel/backend/.env`). It does **not** use Supabase's REST API or Supabase Auth, so nothing depends on a particular Supabase account.
@@ -21,7 +22,7 @@ All tables are in the **`miam_admin`** schema, not `public`. Supabase's auto-gen
 
 | Table | Purpose | Key columns |
 |---|---|---|
-| `admins` | People who can log in | `id` uuid PK, `name`, `email` (unique, lowercase), `created_at`, `last_login_at` |
+| `admins` | Everyone who signed up | `id` uuid PK, `name`, `email` (unique, lowercase), `role` (`super_admin` (max one) / `admin` / `unauthorized`, default `unauthorized`), `role_updated_at`, `role_updated_by` → admins, `created_at`, `last_login_at` |
 | `otp_codes` | Pending email codes, hashed (HMAC-SHA256) | PK (`purpose`, `email`), `code_hash`, `meta` jsonb, `attempts`, `sent_at`, `expires_at` |
 | `audit_log` | Who did what, append-only | `id`, `created_at`, `admin_id` → admins, `admin_email`, `action`, `ip`, `request_id`, `details` jsonb |
 | `content_backups` | One row per saved edit of a site file; the file itself is in Storage | `id`, `file_path`, `storage_path`, `page_id`, `section_id`, `changed_keys`, `sha256_before/after`, `admin_id` |
@@ -47,6 +48,12 @@ otp_codes                        (standalone, keyed by purpose + email)
    npm install
    npm run db:migrate     # creates the miam_admin schema, tables and storage bucket
    npm run db:status      # every migration should say "applied"
+   ```
+
+   After the first person signs up, make them the super admin:
+
+   ```bash
+   npm run user:super-admin -- their@email.com
    ```
 
 4. `npm run dev`. The server checks the connection and refuses to start if a migration is pending.
@@ -114,7 +121,7 @@ Use this if a transfer isn't possible (e.g. the client wants a different region;
    Without the Postgres tools installed, the Supabase CLI works too: `npx supabase db dump --db-url "OLD_URL" --data-only --schema miam_admin -f miam_admin_data.sql`.
 
 4. Copy the backup files in the `content-backups` Storage bucket to the new project. For a small number of files, download/upload them in the dashboard (Storage → content-backups). A copy script will be added together with the backup feature.
-5. Set `DATABASE_URL` on the server to `NEW_URL` and start the backend. Check `npm run db:status` and log in.
+5. Set `DATABASE_URL` on the server to `NEW_URL` and start the backend. Check `npm run db:status` and log in. Roles are copied with the data, so the super admin stays the same.
 6. Once everything works, delete `miam_admin_data.sql` (it contains admin emails) and, when the client is happy, pause or delete the old project.
 
 ### Either way

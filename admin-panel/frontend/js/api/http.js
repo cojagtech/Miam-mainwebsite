@@ -12,6 +12,15 @@ export class HttpError extends Error {
   }
 }
 
+// Optional hooks, set by the logged-in app (not the login page):
+//   onSuccess()             — any successful call (the server renewed the session)
+//   onSessionEnded(error)   — a 401 because the session ended or access was revoked
+const hooks = { onSuccess: null, onSessionEnded: null };
+
+export function setHttpHooks(newHooks) {
+  Object.assign(hooks, newHooks);
+}
+
 async function request(method, path, body) {
   let res;
   try {
@@ -26,7 +35,12 @@ async function request(method, path, body) {
   }
 
   const data = await res.json().catch(() => null);
-  if (!res.ok) throw new HttpError(res.status, data);
+  if (!res.ok) {
+    const error = new HttpError(res.status, data);
+    if (res.status === 401) hooks.onSessionEnded?.(error);
+    throw error;
+  }
+  hooks.onSuccess?.();
   return data;
 }
 
@@ -34,5 +48,6 @@ export const http = {
   get: (path) => request("GET", path),
   post: (path, body = {}) => request("POST", path, body),
   put: (path, body = {}) => request("PUT", path, body),
+  patch: (path, body = {}) => request("PATCH", path, body),
   delete: (path) => request("DELETE", path),
 };

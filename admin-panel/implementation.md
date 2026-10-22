@@ -26,7 +26,7 @@ An admin panel that lets non-developers change the **text and images** on the M�
 - Payments, donation forms and donation data.
 - Link URLs, the navbar itself, and adding, removing or reordering sections, pages or list items. These stay developer tasks.
 - Blog posts (`blogs.json`), since that content is JSON, not HTML.
-- Multiple roles and permissions. Every admin can edit everything.
+- Per-page permissions. Roles are `super_admin`, `admin` and `unauthorized` (§6.2); every admin can edit every page.
 
 ---
 
@@ -372,7 +372,7 @@ Full schema and the hand-over guide: [`database/README.md`](database/README.md).
 | Pending OTP codes | `miam_admin.otp_codes`, holding the HMAC of each code plus expiry, attempts and sent time. Used codes are deleted immediately; an hourly job removes expired ones. |
 | Undo / restore | `miam_admin.content_backups` (metadata) + private Storage bucket `content-backups` (the file copies). Old copies are pruned per file. *(The table and bucket exist; the feature comes with the content engine.)* |
 | Change log | `miam_admin.audit_log`. Sign-up, login and logout are logged today; content changes will add page, section, keys and file in `details`. |
-| Login session | signed JWT (HS256) in an httpOnly cookie `miam_admin`, not stored in the database. It expires after `JWT_EXPIRES_IN` (default 8h). Deleting an admin's row ends their session on their next request. |
+| Login session | signed JWT (HS256) in an httpOnly **browser-session** cookie `miam_admin`, not stored in the database. See §6.3 for when a new code is needed. Deleting an admin's row, or revoking their role, ends their session on their next request. |
 
 **How the backend talks to the database**
 
@@ -392,20 +392,64 @@ No passwords. Both sign-up and login work by emailing a 6-digit code.
 Sign-up:  name + email ─▶ POST /auth/signup/request-otp ─▶ email with code
                           ├─ email already registered → 409 "User already exists"
                           └─ email not on SIGNUP_ALLOWED_EMAILS → 403
-          email + code ─▶ POST /auth/signup/verify ─▶ account created + logged in (201)
+          email + code ─▶ POST /auth/signup/verify ─▶ account created as `unauthorized` (201),
+                          NOT logged in; the page redirects to the public website (`redirectTo`)
 
 Login:    email ─▶ POST /auth/login/request-otp ─▶ email with code
-                   └─ no account → 404 "No account found for this email"
+                   ├─ no account → 404 "No account found for this email"
+                   └─ role unauthorized → 403 ACCESS_PENDING (no code sent)
           email + code ─▶ POST /auth/login/verify ─▶ logged in (200)
 ```
 
-- **Who can sign up:** `SIGNUP_ALLOWED_EMAILS` holds a comma list of exact emails and/or `@domain.com` entries. Empty means sign-up is off, and `*` means anyone. `*` is refused in production, because every account can edit the live site.
+- **Who can sign up:** `SIGNUP_ALLOWED_EMAILS` holds a comma list of exact emails and/or `@domain.com` entries. Empty means sign-up is off, and `*` means anyone. `*` is refused in production. Sign-up only creates a request; nobody gets access until the super admin approves it (§6.2).
 - **Codes:** 6 digits from `crypto.randomInt`. Only an HMAC-SHA256 (keyed with `JWT_SECRET`) is kept, and it's compared in constant time. A code is single-use and tied to one purpose (`signup` or `login`) and one email, so a login code can't finish a sign-up. It expires after `OTP_TTL_MINUTES` (10). After `OTP_MAX_ATTEMPTS` (5) wrong tries it is destroyed. A new code can't be requested during `OTP_RESEND_SECONDS` (60), and the API returns 429 with `retryAfter`. If the email fails to send, the code is withdrawn so the user can retry at once.
 - **Rate limits per IP per 15 min:** `OTP_REQUEST_LIMIT` (5) code requests and `OTP_VERIFY_LIMIT` (10) verify attempts, on top of the general API limit.
 - **Emails are normalised** (trimmed, lowercased) by the validator, so `Ridam@X.com` and `ridam@x.com` are the same account.
 - **Race safety:** the unique constraint on `admins.email` makes the final decision (`insert … on conflict do nothing`), so two sign-ups for one email can't both succeed.
 - **Email delivery:** `MAIL_TRANSPORT=smtp` uses nodemailer and is required in production. `console` prints the code in the server log for local development.
 - **Trade-off, accepted on purpose:** "User already exists" and "No account found" tell a visitor whether an email is registered. That's fine for a small internal admin panel, and the rate limits keep it from being used for bulk checks.
+
+### 6.2 Roles and Access Requests (built)
+
+The role is stored in `miam_admin.admins.role` (migration `0002_roles.sql`) and loaded from the database on every request. A change takes effect on the person's very next request; there's no need to wait for their login to expire.
+
+| Role | Who | Can |
+|---|---|---|
+| `super_admin` | exactly **one** (enforced by a unique index) | everything an admin can, plus **Access Requests** |
+| `admin` | approved team members | log in, edit website content |
+| `unauthorized` | everyone who signs up, until approved; or an admin whose access was revoked | nothing: can't log in. An open session is ended on its next request (401 ACCESS_PENDING). |
+
+- **Setting the super admin** (server only, never through the UI): the person signs up first, then on the server run `npm run user:super-admin -- <email>`. Running it again with another email moves the role; the previous super admin becomes an admin.
+- **Access Requests** is the super admin's screen: the topbar icon `admin_panel_settings` with a red badge showing how many requests are pending, route `#/access-requests`. It has two tabs:
+  - **Pending requests**: *Approve as admin*
+  - **Admins**: *Revoke access*, which asks for confirmation
+- The super admin's own role can't be changed from the UI or API (400), and `super_admin` can't be assigned through the API (422).
+- Every role change is written to `audit_log` as `access.role_change` with `{ accountId, accountEmail, from, to }`.
+- Accounts that existed before roles were added were set to `admin`.
+
+**Code:**
+- backend:
+  - `constants/roles.js`
+  - `middlewares/role.middleware.js` (`authorize(...roles)`); `authenticate` also rejects `unauthorized`
+  - `routes/access.routes.js`, `controllers/access.controller.js`, `services/access.service.js`, `validators/access.validator.js`
+  - `scripts/setSuperAdmin.js`
+- frontend: `js/api/access.api.js`, `js/views/accessRequests.view.js`, `css/access.css`, `main.js` (route + topbar icon), `login.js` (sign-up redirect, pending message)
+
+
+### 6.3 When a new email code is needed (built)
+
+An admin has to verify with a fresh email code when:
+
+| Trigger | How |
+|---|---|
+| The **browser is closed** | The cookie has no `Expires` / `Max-Age`, so the browser deletes it on close. |
+| **30 minutes without activity** (`SESSION_IDLE_MINUTES`) | Each token expires 30 min after it was issued. `authenticate` re-issues it on every successful request, so it only runs out when idle. In the browser, `js/services/session.service.js` sends the user to the login page (`?reason=idle`) after 30 min with no clicks, typing or scrolling. While they *are* active but not saving (e.g. typing a long text in the content dialog), it renews the session in the background every 5 min. |
+| **12 hours after entering the code**, even if active (`SESSION_MAX_HOURS`) | The token carries `authTime` (when the code was entered). Renewal keeps it, and `tokenService.verify` rejects tokens older than the limit. |
+| **Logout** or **access revoked** | The cookie is cleared, or the role check fails on the next request. |
+
+The login page explains why the person is there (`?reason=idle|ended|revoked|logout`).
+
+Note: browsers set to *"Continue where you left off"* may restore browser-session cookies after a restart. The 30-minute idle limit still applies, so a session left overnight is always over.
 
 ---
 
@@ -447,7 +491,10 @@ Login:    email ─▶ POST /auth/login/request-otp ─▶ email with code
 | POST | `/auth/login/request-otp` | public, rate limited | `{ email }` → emails a code; 404 if no account ✅ |
 | POST | `/auth/login/verify` | public, rate limited | `{ email, otp }` → sets the cookie ✅ |
 | POST | `/auth/logout` | any | clears the cookie ✅ |
-| GET | `/auth/me` | logged in | current admin ✅ |
+| GET | `/auth/me` | logged in | current admin, including `role` ✅ |
+| GET | `/access/accounts?role=unauthorized\|admin` | super admin | accounts other than the super admin, plus `pendingCount` ✅ |
+| GET | `/access/pending-count` | super admin | number of pending requests (topbar badge) ✅ |
+| PATCH | `/access/accounts/:id/role` | super admin | `{ role: "admin" \| "unauthorized" }` → approve / revoke ✅ |
 | GET | `/pages/tree` | logged in | sidebar tree |
 | GET | `/pages/:pageId` | logged in | page details + sections + preview URL |
 | GET | `/content/:pageId/:sectionId` | logged in | fields of one section + `etag` |
@@ -576,7 +623,8 @@ The admin reuses the site's look: Lora for headings, DM Sans for body text, Mate
 | `NODE_ENV`, `PORT` | `development`, `5000` |
 | `SITE_ROOT` | `../../frontend`, i.e. this repo's site folder, so it works on every machine without changes. Relative paths resolve from `admin-panel/backend`. Set it only when the site lives elsewhere (e.g. `/var/www/miam/frontend` on the server). The backend can't write outside it. |
 | `SITE_URL` | empty: the backend serves the public site itself at `/frontend/…` for previews (no XAMPP needed). Set it only when the site is hosted elsewhere, e.g. `https://miamcharitabletrust.com`. |
-| `JWT_EXPIRES_IN` | `8h` |
+| `SESSION_IDLE_MINUTES` | `30`: logged out after this long without activity (§6.3) |
+| `SESSION_MAX_HOURS` | `12`: a new code is needed after this long even when active (§6.3) |
 | `CORS_ORIGIN` | empty. In development any `localhost` / `127.0.0.1` port (e.g. Live Server) is allowed automatically; in production list the admin UI's origin here if it isn't served by the backend. |
 | `OTP_TTL_MINUTES`, `OTP_MAX_ATTEMPTS`, `OTP_RESEND_SECONDS` | `10`, `5`, `60` |
 | `OTP_REQUEST_LIMIT`, `OTP_VERIFY_LIMIT` (per IP per 15 min) | `5`, `10` |
@@ -617,7 +665,30 @@ Module format: **ES modules** (`"type": "module"`), Node 20 LTS or newer.
 2. Open `http://localhost:5000/admin/` for the admin. The public site is at `http://localhost:5000/frontend/pages/index/index.html`, with no XAMPP needed.
 3. Sign up. With `MAIL_TRANSPORT=console` the code appears in the backend terminal. Live Server also works: open it on the same hostname as the API, because `localhost` and `127.0.0.1` count as different sites for the cookie.
 
-**Production**
+**Production: decided layout (2026-10-19)**
+
+The website and admin panel are on the **same server, in different folders**. The website is uploaded once and after that changed only through the admin.
+
+```
+/var/www/miam-site/          ← website (contains frontend/), served at https://miamcharitabletrust.com
+/var/www/miam-admin/         ← this admin-panel folder; Node backend (PM2) at https://admin.miamcharitabletrust.com
+```
+
+`admin-panel/backend/.env` on the server:
+
+```
+NODE_ENV=production
+SITE_ROOT=/var/www/miam-site/frontend
+SITE_URL=https://miamcharitabletrust.com
+SIGNUP_ALLOWED_EMAILS=<real emails or @domain — not *>
+MAIL_TRANSPORT=smtp   (+ SMTP_* settings)
+```
+
+- The Node process's user needs **write permission** on `SITE_ROOT` (and on `frontend/assets/` once image uploads exist).
+- With `SITE_URL` set, the backend no longer serves the site at `/frontend`; previews use the real domain. The "Open live page" link and image thumbnails must be built from `SITE_URL` (see `pending-fixes.md` §7).
+- Since the site isn't deployed from git, **the server copy is the only up-to-date version** of the site's content. Keep server backups of `/var/www/miam-site`. The Supabase backup history (`pending-fixes.md` §4) covers single edits, not a lost server.
+
+**General**
 
 - The backend must run **on the same server as the site files**, since it writes to them directly. That needs a VPS or a cPanel host with Node.js support. Run it under PM2, behind Nginx/Apache with HTTPS. If the deployed repo keeps the same layout (`frontend/` next to `admin-panel/`), no `SITE_ROOT` is needed. Otherwise set `SITE_ROOT` and `SITE_URL` to the live site.
 - The backend also serves `admin-panel/frontend` as static files at `/admin`, so the frontend and API share one origin. This keeps cookie handling simple.

@@ -12,7 +12,8 @@
     "dev": "node --watch --watch-path=src server.js",
     "start": "node server.js",
     "db:migrate": "node scripts/migrate.js",
-    "db:status": "node scripts/migrate.js --status"
+    "db:status": "node scripts/migrate.js --status",
+    "user:super-admin": "node scripts/setSuperAdmin.js"
   },
   "dependencies": {
     "compression": "^1.8.2",

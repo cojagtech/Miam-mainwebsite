@@ -4,4 +4,5 @@ export const AUDIT_ACTION = Object.freeze({
   SIGNUP: "auth.signup",
   LOGIN: "auth.login",
   LOGOUT: "auth.logout",
+  ROLE_CHANGE: "access.role_change",
 });

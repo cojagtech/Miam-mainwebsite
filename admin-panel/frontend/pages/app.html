@@ -23,6 +23,7 @@
     <link rel="stylesheet" href="../css/sidebar.css" />
     <link rel="stylesheet" href="../css/editor.css" />
     <link rel="stylesheet" href="../css/toast.css" />
+    <link rel="stylesheet" href="../css/access.css" />
   </head>
 
   <body class="is-loading">
@@ -39,6 +40,11 @@
           </div>
         </div>
         <div class="topbar__user">
+          <a class="topbar__icon-btn" id="access-requests-btn" href="#/access-requests" hidden
+             title="Access Requests" aria-label="Access Requests">
+            <span class="material-icons-outlined">admin_panel_settings</span>
+            <span class="topbar__badge" id="access-requests-badge"></span>
+          </a>
           <div class="topbar__who">
             <div class="topbar__name" id="admin-name">Admin</div>
             <div class="topbar__email" id="admin-email"></div>

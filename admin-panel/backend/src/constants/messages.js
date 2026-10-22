@@ -20,5 +20,18 @@ export const MESSAGES = Object.freeze({
   LOGIN_SUCCESS: "Logged in",
   LOGOUT_SUCCESS: "Logged out",
   AUTH_REQUIRED: "Please log in",
-  SESSION_EXPIRED: "Your session has expired. Please log in again.",
+  SESSION_EXPIRED: "Your session has ended. Please log in again with a new code.",
+  SIGNUP_PENDING: "Account created. The super admin has to approve it before you can log in.",
+  ACCESS_PENDING: "Your account is waiting for approval by the super admin.",
+  FORBIDDEN: "You don't have permission to do this",
+
+  ROLE_UPDATED: "Role updated",
+  ACCOUNT_NOT_FOUND: "Account not found",
+  CANNOT_CHANGE_SUPER_ADMIN: "The super admin's role can't be changed here",
+});
+
+// Machine-readable reasons sent in error `details.code`, for the frontend to branch on.
+export const ERROR_CODES = Object.freeze({
+  ACCESS_PENDING: "ACCESS_PENDING",
+  SESSION_ENDED: "SESSION_ENDED",
 });

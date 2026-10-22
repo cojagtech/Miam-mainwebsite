@@ -17,6 +17,7 @@ const TEXT = {
 };
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const SIGNUP_REDIRECT_DELAY_MS = 3000;
 
 const el = {
   tabs: [qs("#tab-login"), qs("#tab-signup")],
@@ -152,6 +153,13 @@ function handleRequestError(err) {
     });
     return;
   }
+  if (err.details.code === "ACCESS_PENDING") {
+    showRequestStep();
+    showAlert("Your account is waiting for approval by the super admin. You'll be able to log in once it's approved.", {
+      tone: "info",
+    });
+    return;
+  }
   if (err.status === 429 && !el.verifyForm.hidden && err.details.retryAfter) {
     startResendTimer(err.details.retryAfter);
   }
@@ -202,11 +210,20 @@ el.verifyForm.addEventListener("submit", async (event) => {
 
   await withBusy(el.verifySubmit, async () => {
     try {
-      if (state.mode === "signup") await authApi.verifySignup(state.email, otp);
-      else await authApi.verifyLogin(state.email, otp);
+      if (state.mode === "signup") {
+        // New accounts wait for the super admin's approval, so send them to the website.
+        const { data } = await authApi.verifySignup(state.email, otp);
+        el.verifyForm.hidden = true;
+        showAlert("Account created! The super admin will review it. Taking you to the website…", {
+          tone: "success",
+        });
+        setTimeout(() => window.location.replace(data.redirectTo), SIGNUP_REDIRECT_DELAY_MS);
+        return;
+      }
+      await authApi.verifyLogin(state.email, otp);
       window.location.replace(ROUTES.APP);
     } catch (err) {
-      if (err.status === 409) return handleRequestError(err);
+      if (err.status === 409 || err.details.code === "ACCESS_PENDING") return handleRequestError(err);
       if (!showFieldErrors(err.errors)) setFieldError(el.otp, err.message);
       // The code is used up — let them ask for a new one straight away.
       if (/request a new code/i.test(err.message)) startResendTimer(0);
@@ -251,6 +268,18 @@ el.tabs.forEach((tab) => {
   });
 });
 
+// Why the person landed here (set by the app when it ends a session).
+const REASONS = {
+  idle: ["You were logged out after a period of inactivity. Log in again with a new code.", "info"],
+  ended: ["Your session has ended. Log in again with a new code.", "info"],
+  revoked: ["Your access to the admin panel has been removed by the super admin.", "error"],
+  logout: ["You've been logged out.", "success"],
+};
+
 // ── Start ─────────────────────────────────────────────────────────────────
 setMode(window.location.hash === "#signup" ? "signup" : "login");
+
+const reason = REASONS[new URLSearchParams(window.location.search).get("reason")];
+if (reason) showAlert(reason[0], { tone: reason[1] });
+
 redirectIfLoggedIn();

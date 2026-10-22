@@ -1,35 +1,61 @@
 // admin-panel/frontend/js/main.js
 // Entry point for pages/app.html (the logged-in shell).
 
+import { accessApi } from "./api/access.api.js";
 import { authApi } from "./api/auth.api.js";
 import { ROUTES } from "./config/config.js";
 import { requireAdmin } from "./core/authGuard.js";
 import { Sidebar } from "./components/sidebar.js";
+import { startSessionWatch } from "./services/session.service.js";
+import { renderAccessRequests } from "./views/accessRequests.view.js";
 import { renderPageView } from "./views/pageEditor.js";
-import { qs, withBusy } from "./utils/dom.js";
+import { escapeHtml, qs, withBusy } from "./utils/dom.js";
 
-let admin = null;
+const ACCESS_ROUTE = "#/access-requests";
+
+let admin;
 try {
-  admin = await requireAdmin();
+  const session = await requireAdmin(); // redirects to the login page when not logged in
+  admin = session.admin;
+  startSessionWatch(session);
 } catch (err) {
-  console.warn("Auth check warning:", err);
-  // Graceful fallback for local development without active session
-  admin = { name: "Admin", email: "admin@miamcharitabletrust.com" };
+  document.body.classList.remove("is-loading");
+  qs("#view").innerHTML = `
+    <div class="content-inner">
+      <section class="card">
+        <h1>Can't reach the server</h1>
+        <p>${escapeHtml(err.message)}</p>
+        <button class="btn btn--primary" type="button" id="retry" style="margin-top:16px;">Try again</button>
+      </section>
+    </div>`;
+  qs("#retry").addEventListener("click", () => window.location.reload());
+  throw err;
 }
 
-if (admin) {
-  const nameEl = qs("#admin-name");
-  const emailEl = qs("#admin-email");
-  const welcomeEl = qs("#welcome");
+const isSuperAdmin = admin.role === "super_admin";
 
-  if (nameEl) nameEl.textContent = admin.name;
-  if (emailEl) emailEl.textContent = admin.email;
-  if (welcomeEl) welcomeEl.textContent = `Welcome, ${admin.name.split(" ")[0]}`;
-}
-
+qs("#admin-name").textContent = admin.name;
+qs("#admin-email").textContent = isSuperAdmin ? `${admin.email} · Super admin` : admin.email;
 document.body.classList.remove("is-loading");
 
-// ── Initialize Sidebar & Router ──────────────────────────────────────────────
+// ── Access Requests (super admin only) ───────────────────────────────────────
+const accessButton = qs("#access-requests-btn");
+const accessBadge = qs("#access-requests-badge");
+
+function setPendingCount(count) {
+  accessBadge.textContent = count > 0 ? String(count) : "";
+  accessButton.title = count > 0 ? `Access Requests (${count} pending)` : "Access Requests";
+}
+
+if (isSuperAdmin) {
+  accessButton.hidden = false;
+  accessApi
+    .pendingCount()
+    .then(({ data }) => setPendingCount(data.count))
+    .catch(() => {});
+}
+
+// ── Sidebar & router ─────────────────────────────────────────────────────────
 const sidebarEl = qs("#sidebar");
 const viewEl = qs("#view");
 
@@ -39,19 +65,21 @@ const sidebar = new Sidebar(sidebarEl, (pageId) => {
 
 await sidebar.init();
 
-// Route handler based on window.location.hash
 function handleHashRoute() {
   const hash = window.location.hash || "#/pages/home";
-  const match = hash.match(/^#\/pages\/([^/?]+)/);
-  if (match) {
-    const pageId = match[1];
-    sidebar.setActivePage(pageId);
-    renderPageView(viewEl, pageId);
-  } else {
-    // Default to Home page
-    sidebar.setActivePage("home");
-    renderPageView(viewEl, "home");
+
+  if (hash === ACCESS_ROUTE && isSuperAdmin) {
+    sidebar.setActivePage(null);
+    accessButton.setAttribute("aria-current", "page");
+    renderAccessRequests(viewEl, { onPendingCountChange: setPendingCount });
+    return;
   }
+  accessButton.removeAttribute("aria-current");
+
+  const match = hash.match(/^#\/pages\/([^/?]+)/);
+  const pageId = match ? match[1] : "home";
+  sidebar.setActivePage(pageId);
+  renderPageView(viewEl, pageId);
 }
 
 window.addEventListener("hashchange", handleHashRoute);
@@ -88,7 +116,7 @@ if (logoutButton) {
       } catch (err) {
         console.warn("Logout error:", err);
       } finally {
-        window.location.replace(ROUTES.LOGIN);
+        window.location.replace(`${ROUTES.LOGIN}?reason=logout`);
       }
     }),
   );

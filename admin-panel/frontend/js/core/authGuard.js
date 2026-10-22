@@ -1,14 +1,16 @@
 import { authApi } from "../api/auth.api.js";
 import { ROUTES } from "../config/config.js";
 
-// For protected pages: resolves with the logged-in admin, or sends the user to the login page.
+// For protected pages: resolves with { admin, idleTimeoutSeconds }, or sends the user to
+// the login page when there is no valid session.
 export async function requireAdmin() {
   try {
     const { data } = await authApi.me();
-    return data.admin;
+    return data;
   } catch (err) {
     if (err.status === 401) {
-      window.location.replace(ROUTES.LOGIN);
+      const reason = err.details.code === "ACCESS_PENDING" ? "revoked" : "login";
+      window.location.replace(`${ROUTES.LOGIN}?reason=${reason}`);
       return new Promise(() => {}); // never resolves; the page is navigating away
     }
     throw err;
