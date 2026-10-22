@@ -8,10 +8,9 @@ const BACKEND_ORIGIN = servedByBackend
   ? window.location.origin
   : `${window.location.protocol}//${window.location.hostname}:5000`;
 
+// The public website's address comes from the backend (/auth/me → core/site.js).
 export const CONFIG = Object.freeze({
   API_BASE: `${BACKEND_ORIGIN}/api/v1`,
-  // The backend serves the public site at /frontend/… (unless SITE_URL is set on the server).
-  SITE_URL: BACKEND_ORIGIN,
 });
 
 // Page paths, relative to /pages/.

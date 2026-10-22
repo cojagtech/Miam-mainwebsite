@@ -5,6 +5,7 @@ import { accessApi } from "./api/access.api.js";
 import { authApi } from "./api/auth.api.js";
 import { ROUTES } from "./config/config.js";
 import { requireAdmin } from "./core/authGuard.js";
+import { setSiteUrl } from "./core/site.js";
 import { Sidebar } from "./components/sidebar.js";
 import { startSessionWatch } from "./services/session.service.js";
 import { renderAccessRequests } from "./views/accessRequests.view.js";
@@ -17,6 +18,7 @@ let admin;
 try {
   const session = await requireAdmin(); // redirects to the login page when not logged in
   admin = session.admin;
+  setSiteUrl(session.siteUrl);
   startSessionWatch(session);
 } catch (err) {
   document.body.classList.remove("is-loading");

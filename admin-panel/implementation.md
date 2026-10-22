@@ -72,12 +72,44 @@ The public site is static HTML fragments loaded by `frontend/js/componentLoader.
 
 | Type | Used for | Editable parts | Picked automatically when |
 |---|---|---|---|
-| `text` | headings, labels, numbers, button text | plain text (HTML is escaped) | the element has only text inside |
-| `richtext` | paragraphs that already contain `<strong>`, `<em>` or `<br>` | text plus **only** `strong em b i br`. Anything else is stripped. | the element already contains those tags |
-| `image` | `<img>` | `src`, `alt` | the element is an `img` |
-| `bgimage` | sections whose picture is set with `style="background-image:url(…)"` | the image URL | must be set by hand |
+| `text` | headings, labels, numbers, button text | plain text: shown to the admin with entities decoded (`&amp;` → `&`), whitespace collapsed; escaped again on save | the element has only text inside |
+| `richtext` | elements that contain tags (bold, line breaks, accent `<span class>`, icon spans, links) | HTML, cleaned by an allow-list on save: `strong b em i u br span a small sup sub`, keeping `class`, safe `style`, safe `href`. Unknown tags are unwrapped; `script`/`svg`/embeds are dropped. | the element has any child element, or `data-cms-type="richtext"` |
+| `image` | `<img>` | `src`, `alt` (attribute added if missing) | the element is an `img` |
+| `bgimage` | sections whose picture is set with `style="background-image:url(…)"` | the image URL | the element's `style` has `background(-image): url(…)` |
 
-`richtext` exists only so that editing a paragraph doesn't lose its existing bold text or line breaks. It isn't a general HTML editor.
+`richtext` exists so that editing a paragraph keeps its existing formatting and icons. It isn't a general HTML editor.
+
+**How a save stays safe** (`providers/htmlContent.provider.js`, `services/content.service.js`):
+- Only fields whose value actually changed are rewritten. The editor sends only changed fields, and the server drops any that are equal to the current value.
+- The original whitespace around a field's content is kept.
+- After patching, the file is parsed again. Every field must still exist and every untouched field must have exactly its old value; otherwise nothing is written (422).
+- An element that wraps another `[data-cms]` element is not offered for editing. Rewriting it would rewrite the inner field too.
+
+A simulation that edits each of the 1,417 tagged fields once (2026-10-22) changed no other field, saved every value exactly as typed, and lost no classes, styles or links.
+
+### Tagging rules
+
+1. **One field = one element.** Put `data-cms` on the element whose content is the text. Don't put it on a wrapper that also contains other fields.
+2. **Keep icons outside the field when you can.** An icon `<span class="material-icons-outlined">` inside a rich-text field survives editing, but an admin can still delete it. `<svg>` is **never** kept, so always leave SVGs outside:
+
+   ```html
+   <!-- before: the SVG would be lost on save -->
+   <span class="hero__eyebrow" data-cms="eyebrow"><svg>…</svg> Turning Sundays into a Celebration</span>
+
+   <!-- after -->
+   <span class="hero__eyebrow"><svg>…</svg> <span data-cms="eyebrow">Turning Sundays into a Celebration</span></span>
+   ```
+3. Keys are unique within a file. Give a `data-cms-label` that an editor understands ("Hero headline", not "h1-2").
+4. Image paths should start with `/frontend/assets/` (lowercase; Linux servers are case-sensitive).
+
+**Example:**
+
+```html
+<h1 class="hero-title" data-cms="title" data-cms-label="Hero Headline">Every child deserves a brighter future</h1>
+<p class="hero-desc" data-cms="description" data-cms-label="Hero Paragraph">We work in rural communities across Gadchiroli…</p>
+<a href="/frontend/pages/donation/donation.html" class="hero-btn" data-cms="ctaText" data-cms-label="Button Text">Donate Now</a>
+<img src="/frontend/assets/image/hero-banner.jpg" alt="Children learning" data-cms="bannerImage" data-cms-label="Hero Banner Image" />
+```
 
 ---
 
@@ -103,7 +135,7 @@ The public site is static HTML fragments loaded by `frontend/js/componentLoader.
                                                          │    admins, otp_codes,     │
                                                          │    audit_log,             │
                                                          │    content_backups        │
-                                                         │  Storage: content-backups │
+                                                         │    (file version history) │
                                                          └───────────────────────────┘
 ```
 
@@ -181,7 +213,7 @@ admin-panel/
 │   │   │   ├── otpCodes.repository.js    ✅
 │   │   │   ├── auditLog.repository.js    ✅
 │   │   │   ├── migrations.repository.js  ✅
-│   │   │   └── contentBackups.repository.js
+│   │   │   └── contentBackups.repository.js ✅ version history (file content in the database)
 │   │   │
 │   │   ├── middlewares/
 │   │   │   ├── requestId.middleware.js   ✅ x-request-id on every request and log line
@@ -206,7 +238,6 @@ admin-panel/
 │   │   │   ├── htmlContent.provider.js   # parse5: extractFields(html), patchFields(html, changes)
 │   │   │   ├── sanitizer.provider.js     # allow-list for richtext
 │   │   │   ├── image.provider.js         # sharp: resize to max 1920px, re-encode
-│   │   │   ├── backup.provider.js        # upload/download file copies in Supabase Storage
 │   │   │   └── lock.provider.js          # per-file mutex so two saves to one file run in turn
 │   │   │
 │   │   ├── registry/                     ✓
@@ -275,7 +306,7 @@ admin-panel/
 | services | registry, providers, other services | read `req` or `res` |
 | providers | Node libraries (fs, parse5, sharp) | know about HTTP |
 
-Because every file access goes through a provider, moving admin data into a database later only means swapping `admins.provider`, `auditLog.provider` and the history part of `backup.provider`. Services stay unchanged.
+Because every file access goes through a provider, moving admin data into a database later only means swapping `admins.provider`, `auditLog.provider` and the repositories. Services stay unchanged.
 
 ---
 
@@ -370,8 +401,8 @@ Full schema and the hand-over guide: [`database/README.md`](database/README.md).
 |---|---|
 | Admin accounts | `miam_admin.admins`, created by the sign-up flow (§6.1). No passwords are stored. |
 | Pending OTP codes | `miam_admin.otp_codes`, holding the HMAC of each code plus expiry, attempts and sent time. Used codes are deleted immediately; an hourly job removes expired ones. |
-| Undo / restore | `miam_admin.content_backups` (metadata) + private Storage bucket `content-backups` (the file copies). Old copies are pruned per file. *(The table and bucket exist; the feature comes with the content engine.)* |
-| Change log | `miam_admin.audit_log`. Sign-up, login and logout are logged today; content changes will add page, section, keys and file in `details`. |
+| Version history / restore | `miam_admin.content_backups`: one row per save or restore with the **full file content before the change** (migration `0003`). Only the newest **2** per file are kept (`BACKUP_KEEP`). A restore also takes a slot, so it can be undone too. Trimmed after every save and by the hourly cleanup job. Stored in Postgres rather than Storage, so there are no extra keys and history moves with a normal database copy. The old `content-backups` Storage bucket is unused (Supabase didn't allow deleting it from SQL; remove it in the dashboard if you like). |
+| Change log | `miam_admin.audit_log`: sign-up, login, logout, role changes (`access.role_change`), content saves and restores (`content.update` / `content.restore` with page, section, file and keys in `details`). Entries are deleted after **15 days** (`AUDIT_RETENTION_DAYS`) by the hourly cleanup job. |
 | Login session | signed JWT (HS256) in an httpOnly **browser-session** cookie `miam_admin`, not stored in the database. See §6.3 for when a new code is needed. Deleting an admin's row, or revoking their role, ends their session on their next request. |
 
 **How the backend talks to the database**
@@ -497,29 +528,34 @@ Note: browsers set to *"Continue where you left off"* may restore browser-sessio
 | PATCH | `/access/accounts/:id/role` | super admin | `{ role: "admin" \| "unauthorized" }` → approve / revoke ✅ |
 | GET | `/pages/tree` | logged in | sidebar tree |
 | GET | `/pages/:pageId` | logged in | page details + sections + preview URL |
-| GET | `/content/:pageId/:sectionId` | logged in | fields of one section + `etag` |
-| PATCH | `/content/:pageId/:sectionId` | logged in | `{ etag, changes: { key: value } }` → save (§7.4) |
+| GET | `/content/:pageId/:sectionId` | logged in | fields of one section, `etag`, `historyCount` ✅ |
+| PATCH | `/content/:pageId/:sectionId` | logged in | `{ updates: { key: value }, ifMatch: etag }` (only changed fields) → save (§7.4) ✅ |
+| GET | `/content/:pageId/:sectionId/history` | logged in | stored versions of the section's file, newest first ✅ |
+| POST | `/content/:pageId/:sectionId/history/:backupId/restore` | logged in | `{ ifMatch }` → put that version back; the current one is stored first ✅ |
 | POST | `/media` | logged in | image upload → `{ url, width, height, size }` |
 | GET | `/media?folder=` | logged in | browse existing site images and uploads |
-| GET | `/history?page=&section=` | logged in | backups for a page or section, newest first, with who changed it |
-| GET | `/history/:backupId/diff` | logged in | before/after of the changed fields |
-| POST | `/history/:backupId/restore` | logged in | restore a backup (this also backs up the current version first) |
 | GET | `/history/log?limit=` | logged in | recent entries from `miam_admin.audit_log` for the dashboard |
 
-### 7.4 Save pipeline (`content.service.save`)
+### 7.4 Save pipeline (`content.service.saveSection`) ✅
 
-1. Look up `pageId` and `sectionId` in the registry and get the file. Return 404 if they're not in the registry.
-2. Use `siteFs.safeResolve(file)`, which refuses absolute paths, `..`, symlinks that lead outside SITE_ROOT, and anything that isn't `.html`.
+1. Look up `pageId` and `sectionId` in the registry. Return 404 if they're not in it (the registry is the allow-list of editable files).
+2. `siteFs.safeResolve(file)` refuses anything outside SITE_ROOT.
 3. Take the per-file lock (`lock.provider`).
-4. Read the file and compute its sha256. If it differs from the `etag` the client sent, return **409 Conflict** ("This section was changed by someone else, reload").
-5. Run `htmlContent.extractFields`. Every key in `changes` must exist, and each value must match its field type (`content.validator`): text length, image path only under `/frontend/assets/`, alt text required.
-6. Clean richtext with `sanitizer.provider`.
-7. Back up the file (`backup.provider` uploads it to the `content-backups` bucket and adds a `content_backups` row).
-8. Run `htmlContent.patchFields`, which splices only the changed ranges.
-9. Re-parse the result as a safety check: all keys must still be present.
-10. Write atomically: write to `file.tmp`, then rename it over the original.
-11. Insert the `audit_log` row and release the lock.
-12. Return the new fields and the new `etag`.
+4. Read the file and compute its sha256. It must equal the `ifMatch` the editor loaded, otherwise **409** ("Someone else changed this section…"). `ifMatch` is required.
+5. Validate the values against the file's real fields (`validators/contentFields.validator.js`):
+   - unknown key: 422
+   - text and rich text: non-empty string, within `data-cms-max`
+   - image `src`: under `/frontend/assets/` or `https://`, with no quotes, spaces or brackets; alt text required
+   - background image: same rule as image `src`
+6. Drop values equal to the current ones. If nothing is left, return `saved: false` without writing.
+7. `htmlContent.patchFields` splices only the changed ranges. Text is escaped and rich text goes through the allow-list.
+8. Re-parse the result: same set of fields, and every untouched field has its old value. Otherwise 422 and nothing is written.
+9. Store the old file in `content_backups`. If that fails, nothing is saved (503).
+10. Write atomically (temp file, then rename).
+11. Trim the file's history to `BACKUP_KEEP` (2) and write `audit_log` (`content.update` with the changed keys). Both are best effort, because the file is already saved.
+12. Return the new fields, `etag` and `historyCount`.
+
+**Restore** (`restoreVersion`) uses the same lock and checksum check, stores the current file as a new history entry (`action = restore`), writes the old version back, and audits `content.restore`.
 
 ### 7.5 Security checklist
 
@@ -625,6 +661,8 @@ The admin reuses the site's look: Lora for headings, DM Sans for body text, Mate
 | `SITE_URL` | empty: the backend serves the public site itself at `/frontend/…` for previews (no XAMPP needed). Set it only when the site is hosted elsewhere, e.g. `https://miamcharitabletrust.com`. |
 | `SESSION_IDLE_MINUTES` | `30`: logged out after this long without activity (§6.3) |
 | `SESSION_MAX_HOURS` | `12`: a new code is needed after this long even when active (§6.3) |
+| `BACKUP_KEEP` | `2`: versions of each site file kept in the history |
+| `AUDIT_RETENTION_DAYS` | `15`: audit log entries older than this are deleted (hourly cleanup job, `jobs/cleanup.job.js`) |
 | `CORS_ORIGIN` | empty. In development any `localhost` / `127.0.0.1` port (e.g. Live Server) is allowed automatically; in production list the admin UI's origin here if it isn't served by the backend. |
 | `OTP_TTL_MINUTES`, `OTP_MAX_ATTEMPTS`, `OTP_RESEND_SECONDS` | `10`, `5`, `60` |
 | `OTP_REQUEST_LIMIT`, `OTP_VERIFY_LIMIT` (per IP per 15 min) | `5`, `10` |
@@ -733,11 +771,11 @@ The project has **no automated test suite** (decided on purpose). Instead:
 - [ ] Configure real SMTP (e.g. a Google Workspace or transactional mail account) before going live.
 
 ### Phase 3: content engine (core)
-- [ ] `siteFs.provider` (sandbox, atomic write), `lock.provider`, `backup.provider` (Supabase Storage via `@supabase/supabase-js`; needs `SUPABASE_URL` + service role key in `.env`).
-- [ ] `htmlContent.provider` (extract + patch).
+- [x] `siteFs.provider` (sandbox, atomic write), `lock.provider`, version history in `content_backups` (2026-10-22).
+- [x] `htmlContent.provider` (extract + patch), rich-text allow-list, field validation (2026-10-22).
 - [ ] `buildRegistry.js`, then review `pages.registry.js`. `cmsScan.js` and `cmsVerify.js`.
-- [ ] Tag Home and About Us components with `data-cms`.
-- [ ] `/pages`, `/content` and `/history` endpoints.
+- [x] Tag components with `data-cms` (all 194 registry files, 1,417 fields).
+- [x] `/pages`, `/content` and history/restore endpoints.
 
 ### Phase 4: admin frontend
 - [x] Design tokens, base styles, login page, topbar.

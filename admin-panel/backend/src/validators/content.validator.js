@@ -1,39 +1,41 @@
 import Joi from "joi";
 
-const pageId = Joi.string().trim().required().messages({
-  "string.empty": "Page ID is required",
-  "any.required": "Page ID is required",
-});
+const id = (label) =>
+  Joi.string()
+    .trim()
+    .max(100)
+    .pattern(/^[\w-]+$/)
+    .required()
+    .messages({ "string.pattern.base": `${label} is invalid`, "any.required": `${label} is required` });
 
-const sectionId = Joi.string().trim().required().messages({
-  "string.empty": "Section ID is required",
-  "any.required": "Section ID is required",
-});
+const sectionParams = Joi.object({ pageId: id("Page ID"), sectionId: id("Section ID") });
 
-export const getSectionContentSchema = {
-  params: Joi.object({
-    pageId,
-    sectionId,
-  }),
-};
+// The checksum the editor loaded; a save or restore is refused (409) if the file changed since.
+const ifMatch = Joi.string()
+  .hex()
+  .length(64)
+  .required()
+  .messages({ "any.required": "The section's checksum (ifMatch) is required — reload and try again" });
+
+export const getSectionContentSchema = { params: sectionParams };
 
 export const updateSectionContentSchema = {
-  params: Joi.object({
-    pageId,
-    sectionId,
-  }),
+  params: sectionParams,
   body: Joi.object({
-    updates: Joi.object().min(1).required().messages({
-      "object.min": "At least one field update is required",
-      "any.required": "Field updates are required",
-    }),
-    ifMatch: Joi.string().trim().allow(null, "").optional(),
+    // Values are checked against the file's actual fields in contentFields.validator.js.
+    updates: Joi.object()
+      .pattern(/^[\w-]{1,100}$/, Joi.alternatives(Joi.string(), Joi.object()))
+      .min(1)
+      .max(200)
+      .required()
+      .messages({ "object.min": "Nothing to save — no fields were changed" }),
+    ifMatch,
   }),
 };
 
-export const undoSectionContentSchema = {
-  params: Joi.object({
-    pageId,
-    sectionId,
-  }),
+export const historySchema = { params: sectionParams };
+
+export const restoreSchema = {
+  params: sectionParams.keys({ backupId: Joi.string().guid().required() }),
+  body: Joi.object({ ifMatch }),
 };

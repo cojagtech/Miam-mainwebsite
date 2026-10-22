@@ -2,11 +2,15 @@
 import { Router } from "express";
 import { pagesController } from "../controllers/pages.controller.js";
 import { authenticate } from "../middlewares/auth.middleware.js";
+import { validate } from "../middlewares/validate.middleware.js";
+import { getPageSchema } from "../validators/pages.validator.js";
 
+// Page tree and details — admins and the super admin.
 const router = Router();
 
-// Page tree and details require admin authentication
-router.get("/tree", authenticate, pagesController.getTree);
-router.get("/:pageId", authenticate, pagesController.getPage);
+router.use(authenticate);
+
+router.get("/tree", pagesController.getTree);
+router.get("/:pageId", validate(getPageSchema), pagesController.getPage);
 
 export default router;

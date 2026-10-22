@@ -115,11 +115,10 @@ export async function renderAccessRequests(container, { onPendingCountChange } =
     button.classList.add("is-busy");
     try {
       await accessApi.setRole(id, action === "approve" ? "admin" : "unauthorized");
-      // toast renders HTML, so escape anything that came from user input
-      toast.success(escapeHtml(action === "approve" ? `${name} is now an admin.` : `${name}'s access was revoked.`));
+      toast.success(action === "approve" ? `${name} is now an admin.` : `${name}'s access was revoked.`);
       await load();
     } catch (err) {
-      toast.error(escapeHtml(err.message));
+      toast.error(err.message);
       button.disabled = false;
       button.classList.remove("is-busy");
     }

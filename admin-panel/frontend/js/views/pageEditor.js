@@ -2,7 +2,8 @@
 import { pagesApi } from "../api/pages.api.js";
 import { contentApi } from "../api/content.api.js";
 import { openContentModal } from "../components/contentModal.js";
-import { toast } from "../components/toast.js";
+import { openHistoryModal } from "../components/historyModal.js";
+import { siteUrl } from "../core/site.js";
 import { escapeHtml } from "../utils/dom.js";
 
 export async function renderPageView(containerEl, pageId) {
@@ -15,7 +16,22 @@ export async function renderPageView(containerEl, pageId) {
     </div>
   `;
 
-  const page = await pagesApi.getPage(pageId);
+  let page;
+  try {
+    page = await pagesApi.getPage(pageId);
+  } catch (err) {
+    containerEl.innerHTML = `
+      <div class="content-inner">
+        <div class="card">
+          <h1>Can't load this page</h1>
+          <p>${escapeHtml(err.message)}</p>
+          <button type="button" class="btn btn--primary" data-action="retry-page" style="margin-top:16px;">Try again</button>
+        </div>
+      </div>
+    `;
+    containerEl.querySelector('[data-action="retry-page"]').addEventListener("click", () => renderPageView(containerEl, pageId));
+    return;
+  }
   if (!page) {
     containerEl.innerHTML = `
       <div class="content-inner">
@@ -30,7 +46,7 @@ export async function renderPageView(containerEl, pageId) {
   }
 
   const sections = page.sections || [];
-  const previewHref = page.previewUrl || `/frontend/${page.page || ""}`;
+  const previewHref = siteUrl(page.previewUrl || `/frontend/${page.page || ""}`);
 
   containerEl.innerHTML = `
     <div class="content-inner">
@@ -91,14 +107,15 @@ export async function renderPageView(containerEl, pageId) {
                   <button
                     type="button"
                     class="btn btn--undo"
-                    id="undo-btn-${escapeHtml(sec.id)}"
-                    data-action="undo-section"
+                    id="history-btn-${escapeHtml(sec.id)}"
+                    data-action="section-history"
                     data-section-id="${escapeHtml(sec.id)}"
+                    data-section-label="${escapeHtml(sec.label)}"
                     style="display:none;"
-                    title="Restore the previous version before the last edit"
+                    title="See earlier versions of this section and restore one"
                   >
-                    <span class="material-icons-outlined" style="font-size:16px;">undo</span>
-                    Undo Last Change
+                    <span class="material-icons-outlined" style="font-size:16px;">history</span>
+                    History
                   </button>
                   <button
                     type="button"
@@ -128,41 +145,23 @@ export async function renderPageView(containerEl, pageId) {
     </div>
   `;
 
-  // Attach event listeners for Edit and Undo buttons
+  // Attach event listeners for Edit and History buttons
   const sectionsContainer = containerEl.querySelector("#sections-container");
   if (sectionsContainer) {
-    sectionsContainer.addEventListener("click", async (e) => {
+    sectionsContainer.addEventListener("click", (e) => {
       const editBtn = e.target.closest('[data-action="edit-section"]');
-      const undoBtn = e.target.closest('[data-action="undo-section"]');
+      const historyBtn = e.target.closest('[data-action="section-history"]');
 
       if (editBtn) {
         const secId = editBtn.dataset.sectionId;
         openContentModal(pageId, secId, (savedData) => {
           updateSectionState(secId, savedData);
         });
-      } else if (undoBtn) {
-        const secId = undoBtn.dataset.sectionId;
-        const confirmed = window.confirm(
-          "Are you sure you want to undo the last change made to this section?\n\nThis will instantly revert the component file back to the version before your last edit."
-        );
-        if (!confirmed) return;
-
-        undoBtn.disabled = true;
-        const origHtml = undoBtn.innerHTML;
-        undoBtn.innerHTML = `
-          <span class="material-icons-outlined" style="font-size:16px; animation:spin 1s linear infinite;">refresh</span>
-          Undoing...
-        `;
-
-        try {
-          const res = await contentApi.undoContent(pageId, secId);
-          toast.success("Previous version restored successfully! Live website reverted.");
-          updateSectionState(secId, res);
-        } catch (err) {
-          toast.error(err.message || "Failed to undo. Please try again.");
-          undoBtn.disabled = false;
-          undoBtn.innerHTML = origHtml;
-        }
+      } else if (historyBtn) {
+        const secId = historyBtn.dataset.sectionId;
+        openHistoryModal(pageId, secId, historyBtn.dataset.sectionLabel, (restored) => {
+          updateSectionState(secId, restored);
+        });
       }
     });
 
@@ -181,11 +180,11 @@ export async function renderPageView(containerEl, pageId) {
 }
 
 /**
- * Updates the UI state of a section row (fields badge and undo button visibility)
+ * Updates the UI state of a section row (fields badge and history button visibility)
  */
 function updateSectionState(sectionId, data) {
   const badgeEl = document.getElementById(`badge-${sectionId}`);
-  const undoBtn = document.getElementById(`undo-btn-${sectionId}`);
+  const historyBtn = document.getElementById(`history-btn-${sectionId}`);
 
   if (badgeEl && data) {
     if (data.hasEditableFields && data.fields && data.fields.length > 0) {
@@ -195,16 +194,8 @@ function updateSectionState(sectionId, data) {
     }
   }
 
-  if (undoBtn && data) {
-    undoBtn.disabled = false;
-    undoBtn.innerHTML = `
-      <span class="material-icons-outlined" style="font-size:16px;">undo</span>
-      Undo Last Change
-    `;
-    if (data.canUndo) {
-      undoBtn.style.display = "inline-flex";
-    } else {
-      undoBtn.style.display = "none";
-    }
+  if (historyBtn && data) {
+    historyBtn.style.display = data.historyCount > 0 ? "inline-flex" : "none";
+    historyBtn.title = `${data.historyCount} earlier ${data.historyCount === 1 ? "version" : "versions"} — restore one`;
   }
 }

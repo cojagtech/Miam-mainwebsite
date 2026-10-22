@@ -1,9 +1,18 @@
 // admin-panel/frontend/js/components/contentModal.js
 import { contentApi } from "../api/content.api.js";
 import { toast } from "./toast.js";
+import { siteUrl } from "../core/site.js";
 import { escapeHtml } from "../utils/dom.js";
 
 let activeModalEl = null;
+
+// Grey "No Image" placeholder for thumbnails whose path doesn't load.
+const NO_IMAGE =
+  "data:image/svg+xml," +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 80"><rect fill="#eee" width="100" height="80"/>' +
+      '<text fill="#aaa" x="50%" y="50%" text-anchor="middle" dy=".3em" font-size="12">No Image</text></svg>',
+  );
 
 /**
  * Opens the Content Editor Modal for a given page and section.
@@ -149,8 +158,8 @@ function renderModalFields(backdrop, sectionData, onSaved) {
     const typeLabel = f.type ? f.type.toUpperCase() : "TEXT";
 
     if (f.type === "image") {
-      const src = f.value || f.extra?.src || "";
-      const alt = f.extra?.alt || "";
+      const src = f.value?.src ?? "";
+      const alt = f.value?.alt ?? "";
       fieldCard.innerHTML = `
         <div class="editor-field__header">
           <label class="editor-field__label">
@@ -160,7 +169,7 @@ function renderModalFields(backdrop, sectionData, onSaved) {
           <span class="editor-field__tag ${typeClass}">${typeLabel}</span>
         </div>
         <div class="editor-field__image-row">
-          <img class="editor-field__thumbnail" src="${escapeHtml(src)}" alt="Preview" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 80%22><rect fill=%22%23eee%22 width=%22100%22 height=%2280%22/><text fill=%22%23aaa%22 x=%2250%%22 y=%2250%%22 text-anchor=%22middle%22 dy=%22.3em%22 font-size=%2212%22>No Image</text></svg>'">
+          <img class="editor-field__thumbnail" src="${escapeHtml(siteUrl(src))}" alt="Preview">
           <div class="editor-field__image-inputs">
             <div>
               <label style="font-size:12px; font-weight:600; color:var(--color-text-muted); margin-bottom:2px; display:block;">Image Path / URL</label>
@@ -177,8 +186,12 @@ function renderModalFields(backdrop, sectionData, onSaved) {
       // Live update thumbnail on input
       const srcInput = fieldCard.querySelector('[data-role="src"]');
       const thumb = fieldCard.querySelector(".editor-field__thumbnail");
+      // Attached in JS: inline onerror="" handlers are blocked by the admin's CSP.
+      thumb.addEventListener("error", () => {
+        if (thumb.src !== NO_IMAGE) thumb.src = NO_IMAGE;
+      });
       srcInput.addEventListener("input", (e) => {
-        thumb.src = e.target.value.trim() || "";
+        thumb.src = siteUrl(e.target.value.trim());
       });
     } else if (f.type === "richtext") {
       fieldCard.innerHTML = `
@@ -190,10 +203,10 @@ function renderModalFields(backdrop, sectionData, onSaved) {
           <span class="editor-field__tag ${typeClass}">${typeLabel}</span>
         </div>
         <textarea class="editor-field__textarea" data-key="${escapeHtml(f.key)}" rows="4" placeholder="Enter content">${escapeHtml(f.value)}</textarea>
-        <div class="editor-field__hint">Supports rich styling: &lt;strong&gt;, &lt;em&gt;, &lt;br&gt;, &lt;span&gt;, &lt;u&gt;</div>
+        <div class="editor-field__hint">Keep the tags that are already there (icons, colours, links). Allowed: &lt;strong&gt;, &lt;em&gt;, &lt;br&gt;, &lt;span&gt;, &lt;a&gt;, &lt;u&gt;</div>
       `;
     } else if (f.type === "bgimage") {
-      const url = f.value || f.extra?.url || "";
+      const url = f.value || "";
       fieldCard.innerHTML = `
         <div class="editor-field__header">
           <label class="editor-field__label">
@@ -215,46 +228,76 @@ function renderModalFields(backdrop, sectionData, onSaved) {
           </label>
           <span class="editor-field__tag ${typeClass}">${typeLabel}</span>
         </div>
-        <input type="text" class="editor-field__input" data-key="${escapeHtml(f.key)}" value="${escapeHtml(f.value)}" placeholder="Enter text">
+        ${
+          f.value.length > 80
+            ? `<textarea class="editor-field__textarea" data-key="${escapeHtml(f.key)}" rows="3" placeholder="Enter text">${escapeHtml(f.value)}</textarea>`
+            : `<input type="text" class="editor-field__input" data-key="${escapeHtml(f.key)}" value="${escapeHtml(f.value)}" placeholder="Enter text">`
+        }
       `;
     }
 
     bodyEl.appendChild(fieldCard);
   });
 
-  // Handle Save
+  // Only fields whose value actually changed are sent, so untouched fields are never rewritten.
+  function collectChanges() {
+    const updates = {};
+    const same = (a, b) => a.replace(/\s+/g, " ").trim() === b.replace(/\s+/g, " ").trim();
+
+    fields.forEach((f) => {
+      const selector = `[data-key="${CSS.escape(f.key)}"]`;
+      if (f.type === "image") {
+        const src = bodyEl.querySelector(`${selector}[data-role="src"]`)?.value.trim() ?? f.value.src;
+        const alt = bodyEl.querySelector(`${selector}[data-role="alt"]`)?.value.trim() ?? f.value.alt;
+        const change = {};
+        if (src !== f.value.src) change.src = src;
+        if (alt !== f.value.alt) change.alt = alt;
+        if (Object.keys(change).length) updates[f.key] = change;
+      } else {
+        const input = bodyEl.querySelector(selector);
+        if (input && !same(input.value, f.value)) updates[f.key] = input.value;
+      }
+    });
+    return updates;
+  }
+
+  // Shows the server's per-field messages (path "updates.<key>" or "updates.<key>.src").
+  function showFieldErrors(errors = []) {
+    bodyEl.querySelectorAll(".editor-field__error").forEach((el) => el.remove());
+    for (const { path, message } of errors) {
+      const key = path.replace(/^updates\./, "").split(".")[0];
+      const input = bodyEl.querySelector(`[data-key="${CSS.escape(key)}"]`);
+      if (!input) continue;
+      const note = document.createElement("p");
+      note.className = "editor-field__error";
+      note.textContent = message;
+      input.closest(".editor-field")?.append(note);
+    }
+  }
+
   saveBtn.addEventListener("click", async () => {
+    showFieldErrors();
+    const updates = collectChanges();
+    if (!Object.keys(updates).length) {
+      toast.info("Nothing to save — you haven't changed anything.");
+      return;
+    }
+
     saveBtn.disabled = true;
     saveBtn.classList.add("is-busy");
     const origText = saveBtn.textContent;
     saveBtn.textContent = "Saving...";
 
-    const updates = {};
-
-    fields.forEach((f) => {
-      if (f.type === "image") {
-        const srcInput = bodyEl.querySelector(`[data-key="${f.key}"][data-role="src"]`);
-        const altInput = bodyEl.querySelector(`[data-key="${f.key}"][data-role="alt"]`);
-        updates[f.key] = {
-          src: srcInput ? srcInput.value.trim() : "",
-          alt: altInput ? altInput.value.trim() : "",
-        };
-      } else {
-        const input = bodyEl.querySelector(`[data-key="${f.key}"]`);
-        if (input) {
-          updates[f.key] = input.value;
-        }
-      }
-    });
-
     try {
       const result = await contentApi.saveContent(pageId, sectionId, updates, etag);
-      toast.success(`Updated ${sectionLabel} successfully! Changes are live.`);
+      if (result.saved) toast.success(`${sectionLabel}: ${result.message}`);
+      else toast.info(result.message);
       closeContentModal();
       if (typeof onSaved === "function") {
         onSaved(result);
       }
     } catch (err) {
+      showFieldErrors(err.errors);
       toast.error(err.message || "Failed to save changes. Please try again.");
       saveBtn.disabled = false;
       saveBtn.classList.remove("is-busy");

@@ -1,65 +1,27 @@
-// admin-panel/backend/src/providers/lock.provider.js
-// Per-file mutex lock to prevent concurrent save operations on the same component file.
+// Per-file lock: saves and restores of the same component file run one after another.
+// (Single process only; a multi-process deployment would need a database advisory lock.)
 
-const locks = new Map();
+const tails = new Map(); // key -> promise that settles when the last queued task is done
 
 export const fileLock = {
-  /**
-   * Acquires an exclusive lock on a file path.
-   * Returns a release function that MUST be called when done (in a finally block).
-   * @param {string} filePath - normalized file path key
-   * @param {number} timeoutMs - maximum wait time before rejecting
-   * @returns {Promise<() => void>}
-   */
-  async acquire(filePath, timeoutMs = 10000) {
+  async withLock(filePath, task) {
     const key = filePath.toLowerCase();
-
-    const previousLock = locks.get(key) || Promise.resolve();
+    const previous = tails.get(key) ?? Promise.resolve();
 
     let release;
-    const currentLock = new Promise((resolve) => {
+    const current = new Promise((resolve) => {
       release = resolve;
     });
+    const tail = previous.then(() => current);
+    tails.set(key, tail);
 
-    // Update map with chain
-    const acquirePromise = previousLock.then(() => release);
-    locks.set(key, previousLock.then(() => currentLock));
-
-    // Handle timeout so requests don't hang indefinitely
-    let timer;
-    const timeoutPromise = new Promise((_, reject) => {
-      timer = setTimeout(() => {
-        reject(new Error(`Timeout waiting for file lock on ${filePath}`));
-      }, timeoutMs);
-    });
-
+    await previous;
     try {
-      const lockRelease = await Promise.race([acquirePromise, timeoutPromise]);
-      clearTimeout(timer);
-
-      return () => {
-        lockRelease();
-        if (locks.get(key) === currentLock) {
-          locks.delete(key);
-        }
-      };
-    } catch (err) {
-      clearTimeout(timer);
-      release();
-      throw err;
-    }
-  },
-
-  /**
-   * Executes a function while holding an exclusive lock on the file.
-   * Automatically releases the lock when the function finishes or throws.
-   */
-  async withLock(filePath, fn, timeoutMs = 10000) {
-    const release = await this.acquire(filePath, timeoutMs);
-    try {
-      return await fn();
+      return await task();
     } finally {
       release();
+      // Nobody queued behind us: forget the key so the map doesn't grow.
+      if (tails.get(key) === tail) tails.delete(key);
     }
   },
 };

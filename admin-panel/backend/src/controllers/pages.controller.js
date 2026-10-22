@@ -12,7 +12,7 @@ export const pagesController = {
   }),
 
   getPage: asyncHandler(async (req, res) => {
-    const { pageId } = req.params;
+    const { pageId } = req.valid.params;
     const page = pageService.getPage(pageId);
     res.status(HTTP_STATUS.OK).json(new ApiResponse(HTTP_STATUS.OK, page, MESSAGES.OK));
   }),

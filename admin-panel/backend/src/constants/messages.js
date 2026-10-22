@@ -28,6 +28,15 @@ export const MESSAGES = Object.freeze({
   ROLE_UPDATED: "Role updated",
   ACCOUNT_NOT_FOUND: "Account not found",
   CANNOT_CHANGE_SUPER_ADMIN: "The super admin's role can't be changed here",
+
+  SECTION_NOT_FOUND: "This section doesn't exist",
+  CONTENT_CONFLICT: "Someone else changed this section since you opened it. Reload to see the latest version, then make your change again.",
+  CONTENT_SAVED: "Changes saved — they're live on the website",
+  CONTENT_UNCHANGED: "Nothing changed — the values are the same as on the website",
+  CONTENT_RESTORED: "Earlier version restored — it's live on the website",
+  CONTENT_STRUCTURE_CHANGED: "The save was stopped because it would have damaged the section's structure. Nothing was changed.",
+  BACKUP_FAILED: "Couldn't store a backup of the current version, so nothing was saved. Please try again.",
+  VERSION_NOT_FOUND: "That version doesn't exist (it may have been cleaned up)",
 });
 
 // Machine-readable reasons sent in error `details.code`, for the frontend to branch on.

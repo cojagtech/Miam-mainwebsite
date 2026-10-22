@@ -1,0 +1,48 @@
+# Nginx for the decided layout: website and admin on the same server, separate folders.
+# Copy to /etc/nginx/sites-available/miam, adjust the domains, then:
+#   ln -s /etc/nginx/sites-available/miam /etc/nginx/sites-enabled/ && nginx -t && systemctl reload nginx
+#   certbot --nginx -d miamcharitabletrust.com -d www.miamcharitabletrust.com -d admin.miamcharitabletrust.com
+
+# ── Public website (static files, /var/www/miam-site contains frontend/) ──────────
+server {
+    listen 80;
+    server_name miamcharitabletrust.com www.miamcharitabletrust.com;
+    root /var/www/miam-site;
+    index index.html;
+
+    # Component HTML is edited through the admin: keep caches short so edits show up quickly.
+    location ~* \.html$ {
+        add_header Cache-Control "no-cache";
+        try_files $uri =404;
+    }
+
+    location ~* \.(?:jpe?g|png|webp|gif|svg|ico|mp4|pdf|css|js|woff2?)$ {
+        add_header Cache-Control "public, max-age=604800";
+        try_files $uri =404;
+    }
+
+    # Never serve dotfiles (e.g. frontend/.env).
+    location ~ /\. { deny all; }
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}
+
+# ── Admin panel (Node backend serves /admin and /api/v1) ─────────────────────────
+server {
+    listen 80;
+    server_name admin.miamcharitabletrust.com;
+
+    client_max_body_size 2m;
+
+    location / {
+        proxy_pass http://127.0.0.1:5000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 60s;
+    }
+}

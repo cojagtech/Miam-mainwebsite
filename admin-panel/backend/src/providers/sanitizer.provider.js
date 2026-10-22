@@ -1,52 +1,66 @@
-// admin-panel/backend/src/providers/sanitizer.provider.js
-import { ALLOWED_RICHTEXT_TAGS } from "../constants/fieldTypes.js";
+// HTML escaping and the rich-text allow-list.
+//
+// Rich text keeps the formatting the site's components already use: <strong>, <em>, <br>,
+// <span class="…"> (accent colours, Material icons), inline style, and links. Everything
+// else is unwrapped (its text kept), and scripts / embeds / SVG are dropped entirely.
 
-/**
- * Sanitizes rich-text HTML:
- * - Keeps only allowed tags: <b>, <i>, <strong>, <em>, <br>, <span>, <u>
- * - Strips all attributes from tags (preventing onclick, onerror, style injections)
- * - Escapes or removes any other tag (e.g. <script>, <iframe>, <object>)
- * @param {string} input
- * @returns {string} Sanitized HTML string
- */
-export function sanitizeHtmlContent(input) {
-  if (!input || typeof input !== "string") return "";
+import * as parse5 from "parse5";
 
-  // Remove script and style blocks entirely
-  let clean = input.replace(/<\s*(script|style|iframe|object|embed)[^>]*>[\s\S]*?<\s*\/\s*\1\s*>/gi, "");
+const ALLOWED_TAGS = new Set(["b", "strong", "i", "em", "u", "br", "span", "a", "small", "sup", "sub"]);
+const DROP_WITH_CONTENT = new Set(["script", "style", "iframe", "object", "embed", "svg", "math", "template", "noscript"]);
+const VOID_TAGS = new Set(["br"]);
 
-  // Replace disallowed tags with escaped text, but preserve allowed tags
-  const tagRegex = /<\/?([a-zA-Z0-9]+)(?:\s+[^>]*)?\/?>/g;
+const SAFE_CLASS = /^[\w\s-]*$/;
+const UNSAFE_STYLE = /url\s*\(|expression\s*\(|javascript:|@import|[<>\\]/i;
+const SAFE_HREF = /^(https?:\/\/|mailto:|tel:|\/|#)/i;
 
-  clean = clean.replace(tagRegex, (match, tagName) => {
-    const lower = tagName.toLowerCase();
-    const isClosing = match.startsWith("</");
-    const isSelfClosing = match.endsWith("/>") || lower === "br";
-
-    if (ALLOWED_RICHTEXT_TAGS.includes(lower)) {
-      if (lower === "br") return "<br />";
-      if (isClosing) return `</${lower}>`;
-      return `<${lower}>`;
-    }
-
-    // Strip disallowed tags
-    return "";
-  });
-
-  return clean;
+// Text between tags.
+export function escapeText(value) {
+  return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-/**
- * Sanitizes plain text input: escapes HTML special characters.
- * @param {string} input
- * @returns {string}
- */
-export function escapePlainText(input) {
-  if (typeof input !== "string") return "";
-  return input
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#039;");
+// Inside a double-quoted attribute.
+export function escapeAttr(value) {
+  return String(value).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function cleanAttrs(tag, attrs) {
+  const out = [];
+  for (const { name, value } of attrs) {
+    const attr = name.toLowerCase();
+    if (attr === "class" && SAFE_CLASS.test(value)) out.push(["class", value]);
+    else if (attr === "style" && !UNSAFE_STYLE.test(value)) out.push(["style", value]);
+    else if (attr === "title") out.push(["title", value]);
+    else if (tag === "a" && attr === "href" && SAFE_HREF.test(value.trim())) out.push(["href", value.trim()]);
+    else if (tag === "a" && attr === "target" && value === "_blank") out.push(["target", "_blank"]);
+  }
+  if (tag === "a" && out.some(([n]) => n === "target")) out.push(["rel", "noopener noreferrer"]);
+  return out.map(([n, v]) => ` ${n}="${escapeAttr(v)}"`).join("");
+}
+
+function serialize(nodes) {
+  let html = "";
+  for (const node of nodes) {
+    if (node.nodeName === "#text") {
+      html += escapeText(node.value);
+    } else if (node.tagName) {
+      const tag = node.tagName.toLowerCase();
+      if (DROP_WITH_CONTENT.has(tag)) continue;
+      const inner = serialize(node.childNodes ?? []);
+      if (!ALLOWED_TAGS.has(tag)) {
+        html += inner; // unwrap unknown tags, keep their text
+      } else if (VOID_TAGS.has(tag)) {
+        html += `<${tag}>`;
+      } else {
+        html += `<${tag}${cleanAttrs(tag, node.attrs ?? [])}>${inner}</${tag}>`;
+      }
+    }
+    // comments and other node types are dropped
+  }
+  return html;
+}
+
+export function sanitizeRichText(input) {
+  if (typeof input !== "string" || !input) return "";
+  return serialize(parse5.parseFragment(input).childNodes);
 }

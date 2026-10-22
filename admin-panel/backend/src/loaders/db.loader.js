@@ -2,13 +2,25 @@ import { db } from "../providers/database.provider.js";
 import { migrationService } from "../services/migration.service.js";
 import { logger } from "../utils/logger.js";
 
-// Fails fast if the database can't be reached, and refuses to start with pending or
-// edited migrations, so the code never runs against a schema it doesn't expect.
+const CONNECT_ATTEMPTS = 4;
+const RETRY_DELAY_MS = 3000;
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+// Retries a few times (the Supabase pooler occasionally times out a first connection),
+// then fails. Also refuses to start with pending or edited migrations, so the code never
+// runs against a schema it doesn't expect.
 export async function dbLoader() {
-  try {
-    await db.query("select 1");
-  } catch (err) {
-    throw new Error(`Cannot connect to the database (check DATABASE_URL): ${err.message}`);
+  for (let attempt = 1; ; attempt++) {
+    try {
+      await db.query("select 1");
+      break;
+    } catch (err) {
+      if (attempt === CONNECT_ATTEMPTS) {
+        throw new Error(`Cannot connect to the database (check DATABASE_URL): ${err.message}`);
+      }
+      logger.warn(`Database not reachable (${err.message}); retrying ${attempt}/${CONNECT_ATTEMPTS - 1}…`);
+      await wait(RETRY_DELAY_MS);
+    }
   }
 
   const status = await migrationService.status();

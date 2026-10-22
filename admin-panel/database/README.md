@@ -9,7 +9,8 @@ database/
 ├── README.md              ← this file
 └── migrations/
     ├── 0001_init.sql      ← schema, tables, indexes, RLS, storage bucket
-    └── 0002_roles.sql     ← role column (super_admin / admin / unauthorized), single super admin
+    ├── 0002_roles.sql     ← role column (super_admin / admin / unauthorized), single super admin
+    └── 0003_content_history.sql ← version history stored in the table (file content per save)
 ```
 
 The backend connects with a normal Postgres connection string (`DATABASE_URL` in `admin-panel/backend/.env`). It does **not** use Supabase's REST API or Supabase Auth, so nothing depends on a particular Supabase account.
@@ -24,11 +25,11 @@ All tables are in the **`miam_admin`** schema, not `public`. Supabase's auto-gen
 |---|---|---|
 | `admins` | Everyone who signed up | `id` uuid PK, `name`, `email` (unique, lowercase), `role` (`super_admin` (max one) / `admin` / `unauthorized`, default `unauthorized`), `role_updated_at`, `role_updated_by` → admins, `created_at`, `last_login_at` |
 | `otp_codes` | Pending email codes, hashed (HMAC-SHA256) | PK (`purpose`, `email`), `code_hash`, `meta` jsonb, `attempts`, `sent_at`, `expires_at` |
-| `audit_log` | Who did what, append-only | `id`, `created_at`, `admin_id` → admins, `admin_email`, `action`, `ip`, `request_id`, `details` jsonb |
-| `content_backups` | One row per saved edit of a site file; the file itself is in Storage | `id`, `file_path`, `storage_path`, `page_id`, `section_id`, `changed_keys`, `sha256_before/after`, `admin_id` |
+| `audit_log` | Who did what, append-only; entries older than 15 days are deleted by the backend's hourly cleanup (`AUDIT_RETENTION_DAYS`) | `id`, `created_at`, `admin_id` → admins, `admin_email`, `action`, `ip`, `request_id`, `details` jsonb |
+| `content_backups` | Version history: one row per save or restore of a site file, holding the **whole file as it was before**; only the newest 2 per file are kept (`BACKUP_KEEP`) | `id`, `file_path`, `content`, `action` (`update`/`restore`), `restored_from`, `page_id`, `section_id`, `changed_keys`, `sha256_before/after`, `admin_id`, `admin_email` |
 | `schema_migrations` | Which migration files have been applied | `version`, `checksum`, `applied_at` |
 
-**Storage:** the private bucket **`content-backups`** holds the before-edit copies of site files that `content_backups` points to. The first migration creates it.
+**Storage:** not used. Migration `0001` created a `content-backups` bucket, but since `0003` the history lives in the `content_backups` table. Supabase doesn't allow deleting the bucket from SQL, so it stays empty; you can delete it in the dashboard (Storage).
 
 ```
 admins 1 ──── * audit_log        (admin_id, set null if the admin is deleted)
@@ -120,7 +121,7 @@ Use this if a transfer isn't possible (e.g. the client wants a different region;
 
    Without the Postgres tools installed, the Supabase CLI works too: `npx supabase db dump --db-url "OLD_URL" --data-only --schema miam_admin -f miam_admin_data.sql`.
 
-4. Copy the backup files in the `content-backups` Storage bucket to the new project. For a small number of files, download/upload them in the dashboard (Storage → content-backups). A copy script will be added together with the backup feature.
+4. Nothing else to copy: the version history is in `content_backups` and comes with the data dump.
 5. Set `DATABASE_URL` on the server to `NEW_URL` and start the backend. Check `npm run db:status` and log in. Roles are copied with the data, so the super admin stays the same.
 6. Once everything works, delete `miam_admin_data.sql` (it contains admin emails) and, when the client is happy, pause or delete the old project.
 

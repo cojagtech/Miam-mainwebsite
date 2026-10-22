@@ -22,11 +22,14 @@ export function showToast(message, type = "info", durationMs = 3500) {
 
   toast.innerHTML = `
     <span class="material-icons-outlined toast__icon">${iconName}</span>
-    <div class="toast__content">${message}</div>
+    <div class="toast__content"></div>
     <button class="toast__close" aria-label="Close notification" type="button">
       <span class="material-icons-outlined" style="font-size: 18px;">close</span>
     </button>
   `;
+
+  // Plain text only: messages often contain server or user text.
+  toast.querySelector(".toast__content").textContent = message;
 
   const closeBtn = toast.querySelector(".toast__close");
   const dismiss = () => {

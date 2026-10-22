@@ -5,7 +5,7 @@ import { tokenService } from "../services/token.service.js";
 import { ApiResponse } from "../utils/ApiResponse.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { sessionCookie } from "../utils/sessionCookie.js";
-import { siteHomeUrl } from "../utils/siteUrl.js";
+import { siteBaseUrl, siteHomeUrl } from "../utils/siteUrl.js";
 
 const ctx = (req) => ({ ip: req.ip, requestId: req.id });
 
@@ -47,7 +47,10 @@ export const authController = {
   }),
 
   // Also the frontend's keep-alive: `authenticate` renews the session on every call.
+  // `siteUrl` is where the public website lives, for preview links and image thumbnails.
   me: (req, res) => {
-    res.status(HTTP_STATUS.OK).json(new ApiResponse(HTTP_STATUS.OK, { admin: req.admin, ...sessionInfo() }));
+    res
+      .status(HTTP_STATUS.OK)
+      .json(new ApiResponse(HTTP_STATUS.OK, { admin: req.admin, siteUrl: siteBaseUrl(req), ...sessionInfo() }));
   },
 };

@@ -1,5 +1,5 @@
 // admin-panel/frontend/js/components/sidebar.js
-import { pagesApi, DEFAULT_PAGES_TREE } from "../api/pages.api.js";
+import { pagesApi } from "../api/pages.api.js";
 import { escapeHtml } from "../utils/dom.js";
 
 const STORAGE_KEY_OPEN_GROUPS = "miam_admin_sidebar_open_groups";
@@ -40,11 +40,33 @@ export class Sidebar {
     }
   }
 
+  // Resolves true when the tree loaded; on failure shows an error with a retry button.
   async init() {
-    this.tree = await pagesApi.getTree();
+    try {
+      this.tree = await pagesApi.getTree();
+    } catch (err) {
+      this.renderLoadError(err);
+      return false;
+    }
     this.ensurePortal();
     this.render();
-    this.bindGlobalEvents();
+    if (!this.globalEventsBound) {
+      this.bindGlobalEvents();
+      this.globalEventsBound = true;
+    }
+    if (this.activePageId) this.setActivePage(this.activePageId);
+    return true;
+  }
+
+  renderLoadError(err) {
+    this.container.innerHTML = `
+      <div class="sidebar__error" role="alert">
+        <span class="material-icons-outlined">cloud_off</span>
+        <p>Can't load the pages.</p>
+        <p class="sidebar__error-detail">${escapeHtml(err.message)}</p>
+        <button type="button" class="btn btn--ghost btn--sm" data-action="retry-tree">Try again</button>
+      </div>`;
+    this.container.querySelector('[data-action="retry-tree"]').addEventListener("click", () => this.init());
   }
 
   ensurePortal() {
@@ -64,7 +86,7 @@ export class Sidebar {
   }
 
   ensureParentGroupOpen(pageId) {
-    if (!pageId) return;
+    if (!pageId || !this.tree) return; // tree not loaded (yet) — init() re-applies the active page
 
     for (const item of this.tree) {
       if (item.isGroup && item.children) {
@@ -457,10 +479,7 @@ export class Sidebar {
     // Wire Level 3 Popover Triggers (e.g. Zilla Parishad & Career Academy)
     popover.querySelectorAll(".popover__split-row").forEach((subRow) => {
       const subPageId = subRow.getAttribute("data-popover-l3-trigger-id");
-      const subData =
-        itemData.subpages?.find((s) => s.id === subPageId) ||
-        this.findItemInTree(subPageId) ||
-        this.findItemInTree(subPageId, DEFAULT_PAGES_TREE);
+      const subData = itemData.subpages?.find((s) => s.id === subPageId) || this.findItemInTree(subPageId);
       const l3Btn = subRow.querySelector('[data-action="open-l3-popover"]');
       if (!subData) return;
 
@@ -495,19 +514,12 @@ export class Sidebar {
     popover.className = "admin-popover admin-popover--level3 is-open";
     popover.id = `popover-l3-${subData.id}`;
 
-    let leafList =
+    const leafList =
       subData.subpages && subData.subpages.length > 0
         ? subData.subpages
         : subData.children && subData.children.length > 0
           ? subData.children
           : [];
-
-    if (leafList.length === 0) {
-      const fallbackNode = this.findItemInTree(subData.id, DEFAULT_PAGES_TREE);
-      if (fallbackNode) {
-        leafList = fallbackNode.subpages || fallbackNode.children || [];
-      }
-    }
     popover.innerHTML = `
       <div class="admin-popover__header">
         <h4 class="admin-popover__title">${escapeHtml(subData.label)}</h4>

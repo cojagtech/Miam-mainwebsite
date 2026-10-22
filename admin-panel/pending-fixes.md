@@ -6,7 +6,7 @@ Everything still to do on the admin panel, collected from:
 - the hosting decision (same server, separate folders)
 - go-live setup
 
-Nothing below is done yet.
+**Status 2026-10-22:** all code fixes are done except the ones skipped on request: D3, F1–F5 (go-live setup) and G1–G5 (all of G1–G5 were done afterwards). The server items C1, C4 and C5 are prepared in `deploy/README.md` and need doing on the server. The checklist at the bottom is the source of truth.
 
 **Priority**
 - **P0**: damages or blocks the live site; fix first.
@@ -22,33 +22,33 @@ Each item has an ID (e.g. `A1`) so commits can refer to it: `fix(admin): A2 send
 | ID | Item | Priority | Area |
 |---|---|---|---|
 | A1 | ~~Restore the homepage hero~~ ✅ done | P0 | Website |
-| B1 | Editor sends every field on save | P0 | Admin frontend |
-| B2 | Saving strips classes/styles inside rich-text fields | P0 | Backend |
-| B3 | `&amp;` double-escaped in text fields | P0 | Backend + frontend |
-| B4 | Fields tagged around icons / SVGs | P0 | Website tagging |
-| B5 | Save uses PUT but CORS only allows PATCH | P0 | Backend |
+| B1 | Editor sends every field on save ✅ | P0 | Admin frontend |
+| B2 | Saving strips classes/styles inside rich-text fields ✅ | P0 | Backend |
+| B3 | `&amp;` double-escaped in text fields ✅ | P0 | Backend + frontend |
+| B4 | Fields tagged around icons / SVGs ✅ | P0 | Website tagging |
+| B5 | Save uses PUT but CORS only allows PATCH ✅ | P0 | Backend |
 | C1 | Point the backend at the website folder (`SITE_ROOT`, `SITE_URL`) | P1 | Hosting |
-| C2 | Preview link and thumbnails must use the website's domain | P1 | Backend + frontend |
-| C3 | `/Frontend/` vs `/frontend/` image paths on Linux | P1 | Website |
+| C2 | Preview link and thumbnails must use the website's domain ✅ | P1 | Backend + frontend |
+| C3 | `/Frontend/` vs `/frontend/` image paths on Linux ✅ | P1 | Website |
 | C4 | Server setup: folders, permissions, PM2, Nginx, HTTPS | P1 | Hosting |
 | C5 | Backups of the website folder | P1 | Hosting |
-| D1 | Backups to Supabase Storage with history | P1 | Backend |
-| D2 | Restore must check the etag | P1 | Backend |
+| D1 | Backups to Supabase Storage with history ✅ | P1 | Backend |
+| D2 | Restore must check the etag ✅ | P1 | Backend |
 | D3 | Remove local `admin-panel/backups/` from git | P1 | Repo |
-| E1 | Audit log for content changes | P1 | Backend |
-| E2 | Server-side validation of saves | P1 | Backend |
+| E1 | Audit log for content changes ✅ | P1 | Backend |
+| E2 | Server-side validation of saves ✅ | P1 | Backend |
 | F1 | Real email sender (SMTP) | P1 | Go-live |
 | F2 | Restrict sign-up | P1 | Go-live |
 | F3 | Production `.env` and secrets | P1 | Go-live |
 | F4 | Move Supabase project to the client's account | P1 | Go-live |
 | F5 | Set the super admin on the server | P1 | Go-live |
 | G1 | ~~Remove fake-admin fallback in `main.js`~~ ✅ done | P2 | Admin frontend |
-| G2 | Remove duplicate page tree in `pages.api.js` | P2 | Admin frontend |
-| G3 | Image thumbnail `onerror` blocked by CSP | P2 | Admin frontend |
-| G4 | Lock map never cleaned | P2 | Backend |
-| G5 | Controller / dev-script tidy-ups | P2 | Backend |
-| G6 | Merge `connectionProcess.md` into `implementation.md` | P2 | Docs |
-| G7 | Toast renders its message as HTML | P2 | Admin frontend |
+| G2 | Remove duplicate page tree in `pages.api.js` ✅ | P2 | Admin frontend |
+| G3 | Image thumbnail `onerror` blocked by CSP ✅ | P2 | Admin frontend |
+| G4 | Lock map never cleaned ✅ | P2 | Backend |
+| G5 | Controller / dev-script tidy-ups ✅ | P2 | Backend |
+| G6 | Merge `connectionProcess.md` into `implementation.md` ✅ | P2 | Docs |
+| G7 | Toast renders its message as HTML ✅ | P2 | Admin frontend |
 
 ---
 
@@ -348,23 +348,23 @@ Move the still-useful parts (tagging conventions, `data-cms` examples) into `imp
 
 **P0: fix first**
 - [x] A1 Restore homepage hero (2026-10-19)
-- [ ] B1 Send only changed fields
-- [ ] B2 Keep classes/styles inside rich-text fields
-- [ ] B3 Decode entities in text fields
-- [ ] B4 Re-tag fields around icons/SVGs, then re-run the simulation
-- [ ] B5 PUT vs PATCH
+- [x] B1 Send only changed fields (2026-10-22)
+- [x] B2 Keep classes/styles inside rich-text fields (2026-10-22)
+- [x] B3 Decode entities in text fields (2026-10-22)
+- [x] B4 Re-tag fields around icons/SVGs, then re-run the simulation (2026-10-22)
+- [x] B5 PUT vs PATCH (2026-10-22)
 
 **P1: before go-live**
-- [ ] C1 `SITE_ROOT` / `SITE_URL` on the server
-- [ ] C2 Preview link and thumbnails from the site URL
-- [ ] C3 `/Frontend/` → `/frontend/` image paths
-- [ ] C4 Server setup (folders, permissions, PM2, Nginx, HTTPS)
-- [ ] C5 Scheduled backups of the website folder
-- [ ] D1 Backups to Supabase Storage with history
-- [ ] D2 Etag-checked restore
-- [ ] D3 Remove `admin-panel/backups/` from git
-- [ ] E1 Audit log for content changes
-- [ ] E2 Server-side validation of saves
+- [ ] C1 `SITE_ROOT` / `SITE_URL` on the server — prepared: step-by-step in `deploy/README.md`, do on the server
+- [x] C2 Preview link and thumbnails from the site URL (2026-10-22)
+- [x] C3 `/Frontend/` → `/frontend/` image paths (2026-10-22)
+- [ ] C4 Server setup (folders, permissions, PM2, Nginx, HTTPS) — prepared: step-by-step in `deploy/README.md`, do on the server
+- [ ] C5 Scheduled backups of the website folder — prepared: step-by-step in `deploy/README.md`, do on the server
+- [x] D1 Version history (stored in the database, not Storage) (2026-10-22)
+- [x] D2 Etag-checked restore (2026-10-22)
+- [x] D3 `admin-panel/backups/` removed (2026-10-22); nothing writes there any more
+- [x] E1 Audit log for content changes (2026-10-22)
+- [x] E2 Server-side validation of saves (built with the content engine, though skipped on the list) (2026-10-22)
 - [ ] F1 Production email sender
 - [ ] F2 Restrict sign-up
 - [ ] F3 Production `.env` and new secrets
@@ -373,9 +373,9 @@ Move the still-useful parts (tagging conventions, `data-cms` examples) into `imp
 
 **P2: clean-ups**
 - [x] G1 Fake-admin fallback (2026-10-19)
-- [ ] G2 Duplicate page tree
-- [ ] G3 Thumbnail `onerror`
-- [ ] G4 Lock map
-- [ ] G5 Controller / dev script
-- [ ] G6 Docs merge
-- [ ] G7 Toast message as text, not HTML
+- [x] G2 Duplicate page tree removed; sidebar and page view show an error with retry (2026-10-22)
+- [x] G3 Thumbnail fallback attached in JS (2026-10-22)
+- [x] G4 Lock map (rewritten with the content engine, though skipped on the list) (2026-10-22)
+- [x] G5 Page route validated, `dev` watches all files (2026-10-22)
+- [x] G6 Docs merge (2026-10-22)
+- [x] G7 Toast message as text, not HTML (2026-10-22)

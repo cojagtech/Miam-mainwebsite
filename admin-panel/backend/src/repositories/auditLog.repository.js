@@ -10,4 +10,13 @@ export const auditLogRepository = {
       [action, admin?.id ?? null, admin?.email ?? null, ip ?? null, requestId ?? null, details],
     );
   },
+
+  // Returns how many entries were removed.
+  async deleteOlderThan(days) {
+    const { rowCount } = await db.query(
+      `delete from miam_admin.audit_log where created_at < now() - make_interval(days => $1)`,
+      [days],
+    );
+    return rowCount;
+  },
 };

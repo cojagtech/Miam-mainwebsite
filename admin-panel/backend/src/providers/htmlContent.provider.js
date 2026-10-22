@@ -1,15 +1,24 @@
-// admin-panel/backend/src/providers/htmlContent.provider.js
+// Reads [data-cms] fields from a site component and patches them in place.
+//
+// Only the exact byte ranges of changed fields are rewritten (inner content, or one
+// attribute), so the rest of the file — formatting, comments, scripts — stays identical.
+//
+// Field types:
+//   text      element with only text inside; value is plain text (entities decoded,
+//             whitespace collapsed) and is escaped again on save
+//   richtext  element with tags inside (or data-cms-type="richtext"); value is HTML,
+//             cleaned by the rich-text allow-list on save
+//   image     <img>; value { src, alt }
+//   bgimage   element with style="background-image:url(…)"; value is the URL
+
 import * as parse5 from "parse5";
 import { FIELD_TYPES } from "../constants/fieldTypes.js";
 import { computeFileHash } from "../utils/hash.js";
-import { sanitizeHtmlContent, escapePlainText } from "./sanitizer.provider.js";
+import { escapeAttr, escapeText, sanitizeRichText } from "./sanitizer.provider.js";
 
-/**
- * Converts a camelCase or kebab-case key into a human-friendly label.
- * e.g. "heroTitle" -> "Hero Title", "card-1-text" -> "Card 1 Text"
- */
+const BG_URL = /background(?:-image)?\s*:\s*url\(\s*(['"]?)([^'")]+)\1\s*\)/i;
+
 function keyToLabel(key) {
-  if (!key) return "";
   return key
     .replace(/[-_]+/g, " ")
     .replace(/([a-z])([A-Z])/g, "$1 $2")
@@ -17,208 +26,126 @@ function keyToLabel(key) {
     .trim();
 }
 
-/**
- * Extracts a background-image URL from an inline style string.
- */
-function extractBgImageUrl(styleStr) {
-  if (!styleStr) return "";
-  const match = styleStr.match(/background(?:-image)?\s*:\s*url\(\s*['"]?([^'")]+)['"]?\s*\)/i);
-  return match ? match[1] : "";
+const collapse = (s) => s.replace(/\s+/g, " ").trim();
+
+function textContent(node) {
+  if (node.nodeName === "#text") return node.value;
+  return (node.childNodes ?? []).map(textContent).join("");
+}
+
+const hasElementChild = (node) => (node.childNodes ?? []).some((c) => c.tagName);
+
+function hasCmsDescendant(node) {
+  return (node.childNodes ?? []).some(
+    (c) => c.attrs?.some((a) => a.name === "data-cms") || hasCmsDescendant(c),
+  );
+}
+
+// Walks the fragment and returns every [data-cms] element with what's needed to read and
+// patch it. Elements that wrap other [data-cms] elements are skipped, since rewriting them
+// would also rewrite the inner fields.
+function collect(html) {
+  const doc = parse5.parseFragment(html, { sourceCodeLocationInfo: true });
+  const found = [];
+
+  (function walk(node) {
+    const attrs = node.attrs ? new Map(node.attrs.map((a) => [a.name.toLowerCase(), a.value])) : null;
+    const key = attrs?.get("data-cms");
+
+    if (key && node.sourceCodeLocation && !hasCmsDescendant(node)) {
+      const tag = node.tagName.toLowerCase();
+      const loc = node.sourceCodeLocation;
+      const base = {
+        key,
+        tag,
+        label: attrs.get("data-cms-label") || keyToLabel(key),
+        maxLength: attrs.has("data-cms-max") ? Number.parseInt(attrs.get("data-cms-max"), 10) || null : null,
+        node,
+        attrs,
+        loc,
+      };
+
+      if (tag === "img") {
+        found.push({ ...base, type: FIELD_TYPES.IMAGE, value: { src: attrs.get("src") ?? "", alt: attrs.get("alt") ?? "" } });
+      } else if (BG_URL.test(attrs.get("style") ?? "")) {
+        found.push({ ...base, type: FIELD_TYPES.BGIMAGE, value: attrs.get("style").match(BG_URL)[2] });
+      } else if (loc.startTag && loc.endTag) {
+        const inner = html.slice(loc.startTag.endOffset, loc.endTag.startOffset);
+        const rich = hasElementChild(node) || attrs.get("data-cms-type") === FIELD_TYPES.RICHTEXT;
+        found.push({
+          ...base,
+          type: rich ? FIELD_TYPES.RICHTEXT : FIELD_TYPES.TEXT,
+          value: rich ? inner.trim() : collapse(textContent(node)),
+          inner,
+        });
+      }
+    }
+    (node.childNodes ?? []).forEach(walk);
+  })(doc);
+
+  return found;
+}
+
+const toPublic = ({ key, type, label, value, maxLength, tag }) => ({ key, type, label, value, maxLength, tagName: tag });
+
+// Keeps the original leading/trailing whitespace around new inner content.
+function wrapLikeOriginal(inner, content) {
+  const lead = inner.match(/^\s*/)[0];
+  const trail = inner.length > lead.length ? inner.match(/\s*$/)[0] : "";
+  return lead + content + trail;
+}
+
+// Replace an existing attribute, or insert it right after the tag name.
+function setAttr(field, name, value) {
+  const attrLoc = field.loc.attrs?.[name];
+  const text = `${name}="${escapeAttr(value)}"`;
+  if (attrLoc) return { start: attrLoc.startOffset, end: attrLoc.endOffset, text };
+  const at = field.loc.startTag.startOffset + 1 + field.tag.length;
+  return { start: at, end: at, text: ` ${text}` };
 }
 
 export const htmlContent = {
-  /**
-   * Parses an HTML fragment and extracts all editable [data-cms] fields.
-   * @param {string} html
-   * @returns {{ fields: Array<object>, etag: string, hasEditableFields: boolean }}
-   */
+  // → { fields: [{ key, type, label, value, maxLength, tagName }], etag, hasEditableFields }
   extractFields(html) {
-    if (!html || typeof html !== "string") {
-      return { fields: [], etag: computeFileHash(""), hasEditableFields: false };
-    }
-
-    const doc = parse5.parseFragment(html, { sourceCodeLocationInfo: true });
-    const fields = [];
-
-    function walk(node) {
-      if (!node) return;
-
-      if (node.nodeName && node.attrs && node.sourceCodeLocation) {
-        const attrMap = new Map(node.attrs.map((a) => [a.name.toLowerCase(), a.value]));
-        const cmsKey = attrMap.get("data-cms");
-
-        if (cmsKey) {
-          const explicitType = attrMap.get("data-cms-type");
-          const explicitLabel = attrMap.get("data-cms-label");
-          const maxLen = attrMap.get("data-cms-max") ? parseInt(attrMap.get("data-cms-max"), 10) : null;
-          const tagName = node.tagName ? node.tagName.toLowerCase() : "";
-
-          let fieldType = explicitType;
-          let fieldValue = "";
-          let extra = {};
-
-          if (tagName === "img") {
-            fieldType = FIELD_TYPES.IMAGE;
-            const src = attrMap.get("src") || "";
-            const alt = attrMap.get("alt") || "";
-            fieldValue = src;
-            extra = { src, alt };
-          } else if (attrMap.has("style") && /background(-image)?\s*:\s*url/i.test(attrMap.get("style"))) {
-            fieldType = fieldType || FIELD_TYPES.BGIMAGE;
-            fieldValue = extractBgImageUrl(attrMap.get("style"));
-            extra = { url: fieldValue };
-          } else {
-            // Determine inner HTML range
-            const loc = node.sourceCodeLocation;
-            let innerHtml = "";
-
-            if (loc.startTag && loc.endTag) {
-              const startInner = loc.startTag.endOffset;
-              const endInner = loc.endTag.startOffset;
-              innerHtml = html.slice(startInner, endInner);
-            } else if (loc.startOffset !== undefined && loc.endOffset !== undefined) {
-              innerHtml = html.slice(loc.startOffset, loc.endOffset);
-            }
-
-            // Check if inner content contains rich formatting tags
-            const hasRichTags = /<\s*(strong|em|b|i|br|span|u)\b[^>]*>/i.test(innerHtml);
-
-            if (!fieldType) {
-              fieldType = hasRichTags ? FIELD_TYPES.RICHTEXT : FIELD_TYPES.TEXT;
-            }
-
-            fieldValue = innerHtml.trim();
-          }
-
-          fields.push({
-            key: cmsKey,
-            type: fieldType || FIELD_TYPES.TEXT,
-            label: explicitLabel || keyToLabel(cmsKey),
-            value: fieldValue,
-            maxLength: maxLen,
-            tagName,
-            extra,
-          });
-        }
-      }
-
-      if (node.childNodes && node.childNodes.length > 0) {
-        node.childNodes.forEach(walk);
-      }
-    }
-
-    walk(doc);
-
-    return {
-      fields,
-      etag: computeFileHash(html),
-      hasEditableFields: fields.length > 0,
-    };
+    const fields = html ? collect(html).map(toPublic) : [];
+    return { fields, etag: computeFileHash(html ?? ""), hasEditableFields: fields.length > 0 };
   },
 
-  /**
-   * Patches only the exact character spans of changed [data-cms] elements.
-   * Preserves formatting, classes, scripts, comments, and spacing.
-   * @param {string} originalHtml
-   * @param {Record<string, any>} updates - map of { [key]: newValueOrObject }
-   * @returns {string} The patched HTML string
-   */
-  patchFields(originalHtml, updates = {}) {
-    if (!originalHtml) return "";
-    if (!updates || Object.keys(updates).length === 0) return originalHtml;
+  // True when `next` (as sent by the editor) is the same as the field's current value.
+  isUnchanged(field, next) {
+    switch (field.type) {
+      case FIELD_TYPES.IMAGE:
+        return (next.src ?? field.value.src) === field.value.src && (next.alt ?? field.value.alt) === field.value.alt;
+      case FIELD_TYPES.TEXT:
+        return collapse(String(next)) === field.value;
+      default:
+        return String(next).trim() === field.value;
+    }
+  },
 
-    const doc = parse5.parseFragment(originalHtml, { sourceCodeLocationInfo: true });
-    const replacements = []; // Array of { start: number, end: number, text: string }
+  // `updates` must already be validated and contain only changed keys.
+  patchFields(html, updates) {
+    const replacements = [];
 
-    function walk(node) {
-      if (!node) return;
+    for (const field of collect(html)) {
+      if (!Object.hasOwn(updates, field.key)) continue;
+      const next = updates[field.key];
+      const { startTag, endTag } = field.loc;
 
-      if (node.nodeName && node.attrs && node.sourceCodeLocation) {
-        const attrMap = new Map(node.attrs.map((a) => [a.name.toLowerCase(), a.value]));
-        const cmsKey = attrMap.get("data-cms");
-
-        if (cmsKey && Object.prototype.hasOwnProperty.call(updates, cmsKey)) {
-          const newVal = updates[cmsKey];
-          const tagName = node.tagName ? node.tagName.toLowerCase() : "";
-          const loc = node.sourceCodeLocation;
-
-          if (tagName === "img") {
-            // New val can be string (src) or object { src, alt }
-            let newSrc = typeof newVal === "object" && newVal !== null ? newVal.src : newVal;
-            let newAlt = typeof newVal === "object" && newVal !== null ? newVal.alt : undefined;
-
-            if (newSrc !== undefined && loc.attrs && loc.attrs.src) {
-              replacements.push({
-                start: loc.attrs.src.startOffset,
-                end: loc.attrs.src.endOffset,
-                text: `src="${escapePlainText(newSrc)}"`,
-              });
-            }
-
-            if (newAlt !== undefined && loc.attrs && loc.attrs.alt) {
-              replacements.push({
-                start: loc.attrs.alt.startOffset,
-                end: loc.attrs.alt.endOffset,
-                text: `alt="${escapePlainText(newAlt)}"`,
-              });
-            }
-          } else if (attrMap.has("style") && /background(-image)?\s*:\s*url/i.test(attrMap.get("style"))) {
-            const oldStyleAttr = attrMap.get("style");
-            const newUrl = typeof newVal === "object" && newVal !== null ? newVal.url : newVal;
-
-            if (newUrl && loc.attrs && loc.attrs.style) {
-              const updatedStyle = oldStyleAttr.replace(
-                /background(-image)?\s*:\s*url\(\s*['"]?([^'")]+)['"]?\s*\)/i,
-                `background-image: url('${escapePlainText(newUrl)}')`
-              );
-              replacements.push({
-                start: loc.attrs.style.startOffset,
-                end: loc.attrs.style.endOffset,
-                text: `style="${updatedStyle}"`,
-              });
-            }
-          } else {
-            // Text or RichText content replacement
-            const explicitType = attrMap.get("data-cms-type");
-            let isRich = explicitType === FIELD_TYPES.RICHTEXT;
-            if (!explicitType && loc.startTag && loc.endTag) {
-              const origInner = originalHtml.slice(loc.startTag.endOffset, loc.endTag.startOffset);
-              isRich = /<\s*(strong|em|b|i|br|span|u)\b[^>]*>/i.test(origInner);
-            }
-
-            const sanitized = isRich
-              ? sanitizeHtmlContent(String(newVal ?? ""))
-              : escapePlainText(String(newVal ?? ""));
-
-            if (loc.startTag && loc.endTag) {
-              replacements.push({
-                start: loc.startTag.endOffset,
-                end: loc.endTag.startOffset,
-                text: sanitized,
-              });
-            }
-          }
-        }
-      }
-
-      if (node.childNodes && node.childNodes.length > 0) {
-        node.childNodes.forEach(walk);
+      if (field.type === FIELD_TYPES.IMAGE) {
+        if (next.src !== undefined) replacements.push(setAttr(field, "src", next.src));
+        if (next.alt !== undefined) replacements.push(setAttr(field, "alt", next.alt));
+      } else if (field.type === FIELD_TYPES.BGIMAGE) {
+        const style = field.attrs.get("style").replace(BG_URL, (m) => m.replace(field.value, () => next));
+        replacements.push(setAttr(field, "style", style));
+      } else {
+        const content = field.type === FIELD_TYPES.TEXT ? escapeText(collapse(String(next))) : sanitizeRichText(String(next).trim());
+        replacements.push({ start: startTag.endOffset, end: endTag.startOffset, text: wrapLikeOriginal(field.inner, content) });
       }
     }
 
-    walk(doc);
-
-    if (replacements.length === 0) return originalHtml;
-
-    // Sort replacements from end to start (descending offset)
-    // This ensures earlier string indices remain unaffected as we replace from the end!
+    // Apply from the end of the file backwards so earlier offsets stay valid.
     replacements.sort((a, b) => b.start - a.start);
-
-    let patched = originalHtml;
-    for (const r of replacements) {
-      patched = patched.slice(0, r.start) + r.text + patched.slice(r.end);
-    }
-
-    return patched;
+    return replacements.reduce((out, r) => out.slice(0, r.start) + r.text + out.slice(r.end), html);
   },
 };

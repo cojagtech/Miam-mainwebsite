@@ -46,6 +46,11 @@ const schema = Joi.object({
   OTP_REQUEST_LIMIT: Joi.number().integer().min(1).default(5),
   OTP_VERIFY_LIMIT: Joi.number().integer().min(1).default(10),
 
+  // Versions kept per site file in the content history.
+  BACKUP_KEEP: Joi.number().integer().min(1).max(500).default(2),
+  // Audit log entries older than this are deleted by the hourly cleanup job.
+  AUDIT_RETENTION_DAYS: Joi.number().integer().min(1).max(3650).default(15),
+
   MAIL_TRANSPORT: Joi.string().valid("smtp", "console").default("console"),
   SMTP_HOST: Joi.string().when("MAIL_TRANSPORT", { is: "smtp", then: Joi.required() }),
   SMTP_PORT: Joi.number().port().default(587),
@@ -95,6 +100,8 @@ export const config = Object.freeze({
   db: Object.freeze({ url: env.DATABASE_URL }),
 
   jwt: Object.freeze({ secret: env.JWT_SECRET }),
+  backupKeep: env.BACKUP_KEEP,
+  auditRetentionDays: env.AUDIT_RETENTION_DAYS,
   session: Object.freeze({
     idleSeconds: env.SESSION_IDLE_MINUTES * 60,
     maxSeconds: env.SESSION_MAX_HOURS * 60 * 60,
