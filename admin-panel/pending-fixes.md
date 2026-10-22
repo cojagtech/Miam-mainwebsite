@@ -355,11 +355,11 @@ Move the still-useful parts (tagging conventions, `data-cms` examples) into `imp
 - [x] B5 PUT vs PATCH (2026-10-22)
 
 **P1: before go-live**
-- [ ] C1 `SITE_ROOT` / `SITE_URL` on the server — prepared: step-by-step in `deploy/README.md`, do on the server
+- [ ] C1 `SITE_ROOT` / `SITE_URL` on the server — planned in `server-setup.md`, do on the server
 - [x] C2 Preview link and thumbnails from the site URL (2026-10-22)
 - [x] C3 `/Frontend/` → `/frontend/` image paths (2026-10-22)
-- [ ] C4 Server setup (folders, permissions, PM2, Nginx, HTTPS) — prepared: step-by-step in `deploy/README.md`, do on the server
-- [ ] C5 Scheduled backups of the website folder — prepared: step-by-step in `deploy/README.md`, do on the server
+- [ ] C4 Server setup (folders, permissions, PM2, Nginx, HTTPS) — planned in `server-setup.md`, do on the server
+- [ ] C5 Scheduled backups of the website folder — planned in `server-setup.md`, do on the server
 - [x] D1 Version history (stored in the database, not Storage) (2026-10-22)
 - [x] D2 Etag-checked restore (2026-10-22)
 - [x] D3 `admin-panel/backups/` removed (2026-10-22); nothing writes there any more

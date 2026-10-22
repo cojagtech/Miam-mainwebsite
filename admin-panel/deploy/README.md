@@ -1,5 +1,7 @@
 # Deploying the website and admin panel
 
+Short command reference. The full plan (what to prepare, the cPanel alternative, backups, checks, rollback) is in [`../server-setup.md`](../server-setup.md).
+
 **Layout (decided 2026-10-19):** one server (VPS, or cPanel with Node.js), two folders, two domains. The website is uploaded once and after that changed only through the admin.
 
 ```
@@ -29,9 +31,9 @@ These steps assume Ubuntu with sudo; adjust for cPanel.
    ```bash
    sudo adduser --system --group miam
    sudo chown -R miam:miam /var/www/miam-admin
-   sudo chown -R miam:www-data /var/www/miam-site/frontend      # backend writes, Nginx reads
-   sudo find /var/www/miam-site/frontend -type d -exec chmod 775 {} \;
-   sudo find /var/www/miam-site/frontend -type f -exec chmod 664 {} \;
+   sudo chown -R miam:www-data /var/www/miam-site               # backend (owner) writes, Nginx reads
+   sudo find /var/www/miam-site -type d -exec chmod 755 {} \;
+   sudo find /var/www/miam-site -type f -exec chmod 644 {} \;
    sudo mkdir -p /var/log/miam-admin && sudo chown miam:miam /var/log/miam-admin
    ```
 4. **`.env`** in `/var/www/miam-admin/backend/` (start from `.env.example`):
