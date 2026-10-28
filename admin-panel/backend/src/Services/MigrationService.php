@@ -81,7 +81,7 @@ final class MigrationService
                 } catch (\PDOException $e) {
                     $preview = preg_replace('/\s+/', ' ', substr($statement, 0, 120));
                     throw new \RuntimeException(
-                        "{$file['version']}, statement " . ($i + 1) . " failed: {$e->getMessage()}\n  → $preview…\n"
+                        "{$file['version']}, statement " . ($i + 1) . " failed: {$e->getMessage()}\n  → {$preview}…\n"
                         . 'Statements before it are already applied (MySQL commits DDL at once). Fix the cause and run again.',
                         0,
                         $e,
