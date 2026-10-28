@@ -30,3 +30,6 @@ Thumbs.db
 .idea/
 *.sublime-project
 *.sublime-workspace
+# Admin panel upload package (admin-panel/deploy/package-admin.ps1)
+admin-panel/miam-admin.zip
+admin-panel/miam-site.zip

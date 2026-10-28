@@ -1,0 +1,12 @@
+# Web folder of admin.miamcharitabletrust.com: every request goes to index.php, which loads
+# the backend from /home3/surja8og/miam-admin/ (outside the web folder).
+Options -Indexes
+DirectoryIndex index.php
+
+RewriteEngine On
+
+# AutoSSL validation files must stay reachable.
+RewriteRule ^\.well-known/ - [L]
+
+RewriteCond %{REQUEST_URI} !^/index\.php$
+RewriteRule ^ index.php [L]

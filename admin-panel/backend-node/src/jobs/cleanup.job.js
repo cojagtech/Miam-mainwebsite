@@ -1,7 +1,7 @@
 // Hourly housekeeping (also runs once at startup):
 // - expired OTP codes (used ones are deleted straight away)
 // - audit log entries older than AUDIT_RETENTION_DAYS (default 15)
-// - content history beyond BACKUP_KEEP versions per file (default 2); saves already trim
+// - content history beyond BACKUP_KEEP versions per file (default 10); saves already trim
 //   their own file, this catches anything left over
 
 import { config } from "../config/env.js";

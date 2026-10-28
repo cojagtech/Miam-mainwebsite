@@ -6,7 +6,9 @@ Everything still to do on the admin panel, collected from:
 - the hosting decision (same server, separate folders)
 - go-live setup
 
-**Status 2026-10-22:** all code fixes are done except the ones skipped on request: D3, F1–F5 (go-live setup) and G1–G5 (all of G1–G5 were done afterwards). The server items C1, C4 and C5 are prepared in `deploy/README.md` and need doing on the server. The checklist at the bottom is the source of truth.
+**Status 2026-10-22:** all code fixes are done except the ones skipped on request: D3, F1–F5 (go-live setup) and G1–G5 (all of G1–G5 were done afterwards). The checklist at the bottom is the source of truth.
+
+**Update 2026-10-24:** the production host is cPanel without Node.js, and its firewall blocks outgoing database ports (no Supabase). The backend was rewritten in PHP with the host's MySQL (`backend-php-plan.md`); every code fix above carries over, plus H1–H3 below. The server items C1, C4, C5 and the go-live values F1–F3 are now step by step in `server-setup.md`. F4 is no longer needed.
 
 **Priority**
 - **P0**: damages or blocks the live site; fix first.
@@ -30,7 +32,7 @@ Each item has an ID (e.g. `A1`) so commits can refer to it: `fix(admin): A2 send
 | C1 | Point the backend at the website folder (`SITE_ROOT`, `SITE_URL`) | P1 | Hosting |
 | C2 | Preview link and thumbnails must use the website's domain ✅ | P1 | Backend + frontend |
 | C3 | `/Frontend/` vs `/frontend/` image paths on Linux ✅ | P1 | Website |
-| C4 | Server setup: folders, permissions, PM2, Nginx, HTTPS | P1 | Hosting |
+| C4 | Server setup on cPanel: database, upload, stub, `.env`, cron (HTTPS ✅) | P1 | Hosting |
 | C5 | Backups of the website folder | P1 | Hosting |
 | D1 | Backups to Supabase Storage with history ✅ | P1 | Backend |
 | D2 | Restore must check the etag ✅ | P1 | Backend |
@@ -40,7 +42,7 @@ Each item has an ID (e.g. `A1`) so commits can refer to it: `fix(admin): A2 send
 | F1 | Real email sender (SMTP) | P1 | Go-live |
 | F2 | Restrict sign-up | P1 | Go-live |
 | F3 | Production `.env` and secrets | P1 | Go-live |
-| F4 | Move Supabase project to the client's account | P1 | Go-live |
+| F4 | ~~Move Supabase project to the client's account~~ (not needed with MySQL) | P1 | Go-live |
 | F5 | Set the super admin on the server | P1 | Go-live |
 | G1 | ~~Remove fake-admin fallback in `main.js`~~ ✅ done | P2 | Admin frontend |
 | G2 | Remove duplicate page tree in `pages.api.js` ✅ | P2 | Admin frontend |
@@ -49,6 +51,9 @@ Each item has an ID (e.g. `A1`) so commits can refer to it: `fix(admin): A2 send
 | G5 | Controller / dev-script tidy-ups ✅ | P2 | Backend |
 | G6 | Merge `connectionProcess.md` into `implementation.md` ✅ | P2 | Docs |
 | G7 | Toast renders its message as HTML ✅ | P2 | Admin frontend |
+| H1 | Editing 3 rich-text fields stripped `id` / `data-*` that page scripts use ✅ | P0 | Backend |
+| H2 | Registry paths whose letter case differs from the real folders (404 on Linux) ✅ | P1 | Backend |
+| H3 | Stray quote in an `<img>` made the Node engine corrupt the tag on save ✅ | P1 | Website |
 
 ---
 
@@ -138,25 +143,27 @@ Examples:
 
 **Decision (2026-10-19):** the website and the admin panel run on the **same server, in different folders**. The website is uploaded once and after that changed **only through the admin**. Editing works in this setup, because the backend writes into the website's folder. The items below are what's needed to make it work.
 
+On the actual host (cPanel, 2026-10-24):
+
 ```
-/var/www/miam-site/      ← website (contains frontend/) → https://miamcharitabletrust.com
-/var/www/miam-admin/     ← this admin-panel folder      → https://admin.miamcharitabletrust.com
+/home3/surja8og/miamcharitabletrust.com/         ← website (contains frontend/) → https://miamcharitabletrust.com
+/home3/surja8og/admin.miamcharitabletrust.com/   ← 2-file stub only             → https://admin.miamcharitabletrust.com
+/home3/surja8og/miam-admin/                      ← backend/ frontend/ database/ (private)
 ```
 
 ### C1. Point the backend at the website folder (P1)
 
-**Problem:** by default the backend expects the site at `../../frontend`, i.e. the same repo. That isn't true once the folders are split.
-
-**Fix:** in `admin-panel/backend/.env` on the server:
+**Fix:** in `/home3/surja8og/miam-admin/backend/.env` on the server (`server-setup.md` §5):
 
 ```
-SITE_ROOT=/var/www/miam-site/frontend
+SITE_ROOT=/home3/surja8og/miamcharitabletrust.com/frontend
 SITE_URL=https://miamcharitabletrust.com
+CORS_ORIGIN=https://admin.miamcharitabletrust.com
 ```
 
-With `SITE_URL` set, the backend stops serving the site at `/frontend` itself. The CSP then allows images and the preview iframe from the `SITE_URL` origin automatically (`src/loaders/express.loader.js`).
+With `SITE_URL` set, the backend stops serving the site at `/frontend` itself; the CSP allows images and the preview frame from that origin, and the editor builds preview links and thumbnails from it (`/auth/me` → `siteUrl`).
 
-**Done when:** `/api/v1/health` is OK and the startup log has no "SITE_ROOT is missing or not writable" warning.
+**Done when:** `/api/v1/health` is OK and saving a test edit changes the live website.
 
 ### C2. Preview link and thumbnails must use the website's domain (P1)
 
@@ -182,18 +189,21 @@ With `SITE_URL` set, the backend stops serving the site at `/frontend` itself. T
 
 ### C4. Server setup (P1)
 
-1. Upload the website to `/var/www/miam-site/` and the `admin-panel/` folder to `/var/www/miam-admin/`. The admin panel must **not** be inside the website's public folder.
-2. The user that runs Node must have **write permission** on `/var/www/miam-site/frontend`, so saves (and image uploads later) work. Read access is enough everywhere else in the website folder.
-3. In `/var/www/miam-admin/backend`: `npm ci --omit=dev`, then `npm run db:migrate`, then start with **PM2**: `pm2 start server.js --name miam-admin`, plus `pm2 save` and `pm2 startup`.
-4. Nginx (or Apache): `admin.miamcharitabletrust.com` reverse-proxies to `http://127.0.0.1:5000`, with HTTPS (Let's Encrypt). The website domain serves `/var/www/miam-site/` as static files.
-5. The backend already trusts one proxy in production (`trust proxy`), and with `NODE_ENV=production` the cookie is `Secure`. HTTPS is required, otherwise login won't stick.
-6. Check the server can reach `smtp.gmail.com:587` (some hosts block outgoing mail ports) and Supabase on port 5432.
+Done on the cPanel account; every step is in `server-setup.md`:
+
+1. MySQL database + user (§2).
+2. `deploy/package-admin.ps1` → upload to `/home3/surja8og/miam-admin/` (§3), outside every web folder.
+3. The 2-file stub from `deploy/cpanel-admin-web/` in the admin subdomain's web folder; PHP 8.3 for the subdomain (§4).
+4. `.env` (§5), `php bin/migrate.php` (§6), super admin (§7), hourly `bin/cleanup.php` cron (§8).
+5. HTTPS: AutoSSL is active for all three names ✅ (2026-10-24).
+
+PHP runs as the cPanel user, which owns the website folder, so no permission changes are needed.
 
 ### C5. Backups of the website folder (P1)
 
-**Problem:** the site isn't redeployed from git, so after go-live the server copy of `/var/www/miam-site` becomes the **only** up-to-date version of the site's content. Supabase undo history (D1) covers single edits, not a lost server.
+**Problem:** the site isn't redeployed from git, so after go-live the server copy of `/home3/surja8og/miamcharitabletrust.com` becomes the **only** up-to-date version of the site's content. The admin's version history (D1) covers single edits, not a lost server.
 
-**Fix:** turn on the host's scheduled server backups for `/var/www/miam-site` (daily). Optionally, also copy the folder off the server now and then.
+**Fix:** check the account backups (cPanel Backup / JetBackup) and add the nightly HTML backup cron from `server-setup.md` §9.
 
 ---
 
@@ -261,7 +271,7 @@ With `SITE_URL` set, the backend stops serving the site at `/frontend` itself. T
 
 ### F1. Real email sender (P1)
 
-Codes are currently sent from a personal Gmail with an app password. For production, send from a Mïam/client address: a Google Workspace account on the client's domain, or a mail service such as Brevo or Resend with the domain verified. Set `MAIL_TRANSPORT=smtp`, the `SMTP_*` settings and `MAIL_FROM` in the server's `.env`.
+Codes are currently sent from a personal Gmail with an app password (outgoing port 587 is open on the host, tested 2026-10-24). For production, send from a Mïam/client address: a Google Workspace account on the client's domain, a mailbox created in cPanel, or a mail service such as Brevo with the domain verified. Set `MAIL_TRANSPORT=smtp`, the `SMTP_*` settings and `MAIL_FROM` in the server's `.env`.
 
 ### F2. Restrict sign-up (P1)
 
@@ -269,30 +279,23 @@ Since roles were added, a sign-up only creates an *unauthorized* account that th
 
 ### F5. Set the super admin on the server (P1)
 
-**Current database: done 2026-10-19.** `ridamsatkar18@gmail.com` is the super admin; the other 3 accounts are admins. Repeat this only if the client gets a **new** Supabase project (F4 option B), or to hand the role to the client's email. The intended super admin must already have an account. Then, on the server (and on the client's Supabase project after F4), run:
+The PHP backend starts with an empty MySQL database, so this is needed once on the server: the intended super admin signs up, then in cPanel Terminal:
 
 ```
-npm run user:super-admin -- <email>
+cd ~/miam-admin/backend && php bin/super-admin.php <email>
 ```
 
-Only one super admin can exist. Running it with another email moves the role, and the previous one becomes an admin.
+Only one super admin can exist. Running it with another email moves the role, and the previous one becomes an admin. (On the old Supabase database, `ridamsatkar18@gmail.com` was set on 2026-10-19; that database isn't used any more.)
 
 ### F3. Production `.env` and secrets (P1)
 
-- `NODE_ENV=production`, plus `SITE_ROOT` and `SITE_URL` (C1).
-- Generate a **new** `JWT_SECRET` for the server; don't reuse the development one.
-- `DATABASE_URL` for the production Supabase project (after F4).
-- Never commit `.env`. It's already git-ignored.
+- `APP_ENV=production`, plus `SITE_ROOT`, `SITE_URL`, `CORS_ORIGIN` (C1) and the `DB_*` values (`server-setup.md` §5).
+- Generate a **new** `JWT_SECRET` on the server; don't reuse the development one.
+- `.env` permissions 600. Never commit `.env`; it's git-ignored.
 
-### F4. Move the Supabase project to the client's account (P1)
+### F4. ~~Move the Supabase project to the client's account~~ (not needed)
 
-The database currently sits on a personal Supabase account (region `ap-northeast-2`, Seoul). Follow `database/README.md` §4:
-- **Option A:** transfer the project to the client's organization. Simplest; data and settings move with it.
-- **Option B:** create a new project on the client's account and copy the data.
-  - Choose **`ap-south-1` (Mumbai)** if the server and users are in India; each request is noticeably faster than from Seoul.
-  - A transfer can't change the region, so Mumbai means Option B.
-
-Afterwards: reset the database password, update `DATABASE_URL`, and remove the personal account from the client's organization.
+The PHP backend uses the hosting account's own MySQL database, which belongs to the client's hosting. The Supabase project used by the Node version isn't needed any more; pause or delete it when convenient.
 
 ---
 
@@ -344,6 +347,26 @@ Move the still-useful parts (tagging conventions, `data-cms` examples) into `imp
 
 ---
 
+## H. Found during the PHP move (2026-10-24)
+
+### H1. Editing 3 rich-text fields stripped `id` / `data-*` (P0) ✅
+
+The Node sanitizer kept only `class`, `style`, `title`, `href`. Saving these fields removed attributes that page scripts look up, breaking the page:
+- `donationDynamic/securePayment` → `description`: `id="dn-pay-amount"`, `id="dn-pay-name"` (donation amount and name)
+- `Fundraising/fundraisingcampaigns` → `text-4` and `Gaushala/gaushalaprogress` → `description`: `data-percent-text` ("% raised" counter)
+
+**Fixed:** the PHP sanitizer keeps `id` and `data-*` attributes.
+
+### H2. Registry paths with the wrong letter case (P1) ✅
+
+`fundraisingCampaigns`, `fundraisingHero` and `campaignImpact` in the registry vs `fundraisingcampaigns`, `fundraisinghero`, `campaignimpact` on disk: fine on Windows, 404 on the Linux server. **Fixed** in `backend/registry/pages.json`, together with a duplicated Community Festival section and an Animal Welfare section pointing at a component the page has commented out.
+
+### H3. Stray quote in an `<img>` (P1) ✅
+
+`program/sponsorship/sponsorshipImpact` had `src="…Support.jpg""`. For that malformed markup parse5 records the `src` location as the name only, so the Node backend would have written a broken tag when the image was replaced. **Fixed** in the site file; the PHP engine also handles it.
+
+---
+
 ## Checklist
 
 **P0: fix first**
@@ -355,11 +378,11 @@ Move the still-useful parts (tagging conventions, `data-cms` examples) into `imp
 - [x] B5 PUT vs PATCH (2026-10-22)
 
 **P1: before go-live**
-- [ ] C1 `SITE_ROOT` / `SITE_URL` on the server — planned in `server-setup.md`, do on the server
+- [ ] C1 `SITE_ROOT` / `SITE_URL` / `CORS_ORIGIN` in the server's `.env` — `server-setup.md` §5
 - [x] C2 Preview link and thumbnails from the site URL (2026-10-22)
 - [x] C3 `/Frontend/` → `/frontend/` image paths (2026-10-22)
-- [ ] C4 Server setup (folders, permissions, PM2, Nginx, HTTPS) — planned in `server-setup.md`, do on the server
-- [ ] C5 Scheduled backups of the website folder — planned in `server-setup.md`, do on the server
+- [ ] C4 Server setup on cPanel (database, upload, stub, migrate, cron) — `server-setup.md` §2–§8; HTTPS ✅ 2026-10-24
+- [ ] C5 Backups of the website folder — `server-setup.md` §9
 - [x] D1 Version history (stored in the database, not Storage) (2026-10-22)
 - [x] D2 Etag-checked restore (2026-10-22)
 - [x] D3 `admin-panel/backups/` removed (2026-10-22); nothing writes there any more
@@ -368,8 +391,8 @@ Move the still-useful parts (tagging conventions, `data-cms` examples) into `imp
 - [ ] F1 Production email sender
 - [ ] F2 Restrict sign-up
 - [ ] F3 Production `.env` and new secrets
-- [ ] F4 Supabase project to the client's account
-- [x] F5 Set the super admin: ridamsatkar18@gmail.com (2026-10-19). Redo on a new project or to hand over to the client.
+- [x] F4 Not needed: MySQL on the hosting account (2026-10-24)
+- [ ] F5 Set the super admin on the server's MySQL database (`php bin/super-admin.php`)
 
 **P2: clean-ups**
 - [x] G1 Fake-admin fallback (2026-10-19)
@@ -379,3 +402,8 @@ Move the still-useful parts (tagging conventions, `data-cms` examples) into `imp
 - [x] G5 Page route validated, `dev` watches all files (2026-10-22)
 - [x] G6 Docs merge (2026-10-22)
 - [x] G7 Toast message as text, not HTML (2026-10-22)
+
+**Found during the PHP move**
+- [x] H1 Keep `id` / `data-*` in rich-text fields (2026-10-24)
+- [x] H2 Registry path case, duplicate and dead section (2026-10-24)
+- [x] H3 Stray quote in sponsorshipImpact `<img>` (2026-10-24)

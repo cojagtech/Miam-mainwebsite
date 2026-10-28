@@ -47,7 +47,7 @@ const schema = Joi.object({
   OTP_VERIFY_LIMIT: Joi.number().integer().min(1).default(10),
 
   // Versions kept per site file in the content history.
-  BACKUP_KEEP: Joi.number().integer().min(1).max(500).default(2),
+  BACKUP_KEEP: Joi.number().integer().min(1).max(500).default(10),
   // Audit log entries older than this are deleted by the hourly cleanup job.
   AUDIT_RETENTION_DAYS: Joi.number().integer().min(1).max(3650).default(15),
 

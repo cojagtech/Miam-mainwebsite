@@ -1,6 +1,7 @@
 @echo off
-rem Starts the Mïam admin backend for the XAMPP test (http://localhost:8082/admin/ via Apache).
-rem Start Apache from the XAMPP Control Panel first. Close this window to stop the backend.
-cd /d "%~dp0backend"
+rem Node version only (backend-node): starts it for the old XAMPP test on :8082 (Apache proxy to :5050).
+rem The PHP backend needs no start script under Apache (see xampp-test.md, port 8083);
+rem for development use backend\start-dev.bat.
+cd /d "%~dp0backend-node"
 node server.js
 pause

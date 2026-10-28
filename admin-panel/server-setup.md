@@ -1,296 +1,244 @@
-# Server Setup Plan (C1, C4, C5)
+# Server Setup (cPanel, PHP backend)
 
-Plan for putting the website and the admin panel on the production server. It covers the three remaining server items in `pending-fixes.md`:
+> **The complete, click-by-click hosting guide is [`backend/CPANEL-HOSTING.md`](backend/CPANEL-HOSTING.md)** (every step, the full `.env` reference, troubleshooting and rollback). This page is the shorter overview.
 
-| ID | What |
+How to put the admin panel on the production cPanel account. Covers the server items in `pending-fixes.md`: **C1** (point the backend at the website), **C4** (server setup) and **C5** (backups), plus the go-live values F1–F3.
+
+**Why PHP:** this hosting account has no Node.js, and its firewall blocks outgoing database ports, so it can't reach Supabase (checked 2026-10-24). It does have PHP 8.3, MySQL 5.7 and outgoing SMTP. The backend was rewritten in PHP for that (`backend/`; the Node version is kept in `backend-node/` for reference). See `backend-php-plan.md`.
+
+Rehearse everything locally first with `xampp-test.md`: it uses the same layout and the same stub files.
+
+---
+
+## 0. Layout
+
+Account home: `/home3/surja8og`. The website keeps its existing folder. The admin code lives **outside** every web folder; the admin subdomain's web folder holds only a 2-file stub that loads it.
+
+```
+/home3/surja8og/
+├── miamcharitabletrust.com/           ← website web folder        → https://miamcharitabletrust.com
+│   ├── index.html
+│   ├── .htaccess                      (§4: no caching of .html, no dotfiles)
+│   └── frontend/                      ← SITE_ROOT: the admin edits files here
+├── admin.miamcharitabletrust.com/     ← admin web folder          → https://admin.miamcharitabletrust.com
+│   ├── .well-known/                   (AutoSSL; leave it)
+│   ├── .htaccess                      ← from admin-panel/deploy/cpanel-admin-web/
+│   └── index.php                      ← from admin-panel/deploy/cpanel-admin-web/
+└── miam-admin/                        ← private: not reachable from the web
+    ├── backend/                       (PHP code, .env, storage/ for logs and locks)
+    ├── frontend/                      (admin UI, served by the backend at /admin/)
+    └── database/                      (migrations-mysql/)
+```
+
+```
+Browser ─HTTPS─▶ Apache ─┬─ miamcharitabletrust.com        → static files (website)
+                         └─ admin.miamcharitabletrust.com  → index.php stub → miam-admin/backend
+                                                                 │ edits files in
+                                                                 ▼
+                                             miamcharitabletrust.com/frontend   (SITE_ROOT)
+                                             MySQL surja8og_…  (accounts, history, audit)
+```
+
+PHP runs as the cPanel user, which owns the website folder, so saves need no permission changes.
+
+---
+
+## 1. Before you start
+
+| Check | Status / how |
 |---|---|
-| **C1** | Point the admin backend at the website folder (`SITE_ROOT`, `SITE_URL`) |
-| **C4** | Server setup: folders, permissions, Node + PM2, Nginx, HTTPS |
-| **C5** | Scheduled backups of the website folder |
-
-Status: **plan only, nothing done yet** (2026-10-22). Ready-made files are in `admin-panel/deploy/`:
-- `ecosystem.config.cjs` (PM2)
-- `nginx.conf.example` (Nginx)
-- `README.md` (short command reference)
-
----
-
-## 0. Decided layout
-
-One server, two folders, two domains. The website is uploaded **once** and after that changed **only through the admin**; it is not redeployed from git.
-
-```
-/var/www/miam-site/            ← website: index.html + frontend/      → https://miamcharitabletrust.com
-/var/www/miam-admin/           ← the admin-panel folder               → https://admin.miamcharitabletrust.com
-        ├── backend/           ← Node API (PM2), port 5000, only reachable through Nginx
-        ├── frontend/          ← admin UI, served by the backend at /admin
-        ├── database/          ← migrations (run against Supabase)
-        └── deploy/            ← PM2 + Nginx files
-```
-
-```
-Browser ──HTTPS──▶ Nginx ──┬─ miamcharitabletrust.com        → static files from /var/www/miam-site
-                           └─ admin.miamcharitabletrust.com  → proxy to 127.0.0.1:5000 (Node, PM2)
-                                                                   │ writes edits into
-                                                                   ▼
-                                                    /var/www/miam-site/frontend  (SITE_ROOT)
-                                                    Supabase (DATABASE_URL): accounts, history, audit
-```
+| HTTPS (AutoSSL) for `miamcharitabletrust.com`, `www.`, `admin.` | ✅ done 2026-10-24 (SSL/TLS Status) |
+| Admin subdomain exists, web folder `/home3/surja8og/admin.miamcharitabletrust.com` | ✅ |
+| Outgoing SMTP to `smtp.gmail.com:587` | ✅ open (tested 2026-10-24) |
+| PHP 8.2 or newer with `pdo_mysql`, `openssl`, `mbstring`, `dom` | ✅ PHP 8.3 (Terminal: `php -v; php -m`) |
+| MySQL | ✅ 5.7.23 |
+| Terminal (or SSH) in cPanel | ✅ |
+| Emails allowed to sign up (`SIGNUP_ALLOWED_EMAILS`) | decide (F2): exact emails or `@domain` — `*` is refused in production |
+| Sender for login codes (F1) | Gmail app password works; a mailbox on the client's domain is better |
 
 ---
 
-## 1. What I need from you before we start
+## 2. Database (cPanel → MySQL Databases)
 
-| # | Item | Why | Notes |
-|---|---|---|---|
-| 1 | **Server type**: VPS (Ubuntu/Debian with root/sudo) or **cPanel** shared hosting with "Setup Node.js App" | The steps differ (§4 vs §5) | VPS is the simpler, recommended path |
-| 2 | **SSH access**: host, port, username, and how you log in (key or password) | To run the setup | Keep the password out of chat; you type it in the terminal yourself |
-| 3 | **Domains**: the website domain and the admin subdomain (e.g. `admin.miamcharitabletrust.com`) | Nginx + HTTPS | Who manages DNS (GoDaddy, Cloudflare, the host)? |
-| 4 | **DNS access**, or someone who can add records | Point both domains at the server | Needed before HTTPS can be issued |
-| 5 | **Production Supabase connection string** (F4: client's project) | `DATABASE_URL` | You paste it into `.env` on the server yourself |
-| 6 | **Email sender** (F1): SMTP host, user, app password, from-address | Login codes in production | The server refuses to start in production without SMTP |
-| 7 | **Allowed sign-ups** (F2): exact emails or `@domain` | `SIGNUP_ALLOWED_EMAILS` | `*` is refused in production |
-| 8 | **Who becomes super admin** on the production database | `npm run user:super-admin` | Usually the client's email |
-| 9 | **Backups the host offers** (snapshots? how often? kept how long?) | C5 | Some VPS plans charge extra for snapshots |
+1. **Create New Database:** name `miamadmin` → cPanel makes it `surja8og_miamadmin`.
+2. **Add New User:** name `miamadmin` (→ `surja8og_miamadmin`), generate a strong password, copy it.
+3. **Add User To Database:** that user + that database → **ALL PRIVILEGES** → Make Changes.
 
-F1–F4 aren't part of this plan, but values 5–8 are needed for the server's `.env`. If any aren't ready, the server can still be set up and tested with temporary values (§7).
+Keep the password for §5. Nothing else is needed: the tables are created by the migration in §6.
 
 ---
 
-## 2. Order of work
+## 3. Upload the admin code (C4)
 
-```
-DNS records ──▶ server packages ──▶ upload files ──▶ user + permissions ──▶ .env (C1)
-    ──▶ npm install + migrate ──▶ PM2 ──▶ Nginx ──▶ HTTPS ──▶ super admin ──▶ checks ──▶ backups (C5)
-```
+On your PC, from the repo folder, build the upload package:
 
-Start the DNS change first: it can take minutes to hours to propagate, and HTTPS (Let's Encrypt) only works once both domains point at the server.
-
----
-
-## 3. DNS
-
-Add or confirm these records at the DNS provider:
-
-| Type | Name | Value |
-|---|---|---|
-| A | `@` (miamcharitabletrust.com) | server IP |
-| A | `www` | server IP (or a CNAME to `@`) |
-| A | `admin` | server IP |
-
-Check from your PC: `nslookup admin.miamcharitabletrust.com` shows the server IP.
-
----
-
-## 4. Setup on a VPS (Ubuntu / Debian), recommended
-
-### 4.1 Packages (C4)
-```bash
-sudo apt update && sudo apt upgrade -y
-curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -     # Node.js 20 LTS (or 22)
-sudo apt install -y nodejs nginx certbot python3-certbot-nginx rsync
-sudo npm install -g pm2
-node -v && nginx -v && pm2 -v
-```
-Firewall: allow only SSH, HTTP and HTTPS. Port 5000 stays closed; Nginx reaches it locally.
-```bash
-sudo ufw allow OpenSSH && sudo ufw allow 'Nginx Full' && sudo ufw enable
+```powershell
+powershell -ExecutionPolicy Bypass -File admin-panel\deploy\package-admin.ps1
 ```
 
-### 4.2 Upload the files (C4)
-The website is about **650 MB**, mostly images and videos, so upload it with `rsync`, which resumes if interrupted, rather than drag-and-drop.
+It creates `admin-panel\miam-admin.zip` with `backend/`, `frontend/` and `database/`, and leaves out `backend/.env`, logs, lock files and tests.
 
-From the repo folder on your PC (Git Bash):
-```bash
-# website: root index.html + frontend/ (without dev leftovers)
-rsync -avz --progress --exclude ".env" --exclude ".DS_Store" --exclude "*.py" \
-  index.html frontend  USER@SERVER:/tmp/miam-site/
+In cPanel **File Manager**:
+1. Create `/home3/surja8og/miam-admin/` (if it exists from the Node attempt, rename the old one to `miam-admin-node-old` first).
+2. Upload the zip there → right-click → **Extract** → delete the zip.
+3. Check: `/home3/surja8og/miam-admin/backend/public/index.php` exists.
 
-# admin panel: no node_modules, no local .env
-rsync -avz --progress --exclude "node_modules" --exclude ".env" \
-  admin-panel/  USER@SERVER:/tmp/miam-admin/
+## 4. The two web folders
+
+**Admin subdomain** — `/home3/surja8og/admin.miamcharitabletrust.com/`:
+1. Delete anything there except `.well-known` and `cgi-bin` (e.g. old copies of `admin-panel`, or a `.htaccess` that cPanel's Application Manager added).
+2. Upload `admin-panel/deploy/cpanel-admin-web/index.php` and `.htaccess` into it. (File Manager → Settings → **Show Hidden Files** to see `.htaccess`.)
+
+`index.php` loads `../miam-admin/backend/public/index.php`, so it works as long as `miam-admin` sits next to the subdomain folder, as in §0.
+
+**Website** — `/home3/surja8og/miamcharitabletrust.com/`: upload the repo's `index.html` and `frontend/` if they aren't there yet (about 650 MB: zip + Extract, or FTP). Then create `.htaccess` there:
+
+```apache
+# Never serve dotfiles such as frontend/.env
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# Component HTML is edited through the admin: don't let browsers cache it
+<FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+</FilesMatch>
 ```
-On the server:
-```bash
-sudo mkdir -p /var/www/miam-site /var/www/miam-admin
-sudo rsync -a /tmp/miam-site/  /var/www/miam-site/
-sudo rsync -a /tmp/miam-admin/ /var/www/miam-admin/
-```
-**Upload the website from the latest committed version**, i.e. after `git pull` and with the admin's local test edits reverted. From go-live on, the server copy is the master.
 
-### 4.3 User and permissions (C4)
-The backend runs as its own system user, `miam`. It may write only to the site's `frontend/` folder.
-```bash
-sudo adduser --system --group --home /var/www/miam-admin miam
-sudo chown -R miam:miam /var/www/miam-admin
-sudo chown -R miam:www-data /var/www/miam-site
-sudo find /var/www/miam-site -type d -exec chmod 755 {} \;
-sudo find /var/www/miam-site -type f -exec chmod 644 {} \;
-sudo mkdir -p /var/log/miam-admin && sudo chown miam:miam /var/log/miam-admin
-```
-- `miam` owns the site files, so saves (atomic rename) work.
-- Nginx (`www-data`) only needs read access, which 755/644 gives.
+**PHP version:** cPanel → **MultiPHP Manager** → tick `admin.miamcharitabletrust.com` → PHP 8.3 → Apply.
 
-### 4.4 `.env` (C1)
-Create `/var/www/miam-admin/backend/.env` (owner `miam`, `chmod 600`):
-```
-NODE_ENV=production
-PORT=5000
+## 5. Settings: `miam-admin/backend/.env` (C1, F1–F3)
 
-SITE_ROOT=/var/www/miam-site/frontend
+File Manager → `/home3/surja8og/miam-admin/backend/` → **+ File** → `.env` → Edit:
+
+```ini
+APP_ENV=production
+
+SITE_ROOT=/home3/surja8og/miamcharitabletrust.com/frontend
 SITE_URL=https://miamcharitabletrust.com
+CORS_ORIGIN=https://admin.miamcharitabletrust.com
 
-DATABASE_URL=<production Supabase session-pooler URL>
-JWT_SECRET=<new: node -e "console.log(require('crypto').randomBytes(48).toString('hex'))">
-SIGNUP_ALLOWED_EMAILS=<emails or @domain>
+DB_HOST=localhost
+DB_NAME=surja8og_miamadmin
+DB_USER=surja8og_miamadmin
+DB_PASS=<password from §2>
+
+JWT_SECRET=<new random value, see below>
+SIGNUP_ALLOWED_EMAILS=<emails or @domain, comma separated>
 
 MAIL_TRANSPORT=smtp
-SMTP_HOST=<…>
+SMTP_HOST=smtp.gmail.com
 SMTP_PORT=587
-SMTP_USER=<…>
-SMTP_PASS=<…>
-MAIL_FROM="Mïam Admin <no-reply@miamcharitabletrust.com>"
+SMTP_USER=<sender address>
+SMTP_PASS=<app password>
+MAIL_FROM="Mïam Admin"
 ```
-What C1 changes compared with development:
-- **`SITE_ROOT`** points at the separate website folder instead of the repo's `../../frontend`.
-- **`SITE_URL`** makes the backend stop serving the site at `/frontend`. The CSP then allows images and previews from the real domain, and the editor's "Open live page" links and thumbnails use it (via `/auth/me` → `siteUrl`).
 
-Optional values, which have sensible defaults: `SESSION_IDLE_MINUTES` (30), `SESSION_MAX_HOURS` (12), `BACKUP_KEEP` (2), `AUDIT_RETENTION_DAYS` (15).
+- `JWT_SECRET`: generate it in cPanel Terminal with `php -r "echo bin2hex(random_bytes(48)), PHP_EOL;"`. Don't reuse a development value.
+- Save, then right-click `.env` → **Change Permissions** → `600`.
+- The backend refuses to work in production (500, reason in the log) if `MAIL_TRANSPORT` isn't `smtp`, if sign-up is `*`, or if `JWT_SECRET` is the example value.
+- Optional, with defaults: `SESSION_IDLE_MINUTES` (30), `SESSION_MAX_HOURS` (12), `BACKUP_KEEP` (10), `AUDIT_RETENTION_DAYS` (15). `TRUST_PROXY=1` only if the site is put behind Cloudflare or another proxy.
 
-### 4.5 Install, migrate, start (C4)
+## 6. Create the tables
+
+cPanel → **Terminal**:
+
 ```bash
-sudo -u miam bash -c 'cd /var/www/miam-admin/backend && npm ci --omit=dev && npm run db:migrate && npm run db:status'
-sudo -u miam pm2 start /var/www/miam-admin/deploy/ecosystem.config.cjs
-sudo -u miam pm2 save
-sudo env PATH=$PATH pm2 startup systemd -u miam --hp /var/www/miam-admin   # starts after a reboot
+cd ~/miam-admin/backend
+php bin/migrate.php
+php bin/migrate.php --status     # shows PHP + MySQL versions; every migration "applied"
 ```
-Check with `sudo -u miam pm2 logs miam-admin`. Expected:
-- "Database connected, schema up to date"
-- "Admin API on http://localhost:5000"
-- **no** "SITE_ROOT is missing or not writable" warning
 
-### 4.6 Nginx + HTTPS (C4)
-```bash
-sudo cp /var/www/miam-admin/deploy/nginx.conf.example /etc/nginx/sites-available/miam
-sudo nano /etc/nginx/sites-available/miam          # set the real domains
-sudo ln -s /etc/nginx/sites-available/miam /etc/nginx/sites-enabled/
-sudo rm -f /etc/nginx/sites-enabled/default
-sudo nginx -t && sudo systemctl reload nginx
-sudo certbot --nginx -d miamcharitabletrust.com -d www.miamcharitabletrust.com -d admin.miamcharitabletrust.com
-```
-Certbot adds the HTTPS blocks and the http→https redirect, and renews automatically (check: `sudo certbot renew --dry-run`).
+If `php` is an older version in the Terminal, use the full path cPanel shows in MultiPHP (e.g. `/opt/cpanel/ea-php83/root/usr/bin/php`).
 
-What the Nginx file does:
-- Website: static files, short cache for `.html` (so edits show up quickly), longer cache for images and CSS, dotfiles blocked (e.g. `frontend/.env`).
-- Admin: everything proxied to Node, with the `X-Forwarded-*` headers the backend relies on (it trusts one proxy in production, for client IPs and the `Secure` cookie).
+## 7. Check, then make the super admin
 
-### 4.7 Super admin
-1. Open `https://admin.miamcharitabletrust.com/admin/` and sign up with the super admin's email. The code arrives by email.
-2. On the server:
+1. Open `https://admin.miamcharitabletrust.com/api/v1/health` → `"status":"ok","database":"ok","schema":"ok"`.
+2. Open `https://admin.miamcharitabletrust.com/` → redirects to the login page.
+3. **Sign up** with the super admin's email (the code arrives by email), then in Terminal:
    ```bash
-   sudo -u miam bash -c 'cd /var/www/miam-admin/backend && npm run user:super-admin -- their@email.com'
+   cd ~/miam-admin/backend && php bin/super-admin.php their@email.com
    ```
-3. Log in. The **Access Requests** icon appears in the topbar.
+4. Log in. The **Access Requests** icon appears in the top bar.
 
----
+## 8. Hourly cleanup (cron)
 
-## 5. Alternative: cPanel with "Setup Node.js App"
+cPanel → **Cron Jobs** → Common Settings: *Once Per Hour* → Command:
 
-Use this only if a VPS isn't available. Differences from §4:
-
-| Step | cPanel way |
-|---|---|
-| Folders | Website files into `public_html/` (or the domain's document root). The admin panel goes **outside** `public_html`, e.g. `~/miam-admin/`. |
-| Node app | cPanel → *Setup Node.js App*: Node 20, application root `miam-admin/backend`, startup file `server.js`, app URL the `admin.` subdomain. Environment variables are entered in that screen (or in `.env`). |
-| Start / restart | the *Restart* button in that screen; no PM2 (cPanel uses Passenger) |
-| Install | the *Run NPM Install* button, then `npm run db:migrate` from cPanel's *Terminal* |
-| HTTPS | cPanel *SSL/TLS Status* → AutoSSL for both domains |
-| `SITE_ROOT` | the absolute path of `public_html/frontend`, e.g. `/home/USER/public_html/frontend` |
-| Nginx file | not used: cPanel's Apache serves the website |
-
-**Check before choosing cPanel:**
-- Passenger can run more than one process. The backend's save lock is in memory, so the app must run as **one** instance; ask the host or set it in the app settings.
-- Outgoing SMTP on port 587 must be allowed.
-- The Node app's user must be able to write to `public_html/frontend`.
-
----
-
-## 6. Backups (C5)
-
-After go-live, the server copy of `/var/www/miam-site` is the **only** up-to-date copy of the website. The admin's history in Supabase keeps only the last 2 versions per file, which isn't a backup of the site.
-
-| Layer | What | How often | Kept |
-|---|---|---|---|
-| 1. Host snapshots | whole server disk | daily (host setting) | 7 days or more |
-| 2. Off-server copy of the site | `/var/www/miam-site` → another machine or cloud storage | daily, via cron | 14 days |
-| 3. Database | Supabase's own backups (daily on paid plans) | automatic | per plan |
-
-**Layer 1:** turn on automatic snapshots in the host's panel (DigitalOcean / Hostinger / AWS Lightsail all offer it; usually a small extra cost).
-
-**Layer 2:** a nightly copy. Only changed files are transferred, so after the first full copy it's small.
-```bash
-# /etc/cron.d/miam-site-backup — 02:30 every night, as root
-30 2 * * * root tar -czf /var/backups/miam-site-$(date +\%F).tar.gz --exclude='miam-site/frontend/assets/video' -C /var/www miam-site && find /var/backups -name 'miam-site-*.tar.gz' -mtime +14 -delete
 ```
-- Videos (about 190 MB) never change through the admin, so they're excluded from the nightly copy and covered by snapshots.
-- To get copies **off** the server as well, add one of: `rclone copy /var/backups remote:miam-backups` (Google Drive, S3, Backblaze), or a weekly `rsync` to your own PC.
+php /home3/surja8og/miam-admin/backend/bin/cleanup.php > /dev/null 2>&1
+```
 
-**Restore test (do once after setup):** extract the newest archive into `/tmp`, compare one edited component with the live file, and delete the test folder.
+It removes expired login codes and rate-limit counters, audit entries older than 15 days, history beyond 10 versions per file and logs older than 30 days. (Without the cron job the same cleanup runs at most hourly after a login.)
 
----
+## 9. Backups (C5)
 
-## 7. Checks after setup
+After go-live, `/home3/surja8og/miamcharitabletrust.com` is the **only** up-to-date copy of the website (it isn't redeployed from git). The admin's history keeps 10 versions per file — that's undo, not a backup.
+
+| Layer | What | How |
+|---|---|---|
+| 1 | Whole account | cPanel **Backup** / JetBackup: check it's on and how long it keeps copies |
+| 2 | Website HTML, nightly | cron below (small: images don't change through the admin) |
+| 3 | Admin database | included in layer 1; manual: phpMyAdmin → Export |
+
+Cron Jobs → *Once Per Day*:
+
+```
+mkdir -p ~/backups && tar -czf ~/backups/miam-html-$(date +\%F).tar.gz -C ~/miamcharitabletrust.com --exclude=frontend/assets frontend index.html && find ~/backups -name 'miam-html-*' -mtime +14 -delete
+```
+
+Restore test once: extract the newest archive into a temp folder and compare one edited file with the live one.
+
+## 10. Checks after setup
 
 | Check | Expected |
 |---|---|
-| `curl https://admin.miamcharitabletrust.com/api/v1/health` | `"status":"ok","database":"ok"` |
-| `https://miamcharitabletrust.com` | website loads, images OK, no mixed-content warnings |
-| `https://miamcharitabletrust.com/frontend/.env` | 403 / 404 |
-| Login with email code | code arrives; logged in; cookie is `Secure` |
-| Edit one text on a harmless section → open "Open live page" | change visible on the website |
-| History → Restore that change | website back to the original |
-| `sudo reboot`, then health check | backend comes back on its own (PM2 startup) |
-| `sudo -u miam pm2 logs` | no `SITE_ROOT … not writable`, no repeated errors |
-| `sudo certbot renew --dry-run` | succeeds |
-| Backup cron ran (next morning) | a new `/var/backups/miam-site-*.tar.gz` |
+| `/api/v1/health` | `status: ok`, `database: ok`, `schema: ok` |
+| `https://admin.miamcharitabletrust.com/.env`, `/backend/.env`, `/miam-admin/backend/.env` | 403 or 404 |
+| `https://miamcharitabletrust.com/frontend/.env` | 403 |
+| Login with an email code | code arrives; logged in; stays logged in on reload |
+| Edit one text on a harmless section → **Open live page** | change visible on the website |
+| History → **Restore** | website back to the original |
+| A second account signs up → Access Requests → Approve | they can log in |
+| `~/miam-admin/backend/storage/logs/app-<date>.log` | request lines, no repeated errors |
+| Next morning | a new `~/backups/miam-html-*.tar.gz` |
 
-**If values for F1–F4 aren't ready yet:** for a first test you can run with the development Supabase project and the personal Gmail sender. Switch to the client's values before announcing go-live, then run `db:migrate` and set the super admin again on the new project.
+## 11. Updating later
 
----
+- **Admin code:** upload the changed files into `~/miam-admin/` (never overwrite `backend/.env` or `backend/storage/`). If the update adds a file to `database/migrations-mysql/`, run `php bin/migrate.php`. Until then the API answers 503 and `/health` shows `schema: pending` — by design.
+- **Website:** don't re-upload `frontend/` from git; that would undo edits made in the admin. For a structural change, download the current file from the server, change it, upload just that file.
 
-## 8. Updating later
+## 12. Troubleshooting
 
-- **Admin panel code:** upload the new `admin-panel/` (without `node_modules` and `.env`), then:
-  ```bash
-  sudo -u miam bash -c 'cd /var/www/miam-admin/backend && npm ci --omit=dev && npm run db:migrate'
-  sudo -u miam pm2 restart miam-admin
-  ```
-- **Website:** do **not** re-upload `frontend/` from git; that would undo edits made in the admin. For a structural change to a page (a new section, a new component), download the current file from the server first, change it, and upload just that file.
+| You see | Fix |
+|---|---|
+| 500 on every admin request | `.env` problem: read `~/miam-admin/backend/storage/logs/app-<date>.log` (last lines name the setting) |
+| `/health` → `database: down` | DB name/user/password in `.env` (with the `surja8og_` prefix); user added to the database with all privileges |
+| `/health` → `schema: pending` | run `php bin/migrate.php` |
+| `/health` → `missingExtensions` | MultiPHP Manager → PHP 8.3 for the subdomain; MultiPHP INI Editor / ask the host to enable the listed extension |
+| Login: "Request origin is not allowed" | `CORS_ORIGIN=https://admin.miamcharitabletrust.com` in `.env` |
+| Codes don't arrive | `SMTP_*` values (Gmail needs an app password); the log has the mail error |
+| Saves fail with "Component file not found" | `SITE_ROOT` path; the website files must be uploaded |
+| 404 for everything under the admin domain | the stub `.htaccess` is missing (hidden file) or `mod_rewrite` is off |
 
----
-
-## 9. Rollback
+## 13. Rollback
 
 | Problem | Do |
 |---|---|
-| Backend won't start | `pm2 logs miam-admin`: usually a `.env` value (the error names it) or `db:migrate` not run. The website keeps working; only the admin is down. |
-| A bad edit went live | Admin → section → **History → Restore**. |
-| Many files damaged | Restore `/var/www/miam-site/frontend` from the newest `/var/backups/miam-site-*.tar.gz`, or from a host snapshot. |
-| New admin code broke something | Put the previous `admin-panel/` back, `npm ci`, `pm2 restart`. (Migrations only add things, so the old code still runs.) |
+| A bad edit went live | Admin → section → **History → Restore** |
+| Many files damaged | restore `frontend/` from `~/backups/miam-html-*.tar.gz` or the account backup |
+| New admin code broke something | put the previous `~/miam-admin/backend` files back (migrations only add things, so older code still runs) |
+| Admin completely broken | the website is unaffected: it's static. Remove the stub `index.php` to take the admin offline |
 
----
+## 14. Checklist
 
-## 10. Checklist for the setup session
-
-- [ ] §1 answers collected (server type, SSH, domains, DNS, Supabase, SMTP, sign-up list, super admin, backup options)
-- [ ] §3 DNS records point at the server
-- [ ] §4.1 packages + firewall
-- [ ] §4.2 files uploaded (website from the latest commit)
-- [ ] §4.3 `miam` user + permissions
-- [ ] §4.4 `.env` with `SITE_ROOT` / `SITE_URL` → **C1**
-- [ ] §4.5 `npm ci`, `db:migrate`, PM2 running and starting on boot
-- [ ] §4.6 Nginx + HTTPS → **C4**
-- [ ] §4.7 super admin set
-- [ ] §6 snapshots on + nightly copy + restore test → **C5**
-- [ ] §7 all checks pass
-- [ ] Tick C1, C4, C5 in `pending-fixes.md`
+- [ ] §2 database + user
+- [ ] §3 `miam-admin/` uploaded (no `.env`, no `tests/`)
+- [ ] §4 stub in the admin web folder; website files + `.htaccess`; PHP 8.3 for the subdomain
+- [ ] §5 `.env` (permissions 600) → **C1**
+- [ ] §6 migrations applied
+- [ ] §7 health OK, super admin set
+- [ ] §8 cleanup cron → **C4**
+- [ ] §9 backups on + nightly cron + restore test → **C5**
+- [ ] §10 all checks pass
+- [ ] Tick C1, C4, C5, F1–F3 in `pending-fixes.md`

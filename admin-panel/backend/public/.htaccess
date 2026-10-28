@@ -1,0 +1,8 @@
+# For Apache with backend/public as the document root (e.g. a local XAMPP vhost):
+# send every request to index.php. (On cPanel the stub in deploy/cpanel-admin-web/ does this.)
+Options -Indexes
+DirectoryIndex index.php
+
+RewriteEngine On
+RewriteCond %{REQUEST_URI} !^/index\.php$
+RewriteRule ^ index.php [L]
