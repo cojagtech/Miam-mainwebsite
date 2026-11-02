@@ -45,4 +45,9 @@ final class Messages
     public const CONTENT_STRUCTURE_CHANGED = "The save was stopped because it would have damaged the section's structure. Nothing was changed.";
     public const BACKUP_FAILED = "Couldn't store a backup of the current version, so nothing was saved. Please try again.";
     public const VERSION_NOT_FOUND = "That version doesn't exist (it may have been cleaned up)";
+
+    public const IMAGE_UPLOADED = 'Image uploaded';
+    public const IMAGE_MISSING = 'Choose an image to upload';
+    public const IMAGE_INVALID = 'Only JPG, PNG, WebP or GIF images can be uploaded';
+    public const IMAGE_UPLOAD_INCOMPLETE = 'The upload did not finish. Please try again.';
 }

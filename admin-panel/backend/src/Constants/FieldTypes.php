@@ -18,7 +18,8 @@ final class FieldTypes
     public const ALT_MAX = 300;
     public const URL_MAX = 500;
 
-    // Images must live in the site's assets folder or be an https URL. No quotes, brackets,
-    // backslashes or whitespace, so a value can never break out of an attribute or CSS url().
-    public const IMAGE_URL = '/^(\/frontend\/assets\/|https:\/\/)[^\s"\'()<>\\\\]+$/i';
+    // Images must live in the site's assets folder, its uploads folder (new-images) or be an
+    // https URL. No quotes, brackets, backslashes or whitespace, so a value can never break out
+    // of an attribute or CSS url().
+    public const IMAGE_URL = '/^(\/frontend\/assets\/|\/frontend\/new-images\/|https:\/\/)[^\s"\'()<>\\\\]+$/i';
 }

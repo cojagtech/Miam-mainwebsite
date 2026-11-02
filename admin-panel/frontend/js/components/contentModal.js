@@ -14,6 +14,31 @@ const NO_IMAGE =
       '<text fill="#aaa" x="50%" y="50%" text-anchor="middle" dy=".3em" font-size="12">No Image</text></svg>',
   );
 
+// Same limit and types as the backend's ImageUploadService.
+const UPLOAD_MAX_MB = 5;
+const UPLOAD_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
+
+const UPLOAD_CONTROL = `
+  <div class="editor-field__upload">
+    <button type="button" class="btn btn--ghost btn--sm" data-upload-btn>
+      <span class="material-icons-outlined">upload</span> Upload image
+    </button>
+    <input type="file" hidden accept="${UPLOAD_TYPES.join(",")}" data-upload-input>
+    <span class="editor-field__hint">JPG, PNG, WebP or GIF, up to ${UPLOAD_MAX_MB} MB. It goes live when you save.</span>
+  </div>
+`;
+
+// Keeps a thumbnail in step with its path input. Attached in JS: inline onerror="" handlers are
+// blocked by the admin's CSP.
+function bindThumbnail(thumb, input) {
+  thumb.addEventListener("error", () => {
+    if (thumb.src !== NO_IMAGE) thumb.src = NO_IMAGE;
+  });
+  input.addEventListener("input", (e) => {
+    thumb.src = siteUrl(e.target.value.trim());
+  });
+}
+
 /**
  * Opens the Content Editor Modal for a given page and section.
  * @param {string} pageId
@@ -150,6 +175,50 @@ function renderModalFields(backdrop, sectionData, onSaved) {
   saveBtn.disabled = false;
   bodyEl.innerHTML = "";
 
+  // Saving is held back during an upload, so it can't go out with the old image path.
+  let uploadsRunning = 0;
+
+  // An uploaded image only fills in the path input; nothing on the website changes until Save,
+  // which stores the section's previous version in history as usual.
+  function bindUpload(fieldCard, pathInput) {
+    const button = fieldCard.querySelector("[data-upload-btn]");
+    const fileInput = fieldCard.querySelector("[data-upload-input]");
+    button.addEventListener("click", () => fileInput.click());
+
+    fileInput.addEventListener("change", async () => {
+      const file = fileInput.files[0];
+      fileInput.value = ""; // so choosing the same file again fires "change"
+      if (!file) return;
+      if (!UPLOAD_TYPES.includes(file.type)) {
+        toast.error("Only JPG, PNG, WebP or GIF images can be uploaded.");
+        return;
+      }
+      if (file.size > UPLOAD_MAX_MB * 1024 * 1024) {
+        toast.error(`The image is larger than ${UPLOAD_MAX_MB} MB. Please choose a smaller one.`);
+        return;
+      }
+
+      uploadsRunning++;
+      saveBtn.disabled = true;
+      button.disabled = true;
+      button.classList.add("is-busy");
+      try {
+        const { path } = await contentApi.uploadImage(file);
+        pathInput.value = path;
+        pathInput.dispatchEvent(new Event("input"));
+        toast.success("Image uploaded. Save to put it on the website.");
+      } catch (err) {
+        // Status, not message: over PHP's post_max_size the JSON body can arrive unreadable.
+        toast.error(err.status === 413 ? "The image is too large for the server. Please choose a smaller one." : err.message);
+      } finally {
+        uploadsRunning--;
+        if (uploadsRunning === 0 && !saveBtn.classList.contains("is-busy")) saveBtn.disabled = false;
+        button.disabled = false;
+        button.classList.remove("is-busy");
+      }
+    });
+  }
+
   fields.forEach((f) => {
     const fieldCard = document.createElement("div");
     fieldCard.className = "editor-field";
@@ -179,20 +248,14 @@ function renderModalFields(backdrop, sectionData, onSaved) {
               <label style="font-size:12px; font-weight:600; color:var(--color-text-muted); margin-bottom:2px; display:block;">Alt Description</label>
               <input type="text" class="editor-field__input" data-key="${escapeHtml(f.key)}" data-role="alt" value="${escapeHtml(alt)}" placeholder="Descriptive text for accessibility">
             </div>
+            ${UPLOAD_CONTROL}
           </div>
         </div>
       `;
 
-      // Live update thumbnail on input
       const srcInput = fieldCard.querySelector('[data-role="src"]');
-      const thumb = fieldCard.querySelector(".editor-field__thumbnail");
-      // Attached in JS: inline onerror="" handlers are blocked by the admin's CSP.
-      thumb.addEventListener("error", () => {
-        if (thumb.src !== NO_IMAGE) thumb.src = NO_IMAGE;
-      });
-      srcInput.addEventListener("input", (e) => {
-        thumb.src = siteUrl(e.target.value.trim());
-      });
+      bindThumbnail(fieldCard.querySelector(".editor-field__thumbnail"), srcInput);
+      bindUpload(fieldCard, srcInput);
     } else if (f.type === "richtext") {
       fieldCard.innerHTML = `
         <div class="editor-field__header">
@@ -215,9 +278,19 @@ function renderModalFields(backdrop, sectionData, onSaved) {
           </label>
           <span class="editor-field__tag ${typeClass}">${typeLabel}</span>
         </div>
-        <input type="text" class="editor-field__input" data-key="${escapeHtml(f.key)}" value="${escapeHtml(url)}" placeholder="e.g. assets/images/banner.jpg">
-        <div class="editor-field__hint">Background Image URL applied via style="background-image: url(...)"</div>
+        <div class="editor-field__image-row">
+          <img class="editor-field__thumbnail" src="${escapeHtml(siteUrl(url))}" alt="Preview">
+          <div class="editor-field__image-inputs">
+            <input type="text" class="editor-field__input" data-key="${escapeHtml(f.key)}" value="${escapeHtml(url)}" placeholder="e.g. assets/images/banner.jpg">
+            <div class="editor-field__hint">Background Image URL applied via style="background-image: url(...)"</div>
+            ${UPLOAD_CONTROL}
+          </div>
+        </div>
       `;
+
+      const urlInput = fieldCard.querySelector("[data-key]");
+      bindThumbnail(fieldCard.querySelector(".editor-field__thumbnail"), urlInput);
+      bindUpload(fieldCard, urlInput);
     } else {
       // Standard Text
       fieldCard.innerHTML = `

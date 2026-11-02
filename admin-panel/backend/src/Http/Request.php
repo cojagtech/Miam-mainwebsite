@@ -28,6 +28,7 @@ final class Request
      * @param array<string, string> $headers lower-case names
      * @param array<string, mixed> $query
      * @param array<string, string> $cookies
+     * @param array<string, mixed> $files uploaded files, as in PHP's $_FILES
      */
     public function __construct(
         public readonly string $method,
@@ -39,6 +40,7 @@ final class Request
         public readonly string $ip,
         public readonly string $protocol,
         private readonly ?string $rawBody = null,
+        public readonly array $files = [],
     ) {
     }
 
@@ -82,6 +84,7 @@ final class Request
             array_map('strval', array_filter($_COOKIE, 'is_string')),
             $ip,
             $protocol,
+            files: $_FILES,
         );
     }
 

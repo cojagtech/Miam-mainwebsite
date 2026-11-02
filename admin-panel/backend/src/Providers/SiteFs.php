@@ -57,4 +57,24 @@ final class SiteFs
             throw new \RuntimeException("Could not replace $relativePath");
         }
     }
+
+    public static function exists(string $relativePath): bool
+    {
+        return file_exists(self::safeResolve($relativePath));
+    }
+
+    // Moves a file PHP received in an upload into the site. Readable by the web server, whatever
+    // permissions PHP gave the temporary file.
+    public static function moveUpload(string $tmpPath, string $relativePath): void
+    {
+        $full = self::safeResolve($relativePath);
+        $dir = dirname($full);
+        if (!is_dir($dir) && !@mkdir($dir, 0755, true) && !is_dir($dir)) {
+            throw new \RuntimeException("Could not create folder for $relativePath");
+        }
+        if (!move_uploaded_file($tmpPath, $full)) {
+            throw new \RuntimeException("Could not store upload as $relativePath");
+        }
+        @chmod($full, 0644);
+    }
 }

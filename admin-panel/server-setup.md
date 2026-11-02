@@ -178,7 +178,7 @@ After go-live, `/home3/surja8og/miamcharitabletrust.com` is the **only** up-to-d
 | Layer | What | How |
 |---|---|---|
 | 1 | Whole account | cPanel **Backup** / JetBackup: check it's on and how long it keeps copies |
-| 2 | Website HTML, nightly | cron below (small: images don't change through the admin) |
+| 2 | Website HTML and uploaded images (`frontend/new-images`), nightly | cron below (leaves out only `frontend/assets`; grows with uploads, so check the size of `~/backups` now and then) |
 | 3 | Admin database | included in layer 1; manual: phpMyAdmin → Export |
 
 Cron Jobs → *Once Per Day*:
@@ -206,7 +206,7 @@ Restore test once: extract the newest archive into a temp folder and compare one
 ## 11. Updating later
 
 - **Admin code:** upload the changed files into `~/miam-admin/` (never overwrite `backend/.env` or `backend/storage/`). If the update adds a file to `database/migrations-mysql/`, run `php bin/migrate.php`. Until then the API answers 503 and `/health` shows `schema: pending` — by design.
-- **Website:** don't re-upload `frontend/` from git; that would undo edits made in the admin. For a structural change, download the current file from the server, change it, upload just that file.
+- **Website:** don't re-upload `frontend/` from git; that would undo edits made in the admin. Never delete or rename anything in `frontend/new-images/` either: versions in History may still point to those images. For a structural change, download the current file from the server, change it, upload just that file.
 
 ## 12. Troubleshooting
 
@@ -218,6 +218,8 @@ Restore test once: extract the newest archive into a temp folder and compare one
 | `/health` → `missingExtensions` | MultiPHP Manager → PHP 8.3 for the subdomain; MultiPHP INI Editor / ask the host to enable the listed extension |
 | Login: "Request origin is not allowed" | `CORS_ORIGIN=https://admin.miamcharitabletrust.com` in `.env` |
 | Codes don't arrive | `SMTP_*` values (Gmail needs an app password); the log has the mail error |
+| Image upload says "too large" with a limit under 5 MB | PHP's limit is lower: add `deploy/cpanel-admin-web/.user.ini` to the admin's web folder (merge it if one exists), or raise `upload_max_filesize` and `post_max_size` in MultiPHP INI Editor |
+| Image upload fails with "Something went wrong" | `storage/logs`: PHP must be able to create `new-images/` inside `SITE_ROOT` |
 | Saves fail with "Component file not found" | `SITE_ROOT` path; the website files must be uploaded |
 | 404 for everything under the admin domain | the stub `.htaccess` is missing (hidden file) or `mod_rewrite` is off |
 

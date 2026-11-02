@@ -12,7 +12,7 @@ use Miam\Providers\HtmlContent;
 
 final class ContentFields
 {
-    private const IMAGE_URL_MESSAGE = 'Must be a path under /frontend/assets/ or an https:// URL, without spaces or quotes';
+    private const IMAGE_URL_MESSAGE = 'Must be a path under /frontend/assets/ or /frontend/new-images/, or an https:// URL, without spaces or quotes';
 
     /**
      * @param list<array> $fields from HtmlContent::extractFields

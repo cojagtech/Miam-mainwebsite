@@ -22,13 +22,15 @@ export function setHttpHooks(newHooks) {
 }
 
 async function request(method, path, body) {
+  // FormData (file uploads): the browser sets the multipart Content-Type itself.
+  const isJson = body !== undefined && !(body instanceof FormData);
   let res;
   try {
     res = await fetch(CONFIG.API_BASE + path, {
       method,
       credentials: "include",
-      headers: body === undefined ? undefined : { "Content-Type": "application/json" },
-      body: body === undefined ? undefined : JSON.stringify(body),
+      headers: isJson ? { "Content-Type": "application/json" } : undefined,
+      body: isJson ? JSON.stringify(body) : body,
     });
   } catch {
     throw new HttpError(0, { message: "Can't reach the server. Check your connection and try again." });

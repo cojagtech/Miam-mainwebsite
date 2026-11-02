@@ -29,4 +29,13 @@ export const contentApi = {
     });
     return res.data;
   },
+
+  // Stores an image on the website. Resolves with { path, ... }; the path goes live once the
+  // section using it is saved.
+  async uploadImage(file) {
+    const form = new FormData();
+    form.append("image", file);
+    const res = await http.post("/uploads/images", form);
+    return res.data;
+  },
 };

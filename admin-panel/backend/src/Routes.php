@@ -11,6 +11,7 @@ use Miam\Controllers\AuthController;
 use Miam\Controllers\ContentController;
 use Miam\Controllers\HealthController;
 use Miam\Controllers\PagesController;
+use Miam\Controllers\UploadsController;
 use Miam\Http\Router;
 use Miam\Middleware\Authenticate;
 use Miam\Middleware\Authorize;
@@ -56,6 +57,11 @@ final class Routes
             $r->patch('/:pageId/:sectionId', [ContentController::class, 'updateSection'], [Validate::with(ContentRules::updateSection())]);
             $r->get('/:pageId/:sectionId/history', [ContentController::class, 'listHistory'], [Validate::with(ContentRules::history())]);
             $r->post('/:pageId/:sectionId/history/:backupId/restore', [ContentController::class, 'restoreVersion'], [Validate::with(ContentRules::restore())]);
+        });
+
+        // Uploading images into the website — admins and the super admin.
+        $router->group('/uploads', [Authenticate::required()], static function (Router $r): void {
+            $r->post('/images', [UploadsController::class, 'uploadImage']);
         });
 
         return $router;

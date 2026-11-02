@@ -15,4 +15,5 @@ final class Auth
     public const AUDIT_ROLE_CHANGE = 'access.role_change';
     public const AUDIT_CONTENT_UPDATE = 'content.update';
     public const AUDIT_CONTENT_RESTORE = 'content.restore';
+    public const AUDIT_IMAGE_UPLOAD = 'content.image_upload';
 }

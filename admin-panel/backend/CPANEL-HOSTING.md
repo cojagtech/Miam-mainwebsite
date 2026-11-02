@@ -412,7 +412,7 @@ Optional: set *Cron Email* at the top of the page to receive mail only if the co
 **Why it matters:** after go-live, the files in `/home3/surja8og/miamcharitabletrust.com` are the **only** up-to-date copy of the website — every admin edit is saved there, not in git. The admin panel's *History* keeps the last 10 versions of each section; that's undo, not a backup.
 
 1. **Account backups:** cPanel → **Backup** or **JetBackup** — check that automatic backups are on and how many days they keep (ask the host if unsure). They include files and MySQL.
-2. **Nightly copy of the website's HTML** (small, because images don't change through the admin): **Cron Jobs** → *Once Per Day (0 0 * * *)* →
+2. **Nightly copy of the website's HTML and uploaded images** (`frontend/new-images`; only `frontend/assets` is left out, so it grows with uploads): **Cron Jobs** → *Once Per Day (0 0 * * *)* →
 
    ```
    mkdir -p ~/backups && tar -czf ~/backups/miam-html-$(date +\%F).tar.gz -C ~/miamcharitabletrust.com --exclude=frontend/assets frontend index.html && find ~/backups -name 'miam-html-*' -mtime +14 -delete

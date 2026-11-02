@@ -237,6 +237,17 @@
   margin-top: 4px;
 }
 
+.editor-field__upload {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.editor-field__upload .editor-field__hint {
+  margin-top: 0;
+}
+
 /* ── Modal Footer ────────────────────────────────────────────── */
 .modal-footer {
   display: flex;
